@@ -198,7 +198,9 @@ def results_table(t):
 PICKS = json.loads((ROOT / "data/picks.json").read_text(encoding="utf-8"))
 POSTS = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
 REVIEWS = PICKS["reviews"]
-CURRENT = [v for v in REVIEWS if not v.get("legend")]
+GROUPS = PICKS["review_groups"]
+CURRENT = [v for v in REVIEWS if v.get("group") in GROUPS]
+FAILED = [v for v in REVIEWS if v.get("group") == PICKS["review_failed"]]
 LEGENDS = [v for v in REVIEWS if v.get("legend")]
 REVIEW_OF = {v["player"]: v for v in REVIEWS if v.get("player")}
 # photos per player (Wikimedia Commons with credit, and the channel's own) and per article (the image it ran with);
@@ -395,7 +397,12 @@ def build_reviews_index():
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
   <h2 class="knit knit-m" id="cur-title">שחקני האקדמיה</h2>
-  <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT))}</ul>
+  {''.join(f'<h3 class="knit knit-s rgroup">{e(g)}</h3><ul class="reviews">' + ''.join(rcard(v, r, i) for i, v in enumerate(x for x in CURRENT if x["group"] == g)) + '</ul>' for g in GROUPS)}
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band yarn" aria-labelledby="fail-title"><div class="wrap">
+  <h2 class="knit knit-m" id="fail-title">{e(PICKS["review_failed"])}</h2>
+  <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(FAILED))}</ul>
 </div></section>
 <div class="rib alt" aria-hidden="true"></div>
 <section class="band yarn2" aria-labelledby="leg-title"><div class="wrap">
@@ -417,7 +424,7 @@ def build_review(v):
     if p:
         cap = (f'<p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem"><span>{e(team_name(p["team"]))}</span>'
                f'<span>{e(p["position_he"])}</span><span><a href="{r}players/{p["slug"]}.html">לעמוד השחקן</a></span></p>')
-    group = LEGENDS if v.get("legend") else CURRENT
+    group = LEGENDS if v.get("legend") else FAILED if v in FAILED else CURRENT
     k = group.index(v)
     more = [group[(k + j) % len(group)] for j in range(1, 4) if len(group) > j]
     out = [head(v["name"], f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, '\n<meta property="og:type" content="article">'),
@@ -432,7 +439,7 @@ def build_review(v):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{paras(v['id'])}{tg_link(v['id'])}</div>
+  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{''.join(paras(i) for i in [v['id'], *v.get('parts', [])])}{tg_link(v['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>

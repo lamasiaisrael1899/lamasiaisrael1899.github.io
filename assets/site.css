@@ -484,6 +484,8 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 
 /* ---------- reviews: a card per player profile ---------- */
 .reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:22px; margin-top:28px; }
+.rgroup { margin-top:56px; }
+.rgroup + .reviews { margin-top:18px; }
 .rcard a { position:relative; display:flex; flex-direction:column; gap:10px; height:100%; padding:22px 22px 18px; text-decoration:none;
   background:var(--ground-2); color:var(--ink); border-top:4px solid var(--grana); overflow:hidden; isolation:isolate;
   transition:transform .5s var(--ease), box-shadow .5s var(--ease); }

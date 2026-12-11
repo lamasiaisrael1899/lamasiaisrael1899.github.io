@@ -175,6 +175,14 @@
    "artist": "Bryan Berlin",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_France_v_Spain_7.24.26-042.jpg"
+  },
+  {
+   "src": "assets/players/cubarsi/tg-198.jpg",
+   "w": 827,
+   "h": 578,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/198"
   }
  ],
  "hamza-abdelkarim": [
@@ -419,6 +427,14 @@
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/23775"
+  },
+  {
+   "src": "assets/players/ebrima-tunkara/tg-11889.jpg",
+   "w": 1280,
+   "h": 791,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/11889"
   }
  ],
  "atletic-top": [
@@ -519,6 +535,442 @@
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/23255"
+  }
+ ],
+ "adam-aznou": [
+  {
+   "src": "assets/players/adam-aznou/tg-4143.jpg",
+   "w": 1124,
+   "h": 949,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/4143"
+  }
+ ],
+ "niko-takahashi": [
+  {
+   "src": "assets/players/niko-takahashi/tg-5107.jpg",
+   "w": 1125,
+   "h": 735,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/5107"
+  }
+ ],
+ "hector-fort": [
+  {
+   "src": "assets/players/hector-fort/tg-7765.jpg",
+   "w": 1125,
+   "h": 1258,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/7765"
+  }
+ ],
+ "raul-exposito": [
+  {
+   "src": "assets/players/raul-exposito/tg-15623.jpg",
+   "w": 1080,
+   "h": 1080,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/15623"
+  }
+ ],
+ "jofre-torrents": [
+  {
+   "src": "assets/players/jofre-torrents/tg-16790.jpg",
+   "w": 1000,
+   "h": 1210,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/16790"
+  }
+ ],
+ "lucas-bernal-2025": [
+  {
+   "src": "assets/players/lucas-bernal-2025/tg-17997.jpg",
+   "w": 872,
+   "h": 1080,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/17997"
+  }
+ ],
+ "diego-almeida": [
+  {
+   "src": "assets/players/diego-almeida/tg-35.jpg",
+   "w": 400,
+   "h": 400,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/35"
+  }
+ ],
+ "chadi-riad": [
+  {
+   "src": "assets/players/chadi-riad/tg-1968.jpg",
+   "w": 788,
+   "h": 684,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/1968"
+  }
+ ],
+ "moussa-ndiaye": [
+  {
+   "src": "assets/players/moussa-ndiaye/tg-44.jpg",
+   "w": 1200,
+   "h": 675,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/44"
+  }
+ ],
+ "landry-farre": [
+  {
+   "src": "assets/players/landry-farre/tg-254.jpg",
+   "w": 473,
+   "h": 906,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/254"
+  }
+ ],
+ "andres-cuenca": [
+  {
+   "src": "assets/players/andres-cuenca/tg-9233.jpg",
+   "w": 1032,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/9233"
+  }
+ ],
+ "nico-gonzalez": [
+  {
+   "src": "assets/players/nico-gonzalez/tg-574.jpg",
+   "w": 978,
+   "h": 554,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/574"
+  }
+ ],
+ "pau-prim": [
+  {
+   "src": "assets/players/pau-prim/tg-7098.jpg",
+   "w": 1170,
+   "h": 1275,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/7098"
+  }
+ ],
+ "marc-bernal": [
+  {
+   "src": "assets/players/marc-bernal/tg-10028.jpg",
+   "w": 1120,
+   "h": 1020,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/10028"
+  }
+ ],
+ "txus-alba": [
+  {
+   "src": "assets/players/txus-alba/tg-98.jpg",
+   "w": 1024,
+   "h": 576,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/98"
+  }
+ ],
+ "dani-rodriguez": [
+  {
+   "src": "assets/players/dani-rodriguez/tg-1920.jpg",
+   "w": 523,
+   "h": 489,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/1920"
+  }
+ ],
+ "guille-fernandez": [
+  {
+   "src": "assets/players/guille-fernandez/tg-4962.jpg",
+   "w": 828,
+   "h": 628,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/4962"
+  }
+ ],
+ "quim-junyent": [
+  {
+   "src": "assets/players/quim-junyent/tg-13315.jpg",
+   "w": 828,
+   "h": 537,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/13315"
+  }
+ ],
+ "dro-fernandez": [
+  {
+   "src": "assets/players/dro-fernandez/tg-17655.jpg",
+   "w": 1023,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/17655"
+  }
+ ],
+ "tommy-marques": [
+  {
+   "src": "assets/players/tommy-marques/tg-20711.jpg",
+   "w": 1023,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/20711"
+  }
+ ],
+ "david-moreno": [
+  {
+   "src": "assets/players/david-moreno/tg-22354.jpg",
+   "w": 1254,
+   "h": 1254,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/22354"
+  },
+  {
+   "src": "assets/players/david-moreno/tg-22912.jpg",
+   "w": 1058,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/22912"
+  }
+ ],
+ "ilias-akhomach": [
+  {
+   "src": "assets/players/ilias-akhomach/tg-150.jpg",
+   "w": 1024,
+   "h": 682,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/150"
+  }
+ ],
+ "antonio-aranda": [
+  {
+   "src": "assets/players/antonio-aranda/tg-2128.jpg",
+   "w": 851,
+   "h": 870,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/2128"
+  }
+ ],
+ "arnau-pradas": [
+  {
+   "src": "assets/players/arnau-pradas/tg-5052.jpg",
+   "w": 1125,
+   "h": 1110,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/5052"
+  }
+ ],
+ "lamine-yamal": [
+  {
+   "src": "assets/players/lamine-yamal/tg-600.jpg",
+   "w": 828,
+   "h": 817,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/600"
+  }
+ ],
+ "iker-bravo": [
+  {
+   "src": "assets/players/iker-bravo/tg-916.jpg",
+   "w": 1280,
+   "h": 822,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/916"
+  }
+ ],
+ "victor-barbera": [
+  {
+   "src": "assets/players/victor-barbera/tg-5286.jpg",
+   "w": 828,
+   "h": 447,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/5286"
+  }
+ ],
+ "toni-fernandez": [
+  {
+   "src": "assets/players/toni-fernandez/tg-11176.jpg",
+   "w": 1045,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/11176"
+  }
+ ],
+ "oscar-gistau": [
+  {
+   "src": "assets/players/oscar-gistau/tg-12620.jpg",
+   "w": 1048,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/12620"
+  }
+ ],
+ "sergi-samper": [
+  {
+   "src": "assets/players/sergi-samper/tg-19585.jpg",
+   "w": 640,
+   "h": 960,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19585"
+  },
+  {
+   "src": "assets/players/sergi-samper/tg-19587.jpg",
+   "w": 719,
+   "h": 810,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19587"
+  }
+ ],
+ "bojan-krkic": [
+  {
+   "src": "assets/players/bojan-krkic/tg-19681.jpg",
+   "w": 1026,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19681"
+  }
+ ],
+ "gai-assulin": [
+  {
+   "src": "assets/players/gai-assulin/tg-19715.jpg",
+   "w": 848,
+   "h": 1216,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19715"
+  }
+ ],
+ "marc-valiente": [
+  {
+   "src": "assets/players/marc-valiente/tg-19757.jpg",
+   "w": 332,
+   "h": 460,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19757"
+  }
+ ],
+ "gerard-deulofeu": [
+  {
+   "src": "assets/players/gerard-deulofeu/tg-19846.jpg",
+   "w": 1008,
+   "h": 1024,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19846"
+  }
+ ],
+ "alex-collado": [
+  {
+   "src": "assets/players/alex-collado/tg-19886.jpg",
+   "w": 1024,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19886"
+  }
+ ],
+ "alberto-botia": [
+  {
+   "src": "assets/players/alberto-botia/tg-19968.jpg",
+   "w": 1023,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19968"
+  }
+ ],
+ "munir-el-haddadi": [
+  {
+   "src": "assets/players/munir-el-haddadi/tg-20049.jpg",
+   "w": 1024,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/20049"
+  }
+ ],
+ "diego-almeida-2026": [
+  {
+   "src": "assets/players/diego-almeida-2026/tg-20114.jpg",
+   "w": 1024,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/20114"
+  }
+ ],
+ "oriol-busquets": [
+  {
+   "src": "assets/players/oriol-busquets/tg-20205.jpg",
+   "w": 1023,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/20205"
+  }
+ ],
+ "giovani-dos-santos": [
+  {
+   "src": "assets/players/giovani-dos-santos/tg-21052.jpg",
+   "w": 1023,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/21052"
+  }
+ ],
+ "sergio-busquets": [
+  {
+   "src": "assets/players/sergio-busquets/tg-20304.jpg",
+   "w": 1024,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/20304"
+  }
+ ],
+ "gerard-pique": [
+  {
+   "src": "assets/players/gerard-pique/tg-20723.jpg",
+   "w": 1023,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/20723"
   }
  ]
 }
