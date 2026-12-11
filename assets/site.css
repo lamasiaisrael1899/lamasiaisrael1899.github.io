@@ -303,6 +303,12 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* the big logo stays hidden until all its layers are loaded, then appears whole in one fade (intro.js adds .ready) */
 .js .stage { opacity:0; transition:opacity .7s ease-out; }
 .js .stage.ready { opacity:1; }
+/* arriving from the menu logo's grow animation: the logo is already on screen, so it shows from the first frame, without a fade */
+[data-arrive=logo] .stage { opacity:1; transition:none; }
+/* the scroll hint waits for the big logo, then rises in softly */
+.js .stage:not(.ready) ~ .hint { opacity:0; }
+.js .stage.ready ~ .hint { animation:hint-in .8s .35s cubic-bezier(.2,.7,.3,1) backwards; }
+@keyframes hint-in { from { opacity:0; transform:translateY(10px); } }
 /* the menu logo growing back into the opening (site.js): the opening's background, then the logo built from its layers */
 .logo-back { position:fixed; inset:0; z-index:69; pointer-events:none;
   background:radial-gradient(ellipse at 50% 40%, var(--glow) 0%, var(--navy) 65%); }

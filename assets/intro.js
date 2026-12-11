@@ -15,9 +15,7 @@
   // show the big logo only once every layer is loaded and decoded, so it never appears piece by piece
   const stageEl = document.getElementById('stage');
   const ready = () => stageEl.classList.add('ready');
-  try {   // arriving from the menu logo's grow animation: the logo is already on screen, so no fade-in
-    if (sessionStorage.getItem('logo-back')) { sessionStorage.removeItem('logo-back'); stageEl.style.transition = 'none'; }
-  } catch (e) {}
+  try { sessionStorage.removeItem('logo-back'); } catch (e) {}   // the grow animation's flag (read in the page head) is used once
   Promise.all([...stageEl.querySelectorAll('img[data-depth]')].map(img => img.decode().catch(() => {}))).then(ready);
   setTimeout(ready, 4000);   // on a very slow connection, don't keep the screen empty forever
 
@@ -125,6 +123,7 @@
     real.style.opacity = Math.max(0, Math.min(1, (e - 0.3) / 0.35)).toFixed(3);   // drawing turns real, fully real before the veil
     veil.style.opacity = Math.max(0, (p - 0.82) / 0.18).toFixed(3);
     hint.style.opacity = p > 0.02 ? 0 : '';
+    if (p > 0.02) hint.style.animation = 'none';   // a dive started while the hint was still rising in: let it fade out at once
 
     if (p === 1) { running = false; setTimeout(lock, 120); return; }   // fully crimson: hand over to the site
     const settled = Math.abs(tx - x) < 0.001 && Math.abs(ty - y) < 0.001 && !t0;

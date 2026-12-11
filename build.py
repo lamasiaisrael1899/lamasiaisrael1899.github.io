@@ -205,15 +205,17 @@ def build_home():
                 '\n<link rel="preload" href="assets/logo/captain.webp" as="image" fetchpriority="high">'
                 '\n<link rel="preload" href="assets/logo/banner.webp" as="image" fetchpriority="high">'
                 '\n<link rel="preload" href="assets/logo/medallion.webp" as="image" fetchpriority="high">'
+                # arriving from the menu logo's grow animation: known before the first paint, so the big logo shows in that very frame
+                '\n<script>try{if(sessionStorage.getItem(\'logo-back\'))document.documentElement.dataset.arrive=\'logo\'}catch(e){}</script>'
                 '\n<script src="assets/intro.js" defer></script>')]
 
     out.append("""<section class="intro" id="intro" aria-label="פתיחה">
   <div class="sticky">
     <div class="stage" id="stage">
-      <img class="shield" src="assets/logo/shield.webp" data-depth="0.25" alt="">
-      <img class="captain" src="assets/logo/captain.webp" data-depth="0.9" alt="">
-      <img class="banner" src="assets/logo/banner.webp" data-depth="1.5" alt="בארסה מאניה">
-      <img class="medallion" src="assets/logo/medallion.webp" data-depth="2.1" alt="לה מאסיה">
+      <img class="shield" src="assets/logo/shield.webp" decoding="sync" data-depth="0.25" alt="">
+      <img class="captain" src="assets/logo/captain.webp" decoding="sync" data-depth="0.9" alt="">
+      <img class="banner" src="assets/logo/banner.webp" decoding="sync" data-depth="1.5" alt="בארסה מאניה">
+      <img class="medallion" src="assets/logo/medallion.webp" decoding="sync" data-depth="2.1" alt="לה מאסיה">
       <img class="real" src="assets/logo/medallion_real.webp" alt="" decoding="async">
     </div>
     <div class="veil" id="veil"></div>
