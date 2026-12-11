@@ -234,7 +234,7 @@
 document.querySelectorAll('[data-photos]').forEach(box => {
   const ps = JSON.parse(box.dataset.photos), p = ps[Math.floor(Math.random() * ps.length)], img = box.querySelector('img');
   img.width = p.w; img.height = p.h; img.src = p.s;
-  img.title = `צילום: ${p.a} · ${p.l}`;
+  img.title = `צילום: ${p.a}${p.l ? ' · ' + p.l : ''}`;
   const a = box.querySelector('figcaption a');
-  if (a) { a.href = p.p; a.textContent = p.a; box.querySelector('figcaption span').textContent = p.l; }
+  if (a) { a.href = p.p; a.textContent = p.a; box.querySelector('figcaption span').textContent = p.l ? ' · ' + p.l : ''; }
 });

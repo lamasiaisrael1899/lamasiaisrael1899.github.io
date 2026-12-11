@@ -211,8 +211,12 @@ ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi", "campos-debut
                   "marset-goren": "orian-goren", "mayans-world-cup": "sergi-mayans"}
 
 
+SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לחוק זכויות יוצרים"  # credit for the channel's own photos
+
+
 def photo_set(slug, r):
-    return [{"s": r + p["src"], "w": p["w"], "h": p["h"], "a": p["artist"], "l": p["license"], "p": p["page"]}
+    return [{"s": r + p["src"], "w": p["w"], "h": p["h"], "p": p["page"],
+             **({"a": SOCIAL, "l": ""} if p["license"] == "טלגרם" else {"a": p["artist"], "l": p["license"]})}
             for p in PHOTOS.get(slug, [])]
 
 
@@ -225,7 +229,7 @@ def photo(slug, r, alt, also=""):
     p = ps[0]
     return (f'<figure class="pfig" data-photos="{e(json.dumps(ps, ensure_ascii=False))}">'
             f'<img width="{p["w"]}" height="{p["h"]}" alt="{e(alt)}" decoding="async">'
-            f'<figcaption>צילום: <a href="{p["p"]}">{e(p["a"])}</a> · <span>{e(p["l"])}</span></figcaption></figure>')
+            f'<figcaption>צילום: <a href="{p["p"]}">{e(p["a"])}</a><span>{" · " + e(p["l"]) if p["l"] else ""}</span></figcaption></figure>')
 
 
 def post(i):
