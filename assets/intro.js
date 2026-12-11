@@ -15,6 +15,9 @@
   // show the big logo only once every layer is loaded and decoded, so it never appears piece by piece
   const stageEl = document.getElementById('stage');
   const ready = () => stageEl.classList.add('ready');
+  try {   // arriving from the menu logo's grow animation: the logo is already on screen, so no fade-in
+    if (sessionStorage.getItem('logo-back')) { sessionStorage.removeItem('logo-back'); stageEl.style.transition = 'none'; }
+  } catch (e) {}
   Promise.all([...stageEl.querySelectorAll('img[data-depth]')].map(img => img.decode().catch(() => {}))).then(ready);
   setTimeout(ready, 4000);   // on a very slow connection, don't keep the screen empty forever
 

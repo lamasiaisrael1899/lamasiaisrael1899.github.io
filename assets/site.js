@@ -172,3 +172,54 @@
   addEventListener('resize', soon);
   soon();
 })();
+
+// The menu logo leads home with a flourish: the logo grows from its corner to the middle of the screen,
+// over the opening's background, and the home page's opening then starts exactly where it ends.
+// The grown logo is built from the opening's own four layers (sharp at full size), so they are fetched quietly ahead of time.
+(() => {
+  const brand = document.querySelector('.float .brand');
+  const mark = brand && brand.querySelector('img');
+  if (!mark || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  const dir = mark.getAttribute('src').replace('full.webp', '');   // the logo folder, from wherever this page sits
+  const LAYERS = ['shield', 'captain', 'banner', 'medallion'];
+  let imgs = null;
+  function load() {   // the four layers, as <img> elements already decoded (cached after the first time)
+    if (!imgs) imgs = Promise.all(LAYERS.map(n => { const i = new Image(); i.className = n; i.alt = ''; i.src = dir + n + '.webp'; return i.decode().then(() => i); }));
+    return imgs;
+  }
+  (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
+
+  brand.addEventListener('click', async e => {
+    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // new tab or window: leave it to the browser
+    e.preventDefault();
+    const go = () => { try { sessionStorage.setItem('logo-back', '1'); } catch (err) {} location.href = brand.href; };
+    // if the layers are not ready within a moment (very slow connection), simply go home without the animation
+    const layers = await Promise.race([load(), new Promise(r => setTimeout(r, 1200))]).catch(() => null);
+    if (!layers) return (location.href = brand.href);
+
+    // the end box is the opening's own (.stage in site.css): centred, up to 86% of the screen height
+    const h = Math.min(innerHeight * .86, innerWidth * .92 * 2000 / 1938), w = h * 1938 / 2000;
+    const left = (innerWidth - w) / 2, top = (innerHeight - h) / 2;
+    const from = mark.getBoundingClientRect();
+    const bg = document.createElement('div');
+    bg.className = 'logo-back';
+    const big = document.createElement('div');
+    big.className = 'logo-fly';
+    big.style.cssText = `left:${left}px;top:${top}px;width:${w}px;height:${h}px`;
+    big.append(...layers.map(i => i.cloneNode()));
+    document.body.append(bg, big);
+    mark.style.opacity = 0;
+
+    const T = { duration: 800, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'both' };
+    bg.animate({ opacity: [0, 1] }, { ...T, duration: 550 });
+    const start = `translate(${from.left - left}px, ${from.top - top}px) scale(${from.height / h})`;
+    big.animate({ transform: [start, 'none'] }, T).finished.then(go);
+  });
+
+  // coming back to this page with the browser's back button: put the menu as it was
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    document.querySelectorAll('.logo-back, .logo-fly').forEach(el => el.remove());
+    mark.style.opacity = '';
+  });
+})();
