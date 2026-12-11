@@ -473,3 +473,97 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 }
 @keyframes pass { 45% { translate:-16px 0; opacity:0; } 46% { translate:12px 0; opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .gear svg, .shirt svg { transition:none; animation:none !important; } }
+
+/* ---------- the motto: the page's line, word by word ---------- */
+.motto { text-align:center; }
+.motto .knit-xl { max-width:none; font-size:clamp(3.2rem, 9vw, 7.5rem); line-height:.92; }
+.motto h1 span { display:inline-block; }
+.motto h1::before, .motto h1::after { font-family:var(--display); color:var(--gold); opacity:.9; }
+.motto h1::before { content:"\201D"; margin-inline-end:.08em; }
+.motto h1::after { content:"\201C"; margin-inline-start:.08em; }
+
+/* ---------- reviews: a card per player profile ---------- */
+.reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:22px; margin-top:28px; }
+.rcard a { position:relative; display:flex; flex-direction:column; gap:10px; height:100%; padding:22px 22px 18px; text-decoration:none;
+  background:var(--ground-2); color:var(--ink); border-top:4px solid var(--grana); overflow:hidden; isolation:isolate;
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease); }
+.rcard:nth-child(even) a { border-top-color:var(--blau); }
+.band.yarn2 .rcard a, .band.navy .rcard a { background:var(--ground); }
+.rcard a::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(160deg, var(--blau), var(--grana));
+  opacity:0; transition:opacity .5s var(--ease); }
+.rcard .rnum { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); color:var(--gold);
+  font-family:var(--display); font-size:1.5rem; line-height:1; transition:transform .5s var(--ease); }
+.rcard h3 { font-family:var(--display); font-size:2.3rem; line-height:.95; }
+.rcard p { color:var(--ink-soft); font-size:.98rem; line-height:1.55; flex:1; transition:color .5s var(--ease); }
+.rfoot { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; color:var(--ink-soft); }
+.rfoot .arrow { color:var(--gold); transition:transform .5s var(--ease); }
+.all { margin-top:30px; }
+.all a { display:inline-flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:3px;
+  background:var(--grana); color:var(--cream); transition:background .3s; }
+.all a:hover { background:var(--grana-deep); }
+
+/* ---------- articles and news, side by side ---------- */
+.press { display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(28px, 5vw, 72px); margin-top:20px; }
+.press h3.knit { margin-bottom:10px; }
+.press .article-list h3 { font-size:clamp(1.8rem, 3vw, 2.4rem); }
+.press .article-list a { padding:18px 0; }
+.article-list h3 { transition:transform .5s var(--ease); }
+.news { list-style:none; }
+.news a { position:relative; display:block; padding:16px 0 18px; text-decoration:none; border-top:1.5px solid rgb(var(--cream-rgb) / .35); }
+.news a::before { content:""; position:absolute; inset-block:16px 18px; inset-inline-start:-14px; width:4px; background:var(--gold);
+  transform:scaleY(0); transform-origin:top; transition:transform .45s var(--ease); }
+.news h4 { font-size:1.15rem; font-weight:800; line-height:1.3; margin:6px 0 4px; transition:transform .45s var(--ease); }
+.news p:last-child { color:rgb(var(--cream-rgb) / .85); font-size:.96rem; }
+.news .tag { background:var(--blau-deep); }
+
+/* ---------- player of the day: a medallion and their story ---------- */
+.today { display:grid; grid-template-columns:auto 1fr; gap:24px clamp(28px, 5vw, 64px); align-items:center; margin-top:22px; text-decoration:none; color:var(--cream); }
+.medal { position:relative; display:grid; place-items:center; width:clamp(140px, 20vw, 220px); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--grana), var(--grana-deep)); box-shadow:inset 0 0 0 6px var(--navy), 0 20px 40px -20px rgb(0 0 0 / .7);
+  transition:transform .6s var(--ease); }
+.medal::after { content:""; position:absolute; inset:-10px; border-radius:50%; border:2px dashed var(--gold); opacity:.8; transition:transform 1.2s var(--ease); }
+.medal b { font-family:var(--display); font-size:clamp(3.4rem, 6vw, 5rem); color:var(--gold); line-height:1; }
+.today-body { display:flex; flex-direction:column; gap:10px; }
+.today-body strong { font-size:clamp(3rem, 7vw, 5.2rem); }
+.today-text { max-width:62ch; font-size:1.1rem; line-height:1.65; }
+.today .more { display:inline-flex; align-items:center; gap:10px; align-self:start; margin-top:8px; font-weight:700; padding:10px 18px;
+  background:var(--cream); color:var(--blau-deep); border-radius:3px; }
+.today .more .arrow { transition:transform .5s var(--ease); }
+
+.quote { font-family:var(--display); font-size:clamp(2rem, 4vw, 3.2rem); line-height:1.05; max-width:30ch; }
+.quote p + p { margin-top:.4em; }
+
+/* hover and keyboard focus: things lift, fill and slide, never follow the pointer */
+.rcard a:focus-visible { transform:translateY(-6px); }
+.rcard a:focus-visible::before { opacity:1; }
+@media (hover:hover) {
+  .rcard a:hover { transform:translateY(-6px); box-shadow:0 22px 34px -22px rgb(0 0 0 / .8); }
+  .rcard a:hover::before { opacity:1; }
+  .rcard a:hover p, .rcard a:hover .rfoot { color:rgb(var(--cream-rgb) / .9); }
+  .rcard a:hover .rnum { transform:rotate(-8deg) scale(1.08); }
+  .rcard a:hover .rfoot .arrow { transform:translateX(-6px); }
+  .article-list a:hover h3 { transform:translateX(-10px); }
+  .news a:hover::before { transform:scaleY(1); }
+  .news a:hover h4 { transform:translateX(-8px); }
+  .today:hover .medal { transform:scale(1.04) rotate(-3deg); }
+  .today:hover .medal::after { transform:rotate(60deg); }
+  .today:hover .more .arrow, .all a:hover .arrow { transform:translateX(-6px); }
+}
+.news a:focus-visible::before { transform:scaleY(1); }
+
+/* appearing: as a band unrolls, what is in it rises in, one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .js .band.is-open.motto h1 span,
+  .js .band.is-open .rcard, .js .band.is-open .article-list li, .js .band.is-open .news li, .js .band.is-open .today {
+    animation:rise .8s var(--ease) backwards; animation-delay:calc(var(--i, 0) * 70ms + 300ms); }
+  .js .band.is-open.motto h1 span { animation-duration:1s; animation-delay:calc(var(--i, 0) * 120ms + 250ms); }
+  @keyframes rise { from { opacity:0; transform:translateY(22px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rcard a, .rcard a::before, .rcard .rnum, .news a::before, .news h4, .article-list h3, .medal, .medal::after { transition:none; }
+}
+@media (max-width: 760px) {
+  .press { grid-template-columns:1fr; }
+  .today { grid-template-columns:1fr; justify-items:start; }
+  .news a::before { inset-inline-start:-10px; }
+}

@@ -1,6 +1,6 @@
-"""Build the static La Masia site from data/content.json.
+"""Build the static La Masia site from data/content.json, data/picks.json and data/posts.json.
 
-Run:  python build.py   (writes index.html, players/, teams/, articles/ next to this file)
+Run:  python build.py   (writes index.html, israeli.html, graduates.html, reviews/, players/, teams/, articles/ next to this file)
 """
 import json
 from html import escape as e
@@ -71,9 +71,10 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 
 # the menu links: (address, label, section)
-NAV = [("players/index.html", "שחקנים", "players"), ("teams/barca-atletic.html", "קבוצות", "teams"),
-       ("index.html#israeli", "הפינה הישראלית", "israeli"), ("index.html#articles", "כתבות", "articles"),
-       ("index.html#graduates", "בוגרים", "graduates"), ("index.html#about", "אודות", "about")]
+NAV = [("index.html#reviews", "סיקורים", "reviews"), ("index.html#articles", "כתבות", "articles"),
+       ("players/index.html", "שחקנים", "players"), ("teams/barca-atletic.html", "קבוצות", "teams"),
+       ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
+       ("index.html#about", "אודות", "about")]
 
 
 def topbar(r, current=None, home=False):
@@ -117,12 +118,11 @@ def topbar(r, current=None, home=False):
 
 
 def footer(r):
-    """The bottom of every page: the about text, links to the channels, and the unofficial-site note."""
+    """The bottom of every page: links to the channels, and the unofficial-site note."""
     return f"""<div class="rib" aria-hidden="true"></div>
 <footer class="band navy about" id="about">
   <div class="wrap">
     <h2 class="knit knit-l">אודות</h2>
-    <p>{SITE} הוא עמוד אוהדים בעברית שעוקב אחרי האקדמיה של ברצלונה: מהאינפאנטיל ועד הבוגרת, עם דגש על השחקנים הישראלים. העמוד הוא חלק מבארסה מאניה.</p>
     <div class="links">
       <a href="https://t.me/la_masiafcb">טלגרם: לה מאסיה</a>
       <a href="https://www.instagram.com/lamasia_barcamanil/">אינסטגרם: לה מאסיה</a>
@@ -192,14 +192,71 @@ def results_table(t):
             + "".join(rows) + "</tbody></table><p class='meta' style='margin-top:8px'>התוצאה מוצגת עם בארסה ראשונה. נ: ניצחון, ת: תיקו, ה: הפסד.</p>")
 
 
+# ---------------------------------------------------------------- the channel's own words
+# every sentence on the site comes from a post, as written; only the headlines are the site's.
+# picks.json says which posts go where; posts.json holds their text (made by analysis/make_posts.py)
+PICKS = json.loads((ROOT / "data/picks.json").read_text(encoding="utf-8"))
+POSTS = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
+REVIEWS = PICKS["reviews"]
+CURRENT = [v for v in REVIEWS if not v.get("legend")]
+LEGENDS = [v for v in REVIEWS if v.get("legend")]
+REVIEW_OF = {v["player"]: v for v in REVIEWS if v.get("player")}
+
+
+def post(i):
+    return POSTS[str(i)]
+
+
+def paras(i, limit=None):
+    """A post's paragraphs, line breaks kept."""
+    return "".join("<p>" + "<br>".join(e(l) for l in par.split("\n")) + "</p>" for par in post(i)["paras"][:limit])
+
+
+def opening(i):
+    """The first real paragraph of a post (skipping a short line before it)."""
+    ps = post(i)["paras"]
+    return next((p for p in ps if len(p) >= 80), ps[0])
+
+
+def excerpt(text, n=170):
+    """The start of a text, cut at a word: its own words, never reworded."""
+    text = text.split("\n")[0]
+    return text if len(text) <= n else text[:text.rfind(" ", 0, n)] + "…"
+
+
+def tg_link(i):
+    return f'<p class="sources"><a href="{TG}{i}">לפוסט המקורי בערוץ</a></p>'
+
+
+def initials(name):
+    """Two Hebrew letters for a medallion: first name, last name."""
+    w = name.replace("'", "").split()
+    return w[0][0] + (w[-1][0] if len(w) > 1 else "")
+
+
+def rcard(v, r, i):
+    """A review's card: number, name, its opening words, date."""
+    d = post(v["id"])
+    return f"""<li class="rcard" style="--i:{i % 9}"><a href="{r}reviews/{v['slug']}.html">
+  <span class="rnum num" aria-hidden="true">{initials(v['name'])}</span>
+  <h3>{e(v['name'])}</h3>
+  <p>{e(excerpt(opening(v['id']), 130))}</p>
+  <span class="rfoot"><time>{date_he(d['date'])}</time>{ARROW}</span>
+</a></li>"""
+
+
+def alist(items, r):
+    """Articles as a list: headline, date, the article's opening words."""
+    return "".join(f"""<li style="--i:{n}"><a href="{r}articles/{a['slug']}.html"><h3>{e(a['title'])}</h3><time>{date_he(post(a['id'])['date'])}</time><p>{e(excerpt(opening(a['id']), 150))}</p></a></li>"""
+                   for n, a in enumerate(items))
+
+
 # ---------------------------------------------------------------- home
 
 def build_home():
-    """index.html: the opening, the lead story, the news grid, the teams and the Israeli corner."""
+    """index.html: the opening, the motto, reviews, articles and news, player of the day."""
     r = ""
-    h = D["headline"]
-    lead_article = D["articles"][0]
-    out = [head(SITE, "כל מה שקורה באקדמיה של ברצלונה, בעברית: שחקנים, קבוצות, תוצאות וכתבות מלה מאסיה.", r,
+    out = [head(SITE, "כל מה שקורה באקדמיה של ברצלונה, בעברית: סיקורים, כתבות ואקטואליה מלה מאסיה.", r,
                 # the opening's four logo layers are fetched first, so the big logo is ready the moment the page shows
                 '\n<link rel="preload" href="assets/logo/shield.webp" as="image" fetchpriority="high">'
                 '\n<link rel="preload" href="assets/logo/captain.webp" as="image" fetchpriority="high">'
@@ -223,149 +280,143 @@ def build_home():
   </div>
 </section>
 """)
-    # the floating menu frames everything after the opening; then the scarf unrolls: lead band, dek stripe
     out.append(topbar("", home=True))
+    # the motto, word by word
+    words = " ".join(f'<span style="--i:{n}">{e(w)}</span>' for n, w in enumerate(PICKS["motto"].split()))
     out.append(f"""<main id="main">
 <div class="unroll" id="unroll">
-  <section class="band grana lead-band" aria-labelledby="lead-title">
+  <section class="band grana lead-band motto" aria-labelledby="lead-title">
     <div class="wrap">
-      <a class="lead-link" href="articles/{lead_article['slug']}.html"><h1 class="knit knit-xl" id="lead-title">{e(h['title'])}</h1></a>
-    </div>
-  </section>
-  <div class="rib alt" aria-hidden="true"></div>
-  <section class="band yarn lead-dek" style="padding-block:28px 40px">
-    <div class="wrap">
-      <p class="dek">{e(h['dek'])}</p>
-      <p class="meta" style="margin-top:10px">{e(h['kicker'])} · עודכן <time>{date_he(D['updated'])}</time></p>
-      <a class="more" href="articles/{lead_article['slug']}.html">לכתבה המלאה {ARROW}</a>
+      <h1 class="knit knit-xl" id="lead-title">{words}</h1>
     </div>
   </section>
 </div>
-""")
-
-    # latest: newest big, older pushed outward
-    arts = []
-    for it in D["latest"]:
-        tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "בכורות", "נבחרות") else "tag"
-        arts.append(f"""<article>
-  <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(it['date'])}</time></p>
-  <h3>{e(it['title'])}</h3>
-  <p>{e(it['summary'])}</p>
-</article>""")
-    out.append(f"""<section class="band yarn" aria-labelledby="latest-title">
-  <div class="wrap">
-    <h2 class="knit knit-l" id="latest-title">מה חדש באקדמיה</h2>
-    <div class="latest">{''.join(arts)}</div>
-  </div>
-</section>
-""")
-
-    # the age ladder, first team at the top
-    steps = []
-    for slug in TEAM_ORDER:
-        t = TEAMS[slug]
-        last = t["recent_results"][0] if t["recent_results"] else None
-        last_html = ""
-        if last:
-            cls, letter = result_cls(last["score"])
-            last_html = (f"<p class='last-result'>אחרון: <span class='res {cls}' aria-label='{letter}'>{letter}</span> "
-                         f"<bdi class='ltr score'>{e(last['score'])}</bdi> מול {e(last['opponent_he'])}, <time>{date_he(last['date'])}</time></p>")
-        names = [p for p in D["players"] if p["team"] == slug][:6]
-        chips = "".join(f'<li><a href="players/{p["slug"]}.html">{e(p["name_he"])}</a></li>' for p in names)
-        if slug == "first-team":
-            chips = "".join(f"<li><span>{e(g['name_he'])}</span></li>" for g in D["graduates_first_team"][:6])
-        steps.append(f"""<li class="step">
-  <div>
-    <h3 class="knit knit-m"><a href="teams/{slug}.html">{e(t['name_he'])}</a></h3>
-    <p class="row"><span class="lat">{e(t['name_lat'])}</span></p>
-    <p class="row"><span>מאמן: {e(t['coach_he'])}</span><span>{e(t['competition_he'])}</span></p>
-  </div>
-  <div>
-    <p>{e(t['standing_he'])}</p>
-    {last_html}
-    <ul class="chips" style="margin-top:14px" aria-label="שחקנים">{chips}</ul>
-  </div>
-</li>""")
-    out.append(f"""<section aria-labelledby="ladder-title">
-  <div class="band navy" style="padding-bottom:28px">
-    <div class="wrap"><h2 class="knit knit-l" id="ladder-title">הסולם: מהנוער לבוגרת</h2>
-    <p class="meta">כל פס הוא קבוצה. ככל שעולים, הצבע מעמיק.</p></div>
-  </div>
-  <ol class="ladder" reversed>{''.join(steps)}</ol>
-</section>
 <div class="rib alt" aria-hidden="true"></div>
 """)
 
-    # players
-    featured = [p for p in D["players"] if p["slug"] not in ("orian-goren", "omri-weiss-sharabi")][:8]
-    out.append(f"""<section class="band yarn2" aria-labelledby="players-title">
+    # reviews: the player profiles
+    out.append(f"""<section class="band yarn" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
-    <h2 class="knit knit-l" id="players-title">שחקנים לעקוב אחריהם</h2>
-    <ul class="plates">{''.join(plate(p, r) for p in featured)}</ul>
-    <p style="margin-top:30px"><a href="players/index.html" style="font-weight:700">כל {len(D['players'])} השחקנים</a></p>
+    <h2 class="knit knit-l" id="reviews-title">סיקורים</h2>
+    <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT[:9]))}</ul>
+    <p class="all"><a href="reviews/index.html">לכל הסיקורים {ARROW}</a></p>
   </div>
 </section>
 <div class="rib" aria-hidden="true"></div>
 """)
 
-    # Israeli corner
-    ic = D["israeli_corner"]
-    isr = [PLAYERS[s] for s in ic["players"]] + [p for p in D["players"] if p["slug"] == "omri-weiss-sharabi" and p["slug"] not in ic["players"]]
-    items = "".join(f"<li><p class='meta'><time>{date_he(i['date'])}</time></p><h3>{e(i['title'])}</h3><p>{e(i['summary'])}</p></li>"
-                    for i in ic["items"])
-    out.append(f"""<section class="band blau" id="israeli" aria-labelledby="israeli-title">
-  <div class="wrap">
-    <h2 class="knit knit-l" id="israeli-title">הפינה הישראלית</h2>
-    <p class="dek" style="margin-bottom:36px">{e(ic['intro_he'])}</p>
-    <div class="split">
-      <ul class="plates" style="grid-template-columns:repeat(auto-fill, minmax(200px, 1fr))">{''.join(plate(p, r) for p in isr)}</ul>
-      <ul class="items">{items}</ul>
-    </div>
-  </div>
-</section>
-<div class="rib alt" aria-hidden="true"></div>
-""")
-
-    # articles
-    alist = "".join(f"""<li><a href="articles/{a['slug']}.html"><h3>{e(a['title'])}</h3><time>{date_he(a['date'])}</time><p>{e(a['dek'])}</p></a></li>"""
-                    for a in D["articles"])
+    # articles and news
+    news = []
+    for n, it in enumerate(PICKS["news"]):
+        d = post(it["id"])
+        tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
+        news.append(f"""<li style="--i:{n}"><a href="{TG}{it['id']}">
+  <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
+  <h4>{e(it['title'])}</h4>
+  <p>{e(excerpt(d['paras'][0], 200))}</p>
+</a></li>""")
     out.append(f"""<section class="band grana" id="articles" aria-labelledby="articles-title">
   <div class="wrap">
-    <h2 class="knit knit-l" id="articles-title">כתבות</h2>
-    <ul class="article-list">{alist}</ul>
-  </div>
-</section>
-<div class="rib" aria-hidden="true"></div>
-""")
-
-    # graduates and legends
-    grads = "".join(f"<tr><td class='name'>{e(g['name_he'])}</td><td>{e(g['position_he'])}</td><td class='num'>{g['debut_year'] or ''}</td><td class='hide-s'>{e(g['note_he'])}</td></tr>"
-                    for g in D["graduates_first_team"])
-    legends = "".join(f"<tr><td class='name'>{e(l['name_he'])}</td><td class='num'><bdi class='ltr'>{e(l['years'])}</bdi></td><td>{e(l['note_he'])}</td></tr>"
-                      for l in D["legends"])
-    facts = "".join(f"<li>{e(f)}</li>" for f in D["facts"])
-    out.append(f"""<section class="band yarn" id="graduates" aria-labelledby="grads-title">
-  <div class="wrap">
-    <h2 class="knit knit-l" id="grads-title">בוגרים ואגדות</h2>
-    <div class="split" style="margin-top:20px">
-      <table class="grid"><caption>בסגל הבוגרת היום</caption>
-        <thead><tr><th>שחקן</th><th>עמדה</th><th>בכורה</th><th class="hide-s">העונה</th></tr></thead><tbody>{grads}</tbody></table>
-      <table class="grid"><caption>אגדות</caption>
-        <thead><tr><th>שחקן</th><th>שנים</th><th>למה</th></tr></thead><tbody>{legends}</tbody></table>
+    <h2 class="knit knit-l" id="articles-title">כתבות ואקטואליה</h2>
+    <div class="press">
+      <div><h3 class="knit knit-m">כתבות</h3><ul class="article-list">{alist(PICKS['articles'], r)}</ul></div>
+      <div class="newsbox"><h3 class="knit knit-m">אקטואליה</h3><ul class="news">{''.join(news)}</ul></div>
     </div>
   </div>
 </section>
 <div class="rib alt" aria-hidden="true"></div>
-<section class="band navy" aria-labelledby="facts-title">
+""")
+
+    # player of the day: one review a day, the same for everyone that day
+    pool = []
+    for v in CURRENT:
+        p = PLAYERS.get(v.get("player"))
+        meta = f"{team_name(p['team'])} · {p['position_he']}" if p else date_he(post(v["id"])["date"])
+        pool.append({"n": v["name"], "a": initials(v["name"]), "m": meta,
+                     "t": excerpt(opening(v["id"]), 320), "h": f"reviews/{v['slug']}.html"})
+    first = pool[0]
+    out.append(f"""<section class="band blau" id="today" aria-labelledby="today-title">
   <div class="wrap">
-    <h2 class="knit knit-l" id="facts-title">שווה לדעת</h2>
-    <ul class="facts">{facts}</ul>
+    <h2 class="knit knit-l" id="today-title">שחקן היום</h2>
+    <a class="today" id="today-card" href="{first['h']}">
+      <span class="medal" aria-hidden="true"><b>{e(first['a'])}</b></span>
+      <span class="today-body">
+        <strong class="knit knit-xl">{e(first['n'])}</strong>
+        <span class="meta">{e(first['m'])}</span>
+        <span class="today-text">{e(first['t'])}</span>
+        <span class="more">לסיקור המלא {ARROW}</span>
+      </span>
+    </a>
   </div>
 </section>
+<script>(()=>{{const P={json.dumps(pool, ensure_ascii=False).replace('</', '<\\/')},p=P[Math.floor((Date.now()/864e5)-new Date().getTimezoneOffset()/1440)%P.length],c=document.getElementById('today-card');
+c.href=p.h;c.querySelector('.medal b').textContent=p.a;c.querySelector('strong').textContent=p.n;c.querySelector('.meta').textContent=p.m;c.querySelector('.today-text').textContent=p.t}})()</script>
 </main>
 """)
     out.append(footer(r))
     (ROOT / "index.html").write_text("".join(out), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- reviews
+
+def build_reviews_index():
+    """reviews/index.html: every review, then the legends."""
+    r = "../"
+    out = [head("סיקורים", "סיקורי שחקנים של לה מאסיה: מאיפה הגיעו ואיך צמחו באקדמיה.", r), topbar(r, "reviews")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">סיקורים</h1>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
+  <h2 class="knit knit-m" id="cur-title">שחקני האקדמיה</h2>
+  <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT))}</ul>
+</div></section>
+<div class="rib alt" aria-hidden="true"></div>
+<section class="band yarn2" aria-labelledby="leg-title"><div class="wrap">
+  <h2 class="knit knit-m" id="leg-title">אגדות</h2>
+  <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(LEGENDS))}</ul>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "reviews").mkdir(exist_ok=True)
+    (ROOT / "reviews/index.html").write_text("".join(out), encoding="utf-8")
+
+
+def build_review(v):
+    """reviews/<slug>.html: one review, as posted."""
+    r = "../"
+    d = post(v["id"])
+    p = PLAYERS.get(v.get("player"))
+    cap = ""
+    if p:
+        cap = (f'<p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem"><span>{e(team_name(p["team"]))}</span>'
+               f'<span>{e(p["position_he"])}</span><span><a href="{r}players/{p["slug"]}.html">לעמוד השחקן</a></span></p>')
+    group = LEGENDS if v.get("legend") else CURRENT
+    k = group.index(v)
+    more = [group[(k + j) % len(group)] for j in range(1, 4) if len(group) > j]
+    out = [head(v["name"], f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, '\n<meta property="og:type" content="article">'),
+           topbar(r, "reviews")]
+    out.append(f"""<main id="main">
+<article>
+<header class="band grana page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{r}reviews/index.html">סיקורים</a> / <time>{date_he(d['date'])}</time></p>
+    <h1 class="knit knit-xl">{e(v['name'])}</h1>{cap}
+  </div>
+</header>
+<div class="rib alt" aria-hidden="true"></div>
+<div class="band yarn">
+  <div class="wrap prose">{paras(v['id'])}{tg_link(v['id'])}</div>
+</div>
+</article>
+<div class="rib" aria-hidden="true"></div>
+<section class="band navy" aria-labelledby="more-title"><div class="wrap">
+  <h2 class="knit knit-m" id="more-title">עוד סיקורים</h2>
+  <ul class="reviews">{''.join(rcard(m, r, i) for i, m in enumerate(more))}</ul>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / f"reviews/{v['slug']}.html").write_text("".join(out), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- players
@@ -376,7 +427,6 @@ def build_players_index():
     out = [head("שחקנים", "כל שחקני לה מאסיה שהערוץ עוקב אחריהם: בארסה אתלטיק, נוער א' ומעבר.", r), topbar(r, "players")]
     out.append("""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">שחקנים</h1>
-  <p class="dek">השחקנים שהערוץ עוקב אחריהם העונה, לפי קבוצה. לכל אחד עמוד עם הסיפור, העובדות והפוסטים המקוריים.</p>
 </div></section>""")
     groups = [s for s in TEAM_ORDER if any(p["team"] == s for p in D["players"])]
     groups += sorted({p["team"] for p in D["players"]} - set(TEAM_ORDER))
@@ -396,7 +446,7 @@ def build_players_index():
 
 
 def build_player(p):
-    """players/<slug>.html: one player's page."""
+    """players/<slug>.html: one player's page: the data, then the channel's words about them."""
     r = "../"
     band = "grana" if p["slug"] in ("orian-goren", "omri-weiss-sharabi") else "blau"
     team_link = (f'<a href="{r}teams/{p["team"]}.html">{e(team_name(p["team"]))}</a>' if p["team"] in TEAMS
@@ -406,9 +456,15 @@ def build_player(p):
         cap.append(f'<span class="num">{"נולד " + date_he(p["born"])}</span>')
     if p.get("nationality_he"):
         cap.append(e(p["nationality_he"]))
-    facts = "".join(f"<li>{e(f)}</li>" for f in p["facts"])
+    v = REVIEW_OF.get(p["slug"])
+    if v:   # the opening of their review, and the way to the rest
+        story = (f'<h2 class="knit knit-m">מתוך הסיקור</h2>{paras(v["id"], 2)}'
+                 f'<p class="all"><a href="{r}reviews/{v["slug"]}.html">לסיקור המלא {ARROW}</a></p>')
+    else:
+        i = PICKS["player_posts"][p["slug"]]
+        story = f'<h2 class="knit knit-m">מהערוץ</h2>{paras(i)}{tg_link(i)}'
     mates = [m for m in D["players"] if m["team"] == p["team"] and m["slug"] != p["slug"]][:4]
-    out = [head(p["name_he"], f"{p['name_he']} ({p['name_lat']}), {p['position_he']} ב{team_name(p['team'])}. {p['bio_he'][:110]}", r),
+    out = [head(p["name_he"], f"{p['name_he']} ({p['name_lat']}), {p['position_he']} ב{team_name(p['team'])}.", r),
            topbar(r, "players")]
     out.append(f"""<main id="main">
 <section class="band {band} page-head">
@@ -422,10 +478,7 @@ def build_player(p):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap split">
-    <div class="prose"><p>{e(p['bio_he'])}</p>{sources(p.get('source_post_ids'))}</div>
-    <div><h2 class="knit knit-m">עובדות</h2><ul class="facts-list">{facts}</ul></div>
-  </div>
+  <div class="wrap prose">{story}</div>
 </section>
 """)
     if mates:
@@ -442,7 +495,7 @@ def build_player(p):
 # ---------------------------------------------------------------- teams
 
 def build_team(t):
-    """teams/<slug>.html: one team's page: squad, results, stories."""
+    """teams/<slug>.html: one team's page: squad, results, the channel's latest word on them."""
     r = "../"
     switch = "".join(f'<li><a href="{s}.html"{" aria-current=\"page\"" if s == t["slug"] else ""}>{SHORT_NAMES[s]}</a></li>'
                      for s in TEAM_ORDER)
@@ -453,6 +506,8 @@ def build_team(t):
     else:
         squad = "<h2 class='knit knit-m'>סגל</h2><p class='meta'>הסגל עוד לא פורסם בערוץ.</p>"
     ps = [p for p in D["players"] if p["team"] == t["slug"]]
+    tp = PICKS["team_posts"].get(t["slug"])
+    word = f'<div class="prose">{paras(tp, 1)}{tg_link(tp)}</div>' if tp else "<div></div>"
     out = [head(t["name_he"], f"{t['name_he']} ({t['name_lat']}): מאמן, מסגרת, תוצאות אחרונות וסגל.", r), topbar(r, "teams")]
     out.append(f"""<main id="main">
 <section class="band navy page-head">
@@ -465,12 +520,11 @@ def build_team(t):
 <div class="rib" aria-hidden="true"></div>
 <section class="band blau">
   <div class="wrap split">
-    <div><p class="dek">{e(t['summary_he'])}</p></div>
+    {word}
     <h2 class="sr">פרטי הקבוצה</h2>
     <ul class="items">
       <li><h3>מאמן</h3><p>{e(t['coach_he'])}</p></li>
       <li><h3>מסגרת</h3><p>{e(t['competition_he'])}</p></li>
-      <li><h3>מצב</h3><p>{e(t['standing_he'])}</p></li>
     </ul>
   </div>
 </section>
@@ -503,35 +557,28 @@ def _squad_name(s, r):
 # ---------------------------------------------------------------- articles
 
 def build_article(a):
-    """articles/<slug>.html: one article."""
+    """articles/<slug>.html: one article, as posted."""
     r = "../"
-    body = "".join(f"<p>{e(par)}</p>" for par in a["body_paragraphs"])
-    others = [o for o in D["articles"] if o["slug"] != a["slug"]]
-    olist = "".join(f"""<li><a href="{o['slug']}.html"><h3>{e(o['title'])}</h3><time>{date_he(o['date'])}</time><p>{e(o['dek'])}</p></a></li>"""
-                    for o in others)
-    out = [head(a["title"], a["dek"], r, f'\n<meta property="og:type" content="article">'), topbar(r, "articles")]
+    d = post(a["id"])
+    others = [o for o in PICKS["articles"] if o["slug"] != a["slug"]][:5]
+    out = [head(a["title"], excerpt(opening(a["id"]), 150), r, '\n<meta property="og:type" content="article">'), topbar(r, "articles")]
     out.append(f"""<main id="main">
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}index.html#articles">כתבות</a> / <time>{date_he(a['date'])}</time></p>
+    <p class="crumbs"><a href="{r}index.html#articles">כתבות</a> / <time>{date_he(d['date'])}</time></p>
     <h1 class="knit knit-xl" style="max-width:18ch">{e(a['title'])}</h1>
-    <p class="dek" style="margin-top:22px">{e(a['dek'])}</p>
   </div>
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">
-    {body}
-    <p class="meta">{e(a.get('author_note') or '')}</p>
-    {sources(a.get('source_post_ids'))}
-  </div>
+  <div class="wrap prose">{paras(a['id'])}{tg_link(a['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
 <section class="band navy" aria-labelledby="more-title"><div class="wrap">
   <h2 class="knit knit-m" id="more-title">עוד כתבות</h2>
-  <ul class="article-list">{olist}</ul>
+  <ul class="article-list">{alist(others, r)}</ul>
 </div></section>
 </main>""")
     out.append(footer(r))
@@ -539,13 +586,74 @@ def build_article(a):
     (ROOT / f"articles/{a['slug']}.html").write_text("".join(out), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- Israeli corner, graduates
+
+def build_israeli():
+    """israeli.html: the Israeli players and the channel's posts about them."""
+    r = ""
+    isr = [PLAYERS[s] for s in D["israeli_corner"]["players"]]
+    items = "".join(f"""<li><p class="meta"><time>{date_he(post(i['id'])['date'])}</time></p><h3>{e(i['title'])}</h3>
+  <div class="prose">{paras(i['id'])}</div><p class="sources"><a href="{TG}{i['id']}">לפוסט בערוץ</a></p></li>"""
+                    for i in PICKS["israeli"])
+    out = [head("הפינה הישראלית", "הישראלים של לה מאסיה: אוריין גורן ועומרי וייס שרעבי.", r), topbar(r, "israeli")]
+    out.append(f"""<main id="main"><section class="band blau page-head"><div class="wrap">
+  <h1 class="knit knit-xl">הפינה הישראלית</h1>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band yarn"><div class="wrap split">
+  <div><h2 class="knit knit-m">השחקנים</h2><ul class="plates" style="grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));margin-top:20px">{''.join(plate(p, r) for p in isr)}</ul></div>
+  <div><h2 class="knit knit-m">מהערוץ</h2><ul class="items">{items}</ul></div>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "israeli.html").write_text("".join(out), encoding="utf-8")
+
+
+def build_graduates():
+    """graduates.html: the academy's players in the first team today, the legends, and Messi on La Masia."""
+    r = ""
+    grads = "".join(f"<tr><td class='name'>{e(g['name_he'])}</td><td>{e(g['position_he'])}</td><td class='num'>{g['debut_year'] or ''}</td></tr>"
+                    for g in D["graduates_first_team"])
+    leg_review = {v["name"]: v for v in LEGENDS}
+    def leg_name(l):
+        v = next((x for n, x in leg_review.items() if l["name_he"].split()[-1] in n or n.split()[0] in l["name_he"]), None)
+        return f'<a href="reviews/{v["slug"]}.html">{e(l["name_he"])}</a>' if v else e(l["name_he"])
+    legends = "".join(f"<tr><td class='name'>{leg_name(l)}</td><td class='num'><bdi class='ltr'>{e(l['years'])}</bdi></td></tr>"
+                      for l in D["legends"])
+    q = PICKS["messi_quote"]
+    out = [head("בוגרים", "בוגרי לה מאסיה בסגל הבוגרת של ברצלונה, והאגדות שיצאו מהאקדמיה.", r), topbar(r, "graduates")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">בוגרים ואגדות</h1>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band yarn"><div class="wrap split">
+  <table class="grid"><caption>בסגל הבוגרת היום</caption>
+    <thead><tr><th>שחקן</th><th>עמדה</th><th>בכורה</th></tr></thead><tbody>{grads}</tbody></table>
+  <table class="grid"><caption>אגדות</caption>
+    <thead><tr><th>שחקן</th><th>שנים</th></tr></thead><tbody>{legends}</tbody></table>
+</div></section>
+<div class="rib alt" aria-hidden="true"></div>
+<section class="band grana"><div class="wrap">
+  <blockquote class="quote">{paras(q)}</blockquote>
+  <p class="sources"><a href="{TG}{q}">לפוסט בערוץ</a></p>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "graduates.html").write_text("".join(out), encoding="utf-8")
+
+
 if __name__ == "__main__":
     build_home()
+    build_reviews_index()
+    for v in REVIEWS:
+        build_review(v)
     build_players_index()
     for p in D["players"]:
         build_player(p)
     for t in D["teams"]:
         build_team(t)
-    for a in D["articles"]:
+    for a in PICKS["articles"]:
         build_article(a)
-    print("built", 1 + 1 + len(D["players"]) + len(D["teams"]) + len(D["articles"]), "pages")
+    build_israeli()
+    build_graduates()
+    print("built", 4 + 1 + len(REVIEWS) + 1 + len(D["players"]) + len(D["teams"]) + len(PICKS["articles"]), "pages")

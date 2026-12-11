@@ -1,0 +1,69 @@
+{
+  "motto": "תנו לי את הנער ואתן לכם את הגבר",
+  "reviews": [
+    {"id": 23776, "slug": "pedro-rodriguez", "name": "פדרו רודריגס", "player": "pedro-rodriguez"},
+    {"id": 23588, "slug": "jordi-pesquer", "name": "ז'ורדי פסקר", "player": "jordi-pesquer"},
+    {"id": 23485, "slug": "baba-kourouma", "name": "באבא קורומה", "player": "baba-kourouma"},
+    {"id": 23332, "slug": "artem-rybak", "name": "ארטם ריבאק", "player": "artem-rybak"},
+    {"id": 23270, "slug": "ruslan-mbe", "name": "רוסלן מבה"},
+    {"id": 23198, "slug": "guillem-victor", "name": "גיים ויקטור", "player": "guillem-victor"},
+    {"id": 23099, "slug": "hugo-grasas", "name": "הוגו גראסס"},
+    {"id": 23060, "slug": "alex-campos", "name": "אלכס קאמפוס", "player": "alex-campos"},
+    {"id": 22982, "slug": "roberto-tomas", "name": "רוברטו תומאס", "player": "roberto-tomas"},
+    {"id": 22914, "slug": "lucas-bernal", "name": "לוקאס ברנאל"},
+    {"id": 22829, "slug": "sergi-mayans", "name": "סרג'י מאייאנס", "player": "sergi-mayans"},
+    {"id": 22752, "slug": "iker-rodriguez", "name": "איקר רודריגס"},
+    {"id": 22717, "slug": "alan-guerra", "name": "אלן גרה"},
+    {"id": 22646, "slug": "ayo-martins", "name": "איו מרטינס", "player": "ayo-martins"},
+    {"id": 22580, "slug": "brian-farinas", "name": "בריאן פרניאס"},
+    {"id": 22562, "slug": "hafiz-gariba", "name": "חאפיז גאריבה"},
+    {"id": 22508, "slug": "xavi-espart", "name": "צ'אבי אספאר"},
+    {"id": 22484, "slug": "pedro-villar", "name": "פדרו ויאר"},
+    {"id": 21367, "slug": "omri-weiss-sharabi", "name": "עומרי וייס שרעבי", "player": "omri-weiss-sharabi"},
+    {"id": 20158, "slug": "xavi", "name": "צ'אבי הרננדס", "legend": true},
+    {"id": 19990, "slug": "iniesta", "name": "אנדרס אינייסטה", "legend": true},
+    {"id": 20080, "slug": "puyol", "name": "קרלס פויול", "legend": true}
+  ],
+  "articles": [
+    {"id": 23775, "slug": "ebrima-radio", "title": "אברימה ברדיו: פליק, לאמין והחלום"},
+    {"id": 23626, "slug": "marset-goren", "title": "מארסט על אוריין גורן"},
+    {"id": 23659, "slug": "cubillo-ebrima", "title": "קוביו על אברימה"},
+    {"id": 23563, "slug": "atletic-top", "title": "בארסה אתלטיק בראש הטבלה"},
+    {"id": 23551, "slug": "mayans-world-cup", "title": "המונדיאל של סרג'י מאייאנס"},
+    {"id": 23491, "slug": "campos-debut", "title": "קאמפוס אחרי הבכורה"},
+    {"id": 23492, "slug": "marset-gavi", "title": "מארסט על גאבי"},
+    {"id": 23311, "slug": "cubarsi-u17", "title": "קובארסי במונדיאל עד גיל 17"},
+    {"id": 23256, "slug": "peris-ideas", "title": "אלברט פריס נגד הקלישאות"},
+    {"id": 23255, "slug": "marset-peris", "title": "מארסט על אלברט פריס"}
+  ],
+  "news": [
+    {"id": 23781, "title": "נוער א' מול מכבי תל אביב", "tag": "נוער א'"},
+    {"id": 23778, "title": "ארבעה מתאמנים עם הבוגרת", "tag": "קבוצה בוגרת"},
+    {"id": 23774, "title": "חמזה בדרך להשאלה?", "tag": "אתלטיק"},
+    {"id": 23770, "title": "מאמינים במאייאנס", "tag": "אתלטיק"},
+    {"id": 23767, "title": "19 בוגרים בשלושה גמרים", "tag": "נבחרות"},
+    {"id": 23733, "title": "החוזה של אברימה", "tag": "אתלטיק"},
+    {"id": 23728, "title": "נוער א' בשלב הנוקאאוט", "tag": "נוער א'"},
+    {"id": 23702, "title": "קאפדווילה על פסקר", "tag": "אתלטיק"},
+    {"id": 23558, "title": "הסיפור של פול ברנבאו", "tag": "אתלטיק"},
+    {"id": 23559, "title": "פאו סארייה", "tag": "קדטים"}
+  ],
+  "israeli": [
+    {"id": 23781, "title": "נוער א' מול מכבי תל אביב"},
+    {"id": 23778, "title": "אוריין ממשיך עם הבוגרת"},
+    {"id": 23370, "title": "בישול של עומרי"},
+    {"id": 23077, "title": "בסגל לקלאסיקו"},
+    {"id": 22819, "title": "בכורה בנבחרת עד גיל 21"},
+    {"id": 22273, "title": "עומרי מצטרף ללה מאסיה"}
+  ],
+  "player_posts": {
+    "orian-goren": 23626,
+    "ebrima-tunkara": 23659,
+    "jesse-bisiwu": 22083,
+    "hamza-abdelkarim": 23774,
+    "gorka-boyle": 23463,
+    "aj-tavares": 23517
+  },
+  "messi_quote": 23720,
+  "team_posts": {"barca-atletic": 23563, "juvenil-a": 23728}
+}
