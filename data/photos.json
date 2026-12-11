@@ -1,0 +1,176 @@
+{
+ "xavi": [
+  {
+   "src": "assets/players/xavi/1.jpg",
+   "w": 960,
+   "h": 1280,
+   "artist": "Castroquini",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2012_2013_-_06_Xavi_Hern%C3%A1ndez.jpg"
+  },
+  {
+   "src": "assets/players/xavi/2.jpg",
+   "w": 756,
+   "h": 902,
+   "artist": "Mehdi Zare",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Xavi_13981129001173637176666027076571.jpg"
+  },
+  {
+   "src": "assets/players/xavi/3.jpg",
+   "w": 960,
+   "h": 1368,
+   "artist": "Doha Stadium Plus Qatar from Doha, Qatar",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Xavi_Hernandez_(31521652051).jpg"
+  }
+ ],
+ "iniesta": [
+  {
+   "src": "assets/players/iniesta/1.jpg",
+   "w": 960,
+   "h": 1280,
+   "artist": "Castroquini",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2012_2013_-_08_Andr%C3%A9s_Iniesta.jpg"
+  },
+  {
+   "src": "assets/players/iniesta/2.jpg",
+   "w": 960,
+   "h": 1449,
+   "artist": "Clément Bucco-Lechat",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Andres_Iniesta.jpg"
+  },
+  {
+   "src": "assets/players/iniesta/3.jpg",
+   "w": 960,
+   "h": 1449,
+   "artist": "Clément Bucco-Lechat",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spain_-_Chile_-_10-09-2013_-_Geneva_-_Andres_Iniesta_1.jpg"
+  },
+  {
+   "src": "assets/players/iniesta/4.jpg",
+   "w": 960,
+   "h": 636,
+   "artist": "Clément Bucco-Lechat",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spain_-_Chile_-_10-09-2013_-_Geneva_-_Andres_Iniesta_7.jpg"
+  }
+ ],
+ "puyol": [
+  {
+   "src": "assets/players/puyol/1.jpg",
+   "w": 960,
+   "h": 1696,
+   "artist": "globalite",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Puyol2011.jpg"
+  },
+  {
+   "src": "assets/players/puyol/2.jpg",
+   "w": 960,
+   "h": 1132,
+   "artist": "Gerard Reyes from Reus, España",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Puyol_2010_02_02.jpg"
+  },
+  {
+   "src": "assets/players/puyol/3.jpg",
+   "w": 960,
+   "h": 642,
+   "artist": "Gerard Reyes",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carles_Puyol_-_FC_Barcelona.jpg"
+  },
+  {
+   "src": "assets/players/puyol/4.jpg",
+   "w": 960,
+   "h": 645,
+   "artist": "Christopher Johnson from Tokyo, Japan",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Puyol_Xavi_Messi_FC_Barcelona_Team_of_the_Year_2011.jpg"
+  }
+ ],
+ "gavi": [
+  {
+   "src": "assets/players/gavi/1.jpg",
+   "w": 960,
+   "h": 1440,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gavi_Argentina_v_Spain_19_July_2026-013.jpg"
+  },
+  {
+   "src": "assets/players/gavi/2.jpg",
+   "w": 960,
+   "h": 1440,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gavi_France_v_Spain_7.24.26-275.jpg"
+  },
+  {
+   "src": "assets/players/gavi/3.jpg",
+   "w": 960,
+   "h": 1440,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gavi_France_v_Spain_7.24.26-276.jpg"
+  }
+ ],
+ "cubarsi": [
+  {
+   "src": "assets/players/cubarsi/1.jpg",
+   "w": 960,
+   "h": 1440,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-118.jpg"
+  },
+  {
+   "src": "assets/players/cubarsi/2.jpg",
+   "w": 960,
+   "h": 1440,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-130.jpg"
+  },
+  {
+   "src": "assets/players/cubarsi/3.jpg",
+   "w": 960,
+   "h": 1462,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_(cropped).jpg"
+  },
+  {
+   "src": "assets/players/cubarsi/4.jpg",
+   "w": 960,
+   "h": 640,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_France_v_Spain_7.24.26-042.jpg"
+  }
+ ],
+ "hamza-abdelkarim": [
+  {
+   "src": "assets/players/hamza-abdelkarim/1.jpg",
+   "w": 960,
+   "h": 1440,
+   "artist": "Bryan Berlin",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hamza_Abdelkarim_Argentina_v_Egypt_7_July_2026-005.jpg"
+  }
+ ],
+ "hafiz-gariba": [
+  {
+   "src": "assets/players/hafiz-gariba/1.jpg",
+   "w": 960,
+   "h": 868,
+   "artist": "Niikwabena",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gariba_Hafiz.jpg"
+  }
+ ]
+}

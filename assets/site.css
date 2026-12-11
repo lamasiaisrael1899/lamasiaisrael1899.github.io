@@ -567,3 +567,15 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .today { grid-template-columns:1fr; justify-items:start; }
   .news a::before { inset-inline-start:-10px; }
 }
+
+/* player photos (Wikimedia Commons, credited) */
+.pfig { float:left; width:min(100%, 360px); margin:0 0 20px 28px; }
+.pfig img { display:block; width:100%; height:auto; border-radius:14px; border:2px solid var(--gold); background:var(--ground-2); }
+.pfig figcaption { margin-top:8px; font-size:.82rem; opacity:.8; }
+.pfig figcaption a { color:inherit; }
+.rcard .rphoto { overflow:hidden; padding:0; }
+.rphoto img, .medal img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
+.medal img { position:absolute; inset:0; border-radius:50%; }
+.medal img:not([src]), .rphoto img:not([src]) { display:none; }
+.prose::after { content:""; display:block; clear:both; }
+@media (max-width:760px) { .pfig { float:none; width:min(100%, 300px); margin:0 auto 20px; } }

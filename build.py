@@ -201,6 +201,25 @@ REVIEWS = PICKS["reviews"]
 CURRENT = [v for v in REVIEWS if not v.get("legend")]
 LEGENDS = [v for v in REVIEWS if v.get("legend")]
 REVIEW_OF = {v["player"]: v for v in REVIEWS if v.get("player")}
+# free photos from Wikimedia Commons, each with its credit; articles about one player borrow that player's photos
+PHOTOS = json.loads((ROOT / "data/photos.json").read_text(encoding="utf-8"))
+ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi"}
+
+
+def photo_set(slug, r):
+    return [{"s": r + p["src"], "w": p["w"], "h": p["h"], "a": p["artist"], "l": p["license"], "p": p["page"]}
+            for p in PHOTOS.get(slug, [])]
+
+
+def photo(slug, r, alt):
+    """A player's photo and its credit. site.js picks one of their photos at random on every visit."""
+    ps = photo_set(slug, r)
+    if not ps:
+        return ""
+    p = ps[0]
+    return (f'<figure class="pfig" data-photos="{e(json.dumps(ps, ensure_ascii=False))}">'
+            f'<img width="{p["w"]}" height="{p["h"]}" alt="{e(alt)}" decoding="async">'
+            f'<figcaption>צילום: <a href="{p["p"]}">{e(p["a"])}</a> · <span>{e(p["l"])}</span></figcaption></figure>')
 
 
 def post(i):
@@ -237,8 +256,11 @@ def initials(name):
 def rcard(v, r, i):
     """A review's card: number, name, its opening words, date."""
     d = post(v["id"])
+    ps = photo_set(v["slug"], r)
+    badge = (f'<span class="rnum rphoto" aria-hidden="true" data-photos="{e(json.dumps(ps, ensure_ascii=False))}"><img alt="" loading="lazy"></span>'
+             if ps else f'<span class="rnum num" aria-hidden="true">{initials(v["name"])}</span>')
     return f"""<li class="rcard" style="--i:{i % 9}"><a href="{r}reviews/{v['slug']}.html">
-  <span class="rnum num" aria-hidden="true">{initials(v['name'])}</span>
+  {badge}
   <h3>{e(v['name'])}</h3>
   <p>{e(excerpt(opening(v['id']), 130))}</p>
   <span class="rfoot"><time>{date_he(d['date'])}</time>{ARROW}</span>
@@ -333,13 +355,13 @@ def build_home():
         p = PLAYERS.get(v.get("player"))
         meta = f"{team_name(p['team'])} · {p['position_he']}" if p else date_he(post(v["id"])["date"])
         pool.append({"n": v["name"], "a": initials(v["name"]), "m": meta,
-                     "t": excerpt(opening(v["id"]), 320), "h": f"reviews/{v['slug']}.html"})
+                     "t": excerpt(opening(v["id"]), 320), "h": f"reviews/{v['slug']}.html", "ph": photo_set(v["slug"], r)})
     first = pool[0]
     out.append(f"""<section class="band blau" id="today" aria-labelledby="today-title">
   <div class="wrap">
     <h2 class="knit knit-l" id="today-title">שחקן היום</h2>
     <a class="today" id="today-card" href="{first['h']}">
-      <span class="medal" aria-hidden="true"><b>{e(first['a'])}</b></span>
+      <span class="medal" aria-hidden="true"><b>{e(first['a'])}</b><img alt=""></span>
       <span class="today-body">
         <strong class="knit knit-xl">{e(first['n'])}</strong>
         <span class="meta">{e(first['m'])}</span>
@@ -350,7 +372,7 @@ def build_home():
   </div>
 </section>
 <script>(()=>{{const P={json.dumps(pool, ensure_ascii=False).replace('</', '<\\/')},p=P[Math.floor((Date.now()/864e5)-new Date().getTimezoneOffset()/1440)%P.length],c=document.getElementById('today-card');
-c.href=p.h;c.querySelector('.medal b').textContent=p.a;c.querySelector('strong').textContent=p.n;c.querySelector('.meta').textContent=p.m;c.querySelector('.today-text').textContent=p.t}})()</script>
+c.href=p.h;c.querySelector('.medal b').textContent=p.a;c.querySelector('strong').textContent=p.n;c.querySelector('.meta').textContent=p.m;c.querySelector('.today-text').textContent=p.t;if(p.ph.length)c.querySelector('.medal').dataset.photos=JSON.stringify(p.ph)}})()</script>
 </main>
 """)
     out.append(footer(r))
@@ -406,7 +428,7 @@ def build_review(v):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{paras(v['id'])}{tg_link(v['id'])}</div>
+  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{paras(v['id'])}{tg_link(v['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
@@ -478,7 +500,7 @@ def build_player(p):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap prose">{story}</div>
+  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{story}</div>
 </section>
 """)
     if mates:
@@ -572,7 +594,7 @@ def build_article(a):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{paras(a['id'])}{tg_link(a['id'])}</div>
+  <div class="wrap prose">{photo(ARTICLE_PHOTOS.get(a['slug'], ''), r, a['title'])}{paras(a['id'])}{tg_link(a['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
