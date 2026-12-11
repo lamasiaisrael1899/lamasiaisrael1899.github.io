@@ -84,7 +84,7 @@ def topbar(r, current=None, home=False):
         if home and href.startswith("index.html#"):
             href = href[len("index.html"):]
         items.append(f'<li><a href="{r + href}"{cur}>{label}</a></li>')
-    brand = "#main" if home else f"{r}index.html"
+    brand = f"{r}index.html"   # the logo always leads back to the home page, opening included
     return f"""<header class="band blau top-band float" style="padding-block:0">
   <div class="wrap top">
     <a class="brand" href="{brand}"><img src="{r}assets/logo/full.webp" alt="" width="48" height="50">{SITE}</a>
@@ -200,6 +200,11 @@ def build_home():
     h = D["headline"]
     lead_article = D["articles"][0]
     out = [head(SITE, "כל מה שקורה באקדמיה של ברצלונה, בעברית: שחקנים, קבוצות, תוצאות וכתבות מלה מאסיה.", r,
+                # the opening's four logo layers are fetched first, so the big logo is ready the moment the page shows
+                '\n<link rel="preload" href="assets/logo/shield.webp" as="image" fetchpriority="high">'
+                '\n<link rel="preload" href="assets/logo/captain.webp" as="image" fetchpriority="high">'
+                '\n<link rel="preload" href="assets/logo/banner.webp" as="image" fetchpriority="high">'
+                '\n<link rel="preload" href="assets/logo/medallion.webp" as="image" fetchpriority="high">'
                 '\n<script src="assets/intro.js" defer></script>')]
 
     out.append("""<section class="intro" id="intro" aria-label="פתיחה">

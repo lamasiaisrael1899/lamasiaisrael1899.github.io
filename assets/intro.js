@@ -12,6 +12,12 @@
     if (t) requestAnimationFrame(() => t.scrollIntoView({ block:'start', behavior:'instant' }));
     return;
   }
+  // show the big logo only once every layer is loaded and decoded, so it never appears piece by piece
+  const stageEl = document.getElementById('stage');
+  const ready = () => stageEl.classList.add('ready');
+  Promise.all([...stageEl.querySelectorAll('img[data-depth]')].map(img => img.decode().catch(() => {}))).then(ready);
+  setTimeout(ready, 4000);   // on a very slow connection, don't keep the screen empty forever
+
   let locked = false;
   if (!reduce) mark.style.opacity = 0;   // the menu's logo slot stays empty until the flight lands in it
   function lock() {

@@ -300,6 +300,9 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .banner { left:6.6%; top:62.55%; width:86.74%; }
 .medallion, .real { left:38.85%; top:74.65%; width:21.62%; }
 .real { opacity:0; }
+/* the big logo stays hidden until all its layers are loaded, then appears whole in one fade (intro.js adds .ready) */
+.js .stage { opacity:0; transition:opacity .7s ease-out; }
+.js .stage.ready { opacity:1; }
 .hint { position:absolute; bottom:3vh; inset-inline:0; text-align:center; font-family:var(--display); font-size:1.6rem; color:var(--cream); opacity:.8; transition:opacity .3s; }
 .hint::after { content:""; display:block; width:2px; height:28px; margin:6px auto 0; background:var(--gold); }
 /* the dive lands in the crimson of the first scarf band */
