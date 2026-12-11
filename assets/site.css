@@ -306,7 +306,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* the menu logo growing back into the opening (site.js): the opening's background, then the logo built from its layers */
 .logo-back { position:fixed; inset:0; z-index:69; pointer-events:none;
   background:radial-gradient(ellipse at 50% 40%, var(--glow) 0%, var(--navy) 65%); }
-.logo-fly { position:fixed; z-index:70; transform-origin:0 0; pointer-events:none; }
+.logo-fly { position:fixed; z-index:70; pointer-events:none; will-change:transform; }
 .logo-fly img { position:absolute; display:block; max-width:none; }
 .hint { position:absolute; bottom:3vh; inset-inline:0; text-align:center; font-family:var(--display); font-size:1.6rem; color:var(--cream); opacity:.8; transition:opacity .3s; }
 .hint::after { content:""; display:block; width:2px; height:28px; margin:6px auto 0; background:var(--gold); }

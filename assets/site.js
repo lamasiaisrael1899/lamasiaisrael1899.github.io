@@ -210,10 +210,16 @@
     document.body.append(bg, big);
     mark.style.opacity = 0;
 
-    const T = { duration: 800, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'both' };
-    bg.animate({ opacity: [0, 1] }, { ...T, duration: 550 });
-    const start = `translate(${from.left - left}px, ${from.top - top}px) scale(${from.height / h})`;
-    big.animate({ transform: [start, 'none'] }, T).finished.then(go);
+    // the movement: it starts from the logo's hover pose (slightly tilted), straightens as it grows,
+    // goes a touch past its size and settles back, the way a real object lands rather than stopping dead
+    const dx = from.left + from.width / 2 - (left + w / 2), dy = from.top + from.height / 2 - (top + h / 2);
+    const k = from.height / h;
+    bg.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease-out', fill: 'both' });
+    big.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(3deg)`, easing: 'cubic-bezier(.55,0,.2,1)' },
+      { transform: 'translate(0, 0) scale(1.03) rotate(-1deg)', offset: .72, easing: 'cubic-bezier(.3,0,.3,1)' },
+      { transform: 'translate(0, 0) scale(1) rotate(0deg)' }
+    ], { duration: 1000, fill: 'both' }).finished.then(go);
   });
 
   // coming back to this page with the browser's back button: put the menu as it was
