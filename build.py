@@ -201,9 +201,12 @@ REVIEWS = PICKS["reviews"]
 CURRENT = [v for v in REVIEWS if not v.get("legend")]
 LEGENDS = [v for v in REVIEWS if v.get("legend")]
 REVIEW_OF = {v["player"]: v for v in REVIEWS if v.get("player")}
-# free photos from Wikimedia Commons, each with its credit; articles about one player borrow that player's photos
+# photos per player (Wikimedia Commons with credit, and the channel's own) and per article (the image it ran with);
+# an article about one player also borrows that player's photos
 PHOTOS = json.loads((ROOT / "data/photos.json").read_text(encoding="utf-8"))
-ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi"}
+ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi", "campos-debut": "alex-campos",
+                  "ebrima-radio": "ebrima-tunkara", "cubillo-ebrima": "ebrima-tunkara",
+                  "marset-goren": "orian-goren", "mayans-world-cup": "sergi-mayans"}
 
 
 def photo_set(slug, r):
@@ -211,9 +214,10 @@ def photo_set(slug, r):
             for p in PHOTOS.get(slug, [])]
 
 
-def photo(slug, r, alt):
+def photo(slug, r, alt, also=""):
     """A player's photo and its credit. site.js picks one of their photos at random on every visit."""
     ps = photo_set(slug, r)
+    ps += [p for p in photo_set(also, r) if p["p"] not in {q["p"] for q in ps}]
     if not ps:
         return ""
     p = ps[0]
@@ -594,7 +598,7 @@ def build_article(a):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(ARTICLE_PHOTOS.get(a['slug'], ''), r, a['title'])}{paras(a['id'])}{tg_link(a['id'])}</div>
+  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{paras(a['id'])}{tg_link(a['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
