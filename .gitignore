@@ -1,0 +1,4 @@
+# working files that are not part of the site
+prototype/
+assets/logo/layers_preview.png
+__pycache__/
