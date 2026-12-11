@@ -24,6 +24,7 @@
   let locked = false;
   if (!reduce) mark.style.opacity = 0;   // the menu's logo slot stays empty until the flight lands in it
   function lock() {
+    if (locked) return;   // only once: a scroll or mouse move in the last moment of the dive would otherwise call it again, and fly a second logo
     locked = true;
     document.documentElement.classList.remove('intro-on');
     const h = intro.offsetHeight;
