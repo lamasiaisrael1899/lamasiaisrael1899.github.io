@@ -335,7 +335,7 @@ def legend_pair(slug, boy_post, artist, lic, page):
         return (f'<figure class="{who}"><img src="assets/landing/{slug}-{who}.jpg" width="900" height="1250" alt="{alt}">'
                 f'<figcaption>צילום: <a href="{href}">{e(credit)}</a></figcaption></figure>')
     return (half("boy", name + " בילדותו", f"{TG}{boy_post}", SOCIAL) + half("man", name, page, f"{artist}, {lic}")
-            + f'<a class="who" href="reviews/{slug}.html">{name}</a>')
+            + f'<a class="who" href="reviews/{slug}.html">{name} {ARROW}</a>')
 
 
 def build_home():
@@ -369,13 +369,17 @@ def build_home():
     # the landing screen: a legend as a boy and as a man under the motto, and windows to the reviews and the news
     boy, man = PICKS["motto"].split(" ואתן ")
     halves = "".join(f'<span style="--i:{n}">{e(t)}</span> ' for n, t in enumerate((boy, "ואתן " + man))).strip()
-    rv, nw = CURRENT[0], PICKS["news"][0]
-    rv_pic, nw_pic = photo_set(rv["slug"], r)[:1], sorted((ROOT / "assets/players").glob(f"*/tg-{nw['id']}.jpg"))
-    nw_pic = nw_pic[0].relative_to(ROOT).as_posix() if nw_pic else ""
+    def win_review(v):
+        pic = photo_set(v["slug"], r)[:1]
+        return (f'<li><a href="reviews/{v["slug"]}.html"><span class="thumb">{f'<img src="{pic[0]["s"]}" alt="">' if pic else initials(v["name"])}</span>'
+                f'<span><strong>{e(v["name"])}</strong><span class="meta">{e(v["group"])}</span></span><time>{date_he(post(v["id"])["date"])}</time></a></li>')
+    def win_news(n):
+        return (f'<li><a href="{TG}{n["id"]}"><time>{date_he(post(n["id"])["date"]).rsplit(".", 1)[0]}</time>'
+                f'<strong>{e(n["title"])}</strong><span class="pill">{e(n["tag"])}</span></a></li>')
     out.append(f"""<main id="main">
 <div class="unroll" id="unroll">
-  <section class="band grana land" aria-labelledby="lead-title">
-      <div class="duo">
+  <section class="band yarn land" aria-labelledby="lead-title">
+      <div class="card duo">
         <h1 class="knit" id="lead-title">{halves}</h1>
         <script>(()=>{{const P={json.dumps([legend_pair(*l) for l in LANDING], ensure_ascii=False).replace('</', '<\\/')};let last=-1;
 try{{last=+(localStorage.getItem('legend')??-1)}}catch(e){{}}
@@ -384,16 +388,16 @@ try{{localStorage.setItem('legend',i)}}catch(e){{}}
 document.currentScript.insertAdjacentHTML('beforebegin',P[i])}})()</script>
         <noscript>{legend_pair(*LANDING[0])}</noscript>
       </div>
-      <section class="win win-reviews" aria-labelledby="win-reviews">
-        <h2 class="knit" id="win-reviews"><a href="reviews/index.html">סיקורים {ARROW}</a></h2>
-        <a class="win-item" href="reviews/{rv["slug"]}.html">{f'<img src="{rv_pic[0]["s"]}" alt="">' if rv_pic else ""}<strong>{e(rv["name"])}</strong></a>
+      <section class="card win win-reviews" aria-labelledby="win-reviews">
+        <h2 id="win-reviews"><a href="reviews/index.html">סיקורים {ARROW}</a></h2>
+        <ul>{"".join(win_review(v) for v in CURRENT[:4])}</ul>
       </section>
-      <section class="win win-news" aria-labelledby="win-news">
-        <h2 class="knit" id="win-news"><a href="#articles">אקטואליה {ARROW}</a></h2>
-        <a class="win-item" href="{TG}{nw["id"]}">{f'<img src="{nw_pic}" alt="">' if nw_pic else ""}<strong>{e(nw["title"])}</strong>{"" if nw_pic else f'<span class="win-text">{e(excerpt(opening(nw["id"])))}</span>'}</a>
+      <section class="card win win-news" aria-labelledby="win-news">
+        <h2 id="win-news"><a href="#articles">אקטואליה {ARROW}</a></h2>
+        <ul>{"".join(win_news(n) for n in PICKS["news"][:4])}</ul>
       </section>
-      <aside class="bday" id="bday" aria-labelledby="bday-title" hidden>
-        <h2 class="knit knit-m" id="bday-title">יום הולדת היום</h2>
+      <aside class="card bday" id="bday" aria-labelledby="bday-title" hidden>
+        <h2 id="bday-title">יום הולדת היום</h2>
         <ul></ul>
       </aside>
       <script>(()=>{{const B={json.dumps(birthdays(r), ensure_ascii=False).replace('</', '<\\/')},d=new Intl.DateTimeFormat('en-CA',{{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}}).format(new Date()),box=document.getElementById('bday'),T=B.filter(p=>p.b.slice(5)===d.slice(5));
