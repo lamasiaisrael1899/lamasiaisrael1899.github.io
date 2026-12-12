@@ -98,6 +98,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 # the menu links: (address, label, section)
 NAV = [("index.html#reviews", "סיקורים", "reviews"), ("index.html#articles", "כתבות", "articles"),
        ("teams/index.html", "קבוצות", "teams"),
+       ("lineup.html", "בניית הרכב", "lineup"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("index.html#about", "אודות", "about")]
 
@@ -293,18 +294,23 @@ ROSTER_REVIEW = {"איקר רודריגס": "iker-rodriguez", "חאפיז גאר
                  "רוסלן אמבה": "ruslan-mbe", "אלאן גרה": "alan-guerra"}
 
 
+def roster_face(p, r):
+    """A roster player's name as the site spells it, the page about them, and their photos."""
+    if p["slug"]:
+        return PLAYERS[p["slug"]]["name_he"], f"{r}players/{p['slug']}.html", photo_set(p["slug"], r)
+    if p["name_he"] in ROSTER_REVIEW:
+        v = next(v for v in REVIEWS if v["slug"] == ROSTER_REVIEW[p["name_he"]])
+        return v["name"], f"{r}reviews/{v['slug']}.html", photo_set(v["slug"], r)
+    return p["name_he"], "", []
+
+
 def birthdays(r):
     """Every dated player of the academy; the page itself picks whose birthday it is today."""
     out = []
     for p in ROSTER:
         if not p["born"] or not p["name_he"]:
             continue
-        name, href, pics = p["name_he"], "", []
-        if p["slug"]:
-            name, href, pics = PLAYERS[p["slug"]]["name_he"], f"{r}players/{p['slug']}.html", photo_set(p["slug"], r)
-        elif name in ROSTER_REVIEW:
-            v = next(v for v in REVIEWS if v["slug"] == ROSTER_REVIEW[name])
-            name, href, pics = v["name"], f"{r}reviews/{v['slug']}.html", photo_set(v["slug"], r)
+        name, href, pics = roster_face(p, r)
         out.append({"b": p["born"], "n": name, "a": initials(name), "t": team_name(p["team"]), "h": href, "ph": pics[:1]})
     return out
 
@@ -679,6 +685,49 @@ def build_graduates():
     (ROOT / "graduates.html").write_text("".join(out), encoding="utf-8")
 
 
+def build_lineup():
+    """lineup.html: build your own eleven from the academy's current players (the work is in assets/lineup.js)."""
+    r = ""
+    players, teams = [], []
+    for p in ROSTER:
+        if not p["name_he"]:
+            continue
+        name, _, pics = roster_face(p, r)
+        t = team_name(p["team"])
+        if t not in teams:
+            teams.append(t)
+        players.append({"n": name, "a": initials(name), "t": t, "ph": pics[0] if pics else None,
+                        "g": {"שוער": "G", "הגנה": "D", "קשר": "M", "התקפה": "A"}.get(p["pos_short"], "")})
+    data = json.dumps(players, ensure_ascii=False).replace("</", "<\\/")
+    forms = "".join(f'<label><input type="radio" name="formation" value="{f}"{" checked" if f == "4-3-3" else ""}><bdi class="ltr">{f}</bdi></label>'
+                    for f in ("4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "3-5-2"))
+    out = [head("בניית הרכב", "בונים הרכב משחקני לה מאסיה.", r), topbar(r, "lineup")]
+    out.append(f"""<main id="main"><section class="band navy lineup"><div class="wrap">
+  <div class="lbar">
+    <h1 class="knit knit-l">בניית הרכב</h1>
+    <fieldset class="forms"><legend class="sr">מערך</legend>{forms}</fieldset>
+    <button type="button" class="lbtn" id="clear" disabled>ניקוי</button>
+  </div>
+  <div class="lboard">
+    <div class="pitch" id="pitch"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4h92v132H4zM4 70h92M24 4v20h52V4M38 4v7h24V4M24 136v-20h52v20M38 136v-7h24v7M41 24a11 11 0 0 0 18 0M41 116a11 11 0 0 1 18 0"/><circle cx="50" cy="70" r="13"/></svg></div>
+    <dialog class="picker" id="picker" aria-labelledby="picker-title">
+      <div class="phead">
+        <h2 class="knit knit-m" id="picker-title" tabindex="-1">שחקנים</h2>
+        <button type="button" class="lbtn" id="picker-drop" hidden>הסרה</button>
+        <select id="picker-team" aria-label="קבוצה"><option value="">כל הקבוצות</option>{''.join(f"<option>{e(t)}</option>" for t in teams)}</select>
+        <button type="button" class="lbtn" id="picker-close">סגירה</button>
+      </div>
+      <div class="plist" id="picker-list"></div>
+    </dialog>
+  </div>
+</div></section>
+</main>
+<script type="application/json" id="lineup-data">{data}</script>
+<script src="assets/lineup.js" defer></script>""")
+    out.append(footer(r))
+    (ROOT / "lineup.html").write_text("".join(out), encoding="utf-8")
+
+
 if __name__ == "__main__":
     build_home()
     build_reviews_index()
@@ -691,4 +740,5 @@ if __name__ == "__main__":
         build_article(a)
     build_israeli()
     build_graduates()
-    print("built", 4 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]), "pages")
+    build_lineup()
+    print("built", 5 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]), "pages")
