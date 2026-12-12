@@ -430,7 +430,7 @@ def build_review(v):
                f'<span>{e(p["position_he"])}</span><span><a href="{r}players/{p["slug"]}.html">לעמוד השחקן</a></span></p>')
     group = LEGENDS if v.get("legend") else FAILED if v in FAILED else CURRENT
     k = group.index(v)
-    more = [group[(k + j) % len(group)] for j in range(1, 4) if len(group) > j]
+    more = [m for m in (group[(k + j) % len(group)] for j in range(1, len(group))) if m["slug"] in PHOTOS][:3]
     out = [head(v["name"], f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, '\n<meta property="og:type" content="article">'),
            topbar(r, "reviews")]
     out.append(f"""<main id="main">
