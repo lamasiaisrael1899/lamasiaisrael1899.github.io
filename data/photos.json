@@ -805,12 +805,12 @@
  ],
  "victor-barbera": [
   {
-   "src": "assets/players/victor-barbera/tg-5286.jpg",
-   "w": 828,
-   "h": 447,
+   "src": "assets/players/victor-barbera/tg-21164.jpg",
+   "w": 748,
+   "h": 672,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/5286"
+   "page": "https://t.me/la_masiafcb/21164"
   }
  ],
  "toni-fernandez": [
@@ -889,6 +889,14 @@
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/19846"
+  },
+  {
+   "src": "assets/players/gerard-deulofeu/1.jpg",
+   "w": 960,
+   "h": 1264,
+   "artist": "Catherine Kõrtsmik",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gerard_Deulofeu_(10)_(cropped).jpg"
   }
  ],
  "alex-collado": [
@@ -973,12 +981,12 @@
  ],
  "arnau-tenas": [
   {
-   "src": "assets/players/arnau-tenas/tg-1439.jpg",
-   "w": 1024,
-   "h": 658,
+   "src": "assets/players/arnau-tenas/tg-7914.jpg",
+   "w": 800,
+   "h": 784,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/1439"
+   "page": "https://t.me/la_masiafcb/7914"
   }
  ],
  "alejandro-balde": [

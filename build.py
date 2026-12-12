@@ -220,9 +220,9 @@ SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לח
 
 # the landing screen's legends: the boy and the man, cropped for that screen only (assets/landing/<slug>-boy.jpg, -man.jpg);
 # kept apart from PHOTOS so these crops never turn up on the review pages. The boys come from the channel's review posts
-LANDING = [("xavi", 20157, "Javier Segura (Castroquini)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012_2013_-_06_Xavi_Hern%C3%A1ndez.jpg"),
+LANDING = [("xavi", 20157, "Xavier Rondón Medina", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Final_SuperCopa_ESP_2011_(6055786975).jpg"),
            ("iniesta", 19989, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Andres_Iniesta.jpg"),
-           ("gerard-pique", 20723, "Javier Segura (Castroquini)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012_2013_-_03_Gerard_Piqu%C3%A9.jpg"),
+           ("gerard-pique", 20723, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Echauffement_-_Gerard_Piqu%C3%A9_(edited).jpg"),
            ("sergio-busquets", 20304, "Ronen Simantov (הגמל התימני)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg")]
 
 
