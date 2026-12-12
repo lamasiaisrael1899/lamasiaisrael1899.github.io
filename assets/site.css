@@ -581,6 +581,17 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   background:var(--cream); color:var(--blau-deep); border-radius:3px; }
 .today .more .arrow { transition:transform .5s var(--ease); }
 
+/* ---------- whose birthday it is today: small medallions under the motto ---------- */
+.bday { width:fit-content; max-width:100%; margin:clamp(32px, 5vw, 52px) auto 0; padding:20px clamp(20px, 4vw, 36px) 24px; border-radius:14px;
+  background:color-mix(in srgb, var(--navy) 55%, transparent); }
+.bday h2 { margin-bottom:.6em; }
+.bday ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:22px 40px; }
+.bday li > * { display:flex; align-items:center; gap:22px; text-align:start; text-decoration:none; }
+.bday .medal { flex:none; width:84px; box-shadow:inset 0 0 0 3px var(--navy); }
+.bday .medal::after { inset:-6px; }
+.bday .medal b { font-size:2.4rem; }
+.bday strong { display:block; font-family:var(--display); font-size:2.1rem; line-height:1; }
+
 .quote { font-family:var(--display); font-size:clamp(2rem, 4vw, 3.2rem); line-height:1.05; max-width:30ch; }
 .quote p + p { margin-top:.4em; }
 
@@ -596,8 +607,8 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .article-list a:hover h3 { transform:translateX(-10px); }
   .news a:hover::before { transform:scaleY(1); }
   .news a:hover h4 { transform:translateX(-8px); }
-  .today:hover .medal { transform:scale(1.04) rotate(-3deg); }
-  .today:hover .medal::after { transform:rotate(60deg); }
+  .today:hover .medal, .bday a:hover .medal { transform:scale(1.04) rotate(-3deg); }
+  .today:hover .medal::after, .bday a:hover .medal::after { transform:rotate(60deg); }
   .today:hover .more .arrow, .all a:hover .arrow { transform:translateX(-6px); }
 }
 .news a:focus-visible::before { transform:scaleY(1); }
@@ -605,7 +616,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* appearing: as a band unrolls, what is in it rises in, one after another */
 @media (prefers-reduced-motion: no-preference) {
   .js .band.is-open.motto h1 span,
-  .js .band.is-open .rcard, .js .band.is-open .article-list li, .js .band.is-open .news li, .js .band.is-open .today {
+  .js .band.is-open .rcard, .js .band.is-open .article-list li, .js .band.is-open .news li, .js .band.is-open .today, .js .band.is-open .bday {
     animation:rise .8s var(--ease) backwards; animation-delay:calc(var(--i, 0) * 70ms + 300ms); }
   .js .band.is-open.motto h1 span { animation-duration:1s; animation-delay:calc(var(--i, 0) * 120ms + 250ms); }
   @keyframes rise { from { opacity:0; transform:translateY(22px); } }
@@ -616,6 +627,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 @media (max-width: 760px) {
   .press { grid-template-columns:1fr; }
   .today { grid-template-columns:1fr; justify-items:start; }
+  .bday ul { flex-direction:column; width:fit-content; margin-inline:auto; }
   .news a::before { inset-inline-start:-10px; }
 }
 

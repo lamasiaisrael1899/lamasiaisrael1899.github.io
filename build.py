@@ -283,6 +283,32 @@ def alist(items, r):
                    for n, a in enumerate(items))
 
 
+# ---------------------------------------------------------------- birthdays
+# roster players with a review but no player page: matched by hand (same birth date or Latin name as the review).
+# Landry Farré is left out on purpose: his only photo shows two people
+ROSTER = json.loads((ROOT / "data/roster.json").read_text(encoding="utf-8"))
+ROSTER_REVIEW = {"איקר רודריגס": "iker-rodriguez", "חאפיז גאריבה": "hafiz-gariba", "פדרו ויאר": "pedro-villar",
+                 "סאמה נומוקו": "sama-nomoko", "ראול אקספוסיטו": "raul-exposito", "לוקאס ברנאל": "lucas-bernal",
+                 "דוד מורנו": "david-moreno", "אוסקר ג'יסטאו": "oscar-gistau", "הוגו גארסס": "hugo-grasas",
+                 "רוסלן אמבה": "ruslan-mbe", "אלאן גרה": "alan-guerra"}
+
+
+def birthdays(r):
+    """Every dated player of the academy; the page itself picks whose birthday it is today."""
+    out = []
+    for p in ROSTER:
+        if not p["born"] or not p["name_he"]:
+            continue
+        name, href, pics = p["name_he"], "", []
+        if p["slug"]:
+            name, href, pics = PLAYERS[p["slug"]]["name_he"], f"{r}players/{p['slug']}.html", photo_set(p["slug"], r)
+        elif name in ROSTER_REVIEW:
+            v = next(v for v in REVIEWS if v["slug"] == ROSTER_REVIEW[name])
+            name, href, pics = v["name"], f"{r}reviews/{v['slug']}.html", photo_set(v["slug"], r)
+        out.append({"b": p["born"], "n": name, "a": initials(name), "t": team_name(p["team"]), "h": href, "ph": pics[:1]})
+    return out
+
+
 # ---------------------------------------------------------------- home
 
 def build_home():
@@ -320,6 +346,17 @@ def build_home():
   <section class="band grana lead-band motto" aria-labelledby="lead-title">
     <div class="wrap">
       <h1 class="knit knit-xl" id="lead-title">{words}</h1>
+      <aside class="bday" id="bday" aria-labelledby="bday-title" hidden>
+        <h2 class="knit knit-m" id="bday-title">יום הולדת היום</h2>
+        <ul></ul>
+      </aside>
+      <script>(()=>{{const B={json.dumps(birthdays(r), ensure_ascii=False).replace('</', '<\\/')},d=new Intl.DateTimeFormat('en-CA',{{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}}).format(new Date()),box=document.getElementById('bday'),T=B.filter(p=>p.b.slice(5)===d.slice(5));
+if(!T.length)return box.remove();
+for(const p of T){{const li=document.createElement('li'),c=document.createElement(p.h?'a':'div');if(p.h)c.href=p.h;
+c.innerHTML='<span class="medal" aria-hidden="true"><b></b><img alt=""></span><span><strong></strong><span class="meta"></span></span>';
+c.querySelector('b').textContent=p.a;c.querySelector('strong').textContent=p.n;c.querySelector('.meta').textContent='בן '+(d.slice(0,4)-p.b.slice(0,4))+' · '+p.t;
+if(p.ph.length)c.querySelector('.medal').dataset.photos=JSON.stringify(p.ph);li.append(c);box.querySelector('ul').append(li)}}
+box.hidden=false}})()</script>
     </div>
   </section>
 </div>
