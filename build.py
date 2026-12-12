@@ -218,6 +218,14 @@ ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi", "campos-debut
 SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לחוק זכויות יוצרים"  # credit for the channel's own photos
 
 
+# the landing screen's legends: the boy and the man, cropped for that screen only (assets/landing/<slug>-boy.jpg, -man.jpg);
+# kept apart from PHOTOS so these crops never turn up on the review pages. The boys come from the channel's review posts
+LANDING = [("xavi", 20157, "Castroquini", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012_2013_-_06_Xavi_Hern%C3%A1ndez.jpg"),
+           ("iniesta", 19989, "Castroquini", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012_2013_-_08_Andr%C3%A9s_Iniesta.jpg"),
+           ("gerard-pique", 20723, "Castroquini", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012_2013_-_03_Gerard_Piqu%C3%A9.jpg"),
+           ("sergio-busquets", 20304, "הגמל התימני", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg")]
+
+
 def photo_set(slug, r):
     return [{"s": r + p["src"], "w": p["w"], "h": p["h"], "p": p["page"],
              **({"a": SOCIAL, "l": ""} if p["license"] == "טלגרם" else {"a": p["artist"], "l": p["license"]})}
@@ -320,6 +328,16 @@ def birthdays(r):
 
 # ---------------------------------------------------------------- home
 
+def legend_pair(slug, boy_post, artist, lic, page):
+    """One legend on the landing screen: the two photos with their credits, and the way to the review."""
+    name = e(next(v["name"] for v in LEGENDS if v["slug"] == slug))
+    def half(who, alt, href, credit):
+        return (f'<figure class="{who}"><img src="assets/landing/{slug}-{who}.jpg" width="900" height="1250" alt="{alt}">'
+                f'<figcaption>צילום: <a href="{href}">{e(credit)}</a></figcaption></figure>')
+    return (half("boy", name + " בילדותו", f"{TG}{boy_post}", SOCIAL) + half("man", name, page, f"{artist}, {lic}")
+            + f'<a class="who" href="reviews/{slug}.html">{name}</a>')
+
+
 def build_home():
     """index.html: the opening, the motto, reviews, articles and news, player of the day."""
     r = ""
@@ -348,13 +366,32 @@ def build_home():
 </section>
 """)
     out.append(topbar("", home=True))
-    # the motto, word by word
-    words = " ".join(f'<span style="--i:{n}">{e(w)}</span>' for n, w in enumerate(PICKS["motto"].split()))
+    # the landing screen: a legend as a boy and as a man under the motto, and windows to the reviews and the news
+    boy, man = PICKS["motto"].split(" ואתן ")
+    halves = "".join(f'<span style="--i:{n}">{e(t)}</span> ' for n, t in enumerate((boy, "ואתן " + man))).strip()
+    rv, nw = CURRENT[0], PICKS["news"][0]
+    rv_pic, nw_pic = photo_set(rv["slug"], r)[:1], sorted((ROOT / "assets/players").glob(f"*/tg-{nw['id']}.jpg"))
+    nw_pic = nw_pic[0].relative_to(ROOT).as_posix() if nw_pic else ""
     out.append(f"""<main id="main">
 <div class="unroll" id="unroll">
-  <section class="band grana lead-band motto" aria-labelledby="lead-title">
-    <div class="wrap">
-      <h1 class="knit knit-xl" id="lead-title">{words}</h1>
+  <section class="band grana land" aria-labelledby="lead-title">
+      <div class="duo">
+        <h1 class="knit" id="lead-title">{halves}</h1>
+        <script>(()=>{{const P={json.dumps([legend_pair(*l) for l in LANDING], ensure_ascii=False).replace('</', '<\\/')};let last=-1;
+try{{last=+(localStorage.getItem('legend')??-1)}}catch(e){{}}
+let i=Math.floor(Math.random()*(P.length-1));if(last<0)i=Math.floor(Math.random()*P.length);else if(i>=last)i++;
+try{{localStorage.setItem('legend',i)}}catch(e){{}}
+document.currentScript.insertAdjacentHTML('beforebegin',P[i])}})()</script>
+        <noscript>{legend_pair(*LANDING[0])}</noscript>
+      </div>
+      <section class="win win-reviews" aria-labelledby="win-reviews">
+        <h2 class="knit" id="win-reviews"><a href="reviews/index.html">סיקורים {ARROW}</a></h2>
+        <a class="win-item" href="reviews/{rv["slug"]}.html">{f'<img src="{rv_pic[0]["s"]}" alt="">' if rv_pic else ""}<strong>{e(rv["name"])}</strong></a>
+      </section>
+      <section class="win win-news" aria-labelledby="win-news">
+        <h2 class="knit" id="win-news"><a href="#articles">אקטואליה {ARROW}</a></h2>
+        <a class="win-item" href="{TG}{nw["id"]}">{f'<img src="{nw_pic}" alt="">' if nw_pic else ""}<strong>{e(nw["title"])}</strong>{"" if nw_pic else f'<span class="win-text">{e(excerpt(opening(nw["id"])))}</span>'}</a>
+      </section>
       <aside class="bday" id="bday" aria-labelledby="bday-title" hidden>
         <h2 class="knit knit-m" id="bday-title">יום הולדת היום</h2>
         <ul></ul>
@@ -366,7 +403,6 @@ c.innerHTML='<span class="medal" aria-hidden="true"><b></b><img alt=""></span><s
 c.querySelector('b').textContent=p.a;c.querySelector('strong').textContent=p.n;c.querySelector('.meta').textContent='בן '+(d.slice(0,4)-p.b.slice(0,4))+' · '+p.t;
 if(p.ph.length)c.querySelector('.medal').dataset.photos=JSON.stringify(p.ph);li.append(c);box.querySelector('ul').append(li)}}
 box.hidden=false}})()</script>
-    </div>
   </section>
 </div>
 <div class="rib alt" aria-hidden="true"></div>

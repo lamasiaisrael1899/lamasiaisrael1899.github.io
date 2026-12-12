@@ -159,10 +159,6 @@ h2.knit { margin-bottom:.4em; }
 .rib.reading .read { position:absolute; inset:0; background:inherit; clip-path:inset(0 0 0 var(--left, 100%)); }
 
 /* ---------- lead story band ---------- */
-.lead-band { padding-block:clamp(56px, 9vw, 120px) clamp(48px, 7vw, 96px); }
-.lead-band a.lead-link { text-decoration:none; display:block; }
-.lead-band a.lead-link:hover .knit { text-decoration:underline; text-decoration-thickness:4px; text-underline-offset:.12em; }
-.lead-band .knit-xl { max-width:16ch; }
 .lead-dek { padding-block:28px 36px; }
 .lead-dek .more { display:inline-flex; align-items:center; gap:10px; margin-top:18px; font-weight:700; font-size:1.05rem;
                   padding:10px 18px; background:var(--grana); color:var(--cream); text-decoration:none; border-radius:3px; }
@@ -480,13 +476,48 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 @keyframes pass { 45% { translate:-16px 0; opacity:0; } 46% { translate:12px 0; opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .gear svg, .shirt svg { transition:none; animation:none !important; } }
 
-/* ---------- the motto: the page's line, word by word ---------- */
-.motto { text-align:center; }
-.motto .knit-xl { max-width:none; font-size:clamp(3.2rem, 9vw, 7.5rem); line-height:.92; }
-.motto h1 span { display:inline-block; }
-.motto h1::before, .motto h1::after { font-family:var(--display); color:var(--gold); opacity:.9; }
-.motto h1::before { content:"\201D"; margin-inline-end:.08em; }
-.motto h1::after { content:"\201C"; margin-inline-start:.08em; }
+/* ---------- the landing screen: a legend as a boy and as a man, and two windows ---------- */
+.land { display:grid; grid-template:"duo reviews" 1fr "duo news" 1fr "duo bday" auto / minmax(0, 2.3fr) minmax(0, 1fr); padding:0;
+  height:calc(100svh - 72px); min-height:560px; }
+.duo { grid-area:duo; position:relative; display:grid; grid-template:1fr auto auto auto / repeat(2, minmax(0, 1fr)); min-width:0; min-height:0; overflow:hidden; background:var(--navy); }
+.duo figure, html:not(.js) .duo noscript { display:contents; }
+.duo img { grid-row:1 / -1; width:100%; height:0; min-height:100%; object-fit:cover; object-position:50% 0; }
+.duo .boy > * { grid-column:1; }
+.duo .man > * { grid-column:2; }
+.duo::after { content:""; position:absolute; inset:38% 0 0; background:linear-gradient(transparent, color-mix(in srgb, var(--navy) 88%, transparent) 62%, var(--navy)); pointer-events:none; }
+.duo h1, .duo figcaption, .duo .who { z-index:1; }
+.duo h1 { grid-area:2 / 1 / auto / -1; display:grid; grid-template-columns:1fr 1fr; align-items:end; font-size:clamp(3rem, 5.4vw, 6rem); line-height:.9; }
+.duo h1 span { padding-inline:clamp(12px, 2.2vw, 36px); }
+.duo .who { grid-area:3 / 1 / auto / -1; justify-self:start; margin:14px clamp(12px, 2.2vw, 36px) 0; font-weight:700; font-size:1.15rem; color:var(--gold); }
+.duo figcaption { grid-row:4; padding:10px clamp(12px, 2.2vw, 36px) 20px; font-size:.75rem; line-height:1.4; color:rgb(var(--cream-rgb) / .8); }
+.duo figcaption a { text-decoration:none; }
+.duo figcaption a:hover { text-decoration:underline; }
+.win { display:flex; flex-direction:column; gap:14px; min-width:0; min-height:0; padding:clamp(16px, 1.8vw, 28px); }
+.win-reviews { grid-area:reviews; background:var(--sky-blau, var(--blau)); }
+.win-news { grid-area:news; }
+.win h2 { margin:0; font-size:clamp(2.2rem, 3.2vw, 3rem); }
+.win h2 a { display:flex; align-items:center; justify-content:space-between; text-decoration:none; }
+.win .arrow { transition:transform .5s var(--ease); }
+.win-item { flex:1; display:flex; flex-direction:column; gap:10px; min-height:0; text-decoration:none; }
+.win-item img { flex:0 1 auto; width:100%; aspect-ratio:16 / 9; min-height:0; object-fit:cover; object-position:50% 0; border-radius:6px; }
+.win-item strong { font-size:1.2rem; line-height:1.3; }
+.win-item img + strong { font-size:1.1rem; }
+.win-text { color:rgb(var(--cream-rgb) / .85); }
+@media (hover:hover) { .win h2 a:hover .arrow { transform:translateX(-6px); } .win-item:hover strong { text-decoration:underline; } }
+@media (max-height:740px) and (min-width:901px) {
+  .win { padding-block:14px; gap:8px; }
+  .land .bday:not([hidden]) { display:flex; align-items:center; gap:20px; padding-block:12px; }
+  .land .bday h2 { margin:0; }
+  .land .bday ul { flex:1; }
+}
+@media (max-width:900px) {
+  .land { grid-template:"duo duo" 1fr "reviews news" auto "bday bday" auto / minmax(0, 1fr) minmax(0, 1fr); height:auto; min-height:calc(100svh - 72px); }
+  .duo { min-height:400px; }
+  .duo h1 { font-size:clamp(2.6rem, 12.5vw, 4.4rem); }
+  .duo .who { margin-top:8px; }
+  .duo figcaption { padding-block:6px 10px; font-size:.68rem; }
+  .win { padding:14px 12px 16px; gap:10px; }
+}
 
 /* ---------- reviews: a card per player profile ---------- */
 .reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:22px; margin-top:28px; }
@@ -584,16 +615,15 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   background:var(--cream); color:var(--blau-deep); border-radius:3px; }
 .today .more .arrow { transition:transform .5s var(--ease); }
 
-/* ---------- whose birthday it is today: small medallions under the motto ---------- */
-.bday { width:fit-content; max-width:100%; margin:clamp(32px, 5vw, 52px) auto 0; padding:20px clamp(20px, 4vw, 36px) 24px; border-radius:14px;
-  background:color-mix(in srgb, var(--navy) 55%, transparent); }
-.bday h2 { margin-bottom:.6em; }
-.bday ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:22px 40px; }
-.bday li > * { display:flex; align-items:center; gap:22px; text-align:start; text-decoration:none; }
-.bday .medal { flex:none; width:84px; box-shadow:inset 0 0 0 3px var(--navy); }
-.bday .medal::after { inset:-6px; }
-.bday .medal b { font-size:2.4rem; }
-.bday strong { display:block; font-family:var(--display); font-size:2.1rem; line-height:1; }
+/* ---------- whose birthday it is today: small medallions under the windows ---------- */
+.bday { grid-area:bday; padding:14px clamp(16px, 1.8vw, 28px) 18px; background:var(--navy); }
+.bday h2 { margin-bottom:.5em; font-size:1.7rem; }
+.bday ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px 16px; }
+.bday li > * { display:flex; align-items:center; gap:12px; text-align:start; text-decoration:none; }
+.bday .medal { flex:none; width:44px; box-shadow:inset 0 0 0 2px var(--navy); }
+.bday .medal::after { inset:-4px; border-width:1.5px; }
+.bday .medal b { font-size:1.6rem; }
+.bday strong { display:block; font-family:var(--display); font-size:1.4rem; line-height:1; }
 
 .quote { font-family:var(--display); font-size:clamp(2rem, 4vw, 3.2rem); line-height:1.05; max-width:30ch; }
 .quote p + p { margin-top:.4em; }
@@ -618,10 +648,10 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 
 /* appearing: as a band unrolls, what is in it rises in, one after another */
 @media (prefers-reduced-motion: no-preference) {
-  .js .band.is-open.motto h1 span,
+  .js .band.is-open.land h1 span,
   .js .band.is-open .rcard, .js .band.is-open .article-list li, .js .band.is-open .news li, .js .band.is-open .today, .js .band.is-open .bday {
     animation:rise .8s var(--ease) backwards; animation-delay:calc(var(--i, 0) * 70ms + 300ms); }
-  .js .band.is-open.motto h1 span { animation-duration:1s; animation-delay:calc(var(--i, 0) * 120ms + 250ms); }
+  .js .band.is-open.land h1 span { animation-duration:1s; animation-delay:calc(var(--i, 0) * 350ms + 250ms); }
   @keyframes rise { from { opacity:0; transform:translateY(22px); } }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -630,7 +660,6 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 @media (max-width: 760px) {
   .press { grid-template-columns:1fr; }
   .today { grid-template-columns:1fr; justify-items:start; }
-  .bday ul { flex-direction:column; width:fit-content; margin-inline:auto; }
   .news a::before { inset-inline-start:-10px; }
 }
 

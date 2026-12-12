@@ -64,9 +64,24 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
 </header>
 <main id="main">
 <div class="unroll" id="unroll">
-  <section class="band grana lead-band motto" aria-labelledby="lead-title">
-    <div class="wrap">
-      <h1 class="knit knit-xl" id="lead-title"><span style="--i:0">תנו</span> <span style="--i:1">לי</span> <span style="--i:2">את</span> <span style="--i:3">הנער</span> <span style="--i:4">ואתן</span> <span style="--i:5">לכם</span> <span style="--i:6">את</span> <span style="--i:7">הגבר</span></h1>
+  <section class="band grana land" aria-labelledby="lead-title">
+      <div class="duo">
+        <h1 class="knit" id="lead-title"><span style="--i:0">תנו לי את הנער</span> <span style="--i:1">ואתן לכם את הגבר</span></h1>
+        <script>(()=>{const P=["<figure class=\"boy\"><img src=\"assets/landing/xavi-boy.jpg\" width=\"900\" height=\"1250\" alt=\"צ&#x27;אבי הרננדס בילדותו\"><figcaption>צילום: <a href=\"https://t.me/la_masiafcb/20157\">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים<\/a><\/figcaption><\/figure><figure class=\"man\"><img src=\"assets/landing/xavi-man.jpg\" width=\"900\" height=\"1250\" alt=\"צ&#x27;אבי הרננדס\"><figcaption>צילום: <a href=\"https://commons.wikimedia.org/wiki/File:2012_2013_-_06_Xavi_Hern%C3%A1ndez.jpg\">Castroquini, CC BY-SA 3.0<\/a><\/figcaption><\/figure><a class=\"who\" href=\"reviews/xavi.html\">צ&#x27;אבי הרננדס<\/a>", "<figure class=\"boy\"><img src=\"assets/landing/iniesta-boy.jpg\" width=\"900\" height=\"1250\" alt=\"אנדרס אינייסטה בילדותו\"><figcaption>צילום: <a href=\"https://t.me/la_masiafcb/19989\">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים<\/a><\/figcaption><\/figure><figure class=\"man\"><img src=\"assets/landing/iniesta-man.jpg\" width=\"900\" height=\"1250\" alt=\"אנדרס אינייסטה\"><figcaption>צילום: <a href=\"https://commons.wikimedia.org/wiki/File:2012_2013_-_08_Andr%C3%A9s_Iniesta.jpg\">Castroquini, CC BY-SA 3.0<\/a><\/figcaption><\/figure><a class=\"who\" href=\"reviews/iniesta.html\">אנדרס אינייסטה<\/a>", "<figure class=\"boy\"><img src=\"assets/landing/gerard-pique-boy.jpg\" width=\"900\" height=\"1250\" alt=\"ג&#x27;רארד פיקה בילדותו\"><figcaption>צילום: <a href=\"https://t.me/la_masiafcb/20723\">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים<\/a><\/figcaption><\/figure><figure class=\"man\"><img src=\"assets/landing/gerard-pique-man.jpg\" width=\"900\" height=\"1250\" alt=\"ג&#x27;רארד פיקה\"><figcaption>צילום: <a href=\"https://commons.wikimedia.org/wiki/File:2012_2013_-_03_Gerard_Piqu%C3%A9.jpg\">Castroquini, CC BY-SA 3.0<\/a><\/figcaption><\/figure><a class=\"who\" href=\"reviews/gerard-pique.html\">ג&#x27;רארד פיקה<\/a>", "<figure class=\"boy\"><img src=\"assets/landing/sergio-busquets-boy.jpg\" width=\"900\" height=\"1250\" alt=\"סרחיו בוסקטס בילדותו\"><figcaption>צילום: <a href=\"https://t.me/la_masiafcb/20304\">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים<\/a><\/figcaption><\/figure><figure class=\"man\"><img src=\"assets/landing/sergio-busquets-man.jpg\" width=\"900\" height=\"1250\" alt=\"סרחיו בוסקטס\"><figcaption>צילום: <a href=\"https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg\">הגמל התימני, CC BY-SA 4.0<\/a><\/figcaption><\/figure><a class=\"who\" href=\"reviews/sergio-busquets.html\">סרחיו בוסקטס<\/a>"];let last=-1;
+try{last=+(localStorage.getItem('legend')??-1)}catch(e){}
+let i=Math.floor(Math.random()*(P.length-1));if(last<0)i=Math.floor(Math.random()*P.length);else if(i>=last)i++;
+try{localStorage.setItem('legend',i)}catch(e){}
+document.currentScript.insertAdjacentHTML('beforebegin',P[i])})()</script>
+        <noscript><figure class="boy"><img src="assets/landing/xavi-boy.jpg" width="900" height="1250" alt="צ&#x27;אבי הרננדס בילדותו"><figcaption>צילום: <a href="https://t.me/la_masiafcb/20157">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים</a></figcaption></figure><figure class="man"><img src="assets/landing/xavi-man.jpg" width="900" height="1250" alt="צ&#x27;אבי הרננדס"><figcaption>צילום: <a href="https://commons.wikimedia.org/wiki/File:2012_2013_-_06_Xavi_Hern%C3%A1ndez.jpg">Castroquini, CC BY-SA 3.0</a></figcaption></figure><a class="who" href="reviews/xavi.html">צ&#x27;אבי הרננדס</a></noscript>
+      </div>
+      <section class="win win-reviews" aria-labelledby="win-reviews">
+        <h2 class="knit" id="win-reviews"><a href="reviews/index.html">סיקורים <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a></h2>
+        <a class="win-item" href="reviews/pedro-rodriguez.html"><img src="assets/players/pedro-rodriguez/tg-23776.jpg" alt=""><strong>פדרו רודריגס</strong></a>
+      </section>
+      <section class="win win-news" aria-labelledby="win-news">
+        <h2 class="knit" id="win-news"><a href="#articles">אקטואליה <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a></h2>
+        <a class="win-item" href="https://t.me/la_masiafcb/23788"><img src="assets/players/sama-nomoko/tg-23788.jpg" alt=""><strong>נומוקו חוזר להתאמן</strong></a>
+      </section>
       <aside class="bday" id="bday" aria-labelledby="bday-title" hidden>
         <h2 class="knit knit-m" id="bday-title">יום הולדת היום</h2>
         <ul></ul>
@@ -78,7 +93,6 @@ c.innerHTML='<span class="medal" aria-hidden="true"><b></b><img alt=""></span><s
 c.querySelector('b').textContent=p.a;c.querySelector('strong').textContent=p.n;c.querySelector('.meta').textContent='בן '+(d.slice(0,4)-p.b.slice(0,4))+' · '+p.t;
 if(p.ph.length)c.querySelector('.medal').dataset.photos=JSON.stringify(p.ph);li.append(c);box.querySelector('ul').append(li)}
 box.hidden=false})()</script>
-    </div>
   </section>
 </div>
 <div class="rib alt" aria-hidden="true"></div>
