@@ -1078,5 +1078,31 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/19106"
   }
+ ],
+ "omri-weiss-sharabi": [
+  {
+   "src": "assets/players/omri-weiss-sharabi/omri-1.webp",
+   "w": 628,
+   "h": 916,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb"
+  },
+  {
+   "src": "assets/players/omri-weiss-sharabi/omri-2.webp",
+   "w": 650,
+   "h": 1108,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb"
+  },
+  {
+   "src": "assets/players/omri-weiss-sharabi/omri-3.webp",
+   "w": 582,
+   "h": 1280,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb"
+  }
  ]
 }
