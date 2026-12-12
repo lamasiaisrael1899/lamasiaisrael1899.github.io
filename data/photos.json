@@ -1653,5 +1653,35 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/17976"
   }
+ ],
+ "איגנסי קר": [
+  {
+   "src": "assets/players/ignasi-quer/1.jpg",
+   "w": 560,
+   "h": 560,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://www.3cat.cat/esport3/qui-es-ignasi-quer-de-la-lliga-elit-a-ser-lheroi-del-barca-atletic-amb-un-poquer/noticia/3427446/"
+  }
+ ],
+ "אליוט דאוסי": [
+  {
+   "src": "assets/players/elyott-daussy/1.jpg",
+   "w": 560,
+   "h": 560,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://barcauniversal.com/official-barcelona-secure-contract-renewals-of-two-la-masia-gems/"
+  }
+ ],
+ "מהדי אל-מאימוני": [
+  {
+   "src": "assets/players/mahdi-el-maimouni/1.jpg",
+   "w": 200,
+   "h": 200,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://africasoccer.com/morocco-mehdi-el-maimouni-barcelona-la-masia-transfer/"
+  }
  ]
 }

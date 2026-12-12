@@ -65,7 +65,7 @@
 {"name_he": "גיו שוקלה", "name_lat": "Guiu Xuclá", "team": "juvenil-b", "pos_short": "הגנה", "born": "2010-01-17", "born_sources": ["transfermarkt"], "slug": null},
 {"name_he": "אוסקר מדינה", "name_lat": "Óscar Medina", "team": "juvenil-a", "pos_short": "הגנה", "born": null, "born_sources": [], "slug": null},
 {"name_he": "ג'רארד מויול", "name_lat": "Gerard Mullol", "team": "juvenil-b", "pos_short": "קשר", "born": "2010-10-11", "born_sources": ["transfermarkt"], "slug": null},
-{"name_he": null, "name_lat": "Mahdi El Maimouni", "team": "juvenil-b", "pos_short": "קשר", "born": "2009-06-30", "born_sources": ["transfermarkt"], "slug": null},
+{"name_he": "מהדי אל-מאימוני", "name_lat": "Mahdi El Maimouni", "team": "juvenil-b", "pos_short": "קשר", "born": "2009-06-30", "born_sources": ["transfermarkt"], "slug": null},
 {"name_he": "רוברט אוליברס", "name_lat": "Róbert Oliveras", "team": "juvenil-b", "pos_short": "קשר", "born": "2010-11-23", "born_sources": ["transfermarkt"], "slug": null},
 {"name_he": "איגנאסי בסאס", "name_lat": "Ignasi Bassas", "team": "juvenil-b", "pos_short": "קשר", "born": "2010-02-04", "born_sources": ["transfermarkt"], "slug": null},
 {"name_he": "ג'ניס קלואה", "name_lat": "Genís Clua", "team": "juvenil-b", "pos_short": "קשר", "born": "2009-01-02", "born_sources": ["transfermarkt"], "slug": null},
