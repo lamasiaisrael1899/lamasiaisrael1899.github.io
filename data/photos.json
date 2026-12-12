@@ -193,14 +193,6 @@
    "artist": "Bryan Berlin",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Hamza_Abdelkarim_Argentina_v_Egypt_7_July_2026-005.jpg"
-  },
-  {
-   "src": "assets/players/hamza-abdelkarim/tg-23774.jpg",
-   "w": 1280,
-   "h": 1600,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23774"
   }
  ],
  "hafiz-gariba": [
@@ -420,14 +412,6 @@
   }
  ],
  "ebrima-tunkara": [
-  {
-   "src": "assets/players/ebrima-tunkara/tg-23775.jpg",
-   "w": 1023,
-   "h": 1280,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23775"
-  },
   {
    "src": "assets/players/ebrima-tunkara/tg-11889.jpg",
    "w": 1280,
@@ -1001,36 +985,6 @@
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/18294"
-  }
- ],
- "angel-alarcon": [
-  {
-   "src": "assets/players/angel-alarcon/tg-11709.jpg",
-   "w": 1024,
-   "h": 1280,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/11709"
-  }
- ],
- "jan-virgili": [
-  {
-   "src": "assets/players/jan-virgili/tg-18455.jpg",
-   "w": 960,
-   "h": 1200,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/18455"
-  }
- ],
- "peque-fernandez": [
-  {
-   "src": "assets/players/peque-fernandez/tg-12663.jpg",
-   "w": 1125,
-   "h": 658,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/12663"
   }
  ],
  "orian-goren": [
