@@ -182,7 +182,7 @@
   if (!mark || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
   const dir = mark.getAttribute('src').replace('full.webp', '');   // the logo folder, from wherever this page sits
   const LAYERS = ['shield', 'captain', 'banner', 'medallion'];
-  let imgs = null;
+  let imgs = null, busy = false;
   function load() {   // the four layers, as <img> elements already decoded (cached after the first time)
     if (!imgs) imgs = Promise.all(LAYERS.map(n => { const i = new Image(); i.className = n; i.alt = ''; i.src = dir + n + '.webp'; return i.decode().then(() => i); }));
     return imgs;
@@ -192,6 +192,9 @@
   brand.addEventListener('click', async e => {
     if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // new tab or window: leave it to the browser
     e.preventDefault();
+    // one growing logo at a time; and nothing to do while the opening, or its logo's flight to the menu, is on screen
+    if (busy || document.querySelector('.intro-on, .fly')) return;
+    busy = true;
     const go = () => { try { sessionStorage.setItem('logo-back', '1'); } catch (err) {} location.href = brand.href; };
     // if the layers are not ready within a moment (very slow connection), simply go home without the animation
     const layers = await Promise.race([load(), new Promise(r => setTimeout(r, 1200))]).catch(() => null);
@@ -225,6 +228,7 @@
   // coming back to this page with the browser's back button: put the menu as it was
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
+    busy = false;
     document.querySelectorAll('.logo-back, .logo-fly').forEach(el => el.remove());
     mark.style.opacity = '';
   });

@@ -36,7 +36,19 @@
     return f;
   }
 
-  let slots = places('4-3-3').map(s => {
+  // the eleven is kept on the visitor's own device: the formation, and who stands in each place
+  const radio = f => document.querySelector(`[name=formation][value="${f}"]`);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('lineup')); } catch (e) {}
+  if (saved && FORMATIONS[saved.f]) radio(saved.f).checked = true; else saved = null;
+  function save() {
+    const f = document.querySelector('[name=formation]:checked').value;
+    try { localStorage.setItem('lineup', JSON.stringify({ f, s: slots.map(s => s.p ? [s.p.n, s.want] : 0) })); } catch (e) {}
+  }
+
+  let slots = places(document.querySelector('[name=formation]:checked').value).map((s, i) => {
+    const [n, want] = saved && saved.s[i] || [];
+    s.p = P.find(p => p.n === n) || null; s.want = want;   // a player who has since left the squads leaves an empty place
     s.el = document.createElement('button');
     s.el.type = 'button'; s.el.className = 'slot';
     s.el.onclick = () => choose(s);
@@ -90,6 +102,7 @@
     s.p = p; s.want = s.g; draw(s);   // want: the line this player was put in, kept through formation changes
     if (!still.matches) s.el.firstChild.animate([{ translate: '0 -18px', clipPath: 'inset(0 0 100% 0)' }, { translate: '0 0', clipPath: 'inset(0 0 0 0)' }],
       { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    save();
     if (wide.matches) choose(slots.find(x => !x.p) || s);
     else picker.close();
   }
@@ -109,6 +122,7 @@
       if (!still.matches) s.el.animate([was, { left: s.x + '%', top: s.y + '%' }], { duration: 650, easing: 'cubic-bezier(.16, 1, .3, 1)' });
       return s;
     });
+    save();
     if (picker.open) fill(); else mark();
   }
 
@@ -120,12 +134,10 @@
   }
 
   document.querySelectorAll('[name=formation]').forEach(i => { i.onchange = () => arrange(i.value); });
-  const checked = document.querySelector('[name=formation]:checked').value;   // the browser may remember a choice after a reload
   slots.forEach(s => { draw(s); pitch.append(s.el); });
-  if (checked !== '4-3-3') arrange(checked);
   team.onchange = fill;
-  drop.onclick = () => { current.p = null; draw(current); if (wide.matches) choose(current); else picker.close(); };
-  $('clear').onclick = () => { slots.forEach(s => { s.p = null; draw(s); }); current = slots[0]; fill(); };
+  drop.onclick = () => { current.p = null; draw(current); save(); if (wide.matches) choose(current); else picker.close(); };
+  $('clear').onclick = () => { slots.forEach(s => { s.p = null; draw(s); }); save(); current = slots[0]; fill(); };
   $('picker-close').onclick = () => picker.close();
   picker.onclick = ev => { if (ev.target === picker && !wide.matches) picker.close(); };
   picker.addEventListener('close', () => { mark(); if (!wide.matches) current.el.focus({ preventScroll: true }); });

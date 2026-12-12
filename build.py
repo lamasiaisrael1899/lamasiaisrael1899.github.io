@@ -98,8 +98,8 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 # the menu links: (address, label, section)
 NAV = [("index.html#reviews", "סיקורים", "reviews"), ("index.html#articles", "כתבות", "articles"),
        ("teams/index.html", "קבוצות", "teams"),
-       ("lineup.html", "בניית הרכב", "lineup"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
+       ("lineup.html", "בניית הרכב", "lineup"),
        ("index.html#about", "אודות", "about")]
 
 
@@ -180,13 +180,16 @@ def monogram(p):
 
 
 def plate(p, r):
-    """A player's card in a grid: initials and position, name, team, birth year, status."""
+    """A player's card in a grid: photo (or initials and position), name, team, birth year, status."""
+    ps = photo_set(p["slug"], r)
+    face = (f'<div class="face" aria-hidden="true" data-photos="{e(json.dumps(ps, ensure_ascii=False))}"><img alt="" loading="lazy"></div>' if ps else
+            f'<div class="face" aria-hidden="true"><b>{monogram(p)}</b><i>{e(p["pos_short"])}</i></div>')
     born = year(p.get("born"))
     caption = [f"<span>{e(team_name(p['team']))}</span>", f"<span>{e(p['position_he'])}</span>"]
     if born:
         caption.append(f'<span class="num">{born}</span>')
     return f"""<li class="plate"><a href="{r}players/{p['slug']}.html">
-  <div class="face" aria-hidden="true"><b>{monogram(p)}</b><i>{e(p['pos_short'])}</i></div>
+  {face}
   <h3>{e(p['name_he'])}</h3>
   <p class="caption">{''.join(caption)}</p>
   <p class="caption" style="border:0;padding-top:0;margin-top:2px"><span class="status">{e(p['status_tag'])}</span></p>
