@@ -297,12 +297,11 @@ def alist(items, r):
 
 # ---------------------------------------------------------------- birthdays
 # roster players with a review but no player page: matched by hand (same birth date or Latin name as the review).
-# Landry Farré is left out on purpose: his only photo shows two people
 ROSTER = json.loads((ROOT / "data/roster.json").read_text(encoding="utf-8"))
 ROSTER_REVIEW = {"איקר רודריגס": "iker-rodriguez", "חאפיז גאריבה": "hafiz-gariba", "פדרו ויאר": "pedro-villar",
                  "סאמה נומוקו": "sama-nomoko", "ראול אקספוסיטו": "raul-exposito", "לוקאס ברנאל": "lucas-bernal",
                  "דוד מורנו": "david-moreno", "אוסקר ג'יסטאו": "oscar-gistau", "הוגו גארסס": "hugo-grasas",
-                 "רוסלן אמבה": "ruslan-mbe", "אלאן גרה": "alan-guerra"}
+                 "רוסלן אמבה": "ruslan-mbe", "אלאן גרה": "alan-guerra", "לאנדרי פארה": "landry-farre"}
 
 
 def roster_face(p, r):
@@ -312,7 +311,7 @@ def roster_face(p, r):
     if p["name_he"] in ROSTER_REVIEW:
         v = next(v for v in REVIEWS if v["slug"] == ROSTER_REVIEW[p["name_he"]])
         return v["name"], f"{r}reviews/{v['slug']}.html", photo_set(v["slug"], r)
-    return p["name_he"], "", []
+    return p["name_he"], "", photo_set(p["name_he"], r)  # no page: photos.json holds a face crop under the Hebrew name
 
 
 def birthdays(r):
