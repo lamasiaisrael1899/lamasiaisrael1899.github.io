@@ -511,9 +511,8 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .land .meta, .land time, .duo figcaption { color:color-mix(in oklab, var(--ink-soft), var(--cream) 14%); }
 .land strong { display:block; font-size:1.05rem; font-weight:700; line-height:1.35; }
 .land .meta { display:block; font-size:.85rem; line-height:1.35; }
-.win .thumb { flex:none; display:grid; place-content:center; width:84px; height:50px; border-radius:8px; overflow:hidden; background:var(--lift); }
-.win .thumb img { align-self:start; width:84px; height:126px; object-fit:cover; object-position:60% 0; } /* taller than its window, so the name printed at the bottom of the picture stays out */
-.win .thumb:has(img) { place-content:start; }
+.win .thumb { flex:none; position:relative; display:grid; place-content:center; width:56px; height:56px; border-radius:12px; overflow:hidden; background:var(--lift); }
+.win .thumb img { position:absolute; max-width:none; height:auto; } /* size and place come from build.py, centred on the face */
 .win li time { flex:none; font-size:.85rem; }
 .land:has(.bday[hidden]) .win-news { grid-row:news-start / bday-end; } /* no birthday today: no empty gap at the bottom */
 .win-news { --card:color-mix(in oklab, var(--ground-2), var(--grana) 38%); }
@@ -524,6 +523,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 @media (max-height:800px) and (min-width:901px) {
   .land { padding-block:14px; gap:12px; min-height:560px; }
   .win li:nth-child(4) { display:none; }
+  .win .thumb { width:46px; height:46px; }
   .land .bday:not([hidden]) { display:flex; align-items:center; gap:24px; padding-block:10px; }
   .bday ul { flex:1; margin:0; }
 }

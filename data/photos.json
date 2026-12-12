@@ -216,6 +216,7 @@
  "baba-kourouma": [
   {
    "src": "assets/players/baba-kourouma/tg-23485.jpg",
+   "face": [0.515, 0.165, 0.4],
    "w": 1024,
    "h": 1280,
    "artist": "לה מאסיה",
@@ -276,6 +277,7 @@
  "jordi-pesquer": [
   {
    "src": "assets/players/jordi-pesquer/tg-23588.jpg",
+   "face": [0.555, 0.205, 0.3],
    "w": 1023,
    "h": 1280,
    "artist": "לה מאסיה",
@@ -354,6 +356,7 @@
  "artem-rybak": [
   {
    "src": "assets/players/artem-rybak/tg-23332.jpg",
+   "face": [0.615, 0.18, 0.37],
    "w": 1122,
    "h": 1402,
    "artist": "לה מאסיה",
@@ -364,6 +367,7 @@
  "pedro-rodriguez": [
   {
    "src": "assets/players/pedro-rodriguez/tg-23776.jpg",
+   "face": [0.775, 0.17, 0.38],
    "w": 1023,
    "h": 1280,
    "artist": "לה מאסיה",

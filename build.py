@@ -370,8 +370,10 @@ def build_home():
     boy, man = PICKS["motto"].split(" ואתן ")
     halves = "".join(f'<span style="--i:{n}">{e(t)}</span> ' for n, t in enumerate((boy, "ואתן " + man))).strip()
     def win_review(v):
-        pic = photo_set(v["slug"], r)[:1]
-        return (f'<li><a href="reviews/{v["slug"]}.html"><span class="thumb">{f'<img src="{pic[0]["s"]}" alt="">' if pic else initials(v["name"])}</span>'
+        # square crop around the face: "face" in photos.json is [centre x, centre y, crop width] as shares of the picture; the default fits the channel's posters
+        pic = [f'<img src="{r}{p["src"]}" alt="" style="width:{100 / w:.1f}%;left:{50 - 100 * x / w:.1f}%;top:{50 - 100 * y * p["h"] / p["w"] / w:.1f}%">'
+               for p in PHOTOS.get(v["slug"], [])[:1] for x, y, w in [p.get("face", [.5, .18, .42])]]
+        return (f'<li><a href="reviews/{v["slug"]}.html"><span class="thumb">{pic[0] if pic else initials(v["name"])}</span>'
                 f'<span><strong>{e(v["name"])}</strong><span class="meta">{e(v["group"])}</span></span><time>{date_he(post(v["id"])["date"])}</time></a></li>')
     def win_news(n):
         return (f'<li><a href="{TG}{n["id"]}"><time>{date_he(post(n["id"])["date"]).rsplit(".", 1)[0]}</time>'
