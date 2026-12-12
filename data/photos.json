@@ -1052,5 +1052,31 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/20918"
   }
+ ],
+ "sama-nomoko": [
+  {
+   "src": "assets/players/sama-nomoko/tg-23788.jpg",
+   "w": 1079,
+   "h": 1083,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23788"
+  },
+  {
+   "src": "assets/players/sama-nomoko/tg-21171.jpg",
+   "w": 828,
+   "h": 932,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/21171"
+  },
+  {
+   "src": "assets/players/sama-nomoko/tg-19106.jpg",
+   "w": 1280,
+   "h": 853,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/19106"
+  }
  ]
 }
