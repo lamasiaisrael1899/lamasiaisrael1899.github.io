@@ -183,6 +183,9 @@ h2.knit { margin-bottom:.4em; }
 .tag.grana { background:var(--grana); }
 
 /* ---------- the age ladder: stepped bands, darker toward the first team ---------- */
+.reform { max-width:62ch; margin-top:22px; font-size:1.1rem; line-height:1.7; }
+.reform p + p { margin-top:10px; }
+.reform + .sources { margin-top:14px; }
 .ladder { list-style:none; }
 .step { position:relative; display:grid; grid-template-columns:minmax(180px, 2.2fr) 3fr; gap:12px 40px; align-items:start;
         padding:28px var(--pad); color:var(--cream); transition:filter .3s; }
@@ -486,6 +489,52 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:22px; margin-top:28px; }
 .rgroup { margin-top:56px; }
 .rgroup + .reviews { margin-top:18px; }
+
+/* ---------- teams: the academy as a ladder, one rung per team, the age on a knitted rail ---------- */
+.band.blau .ladder { --rung-bg:var(--blau); }
+.band.yarn .ladder { --rung-bg:var(--ground); }
+.band.yarn2 .ladder { --rung-bg:var(--ground-2); }
+.ladder { list-style:none; margin-top:32px; position:relative; --age-w:128px; }
+.ladder::before { content:""; position:absolute; inset-block:12px; inset-inline-start:calc(var(--age-w) / 2 - 2px); width:4px;
+  background:repeating-linear-gradient(var(--gold) 0 6px, transparent 6px 10px); opacity:.55; }
+.rung { display:grid; grid-template-columns:var(--age-w) 1fr; gap:clamp(18px, 3vw, 36px); padding-block:22px; position:relative; scroll-margin-top:96px; }
+.rung + .rung .body { border-top:1px solid var(--rule); padding-top:22px; margin-top:-22px; }
+.band.blau .rung + .rung .body { border-color:rgb(var(--cream-rgb) / .25); }
+.rung .age { position:relative; justify-self:center; text-align:center; font-family:var(--display); line-height:1; background:var(--rung-bg); padding-block:4px 8px; min-width:96px; }
+.rung .age small { display:block; font-size:1.05rem; letter-spacing:.02em; opacity:.8; }
+.rung .age b { display:block; font-size:clamp(3.4rem, 7vw, 5.6rem); line-height:.82; color:var(--gold); }
+.rung .age.top { width:22px; min-width:0; height:22px; margin-top:10px; padding:0; border-radius:50%; background:var(--gold); box-shadow:0 0 0 6px var(--rung-bg); }
+.rung h3.knit { display:inline; font-size:clamp(2.2rem, 4.4vw, 3.2rem); }
+.rung .lat { display:inline-block; margin-inline-start:12px; font-size:1.15rem; }
+.rung .coach { margin-top:8px; font-size:1.05rem; }
+.rung .coach a { text-decoration-color:var(--gold); text-decoration-thickness:2px; }
+.ours { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin-top:14px; }
+.ours a { display:block; padding:3px 12px 4px; border:1.5px solid currentColor; border-radius:2px; font-size:.95rem; font-weight:700; text-decoration:none; transition:background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.ours a:hover { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+.squad { margin-top:14px; }
+.squad summary { display:inline-flex; align-items:center; gap:10px; cursor:pointer; list-style:none; font-family:var(--display); font-size:1.6rem; line-height:1; }
+.squad summary::-webkit-details-marker { display:none; }
+.squad summary::after { content:""; width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-3px) rotate(45deg); transition:transform .35s var(--ease); }
+.squad[open] summary::after { transform:translateY(2px) rotate(225deg); }
+.squad summary:hover { color:var(--gold); }
+.squad ol { list-style:none; columns:3 210px; column-gap:32px; margin-top:12px; }
+.squad li { display:flex; gap:10px; align-items:baseline; break-inside:avoid; padding:6px 0; border-bottom:1px solid var(--rule); }
+.band.blau .squad li { border-color:rgb(var(--cream-rgb) / .22); }
+.squad li .num { min-width:2ch; font-weight:700; color:var(--gold); }
+.squad li i { margin-inline-start:auto; font-style:normal; font-size:.85rem; opacity:.75; }
+/* the youngest: four age pairs, side by side */
+.ladder.small { display:grid; grid-template-columns:repeat(2, 1fr); column-gap:clamp(20px, 4vw, 56px); --age-w:96px; }
+.ladder.small::before { display:none; }
+.ladder.small .rung .body { border:0; margin:0; padding:0; }
+.ladder.small .rung { border-top:1px solid var(--rule); align-items:center; }
+.ladder.small .age b { font-size:3.4rem; }
+.ladder.small h3.knit { font-size:2.2rem; }
+@media (max-width:640px) {
+  .ladder { --age-w:76px; }
+  .rung .age { min-width:68px; }
+  .rung .lat { display:block; margin:4px 0 0; }
+  .ladder.small { grid-template-columns:1fr; --age-w:76px; }
+}
 .rcard a { position:relative; display:flex; flex-direction:column; gap:10px; height:100%; padding:22px 22px 18px; text-decoration:none;
   background:var(--ground-2); color:var(--ink); border-top:4px solid var(--grana); overflow:hidden; isolation:isolate;
   transition:transform .5s var(--ease), box-shadow .5s var(--ease); }

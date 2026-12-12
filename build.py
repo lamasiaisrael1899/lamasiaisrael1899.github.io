@@ -13,16 +13,41 @@ D = json.loads((ROOT / "data/content.json").read_text(encoding="utf-8"))
 TG = "https://t.me/la_masiafcb/"   # a source number N links to this channel's post N
 TEAMS = {t["slug"]: t for t in D["teams"]}
 PLAYERS = {p["slug"]: p for p in D["players"]}
-# the order the teams appear in, and the short names used in tight spots (tabs, labels)
-TEAM_ORDER = ["first-team", "barca-atletic", "juvenil-a", "juvenil-b"]
-EXTRA_TEAM_NAMES = {"infantil-a": "אינפאנטיל א'"}
-SHORT_NAMES = {"first-team": "הבוגרת", "barca-atletic": "אתלטיק", "juvenil-a": "נוער א'", "juvenil-b": "נוער ב'"}
+# the academy's ladder for 2026/27, top to bottom: (slug, name, Latin name, age, coach, the post that says so).
+# ages: #21448 and #21489; coaches: the latest post that names each one (#22062 is the season's full list)
+LADDER = [
+    ("הבוגרים", [
+        ("first-team", "הקבוצה הבוגרת", "FIRST TEAM", None, "האנזי פליק", None),
+        ("barca-atletic", "בארסה אתלטיק", "BARÇA ATLÈTIC", None, "ז'וליאנו בלטי", 23776)]),
+    ("11 על 11", [
+        ("juvenil-a", "נוער א'", "JUVENIL A", 19, "אלברט פריס", 23202),
+        ("juvenil-b", "נוער ב'", "JUVENIL B", 18, "ססק בוש", 22062),
+        ("cadete-a", "קאדטים א'", "CADET A", 16, "אלכס פרננדס", 23235),
+        ("cadete-b", "קאדטים ב'", "CADET B", 15, "סרג'י בוראיו", 23235),
+        ("infantil-a", "אינפאנטיל א'", "INFANTIL A", 14, "ארנאו בלנקו", 23099),
+        ("infantil-b", "אינפאנטיל ב'", "INFANTIL B", 13, "ז'ורדי פרס", 22062),
+        ("infantil-c", "אינפאנטיל ג'", "INFANTIL C", 12, "חואנאן חיל", 22062)]),
+    ("7 על 7", [
+        ("u11-a", "עד 11 א'", "U11 A", 11, "אלבאר אקוסטה", 22062),
+        ("u11-b", "עד 11 ב'", "U11 B", 11, "פאקו רברט", 22062),
+        ("u10-a", "עד 10 א'", "U10 A", 10, "אלברט אמטלר", 22062),
+        ("u10-b", "עד 10 ב'", "U10 B", 10, "דני סגוביה", 22062),
+        ("u9-a", "עד 9 א'", "U9 A", 9, "מריו חורדאנו", 22062),
+        ("u9-b", "עד 9 ב'", "U9 B", 9, "אלברט מורטאיה", 22062),
+        ("u8-a", "עד 8 א'", "U8 A", 8, "אלברט בטאיה", 22062),
+        ("u8-b", "עד 8 ב'", "U8 B", 8, "אוריול חואן", 22062)]),
+]
+RUNGS = {t[0]: t for _, ts in LADDER for t in ts}
+# why the teams are named by age: the reform post #18500, as written (its 26/27 forecast for נוער ב' is left out: later posts give U18)
+REFORM = (18500, ["עד היום בכדורגל הקטלוני השתמשו בשמות המסורתיים והמוכרים לקבוצות נוער: בנחמין, אלבין, אינפנטיל, קאדטים וחובניל.",
+                  "אבל בעונה הנוכחית, אנחנו נכנסים לחלק השני מתוך 3 של רפורמה חדשה, במסגרתה מבטלים את השמות האלו, ועוברים לשיטה העולמית שמבוססת על שנתונים לפי גיל",
+                  "מה המשמעות? כל קבוצה תשחק מול יריבות באותו גיל בדיוק, במקום בליגות מעורבות עם שנתון אחד למעלה או למטה."])
 SITE = "לה מאסיה"
 
 
 def team_name(slug):
     """A team's Hebrew name from its slug (its id in content.json)."""
-    return TEAMS[slug]["name_he"] if slug in TEAMS else EXTRA_TEAM_NAMES.get(slug, slug)
+    return TEAMS[slug]["name_he"] if slug in TEAMS else RUNGS[slug][1] if slug in RUNGS else slug
 
 
 def date_he(iso):
@@ -72,7 +97,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 # the menu links: (address, label, section)
 NAV = [("index.html#reviews", "סיקורים", "reviews"), ("index.html#articles", "כתבות", "articles"),
-       ("players/index.html", "שחקנים", "players"), ("teams/barca-atletic.html", "קבוצות", "teams"),
+       ("teams/index.html", "קבוצות", "teams"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("index.html#about", "אודות", "about")]
 
@@ -165,31 +190,6 @@ def plate(p, r):
   <p class="caption">{''.join(caption)}</p>
   <p class="caption" style="border:0;padding-top:0;margin-top:2px"><span class="status">{e(p['status_tag'])}</span></p>
 </a></li>"""
-
-
-def result_cls(score):
-    """Win, draw or loss for a score, to colour the result."""
-    try:
-        a, b = (int(x) for x in score.split("-"))
-    except (ValueError, AttributeError):
-        return "", "?"
-    return ("w", "נ") if a > b else (("d", "ת") if a == b else ("l", "ה"))
-
-
-def results_table(t):
-    """A team's recent results as a table."""
-    rows = []
-    for g in t["recent_results"]:
-        cls, letter = result_cls(g["score"])
-        where = {True: "בית", False: "חוץ"}.get(g.get("home"), "")
-        rows.append(f"<tr><td><time>{date_he(g['date'])}</time></td><td class='name'>{e(g['opponent_he'])}</td>"
-                    f"<td><bdi class='ltr score'>{e(g['score'])}</bdi></td><td><span class='res {cls}' aria-label='{letter}'>{letter}</span></td>"
-                    f"<td class='hide-s'>{e(g.get('comp') or '')}</td><td class='hide-s'>{where}</td></tr>")
-    if not rows:
-        return '<p class="meta">אין תוצאות אחרונות בערוץ.</p>'
-    return ("<table class='grid'><caption>תוצאות אחרונות</caption><thead><tr><th>תאריך</th><th>יריבה</th>"
-            "<th>תוצאה</th><th><span class='sr'>ניצחון, תיקו או הפסד</span></th><th class='hide-s'>מסגרת</th><th class='hide-s'>מגרש</th></tr></thead><tbody>"
-            + "".join(rows) + "</tbody></table><p class='meta' style='margin-top:8px'>התוצאה מוצגת עם בארסה ראשונה. נ: ניצחון, ת: תיקו, ה: הפסד.</p>")
 
 
 # ---------------------------------------------------------------- the channel's own words
@@ -458,36 +458,11 @@ def build_review(v):
 
 # ---------------------------------------------------------------- players
 
-def build_players_index():
-    """players/index.html: every player, grouped by team."""
-    r = "../"
-    out = [head("שחקנים", "כל שחקני לה מאסיה שהערוץ עוקב אחריהם: בארסה אתלטיק, נוער א' ומעבר.", r), topbar(r, "players")]
-    out.append("""<main id="main"><section class="band navy page-head"><div class="wrap">
-  <h1 class="knit knit-xl">שחקנים</h1>
-</div></section>""")
-    groups = [s for s in TEAM_ORDER if any(p["team"] == s for p in D["players"])]
-    groups += sorted({p["team"] for p in D["players"]} - set(TEAM_ORDER))
-    for i, slug in enumerate(groups):
-        ps = [p for p in D["players"] if p["team"] == slug]
-        out.append(f"""<div class="rib{' alt' if i % 2 else ''}" aria-hidden="true"></div>
-<section class="band {'yarn' if i % 2 == 0 else 'yarn2'}" aria-labelledby="g-{slug}">
-  <div class="wrap">
-    <h2 class="knit knit-m" id="g-{slug}">{e(team_name(slug))} <span class="meta num">({len(ps)})</span></h2>
-    <ul class="plates" style="margin-top:20px">{''.join(plate(p, r) for p in ps)}</ul>
-  </div>
-</section>""")
-    out.append("</main>")
-    out.append(footer(r))
-    (ROOT / "players").mkdir(exist_ok=True)
-    (ROOT / "players/index.html").write_text("".join(out), encoding="utf-8")
-
-
 def build_player(p):
     """players/<slug>.html: one player's page: the data, then the channel's words about them."""
     r = "../"
     band = "grana" if p["slug"] in ("orian-goren", "omri-weiss-sharabi") else "blau"
-    team_link = (f'<a href="{r}teams/{p["team"]}.html">{e(team_name(p["team"]))}</a>' if p["team"] in TEAMS
-                 else e(team_name(p["team"])))
+    team_link = f'<a href="{r}teams/index.html#{p["team"]}">{e(team_name(p["team"]))}</a>'
     cap = [team_link, e(p["position_he"])]
     if p.get("born") and p["slug"] != "omri-weiss-sharabi":
         cap.append(f'<span class="num">{"נולד " + date_he(p["born"])}</span>')
@@ -502,11 +477,11 @@ def build_player(p):
         story = f'<h2 class="knit knit-m">מהערוץ</h2>{paras(i)}{tg_link(i)}'
     mates = [m for m in D["players"] if m["team"] == p["team"] and m["slug"] != p["slug"]][:4]
     out = [head(p["name_he"], f"{p['name_he']} ({p['name_lat']}), {p['position_he']} ב{team_name(p['team'])}.", r),
-           topbar(r, "players")]
+           topbar(r)]
     out.append(f"""<main id="main">
 <section class="band {band} page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}players/index.html">שחקנים</a> / {e(team_name(p['team']))}</p>
+    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/index.html#{p['team']}">{e(team_name(p['team']))}</a></p>
     <h1 class="knit knit-xl">{e(p['name_he'])}</h1>
     <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
     <p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem">{''.join(f'<span>{c}</span>' for c in cap)}</p>
@@ -531,58 +506,46 @@ def build_player(p):
 
 # ---------------------------------------------------------------- teams
 
-def build_team(t):
-    """teams/<slug>.html: one team's page: squad, results, the channel's latest word on them."""
+def build_teams():
+    """teams/index.html: the academy's ladder, first team down to the youngest, each with its age and coach."""
     r = "../"
-    switch = "".join(f'<li><a href="{s}.html"{" aria-current=\"page\"" if s == t["slug"] else ""}>{SHORT_NAMES[s]}</a></li>'
-                     for s in TEAM_ORDER)
-    if t["squad"]:
-        rows = "".join(f"<tr><td class='num'>{s.get('number') or ''}</td><td class='name'>{_squad_name(s, r)}</td><td>{e(s['pos_short'])}</td></tr>"
-                       for s in t["squad"])
-        squad = f"<table class='grid'><caption>סגל</caption><thead><tr><th>מס'</th><th>שחקן</th><th>עמדה</th></tr></thead><tbody>{rows}</tbody></table>"
-    else:
-        squad = "<h2 class='knit knit-m'>סגל</h2><p class='meta'>הסגל עוד לא פורסם בערוץ.</p>"
-    ps = [p for p in D["players"] if p["team"] == t["slug"]]
-    tp = PICKS["team_posts"].get(t["slug"])
-    word = f'<div class="prose">{paras(tp, 1)}{tg_link(tp)}</div>' if tp else "<div></div>"
-    out = [head(t["name_he"], f"{t['name_he']} ({t['name_lat']}): מאמן, מסגרת, תוצאות אחרונות וסגל.", r), topbar(r, "teams")]
-    out.append(f"""<main id="main">
-<section class="band navy page-head">
-  <div class="wrap">
-    <h1 class="knit knit-xl">{e(t['name_he'])}</h1>
-    <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(t['name_lat'])}</p>
-    <nav aria-label="קבוצות האקדמיה"><ul class="switch">{switch}</ul></nav>
-  </div>
-</section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band blau">
-  <div class="wrap split">
-    {word}
-    <h2 class="sr">פרטי הקבוצה</h2>
-    <ul class="items">
-      <li><h3>מאמן</h3><p>{e(t['coach_he'])}</p></li>
-      <li><h3>מסגרת</h3><p>{e(t['competition_he'])}</p></li>
-    </ul>
-  </div>
-</section>
-<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn">
-  <div class="wrap split">
-    <div>{results_table(t)}</div>
-    <div>{squad}</div>
-  </div>
-</section>
-""")
-    if ps:
-        out.append(f"""<div class="rib" aria-hidden="true"></div>
-<section class="band yarn2"><div class="wrap">
-  <h2 class="knit knit-m">השחקנים שאנחנו עוקבים אחריהם</h2>
-  <ul class="plates" style="margin-top:20px">{''.join(plate(p, r) for p in ps)}</ul>
+    jump = "".join(f'<li><a href="#g{n}">{e(g)}</a></li>' for n, (g, _) in enumerate(LADDER))
+    out = [head("קבוצות", "קבוצות לה מאסיה בעונת 2026/27: מהקבוצה הבוגרת ועד הקבוצה עד גיל 8, עם הגיל והמאמן של כל אחת.", r),
+           topbar(r, "teams")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">קבוצות</h1>
+  <blockquote class="reform">{"".join(f"<p>{e(x)}</p>" for x in REFORM[1])}</blockquote>
+  <p class="sources"><a href="{TG}{REFORM[0]}">לפוסט בערוץ</a> · גילאים: <a href="{TG}21448">#21448</a>, <a href="{TG}21489">#21489</a> · מאמנים: <a href="{TG}22062">#22062</a></p>
+  <nav aria-label="חלקי הסולם"><ul class="switch">{jump}</ul></nav>
+</div></section>""")
+    for n, (g, rungs) in enumerate(LADDER):
+        items = []
+        for slug, name, lat, age, coach, src in rungs:
+            who = f'<a href="{TG}{src}">{e(coach)}</a>' if src else e(coach)
+            ours = [p for p in D["players"] if p["team"] == slug]
+            ours = (f'<ul class="ours" aria-label="השחקנים שאנחנו עוקבים אחריהם">'
+                    + "".join(f'<li><a href="{r}players/{p["slug"]}.html">{e(p["name_he"])}</a></li>' for p in ours) + "</ul>") if ours else ""
+            squad = TEAMS[slug]["squad"] if slug in TEAMS else []
+            if squad:
+                rows = "".join(f"<li><span class='num'>{s.get('number') or ''}</span>{_squad_name(s, r)}<i>{e(s['pos_short'])}</i></li>" for s in squad)
+                squad = f'<details class="squad"><summary>סגל <span class="num">({len(squad)})</span></summary><ol>{rows}</ol></details>'
+            else:
+                squad = ""
+            badge = (f'<p class="age"><small>עד גיל</small><b class="num">{age}</b></p>' if age
+                     else '<p class="age top" aria-hidden="true"></p>')
+            items.append(f"""<li class="rung" id="{slug}">{badge}<div class="body">
+  <h3 class="knit">{e(name)}</h3><p class="lat" lang="en" dir="ltr">{e(lat)}</p>
+  <p class="coach">מאמן: {who}</p>{ours}{squad}</div></li>""")
+        band = ("blau", "yarn", "yarn2")[n]
+        out.append(f"""<div class="rib{' alt' if n % 2 else ''}" aria-hidden="true"></div>
+<section class="band {band}" aria-labelledby="g{n}"><div class="wrap">
+  <h2 class="knit knit-l" id="g{n}">{e(g)}</h2>
+  <ol class="ladder{' small' if n == 2 else ''}">{''.join(items)}</ol>
 </div></section>""")
     out.append("</main>")
     out.append(footer(r))
     (ROOT / "teams").mkdir(exist_ok=True)
-    (ROOT / f"teams/{t['slug']}.html").write_text("".join(out), encoding="utf-8")
+    (ROOT / "teams/index.html").write_text("".join(out), encoding="utf-8")
 
 
 def _squad_name(s, r):
@@ -684,13 +647,11 @@ if __name__ == "__main__":
     build_reviews_index()
     for v in REVIEWS:
         build_review(v)
-    build_players_index()
     for p in D["players"]:
         build_player(p)
-    for t in D["teams"]:
-        build_team(t)
+    build_teams()
     for a in PICKS["articles"]:
         build_article(a)
     build_israeli()
     build_graduates()
-    print("built", 4 + 1 + len(REVIEWS) + 1 + len(D["players"]) + len(D["teams"]) + len(PICKS["articles"]), "pages")
+    print("built", 4 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]), "pages")
