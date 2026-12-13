@@ -212,7 +212,8 @@ REVIEW_OF = {v["player"]: v for v in REVIEWS if v.get("player")}
 PHOTOS = json.loads((ROOT / "data/photos.json").read_text(encoding="utf-8"))
 ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi", "campos-debut": "alex-campos",
                   "ebrima-radio": "ebrima-tunkara", "cubillo-ebrima": "ebrima-tunkara",
-                  "marset-goren": "orian-goren", "mayans-world-cup": "sergi-mayans"}
+                  "marset-goren": "orian-goren", "mayans-world-cup": "sergi-mayans",
+                  "marset-exposito": "raul-exposito", "pesquer-romero": "jordi-pesquer"}
 
 
 SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לחוק זכויות יוצרים"  # credit for the channel's own photos
@@ -659,7 +660,7 @@ def build_article(a):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{paras(a['id'])}{tg_link(a['id'])}</div>
+  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{''.join(paras(i) for i in [a['id'], *a.get('parts', [])])}{tg_link(a['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
