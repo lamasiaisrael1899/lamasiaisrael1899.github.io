@@ -373,3 +373,9 @@ document.querySelectorAll('.share').forEach(bar => {
   }
   f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault());
 })();
+
+// A link to a past season's team opens that team's squad.
+(() => {
+  const open = () => { const t = location.hash ? document.getElementById(location.hash.slice(1)) : null; t?.querySelector(':scope > details')?.setAttribute('open', ''); };
+  open(); addEventListener('hashchange', open);
+})();

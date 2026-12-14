@@ -793,7 +793,7 @@ def build_review(v):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
+  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{"" if v.get("legend") or v in FAILED else timeline(v["name"], r) or timeline(next((k for k, x in ROSTER_REVIEW.items() if x == v["slug"]), ""), r)}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
@@ -840,7 +840,7 @@ def build_player(p):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{story}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
+  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{story}{timeline(p['name_he'], r)}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
 </section>
 """)
     mine = {f"players/{p['slug']}.html"} | ({f"reviews/{v['slug']}.html"} if v else set())
@@ -905,6 +905,28 @@ def build_teams():
   <h2 class="knit knit-l" id="g{n}">{e(g)}</h2>
   <ol class="ladder{' small' if n == 2 else ''}">{''.join(items)}</ol>
 </div></section>""")
+    # past seasons: the squads the channel published at the start of each season
+    tabs = "".join(f'<li><a href="#s{s[:4]}">{s}</a></li>' for s in SEASONS)
+    blocks = []
+    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
+    for s, teams in SEASONS.items():
+        items = []
+        for slug in sorted(teams, key=order.index):
+            t = teams[slug]
+            rows = "".join(f"<li><span class='num'>{p.get('number') or ''}</span>{_squad_name(p, r)}"
+                           f"{f'<span class=lat-s lang=en dir=ltr>{e(p[chr(108)+chr(97)+chr(116)])}</span>' if p.get('lat') else ''}<i>{e(p['pos'])}</i></li>" for p in t["players"])
+            coach = f' · מאמן: {e(t["coach_he"])}' if t.get("coach_he") else ""
+            items.append(f"""<li class="past" id="s{s[:4]}-{slug}"><details><summary><b>{e(team_name(slug))}</b> <span class="num">({len(t['players'])})</span></summary>
+  <p class="meta">כפי שפורסם בערוץ ב-{date_he(t['date'])}{coach} · <a href="{TG}{t['source']}">לפוסט</a></p>
+  <ol class="squadlist">{rows}</ol></details></li>""")
+        blocks.append(f'<div class="season" id="s{s[:4]}"><h3 class="knit knit-m">עונת {s}</h3><ul class="pasts">{"".join(items)}</ul></div>')
+    out.append(f"""<div class="rib" aria-hidden="true"></div>
+<section class="band navy" aria-labelledby="past-title"><div class="wrap">
+  <h2 class="knit knit-l" id="past-title">עונות קודמות</h2>
+  <p class="lede">הסגלים שפורסמו בערוץ בתחילת כל עונה. בחלק מהעונות לא פורסם סגל לכל הקבוצות, ולכן חלקן חסרות.</p>
+  <nav aria-label="עונות"><ul class="switch">{tabs}</ul></nav>
+  {"".join(blocks)}
+</div></section>""")
     out.append("</main>")
     out.append(footer(r))
     (ROOT / "teams").mkdir(exist_ok=True)
@@ -959,6 +981,40 @@ def build_players_index():
 </main>""")
     out.append(footer(r))
     (ROOT / "players/index.html").write_text("".join(out), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- past seasons
+SEASONS = json.loads((ROOT / "data/seasons.json").read_text(encoding="utf-8"))["seasons"]
+NOW = "2026/27"
+
+
+def squad_of(slug):
+    return TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])
+
+
+def career(name):
+    """A player's way through the academy: [(season, team slug, source post or None)], oldest first,
+    from the squads the channel published each season and this season's squads."""
+    out = []
+    for season in sorted(SEASONS):
+        for slug, t in SEASONS[season].items():
+            if any(p["name_he"] == name for p in t["players"]):
+                out.append((season, slug, t["source"]))
+    for _, rungs in LADDER:
+        for slug, *_ in rungs:
+            if any(m["name_he"].replace(" (קפטן)", "") == name for m in squad_of(slug)):
+                out.append((NOW, slug, None))
+    return out
+
+
+def timeline(name, r):
+    """The career as a short list of steps; nothing when only this season is known."""
+    c = career(name)
+    if len({s for s, *_ in c}) < 2:
+        return ""
+    steps = "".join(f'<li><span class="num">{s}</span><a href="{r}teams/index.html#{slug if s == NOW else "s" + s[:4] + "-" + slug}">{e(team_name(slug))}</a>'
+                    f'{f" <a class=src href={TG}{src}>מקור</a>" if src else ""}</li>' for s, slug, src in c)
+    return f'<section class="path" aria-labelledby="path-title"><h2 class="knit knit-m" id="path-title">המסלול באקדמיה</h2><ol class="steps">{steps}</ol></section>'
 
 
 # squad names whose review spells the name differently
