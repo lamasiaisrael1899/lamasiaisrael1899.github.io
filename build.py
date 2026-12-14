@@ -728,7 +728,7 @@ def build_news(it):
     more = "".join(f"""<li><a href="{o['id']}.html">
   <p class="meta"><span class="{'tag grana' if o['tag'] in ('קבוצה בוגרת', 'נבחרות') else 'tag'}">{e(o['tag'])}</span><time>{date_he(post(o['id'])['date'])}</time></p>
   <h4>{e(o['title'])}</h4>
-</a></li>""" for o in PICKS["news"] if o["id"] != it["id"])
+</a></li>""" for o in [o for o in PICKS["news"] if o["id"] != it["id"]][:10])
     out = [head(it["title"], excerpt(d["paras"][0], 150), r, '\n<meta property="og:type" content="article">'), topbar(r, "articles")]
     out.append(f"""<main id="main">
 <article>

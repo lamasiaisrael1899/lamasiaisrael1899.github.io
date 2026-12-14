@@ -24,7 +24,6 @@ STATE, INBOX, LOG, DOUBTS = (TOOLS / n for n in ("state.json", "inbox.json", "lo
 POSTS, PICKS = SITE / "data/posts.json", SITE / "data/picks.json"
 URL = "https://t.me/s/la_masiafcb"
 TAGS = ["קבוצה בוגרת", "אתלטיק", "נוער א'", "נוער ב'", "קדטים", "אינפאנטיל", "נבחרות"]
-NEWS_MAX = 10
 TITLE_MAX = 28
 
 
@@ -141,7 +140,7 @@ def add(i, title, tag):
     posts[str(i)] = {"date": p["date"], "paras": paras}
     save(POSTS, posts)
     save_photos(p)
-    picks["news"] = sorted([{"id": i, "title": title, "tag": tag}, *picks["news"]], key=lambda n: -n["id"])[:NEWS_MAX]
+    picks["news"] = sorted([{"id": i, "title": title, "tag": tag}, *picks["news"]], key=lambda n: -n["id"])  # every item stays: the home page shows as many as fit
     PICKS.write_text(json.dumps(picks, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"נוסף: #{i} [{tag}] {title}")
 

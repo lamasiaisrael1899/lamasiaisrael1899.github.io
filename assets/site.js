@@ -242,3 +242,19 @@ document.querySelectorAll('[data-photos]').forEach(box => {
   const a = box.querySelector('figcaption a');
   if (a) { a.href = p.p; a.textContent = p.a; box.querySelector('figcaption span').textContent = p.l ? ' · ' + p.l : ''; }
 });
+
+// the news column beside the articles: hide any item that would be cut off at the bottom
+(() => {
+  const box = document.querySelector('.press .newsbox');
+  if (!box) return;
+  const fit = () => {
+    const items = box.querySelectorAll('.news li');
+    items.forEach(li => li.hidden = false);
+    if (getComputedStyle(box).contain.indexOf('size') < 0) return;
+    const bottom = box.getBoundingClientRect().bottom;
+    items.forEach(li => { if (li.getBoundingClientRect().bottom > bottom + 1) li.hidden = true; });
+  };
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+})();

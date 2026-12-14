@@ -610,6 +610,10 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .press .article-list a { padding:18px 0; }
 .article-list h3 { transition:transform .5s var(--ease); }
 .news { list-style:none; }
+/* the news column is as long as the articles beside it: it takes the row's height and shows the items that fit
+   (site.js hides one that would be cut in half). One column on a phone: the ten newest. */
+@media (min-width: 761px) { .press .newsbox { contain:size; overflow:hidden; } }
+@media (max-width: 760px) { .press .news li:nth-child(n+11) { display:none; } }
 .news a { position:relative; display:block; padding:16px 0 18px; text-decoration:none; border-top:1.5px solid rgb(var(--cream-rgb) / .35); }
 .news a::before { content:""; position:absolute; inset-block:16px 18px; inset-inline-start:-14px; width:4px; background:var(--gold);
   transform:scaleY(0); transform-origin:top; transition:transform .45s var(--ease); }
