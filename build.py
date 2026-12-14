@@ -378,7 +378,7 @@ def build_home():
         return (f'<li><a href="reviews/{v["slug"]}.html"><span class="thumb">{pic[0] if pic else initials(v["name"])}</span>'
                 f'<span><strong>{e(v["name"])}</strong><span class="meta">{e(v["group"])}</span></span><time>{date_he(post(v["id"])["date"])}</time></a></li>')
     def win_news(n):
-        return (f'<li><a href="{TG}{n["id"]}"><time>{date_he(post(n["id"])["date"]).rsplit(".", 1)[0]}</time>'
+        return (f'<li><a href="news/{n["id"]}.html"><time>{date_he(post(n["id"])["date"]).rsplit(".", 1)[0]}</time>'
                 f'<strong>{e(n["title"])}</strong><span class="pill">{e(n["tag"])}</span></a></li>')
     out.append(f"""<main id="main">
 <div class="unroll" id="unroll">
@@ -432,7 +432,7 @@ box.hidden=false}})()</script>
     for n, it in enumerate(PICKS["news"]):
         d = post(it["id"])
         tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
-        news.append(f"""<li style="--i:{n}"><a href="{TG}{it['id']}">
+        news.append(f"""<li style="--i:{n}"><a href="{r}news/{it['id']}.html">
   <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
   <h4>{e(it['title'])}</h4>
   <p>{e(excerpt(d['paras'][0], 200))}</p>
@@ -696,6 +696,53 @@ def build_article(a):
     (ROOT / f"articles/{a['slug']}.html").write_text("".join(out), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- news
+
+def all_news():
+    """Every item that was ever in אקטואליה, newest first: today's box, and older ones from the update log,
+    so a link to an item keeps working after it drops out of the box."""
+    seen = {n["id"]: n for n in PICKS["news"]}
+    for x in json.loads((ROOT / "tools/log.json").read_text(encoding="utf-8")):
+        if x["kind"] in ("add", "weekly-add") and x["id"] not in seen:
+            tag, title = x["note"][1:].split("] ", 1)
+            seen[x["id"]] = {"id": x["id"], "title": title, "tag": tag}
+    return sorted(seen.values(), key=lambda n: -n["id"])
+
+
+def build_news(it):
+    """news/<id>.html: one news item, as posted."""
+    r = "../"
+    d = post(it["id"])
+    tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
+    more = "".join(f"""<li><a href="{o['id']}.html">
+  <p class="meta"><span class="{'tag grana' if o['tag'] in ('קבוצה בוגרת', 'נבחרות') else 'tag'}">{e(o['tag'])}</span><time>{date_he(post(o['id'])['date'])}</time></p>
+  <h4>{e(o['title'])}</h4>
+</a></li>""" for o in PICKS["news"] if o["id"] != it["id"])
+    out = [head(it["title"], excerpt(d["paras"][0], 150), r, '\n<meta property="og:type" content="article">'), topbar(r, "articles")]
+    out.append(f"""<main id="main">
+<article>
+<header class="band grana page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{r}index.html#articles">אקטואליה</a> / <span class="{tag_cls}">{e(it['tag'])}</span> <time>{date_he(d['date'])}</time></p>
+    <h1 class="knit knit-xl" style="max-width:18ch">{e(it['title'])}</h1>
+  </div>
+</header>
+<div class="rib alt" aria-hidden="true"></div>
+<div class="band yarn">
+  <div class="wrap prose">{paras(it['id'])}{tg_link(it['id'])}</div>
+</div>
+</article>
+<div class="rib" aria-hidden="true"></div>
+<section class="band grana" aria-labelledby="more-title"><div class="wrap">
+  <h2 class="knit knit-m" id="more-title">עוד באקטואליה</h2>
+  <ul class="news">{more}</ul>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "news").mkdir(exist_ok=True)
+    (ROOT / f"news/{it['id']}.html").write_text("".join(out), encoding="utf-8")
+
+
 # ---------------------------------------------------------------- Israeli corner, graduates
 
 def build_israeli():
@@ -805,7 +852,10 @@ if __name__ == "__main__":
     build_teams()
     for a in PICKS["articles"]:
         build_article(a)
+    news = all_news()
+    for it in news:
+        build_news(it)
     build_israeli()
     build_graduates()
     build_lineup()
-    print("built", 5 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]), "pages")
+    print("built", 5 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]) + len(news), "pages")
