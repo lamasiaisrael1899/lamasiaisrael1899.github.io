@@ -637,7 +637,7 @@ def build_teams():
 
 
 # squad names whose review spells the name differently
-SQUAD_REVIEW = {"צ'אבי אספרט": "xavi-espart", "גאבי": "gavi"}
+SQUAD_REVIEW = {"גאבי": "gavi"}
 
 
 def _squad_name(s, r):
