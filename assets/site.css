@@ -296,7 +296,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .intro { height:260vh; position:relative; background:var(--navy); }
 .intro .sticky { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; display:grid; place-items:center;
   background:radial-gradient(ellipse at 50% 40%, var(--glow) 0%, var(--navy) 65%); }
-.stage { position:relative; height:min(86vh, 92vw * 2000 / 1938); aspect-ratio:1938 / 2000; transform-origin:49.66% 85.26%; will-change:transform; }
+.stage { position:relative; height:min(72vh, 92vw * 2000 / 1938); aspect-ratio:1938 / 2000; transform-origin:49.66% 85.26%; will-change:transform; }
 .stage img { position:absolute; display:block; will-change:transform; user-select:none; pointer-events:none; max-width:none; }
 .shield { left:11.92%; top:15.9%; width:75.59%; }
 .captain { left:19.71%; top:.5%; width:67.49%; }
@@ -317,8 +317,10 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   background:radial-gradient(ellipse at 50% 40%, var(--glow) 0%, var(--navy) 65%); }
 .logo-fly { position:fixed; z-index:70; pointer-events:none; will-change:transform; }
 .logo-fly img { position:absolute; display:block; max-width:none; }
-.hint { position:absolute; bottom:3vh; inset-inline:0; text-align:center; font-family:var(--ui); font-size:1.6rem; color:var(--cream); opacity:.8; transition:opacity .3s; }
-.hint::after { content:""; display:block; width:2px; height:28px; margin:6px auto 0; background:var(--gold); }
+/* the scroll hint sits in the strip under the logo (the logo takes at most 72% of the screen height), never on it */
+.hint { position:absolute; bottom:max(2.5vh, 14px); inset-inline:0; text-align:center; font-family:var(--ui); font-size:2.6rem; font-weight:800; line-height:1; letter-spacing:.02em;
+  color:var(--gold); text-shadow:0 2px 12px rgb(0 0 0 / .55); transition:opacity .3s; }
+.hint::after { content:""; display:block; width:14px; height:14px; margin:4px auto 0; border-right:3px solid currentColor; border-bottom:3px solid currentColor; transform:rotate(45deg); }
 /* the dive lands in the crimson of the first scarf band */
 .veil { position:absolute; inset:0; background:var(--grana); opacity:0; pointer-events:none; }
 /* with motion: one screen tall, and any scroll plays the whole dive (intro.js) */

@@ -200,8 +200,8 @@
     const layers = await Promise.race([load(), new Promise(r => setTimeout(r, 1200))]).catch(() => null);
     if (!layers) return (location.href = brand.href);
 
-    // the end box is the opening's own (.stage in site.css): centred, up to 86% of the screen height
-    const h = Math.min(innerHeight * .86, innerWidth * .92 * 2000 / 1938), w = h * 1938 / 2000;
+    // the end box is the opening's own (.stage in site.css): centred, up to 72% of the screen height
+    const h = Math.min(innerHeight * .72, innerWidth * .92 * 2000 / 1938), w = h * 1938 / 2000;
     const left = (innerWidth - w) / 2, top = (innerHeight - h) / 2;
     const from = mark.getBoundingClientRect();
     const bg = document.createElement('div');
