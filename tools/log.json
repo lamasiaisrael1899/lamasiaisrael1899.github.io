@@ -430,5 +430,89 @@
   "kind": "skip",
   "note": "תגובה לקהל, אין ידיעה",
   "on": "2026-12-14"
+ },
+ {
+  "id": 23807,
+  "kind": "weekly-skip",
+  "note": "תגובה בשורה אחת, אין מה לפרסם",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23817,
+  "kind": "weekly-skip",
+  "note": "תגובה בשורה אחת, אין מה לפרסם",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23849,
+  "kind": "weekly-add",
+  "note": "[נוער א'] נוהו פופאנה מול ג'ירונה",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23856,
+  "kind": "weekly-add",
+  "note": "[אתלטיק] עניין באיברהימה דיון",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23855,
+  "kind": "weekly-article",
+  "note": "mayans-u17-summary",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23840,
+  "kind": "weekly-article",
+  "note": "mayans-u17-summary (חלק)",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23853,
+  "kind": "weekly-article",
+  "note": "pesquer-u17-summary",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23833,
+  "kind": "weekly-article",
+  "note": "pesquer-u17-summary (חלק)",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23852,
+  "kind": "weekly-article",
+  "note": "marsa-khanfri",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23848,
+  "kind": "weekly-article",
+  "note": "ebrima-u17-summary",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23830,
+  "kind": "weekly-article",
+  "note": "ebrima-u17-summary (חלק)",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23841,
+  "kind": "weekly-article",
+  "note": "exposito-ayo-final",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23842,
+  "kind": "weekly-article",
+  "note": "exposito-ayo-final (חלק)",
+  "on": "2026-12-14"
+ },
+ {
+  "id": 23839,
+  "kind": "weekly-article",
+  "note": "weekend-results-dec13",
+  "on": "2026-12-14"
  }
 ]

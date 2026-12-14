@@ -213,7 +213,9 @@ PHOTOS = json.loads((ROOT / "data/photos.json").read_text(encoding="utf-8"))
 ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi", "campos-debut": "alex-campos",
                   "ebrima-radio": "ebrima-tunkara", "cubillo-ebrima": "ebrima-tunkara",
                   "marset-goren": "orian-goren", "mayans-world-cup": "sergi-mayans",
-                  "marset-exposito": "raul-exposito", "pesquer-romero": "jordi-pesquer"}
+                  "marset-exposito": "raul-exposito", "pesquer-romero": "jordi-pesquer",
+                  "mayans-u17-summary": "sergi-mayans", "pesquer-u17-summary": "jordi-pesquer",
+                  "ebrima-u17-summary": "ebrima-tunkara", "exposito-ayo-final": "raul-exposito"}
 
 
 SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לחוק זכויות יוצרים"  # credit for the channel's own photos
