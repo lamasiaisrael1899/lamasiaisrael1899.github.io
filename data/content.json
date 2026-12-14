@@ -609,69 +609,151 @@
       "standing_he": "אחרי 14 מחזורים: 29 נקודות (9-2-3). לפי טבלת המועדון במקום 2",
       "squad": [
         {
-          "name_he": "אוריין גורן",
-          "pos_short": "קשר",
-          "number": 32
+          "name_he": "אדר אייר",
+          "pos_short": "שוער",
+          "number": 1
         },
         {
-          "name_he": "אלכס קאמפוס",
-          "pos_short": "הגנה"
+          "name_he": "מקס בונפיל",
+          "pos_short": "שוער",
+          "number": 13
+        },
+        {
+          "name_he": "איקר רודריגס",
+          "pos_short": "שוער",
+          "number": 25
+        },
+        {
+          "name_he": "לאנדרי פארה",
+          "pos_short": "הגנה",
+          "number": 2
         },
         {
           "name_he": "גיים ויקטור",
-          "pos_short": "הגנה"
+          "pos_short": "הגנה",
+          "number": 21
         },
         {
-          "name_he": "ג'סי ביסוו",
-          "pos_short": "התקפה"
+          "name_he": "חאבי קסטרו",
+          "pos_short": "הגנה",
+          "number": 3
         },
         {
-          "name_he": "פדרו רודריגס",
-          "pos_short": "קשר"
-        },
-        {
-          "name_he": "סרג'י מאייאנס",
-          "pos_short": "הגנה"
-        },
-        {
-          "name_he": "ז'ורדי פסקר",
-          "pos_short": "הגנה"
-        },
-        {
-          "name_he": "אברימה טונקרה",
-          "pos_short": "קשר"
-        },
-        {
-          "name_he": "חמזה עבדלקארים",
-          "pos_short": "התקפה"
-        },
-        {
-          "name_he": "איגנסי קר",
-          "pos_short": "התקפה"
-        },
-        {
-          "name_he": "אלכס גונסאלס",
-          "pos_short": "התקפה"
-        },
-        {
-          "name_he": "עזיז",
-          "pos_short": "התקפה"
-        },
-        {
-          "name_he": "פדרו ויאר",
-          "pos_short": "קשר"
+          "name_he": "אלכס קאמפוס",
+          "pos_short": "הגנה",
+          "number": 4
         },
         {
           "name_he": "חאפיז גאריבה",
+          "pos_short": "הגנה",
+          "number": 18
+        },
+        {
+          "name_he": "יואנסלי אונשטיין",
+          "pos_short": "הגנה",
+          "number": 22
+        },
+        {
+          "name_he": "ז'וסואה קאיסדו",
+          "pos_short": "הגנה",
+          "number": 5
+        },
+        {
+          "name_he": "אלכס וולטון",
+          "pos_short": "הגנה",
+          "number": 15
+        },
+        {
+          "name_he": "ז'ורדי פסקר",
+          "pos_short": "הגנה",
+          "number": 35
+        },
+        {
+          "name_he": "פטריסיו פסיפיקו",
           "pos_short": "הגנה"
+        },
+        {
+          "name_he": "פדרו ויאר",
+          "pos_short": "קשר",
+          "number": 6
         },
         {
           "name_he": "מירזה צ'אטוביץ'",
-          "pos_short": "הגנה"
+          "pos_short": "קשר",
+          "number": 12
         },
         {
-          "name_he": "אדר אייר",
-          "pos_short": "שוער"
+          "name_he": "דני אבילה",
+          "pos_short": "קשר",
+          "number": 16
+        },
+        {
+          "name_he": "פדרו רודריגס",
+          "pos_short": "קשר",
+          "number": 8
+        },
+        {
+          "name_he": "אוריין גורן",
+          "pos_short": "קשר",
+          "number": 28
+        },
+        {
+          "name_he": "אברימה טונקרה",
+          "pos_short": "קשר",
+          "number": 10
+        },
+        {
+          "name_he": "חואן יבארה",
+          "pos_short": "קשר",
+          "number": 14
+        },
+        {
+          "name_he": "איברהים דיארה",
+          "pos_short": "קשר",
+          "number": 20
+        },
+        {
+          "name_he": "חואן הרננדס",
+          "pos_short": "קשר"
+        },
+        {
+          "name_he": "עזיז איסה",
+          "pos_short": "התקפה",
+          "number": 7
+        },
+        {
+          "name_he": "ג'וני הרננדס",
+          "pos_short": "התקפה",
+          "number": 27
+        },
+        {
+          "name_he": "סאמה נומוקו",
+          "pos_short": "התקפה"
+        },
+        {
+          "name_he": "חמזה עבדלקארים",
+          "pos_short": "התקפה",
+          "number": 19
+        },
+        {
+          "name_he": "איגנסי קר",
+          "pos_short": "התקפה",
+          "number": 23
+        },
+        {
+          "name_he": "אוסקר ג'יסטאו",
+          "pos_short": "התקפה",
+          "number": 29
+        },
+        {
+          "name_he": "שיין קלייברט",
+          "pos_short": "התקפה",
+          "number": 11
+        },
+        {
+          "name_he": "אלכס גונסאלס",
+          "pos_short": "התקפה",
+          "number": 17
         }
       ]
     },
