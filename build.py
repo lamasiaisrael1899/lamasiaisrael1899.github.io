@@ -636,10 +636,18 @@ def build_teams():
     (ROOT / "teams/index.html").write_text("".join(out), encoding="utf-8")
 
 
+# squad names whose review spells the name differently
+SQUAD_REVIEW = {"צ'אבי אספרט": "xavi-espart", "גאבי": "gavi"}
+
+
 def _squad_name(s, r):
-    """A squad member's name, linked to their page when they have one."""
+    """A squad member's name, linked to their player page, or else to the review about them."""
     match = next((p for p in D["players"] if p["name_he"] == s["name_he"]), None)
-    return f'<a href="{r}players/{match["slug"]}.html">{e(s["name_he"])}</a>' if match else e(s["name_he"])
+    if match:
+        return f'<a href="{r}players/{match["slug"]}.html">{e(s["name_he"])}</a>'
+    # a review under the same name, or one matched by hand where the spellings differ
+    rev = (ROSTER_REVIEW.get(s["name_he"]) or SQUAD_REVIEW.get(s["name_he"]) or next((v["slug"] for v in REVIEWS if v["name"] == s["name_he"]), None))
+    return f'<a href="{r}reviews/{rev}.html">{e(s["name_he"])}</a>' if rev else e(s["name_he"])
 
 
 # ---------------------------------------------------------------- articles
