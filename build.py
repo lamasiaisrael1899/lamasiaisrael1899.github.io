@@ -100,7 +100,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 # the menu links: (address, label, section)
 NAV = [("index.html#reviews", "סיקורים", "reviews"), ("index.html#articles", "כתבות", "articles"),
-       ("teams/index.html", "קבוצות", "teams"),
+       ("teams/index.html", "קבוצות", "teams"), ("transfers.html", "הגעות ועזיבות", "transfers"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("lineup.html", "בניית הרכב", "lineup"),
        ("index.html#about", "אודות", "about")]
@@ -780,6 +780,40 @@ def build_israeli():
     (ROOT / "israeli.html").write_text("".join(out), encoding="utf-8")
 
 
+def build_transfers():
+    """transfers.html: who joined the academy's teams and who left, team by team, from the club's graphics."""
+    r = ""
+    T = D["transfers"]
+    def rows(items, loan_note):
+        out = ""
+        for m in items:
+            href = _squad_href(m, r)
+            name = f'<a href="{href}">{e(m["name_he"])}</a>' if href else e(m["name_he"])
+            club = e(m["club_he"]) + (f' <span class="tag">{loan_note}</span>' if m.get("loan") else "")
+            out += f"<tr><td class='name'>{name}</td><td>{club or '–'}</td></tr>"
+        return out
+    teams = [t for t in dict.fromkeys(m["team"] for m in T["arrivals"] + T["departures"])]
+    out = [head("הגעות ועזיבות", f"מי הגיע לקבוצות האקדמיה של בארסה ומי עזב, {T['season_he']}.", r), topbar(r, "transfers")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">הגעות ועזיבות</h1>
+  <p class="lede">{e(T['season_he'])}: מי הצטרף לכל קבוצה באקדמיה ומי עזב אותה.</p>
+</div></section>""")
+    for n, slug in enumerate(teams):
+        came = [m for m in T["arrivals"] if m["team"] == slug]
+        went = [m for m in T["departures"] if m["team"] == slug]
+        out.append(f"""<div class="rib{' alt' if n % 2 else ''}" aria-hidden="true"></div>
+<section class="band {('yarn', 'yarn2')[n % 2]}" aria-labelledby="t-{slug}"><div class="wrap">
+  <h2 class="knit knit-l" id="t-{slug}"><a href="{r}teams/index.html#{slug}">{e(team_name(slug))}</a></h2>
+  <div class="split">
+    <table class="grid"><caption>הגיעו ({len(came)})</caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody>{rows(came, "")}</tbody></table>
+    <table class="grid"><caption>עזבו ({len(went)})</caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody>{rows(went, "השאלה")}</tbody></table>
+  </div>
+</div></section>""")
+    out.append("</main>")
+    out.append(footer(r))
+    (ROOT / "transfers.html").write_text("".join(out), encoding="utf-8")
+
+
 def build_graduates():
     """graduates.html: the academy's players in the first team today, the legends, and Messi on La Masia."""
     r = ""
@@ -871,5 +905,6 @@ if __name__ == "__main__":
         build_news(it)
     build_israeli()
     build_graduates()
+    build_transfers()
     build_lineup()
-    print("built", 5 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 6 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]) + len(news), "pages")

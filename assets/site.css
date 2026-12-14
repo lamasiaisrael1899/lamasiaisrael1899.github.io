@@ -223,6 +223,7 @@ h2.knit { margin-bottom:.4em; }
 
 /* ---------- Israeli corner, articles, lists ---------- */
 .split { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px, 5vw, 72px); }
+.lede { margin-top:14px; font-size:1.1rem; max-width:60ch; opacity:.9; }
 .items { list-style:none; }
 .items li { border-top:1px solid var(--rule); padding:16px 0; }
 .band.blau .items li, .band.grana .items li, .band.navy .items li { border-color:rgb(var(--cream-rgb) / .25); }

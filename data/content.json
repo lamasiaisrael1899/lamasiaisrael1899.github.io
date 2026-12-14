@@ -2200,5 +2200,180 @@
         "pos_short": ""
       }
     ]
+  },
+  "transfers": {
+    "season_he": "קיץ 2026",
+    "arrivals": [
+      {
+        "team": "juvenil-a",
+        "name_he": "ראס נג'אי",
+        "club_he": "פונדסיו טרסה"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "מיקאל באזה",
+        "club_he": "המבורג"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "ארנאו קאסאס",
+        "club_he": "קורנייה"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "אריק דומינגס",
+        "club_he": "קורנייה"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "מהדי אל-מאימוני",
+        "club_he": "שרלרואה"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "דני פריירה",
+        "club_he": "רסינג יוניון"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "ויקטור סנטיאגו",
+        "club_he": "אסקולה גאווה"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "קארים מנדיקאנוב",
+        "club_he": "סנט קוגאט"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "ויקטור ברבאני",
+        "club_he": "לגאנס"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "איקר גרסיה",
+        "club_he": "ג'ירונה"
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "אהויאן לי",
+        "club_he": "דאם"
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "איוב חילאלי",
+        "club_he": "באדאלונה"
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "אנזו פרז",
+        "club_he": "ג'ירונה"
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "גאל סייחו",
+        "club_he": "דפורטיבו לה קורוניה"
+      }
+    ],
+    "departures": [
+      {
+        "team": "juvenil-a",
+        "name_he": "קים ז׳וניינט",
+        "club_he": "אלמריה"
+      },
+      {
+        "team": "juvenil-a",
+        "name_he": "פאו סיפואנטס",
+        "club_he": "פובלה דה מאפומט"
+      },
+      {
+        "team": "juvenil-a",
+        "name_he": "אורי פאיאס",
+        "club_he": "ספורטינג אתלטיקו"
+      },
+      {
+        "team": "juvenil-a",
+        "name_he": "לאו סאקה",
+        "club_he": "קלוז'"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "אדריה מוניוס",
+        "club_he": "NC State (ארה\"ב)"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "פול מנצ'ניו",
+        "club_he": "ויאריאל"
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "אליאו דראמה",
+        "club_he": "סבאדל",
+        "loan": true
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "אדריאן קואדרדו",
+        "club_he": "סבאדל",
+        "loan": true
+      },
+      {
+        "team": "juvenil-b",
+        "name_he": "אלחנדרו פסטור",
+        "club_he": "דאם",
+        "loan": true
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "פאומי מאטאוס",
+        "club_he": "פארמה"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "אלחנדרו פרננדס",
+        "club_he": "אלצ'ה"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "אלפרדו רודריגס",
+        "club_he": "ג'ירונה"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "מילוש ז'וק",
+        "club_he": "דאם"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "מארק ארמדה",
+        "club_he": "דאם"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "אלכס ארסה",
+        "club_he": "חימנסטיק טרגונה"
+      },
+      {
+        "team": "cadete-a",
+        "name_he": "ג'וד ברו",
+        "club_he": ""
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "אריץ ליירדו",
+        "club_he": "מונטקרלו"
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "קים קרסל",
+        "club_he": "ג'ירונה"
+      },
+      {
+        "team": "cadete-b",
+        "name_he": "ג'רארד מיאן",
+        "club_he": "דאם"
+      }
+    ]
   }
 }
