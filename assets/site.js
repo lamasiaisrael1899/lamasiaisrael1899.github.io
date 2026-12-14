@@ -258,3 +258,51 @@ document.querySelectorAll('[data-photos]').forEach(box => {
   addEventListener('resize', fit);
   addEventListener('load', fit);
 })();
+
+// Search: the magnifier opens a box that looks through players (Hebrew or Latin names), teams, reviews, articles and news.
+(() => {
+  const btn = document.querySelector('.find'), dlg = document.getElementById('search');
+  if (!btn || !dlg) return;
+  const q = document.getElementById('search-q'), list = document.getElementById('search-results');
+  const root = new URL('../', document.querySelector('script[src*="assets/site.js"]').src);
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['"׳״`’\-]/g, '').replace(/\s+/g, ' ').trim();
+  let data = null;
+  const load = () => data ? Promise.resolve(data) : fetch(new URL('assets/search.json', root)).then(r => r.json()).then(d => {
+    data = d.map(x => ({ ...x, n: norm(x.t + ' ' + x.l + ' ' + x.s) })); return data; });
+  function show() {
+    const words = norm(q.value).split(' ').filter(Boolean);
+    list.replaceChildren();
+    if (!words.length || !data) return;
+    const inTitle = x => words.every(w => norm(x.t + ' ' + x.l).includes(w)) ? 0 : 1;
+    const hits = data.filter(x => words.every(w => x.n.includes(w))).sort((a, b) => inTitle(a) - inTitle(b)).slice(0, 30);
+    if (!hits.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'לא נמצאו תוצאות'; list.append(li); return; }
+    for (const x of hits) {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = new URL(x.h, root).href;
+      a.innerHTML = '<span class="tag"></span><strong></strong><span class="meta"></span>';
+      a.querySelector('.tag').textContent = x.k; a.querySelector('strong').textContent = x.t;
+      a.querySelector('.meta').textContent = [x.s, x.l].filter(Boolean).join(' · ');
+      a.addEventListener('click', () => dlg.close());
+      li.append(a); list.append(li);
+    }
+  }
+  btn.addEventListener('click', () => { dlg.showModal(); q.focus(); load().then(show); });
+  q.addEventListener('input', () => load().then(show));
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+})();
+
+// Sharing a page: the device's own share sheet where there is one, otherwise WhatsApp, Telegram or copying the link.
+document.querySelectorAll('.share').forEach(bar => {
+  const { url, title } = bar.dataset, native = bar.querySelector('.share-native'), copy = bar.querySelector('.share-copy');
+  if (navigator.share) { native.hidden = false; native.addEventListener('click', () => navigator.share({ title, url }).catch(() => {})); }
+  copy.addEventListener('click', () => navigator.clipboard?.writeText(url).then(() => { copy.textContent = 'הקישור הועתק'; setTimeout(() => copy.textContent = 'העתקת קישור', 2000); }));
+});
+
+// Back to the top: shown on long pages once the reader is two screens down.
+(() => {
+  const b = document.querySelector('.to-top');
+  if (!b || document.documentElement.scrollHeight < innerHeight * 3) return;
+  const upd = () => { b.hidden = scrollY < innerHeight * 2; };
+  addEventListener('scroll', upd, { passive:true }); upd();
+  b.addEventListener('click', ev => { ev.preventDefault(); scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+})();

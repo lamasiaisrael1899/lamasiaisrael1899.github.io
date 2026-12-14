@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#12397a">
 <link rel="icon" href="../assets/logo/medallion.webp">
 <link rel="preload" href="../assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=815a22db">
+<link rel="stylesheet" href="../assets/site.css?v=2b2a2bb9">
 <script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),c=document.querySelector('meta[name=theme-color]');d.classList.add('js');
 window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPick||localStorage.getItem('kit');d.dataset.tone=localStorage.getItem('tone')==='blend'?'blend':'sharp'}catch(e){}if(t!=='light'&&t!=='dark')t=m.matches?'dark':'light';d.dataset.theme=t;const K={third:['#2e1a6b','#1c0f45'],black:['#161512','#0e0d0a'],lace:['#172f34','#0d1d20']};if(K[k])d.dataset.kit=k;else delete d.dataset.kit;c.content=(K[k]||['#12397a','#0a1d45'])[t==='dark'?1:0]};setTheme();m.addEventListener('change',setTheme)})()</script>
 <meta property="og:type" content="article">
@@ -20,6 +20,11 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <div class="wrap top">
     <a class="brand" href="../index.html"><img src="../assets/logo/full.webp" alt="" width="48" height="50">לה מאסיה</a>
     <nav aria-label="ניווט ראשי"><ul><li><a href="../index.html#reviews" aria-current="page">סיקורים</a></li><li><a href="../index.html#articles">כתבות</a></li><li><a href="../teams/index.html">קבוצות</a></li><li><a href="../transfers.html">הגעות ועזיבות</a></li><li><a href="../israeli.html">הפינה הישראלית</a></li><li><a href="../graduates.html">בוגרים</a></li><li><a href="../lineup.html">בניית הרכב</a></li><li><a href="../index.html#about">אודות</a></li></ul></nav>
+    <button class="find" type="button" aria-haspopup="dialog" aria-controls="search" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <dialog class="search" id="search" aria-label="חיפוש באתר">
+      <form method="dialog" class="search-bar"><input type="search" id="search-q" placeholder="שחקן, קבוצה או כתבה, בעברית או באנגלית" autocomplete="off" aria-label="חיפוש"><button type="submit" class="lbtn">סגירה</button></form>
+      <ul class="search-results" id="search-results" aria-live="polite"></ul>
+    </dialog>
     <button class="gear" type="button" aria-expanded="false" aria-controls="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="settings" id="settings" hidden>
       <fieldset class="rack"><legend>איזו חולצה בא לכם שהאתר ילבש?</legend>
@@ -48,33 +53,33 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="../reviews/index.html">סיקורים</a> / <time>8.1.2021</time></p>
-    <h1 class="knit knit-xl">דייגו אלמיידה</h1>
+    <p class="crumbs"><a href="../reviews/index.html">סיקורים</a> / <time>8.1.2021</time> · דקת קריאה</p>
+    <h1 class="knit knit-xl">דייגו אלמיידה</h1><p class="note">יש סיקור חדש יותר על דייגו אלמיידה: <a href="../reviews/diego-almeida-2026.html">הסיקור מ-4.1.2026</a></p>
   </div>
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose"><figure class="pfig" data-photos="[{&quot;s&quot;: &quot;../assets/players/diego-almeida/tg-6544.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 483, &quot;p&quot;: &quot;https://t.me/la_masiafcb/6544&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;../assets/players/diego-almeida/tg-35.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 800, &quot;p&quot;: &quot;https://t.me/la_masiafcb/35&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img width="800" height="483" alt="דייגו אלמיידה" decoding="async"><figcaption>צילום: <a href="https://t.me/la_masiafcb/6544">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים</a><span></span></figcaption></figure><p>היום נציג בפניכם את הכשרון הגדול ביותר שצמח כאן בעמדת הבלם מאז אריק גארסיה.</p><p>דייגו אלמיידה(Diego Almeida): הבלם בן ה-18 החל את קריירת הכדורגל שלו במועדון קטן ששמו Juventud 25 de septiembre, לא הרבה זמן לאחר מכן הוא עבר ללה מאסיה והחל לשחק בPrebenjamín (הקבוצה עד גיל 8).</p><p>בהתחלה דייגו התקשה להסתגל לסגנון הייחודי והתובעני שלנו, אבל היה לו זמן רב להתמודד עם הקשיים הללו בשל הגיל הצעיר בו הוא הגיע.</p><p>בשנה האחרונה שלו בBenjamín (הקבוצה עד גיל 10) הוא ביצע קפיצת מדרגה עצומה, ולקח צעד גדול קדימה מהרבה בחינות.</p><p>מאז, דייגו נחשב לאחד מהשחקנים בעלי התקרה הגבוהה ביותר בלה מאסיה. וההתקדמות שלו בדרגים השונים הייתה נהדרת, כשהוא ממשיך וממשיך להרשים.</p><p>פיקה ופויול הינם האיידולים של היהלום הספרדי. אך בתחביבו האחר, ריקוד, הוא נושא את עיניו לשם אחר אך מוכר בקרב אוהדי בארסה. ירי מינה.</p><p>למרות שהוריו הינם מהגרים אקוודורים והייתה לו אפשרות לשחק באקוודור, נראה שהוא בחר בסופו של דבר בספרד.</p><p>מבחינה מקצועית, ההתמודדות התכופה מול שחקנים גדולים ממנו הפכה אותו לשחקן מאוד בוגר. הוא &quot;בעל הבית&quot; של קו ההגנה, ומפקד על מי שלצידו עם הרבה סמכות ואישיות. אלמיידה מעולה ובטוח מאוד עם הכדור ברגליו, והוא מבורך בטכניקה ואינטליגנצית משחק גבוהה, בנוסף ליכולת מסירה נהדרת והטעיות גוף טובות. כל אלו מאפשרים לו לשבור בקלות לחץ גבוה וקווי הגנה ראשוניים.</p><p>דייגו משתמש בתכונה הידועה ביותר של שחקני הלה מאסיה, קריאת המשחק, על מנת לזהות את הרגע המתאים ביותר לחטוף את הכדור או לבצע תיקול. הוא מתאפיין בפיזיות מעולה גם בהגנה וגם בהתקפה, כשהוא מבקיע לא מעט נגיחות.</p><p>לסיכום, היהלום הצעיר הוא בהחלט פרוספקט נהדר ופוטנציאל מובהק לבוגרת. יש לו את כל מה שנדרש על מנת להתקדם לקבוצה הראשונה, והוא מיוצג על ידי רודריגו מסי(אח של), מה שלא מזיק לסיכוייו... אנו ממליצים לעקוב אחרי ההתפתחות שלו בתשומת לב.</p><p class="sources"><a href="https://t.me/la_masiafcb/36">לפוסט המקורי בערוץ</a></p></div>
+  <div class="wrap prose"><figure class="pfig" data-photos="[{&quot;s&quot;: &quot;../assets/players/diego-almeida/tg-6544.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 483, &quot;p&quot;: &quot;https://t.me/la_masiafcb/6544&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;../assets/players/diego-almeida/tg-35.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 800, &quot;p&quot;: &quot;https://t.me/la_masiafcb/35&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img width="800" height="483" alt="דייגו אלמיידה" decoding="async"><figcaption>צילום: <a href="https://t.me/la_masiafcb/6544">מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים</a><span></span></figcaption></figure><p>היום נציג בפניכם את הכשרון הגדול ביותר שצמח כאן בעמדת הבלם מאז אריק גארסיה.</p><p><a class="mention" href="../reviews/diego-almeida-2026.html">דייגו אלמיידה</a>(Diego Almeida): הבלם בן ה-18 החל את קריירת הכדורגל שלו במועדון קטן ששמו Juventud 25 de septiembre, לא הרבה זמן לאחר מכן הוא עבר ללה מאסיה והחל לשחק בPrebenjamín (הקבוצה עד גיל 8).</p><p>בהתחלה דייגו התקשה להסתגל לסגנון הייחודי והתובעני שלנו, אבל היה לו זמן רב להתמודד עם הקשיים הללו בשל הגיל הצעיר בו הוא הגיע.</p><p>בשנה האחרונה שלו בBenjamín (הקבוצה עד גיל 10) הוא ביצע קפיצת מדרגה עצומה, ולקח צעד גדול קדימה מהרבה בחינות.</p><p>מאז, דייגו נחשב לאחד מהשחקנים בעלי התקרה הגבוהה ביותר בלה מאסיה. וההתקדמות שלו בדרגים השונים הייתה נהדרת, כשהוא ממשיך וממשיך להרשים.</p><p>פיקה ופויול הינם האיידולים של היהלום הספרדי. אך בתחביבו האחר, ריקוד, הוא נושא את עיניו לשם אחר אך מוכר בקרב אוהדי בארסה. ירי מינה.</p><p>למרות שהוריו הינם מהגרים אקוודורים והייתה לו אפשרות לשחק באקוודור, נראה שהוא בחר בסופו של דבר בספרד.</p><p>מבחינה מקצועית, ההתמודדות התכופה מול שחקנים גדולים ממנו הפכה אותו לשחקן מאוד בוגר. הוא &quot;בעל הבית&quot; של קו ההגנה, ומפקד על מי שלצידו עם הרבה סמכות ואישיות. אלמיידה מעולה ובטוח מאוד עם הכדור ברגליו, והוא מבורך בטכניקה ואינטליגנצית משחק גבוהה, בנוסף ליכולת מסירה נהדרת והטעיות גוף טובות. כל אלו מאפשרים לו לשבור בקלות לחץ גבוה וקווי הגנה ראשוניים.</p><p>דייגו משתמש בתכונה הידועה ביותר של שחקני הלה מאסיה, קריאת המשחק, על מנת לזהות את הרגע המתאים ביותר לחטוף את הכדור או לבצע תיקול. הוא מתאפיין בפיזיות מעולה גם בהגנה וגם בהתקפה, כשהוא מבקיע לא מעט נגיחות.</p><p>לסיכום, היהלום הצעיר הוא בהחלט פרוספקט נהדר ופוטנציאל מובהק לבוגרת. יש לו את כל מה שנדרש על מנת להתקדם לקבוצה הראשונה, והוא מיוצג על ידי רודריגו מסי(אח של), מה שלא מזיק לסיכוייו... אנו ממליצים לעקוב אחרי ההתפתחות שלו בתשומת לב.</p><p class="sources"><a href="https://t.me/la_masiafcb/36">לפוסט המקורי בערוץ</a></p><div class="share" data-url="https://lamasiaisrael1899.github.io/reviews/diego-almeida.html" data-title="דייגו אלמיידה"><span class="share-label">שיתוף:</span><button type="button" class="share-native" hidden>שיתוף</button><a href="https://wa.me/?text=%D7%93%D7%99%D7%99%D7%92%D7%95%20%D7%90%D7%9C%D7%9E%D7%99%D7%99%D7%93%D7%94%20https%3A//lamasiaisrael1899.github.io/reviews/diego-almeida.html" target="_blank" rel="noopener">וואטסאפ</a><a href="https://t.me/share/url?url=https%3A//lamasiaisrael1899.github.io/reviews/diego-almeida.html&amp;text=%D7%93%D7%99%D7%99%D7%92%D7%95%20%D7%90%D7%9C%D7%9E%D7%99%D7%99%D7%93%D7%94" target="_blank" rel="noopener">טלגרם</a><button type="button" class="share-copy">העתקת קישור</button></div></div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
 <section class="band navy" aria-labelledby="more-title"><div class="wrap">
   <h2 class="knit knit-m" id="more-title">עוד סיקורים</h2>
-  <ul class="reviews"><li class="rcard" style="--i:0"><a href="../reviews/chadi-riad.html">
-  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/chadi-riad/tg-1968.jpg&quot;, &quot;w&quot;: 788, &quot;h&quot;: 684, &quot;p&quot;: &quot;https://t.me/la_masiafcb/1968&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>צ&#x27;אדי ריאד</h3>
-  <p>היום נציג בפניכם את אחד מהכשרונות ההגנתיים המעניינים ביותר בלה מאסיה - צ׳אדי ריאד.</p>
-  <span class="rfoot"><time>2.7.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:1"><a href="../reviews/moussa-ndiaye.html">
-  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/moussa-ndiaye/tg-44.jpg&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 675, &quot;p&quot;: &quot;https://t.me/la_masiafcb/44&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>מוסא נדיה</h3>
-  <p>מוסא נדיה(Moussa Ndiaye): מוסא בן ה-20 נרכש מAspire Academy Dreams עבור 500 אלף יורו (לא כולל בונוסים אפשריים), והוצמד לו סעיף…</p>
-  <span class="rfoot"><time>9.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:2"><a href="../reviews/landry-farre.html">
-  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/landry-farre/tg-18773.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 800, &quot;p&quot;: &quot;https://t.me/la_masiafcb/18773&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;../assets/players/landry-farre/tg-254.jpg&quot;, &quot;w&quot;: 473, &quot;h&quot;: 906, &quot;p&quot;: &quot;https://t.me/la_masiafcb/254&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>לאנדרי פארה</h3>
-  <p>לאנדרי פארה(Landry Farré): היהלום בן ה-16 נולד בחוף השנהב אך אומץ למשפחה בספרד, מה שמסביר את שם המשפחה הקטאלוני ואת המבטא שלו.</p>
-  <span class="rfoot"><time>31.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
+  <ul class="reviews"><li class="rcard" style="--i:0"><a href="../reviews/pedro-rodriguez.html">
+  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/pedro-rodriguez/tg-23776.jpg&quot;, &quot;w&quot;: 1023, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/23776&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
+  <h3>פדרו רודריגס</h3>
+  <p>פדרו רודריגס איגלסיאס, נולד ב 20/1/2008 באוגיחארס (עיירה שקטה סמוך לגרנאדה שבאנדלוסיה) הוא אחד הקשרים המרכזיים המבטיחים ביותר…</p>
+  <span class="rfoot"><time>11.12.2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
+</a></li><li class="rcard" style="--i:1"><a href="../reviews/jordi-pesquer.html">
+  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/jordi-pesquer/tg-23588.jpg&quot;, &quot;w&quot;: 1023, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/23588&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
+  <h3>ז&#x27;ורדי פסקה</h3>
+  <p>ז׳ורדי פסקה באראקר נולד ב-26/1/2009 בלינארס דל ואייס שבקטלוניה. עוד לפני שהפך לאחד המגנים השמאליים המבטיחים בלה מאסיה, הילדות שלו…</p>
+  <span class="rfoot"><time>4.12.2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
+</a></li><li class="rcard" style="--i:2"><a href="../reviews/baba-kourouma.html">
+  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/baba-kourouma/tg-23485.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/23485&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
+  <h3>באבא קורומה</h3>
+  <p>באבא קורומה (Baba Kourouma), נולד ב23/2/2009, הוא אחד השמות המסקרנים בדור הצעיר של לה מאסיה. הבלם הספרדי ממוצא גינאי, המתנשא…</p>
+  <span class="rfoot"><time>27.11.2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li></ul>
 </div></section>
 </main><div class="rib" aria-hidden="true"></div>
@@ -87,10 +92,11 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
       <a href="https://t.me/barcamaniail">טלגרם: בארסה מאניה</a>
       <a href="https://www.instagram.com/barcamanil/">אינסטגרם: בארסה מאניה</a>
     </div>
-    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-11.12.2026.</p>
+    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-14.12.2026.</p>
   </div>
 </footer>
 <div class="fringe" aria-hidden="true"></div>
-<script src="../assets/site.js?v=815a22db" defer></script>
+<a class="to-top" href="#main" aria-label="חזרה לראש העמוד" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a>
+<script src="../assets/site.js?v=2b2a2bb9" defer></script>
 </body>
 </html>

@@ -2,7 +2,9 @@
 
 Run:  python build.py   (writes index.html, israeli.html, graduates.html, reviews/, players/, teams/, articles/ next to this file)
 """
+import datetime
 import json
+import re
 from html import escape as e
 from pathlib import Path
 
@@ -43,6 +45,9 @@ REFORM = (18500, ["עד היום בכדורגל הקטלוני השתמשו בש
                   "אבל בעונה הנוכחית, אנחנו נכנסים לחלק השני מתוך 3 של רפורמה חדשה, במסגרתה מבטלים את השמות האלו, ועוברים לשיטה העולמית שמבוססת על שנתונים לפי גיל",
                   "מה המשמעות? כל קבוצה תשחק מול יריבות באותו גיל בדיוק, במקום בליגות מעורבות עם שנתון אחד למעלה או למטה."])
 SITE = "לה מאסיה"
+# the day this build ran, in Israel: the footer's "updated" date
+from zoneinfo import ZoneInfo
+BUILT = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
 # a version stamp on the stylesheet and script, so a browser fetches them again after every change
 import hashlib
 ASSET_V = hashlib.sha1((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
@@ -119,6 +124,11 @@ def topbar(r, current=None, home=False):
   <div class="wrap top">
     <a class="brand" href="{brand}"><img src="{r}assets/logo/full.webp" alt="" width="48" height="50">{SITE}</a>
     <nav aria-label="ניווט ראשי"><ul>{''.join(items)}</ul></nav>
+    <button class="find" type="button" aria-haspopup="dialog" aria-controls="search" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <dialog class="search" id="search" aria-label="חיפוש באתר">
+      <form method="dialog" class="search-bar"><input type="search" id="search-q" placeholder="שחקן, קבוצה או כתבה, בעברית או באנגלית" autocomplete="off" aria-label="חיפוש"><button type="submit" class="lbtn">סגירה</button></form>
+      <ul class="search-results" id="search-results" aria-live="polite"></ul>
+    </dialog>
     <button class="gear" type="button" aria-expanded="false" aria-controls="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="settings" id="settings" hidden>
       <fieldset class="rack"><legend>איזו חולצה בא לכם שהאתר ילבש?</legend>
@@ -158,10 +168,11 @@ def footer(r):
       <a href="https://t.me/barcamaniail">טלגרם: בארסה מאניה</a>
       <a href="https://www.instagram.com/barcamanil/">אינסטגרם: בארסה מאניה</a>
     </div>
-    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-{date_he(D['updated'])}.</p>
+    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-{date_he(BUILT)}.</p>
   </div>
 </footer>
 <div class="fringe" aria-hidden="true"></div>
+<a class="to-top" href="#main" aria-label="חזרה לראש העמוד" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a>
 <script src="{r}assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -206,9 +217,17 @@ PICKS = json.loads((ROOT / "data/picks.json").read_text(encoding="utf-8"))
 POSTS = json.loads((ROOT / "data/posts.json").read_text(encoding="utf-8"))
 REVIEWS = PICKS["reviews"]
 GROUPS = PICKS["review_groups"]
-CURRENT = [v for v in REVIEWS if v.get("group") in GROUPS]
-FAILED = [v for v in REVIEWS if v.get("group") == PICKS["review_failed"]]
-LEGENDS = [v for v in REVIEWS if v.get("legend")]
+# two reviews of the same player (written at different times): only the newest is listed; the older one stays, linked from it
+NEWER = {}
+for v in REVIEWS:
+    for w in REVIEWS:
+        if w["name"] == v["name"] and w["id"] > v["id"]:
+            NEWER[v["slug"]] = w
+OLDER = {w["slug"]: v for v_slug, w in NEWER.items() for v in REVIEWS if v["slug"] == v_slug}
+LISTED = [v for v in REVIEWS if v["slug"] not in NEWER]
+CURRENT = [v for v in LISTED if v.get("group") in GROUPS]
+FAILED = [v for v in LISTED if v.get("group") == PICKS["review_failed"]]
+LEGENDS = [v for v in LISTED if v.get("legend")]
 REVIEW_OF = {v["player"]: v for v in REVIEWS if v.get("player")}
 # photos per player (Wikimedia Commons with credit, and the channel's own) and per article (the image it ran with);
 # an article about one player also borrows that player's photos
@@ -259,10 +278,18 @@ def paras(i, limit=None):
     return "".join("<p>" + "<br>".join(e(l) for l in par.split("\n")) + "</p>" for par in post(i)["paras"][:limit])
 
 
+def is_stats(par):
+    """A paragraph that is a list of numbers ("label: 3" on most lines), not words."""
+    lines = [l for l in par.split("\n") if l.strip()]
+    stat = [l for l in lines if re.match(r"^\s*[-•]?\s*[^:]{1,40}:\s*[\d(]", l)]
+    return len(lines) > 2 and len(stat) * 2 >= len(lines)
+
+
 def opening(i):
-    """The first real paragraph of a post (skipping a short line before it)."""
+    """The first real paragraph of a post (skipping a short line before it, and lists of numbers)."""
     ps = post(i)["paras"]
-    return next((p for p in ps if len(p) >= 80), ps[0])
+    return next((p for p in ps if len(p) >= 80 and not is_stats(p)),
+                next((p for p in ps if not is_stats(p)), ps[0]))
 
 
 def excerpt(text, n=170):
@@ -297,8 +324,23 @@ def rcard(v, r, i):
 
 def alist(items, r):
     """Articles as a list: headline, date, the article's opening words."""
-    return "".join(f"""<li style="--i:{n}"><a href="{r}articles/{a['slug']}.html"><h3>{e(a['title'])}</h3><time>{date_he(post(a['id'])['date'])}</time><p>{e(excerpt(opening(a['id']), 150))}</p></a></li>"""
+    return "".join(f"""<li style="--i:{n}"><a href="{r}articles/{a['slug']}.html"><h3>{e(a['title'])}</h3><time>{date_he(post(a['id'])['date'])} · {reading_time([a['id'], *a.get('parts', [])])}</time><p>{e(excerpt(opening(a['id']), 150))}</p></a></li>"""
                    for n, a in enumerate(items))
+
+
+def article_pic(a, r):
+    """An article's picture: its own, or a photo of the player it is about (None if neither)."""
+    ps = photo_set(a["slug"], r) or photo_set(ARTICLE_PHOTOS.get(a["slug"], ""), r)
+    return ps[0] if ps else None
+
+
+def lead_article(a, r):
+    """The newest article, bigger than the rest: its picture, headline and opening."""
+    pic = article_pic(a, r)
+    img = f'<img src="{pic["s"]}" alt="" width="{pic["w"]}" height="{pic["h"]}" loading="lazy" decoding="async">' if pic else ""
+    return (f'<a class="lead-article{" has-pic" if pic else ""}" href="{r}articles/{a["slug"]}.html">{img}'
+            f'<span class="lead-body"><span class="kicker">הכתבה המרכזית</span><h3>{e(a["title"])}</h3>'
+            f'<time>{date_he(post(a["id"])["date"])} · {reading_time([a["id"], *a.get("parts", [])])}</time><p>{e(excerpt(opening(a["id"]), 220))}</p></span></a>')
 
 
 # ---------------------------------------------------------------- birthdays
@@ -306,8 +348,8 @@ def alist(items, r):
 ROSTER = json.loads((ROOT / "data/roster.json").read_text(encoding="utf-8"))
 ROSTER_REVIEW = {"איקר רודריגס": "iker-rodriguez", "חאפיז גאריבה": "hafiz-gariba", "פדרו ויאר": "pedro-villar",
                  "סאמה נומוקו": "sama-nomoko", "ראול אקספוסיטו": "raul-exposito", "לוקאס ברנאל": "lucas-bernal",
-                 "דוד מורנו": "david-moreno", "אוסקר ג'יסטאו": "oscar-gistau", "הוגו גארסס": "hugo-grasas",
-                 "רוסלן אמבה": "ruslan-mbe", "אלאן גרה": "alan-guerra", "לאנדרי פארה": "landry-farre"}
+                 "דוד מורנו": "david-moreno", "אוסקר ג'יסטאו": "oscar-gistau", "הוגו גראסס": "hugo-grasas",
+                 "רוסלן מבה": "ruslan-mbe", "אלן גרה": "alan-guerra", "לאנדרי פארה": "landry-farre"}
 
 
 def roster_face(p, r):
@@ -329,6 +371,118 @@ def birthdays(r):
         name, href, pics = roster_face(p, r)
         out.append({"b": p["born"], "n": name, "a": initials(name), "t": team_name(p["team"]), "h": href, "ph": pics[:1]})
     return out
+
+
+# ---------------------------------------------------------------- reading aids: names as links, reading time, sharing
+SITE_URL = "https://lamasiaisrael1899.github.io/"
+
+
+def name_links():
+    """Every name that has a page on the site, longest first: players, reviewed players, teams (address from the site's root)."""
+    out = {}
+    for p in D["players"]:
+        out.setdefault(p["name_he"], f"players/{p['slug']}.html")
+    for v in LISTED:
+        out.setdefault(v["name"], f"reviews/{v['slug']}.html")
+    for n, slug in {**ROSTER_REVIEW, **SQUAD_REVIEW}.items():
+        out.setdefault(n, f"reviews/{slug}.html")
+    for _, rungs in LADDER:
+        for slug, name, *_ in rungs:
+            if slug != "first-team":
+                out.setdefault(name, f"teams/index.html#{slug}")
+    return sorted(out.items(), key=lambda x: -len(x[0]))
+
+
+NAME_LINKS = None
+NAME_RE = None
+
+
+def linkify(body, r, self_href=""):
+    """The first time each name with a page of its own appears in a text, it becomes a link to that page.
+    The words stay exactly as written: only a link is put around them."""
+    global NAME_LINKS, NAME_RE
+    if NAME_LINKS is None:
+        NAME_LINKS = dict(name_links())
+        alts = "|".join(re.escape(e(n)) for n in NAME_LINKS)
+        # a name stands alone, or after one Hebrew prefix letter (ו, ש, ל, מ, ה, ב, כ)
+        NAME_RE = re.compile(rf"(?<![֐-׿])([ובלשהמכ]?)({alts})(?![֐-׿])")
+    unesc = {e(n): n for n in NAME_LINKS}
+    used, found = set(), set()
+    def sub(m):
+        href = NAME_LINKS[unesc[m.group(2)]]
+        if href == self_href or href in used:
+            return m.group(0)
+        used.add(href)
+        found.add(href)
+        return f'{m.group(1)}<a class="mention" href="{r}{href}">{m.group(2)}</a>'
+    parts = re.split(r"(<[^>]+>)", body)
+    inside_a = False
+    for k, part in enumerate(parts):
+        if part.startswith("<"):
+            inside_a = part.startswith("<a ") or (inside_a and not part.startswith("</a"))
+            continue
+        if not inside_a:
+            parts[k] = NAME_RE.sub(sub, part)
+    return "".join(parts), found
+
+
+def mentions(ids):
+    """The pages a text names (for related articles)."""
+    return linkify("".join(paras(i) for i in ids), "")[1]
+
+
+def reading_time(ids):
+    words = sum(len(" ".join(post(i)["paras"]).split()) for i in ids)
+    m = max(1, round(words / 200))
+    return "דקת קריאה" if m == 1 else f"{m} דקות קריאה"
+
+
+def share_bar(path, title):
+    """Share this page: the device's own share sheet where there is one, WhatsApp, Telegram, or copying the link."""
+    from urllib.parse import quote
+    url = SITE_URL + path
+    return (f'<div class="share" data-url="{e(url)}" data-title="{e(title)}"><span class="share-label">שיתוף:</span>'
+            f'<button type="button" class="share-native" hidden>שיתוף</button>'
+            f'<a href="https://wa.me/?text={quote(title + " " + url)}" target="_blank" rel="noopener">וואטסאפ</a>'
+            f'<a href="https://t.me/share/url?url={quote(url)}&amp;text={quote(title)}" target="_blank" rel="noopener">טלגרם</a>'
+            f'<button type="button" class="share-copy">העתקת קישור</button></div>')
+
+
+# ---------------------------------------------------------------- results and fixtures
+
+def latest_results():
+    """The newest result of each team, from the teams' recent_results and the weekend summaries in content.json."""
+    allr = [{**x, "team": t["slug"]} for t in D["teams"] for x in t.get("recent_results", [])] + D.get("results", [])
+    best = {}
+    for x in allr:
+        if x["team"] not in best or x["date"] > best[x["team"]]["date"]:
+            best[x["team"]] = x
+    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
+    return sorted(best.values(), key=lambda x: order.index(x["team"]))
+
+
+def upcoming():
+    """Games that have not been played yet (by the build date), soonest first."""
+    return sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT), key=lambda x: x["date"])
+
+
+def result_li(x, r):
+    a, b = (int(n) for n in x["score"].split("-"))
+    res, label = ("w", "נ") if a > b else ("l", "ה") if a < b else ("d", "ת")
+    src = f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else ""
+    return (f'<li><span class="res {res}" title="{ {"w": "ניצחון", "d": "תיקו", "l": "הפסד"}[res] }">{label}</span>'
+            f'<span class="g-body"><span><a class="g-team" href="{r}teams/index.html#{x["team"]}">{e(team_name(x["team"]))}</a>'
+            f' <b class="num g-score" dir="ltr">{x["score"]}</b></span><span class="g-line">מול {e(x["opponent_he"])}</span>'
+            f'<span class="g-meta"><time>{date_he(x["date"])}</time>{" · " + e(x["comp"]) if x.get("comp") else ""}{src}</span></span></li>')
+
+
+def upcoming_li(x, r):
+    when = e(x.get("date_he") or date_he(x["date"]))
+    return (f'<li><span class="res d" aria-hidden="true">·</span>'
+            f'<span class="g-body"><a class="g-team" href="{r}teams/index.html#{x["team"]}">{e(team_name(x["team"]))}</a>'
+            f'<span class="g-line">מול {e(x["opponent_he"])}</span>'
+            f'<span class="g-meta"><time>{when}</time> · {e(x["comp"])}{" · " + e(x["note_he"]) if x.get("note_he") else ""}'
+            f' · <a href="{TG}{x["source"]}">מקור</a></span></span></li>')
 
 
 # ---------------------------------------------------------------- home
@@ -419,11 +573,26 @@ box.hidden=false}})()</script>
 <div class="rib alt" aria-hidden="true"></div>
 """)
 
+    # results and upcoming games, and a way straight to each team
+    out.append(f"""<section class="band navy" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <h2 class="knit knit-l" id="results-title">תוצאות ומשחקים</h2>
+    <div class="games">
+      <div><h3 class="knit knit-m">תוצאות אחרונות</h3><ul class="results">{"".join(result_li(x, r) for x in latest_results())}</ul></div>
+      <div><h3 class="knit knit-m">משחקים קרובים</h3><ul class="results">{"".join(upcoming_li(x, r) for x in upcoming())}</ul></div>
+    </div>
+    <h3 class="knit knit-m teams-title">לקבוצות האקדמיה</h3>
+    <nav aria-label="מעבר מהיר לקבוצות"><ul class="chips">{"".join(f'<li><a href="{r}teams/index.html#{slug}">{e(name)}</a></li>' for _, rungs in LADDER for slug, name, *_ in rungs)}</ul></nav>
+  </div>
+</section>
+<div class="rib" aria-hidden="true"></div>
+""")
+
     # reviews: the player profiles
     out.append(f"""<section class="band yarn" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
     <h2 class="knit knit-l" id="reviews-title">סיקורים</h2>
-    <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT[:9]))}</ul>
+    <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT[4:13]))}</ul>
     <p class="all"><a href="reviews/index.html">לכל הסיקורים {ARROW}</a></p>
   </div>
 </section>
@@ -432,19 +601,19 @@ box.hidden=false}})()</script>
 
     # articles and news
     news = []
-    for n, it in enumerate(PICKS["news"]):
+    for n, it in enumerate(PICKS["news"][4:]):   # the newest four are in the landing window
         d = post(it["id"])
         tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
         news.append(f"""<li style="--i:{n}"><a href="{r}news/{it['id']}.html">
   <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
   <h4>{e(it['title'])}</h4>
-  <p>{e(excerpt(d['paras'][0], 200))}</p>
+  <p>{e(excerpt(opening(it['id']), 200))}</p>
 </a></li>""")
     out.append(f"""<section class="band grana" id="articles" aria-labelledby="articles-title">
   <div class="wrap">
     <h2 class="knit knit-l" id="articles-title">כתבות ואקטואליה</h2>
     <div class="press">
-      <div><h3 class="knit knit-m">כתבות</h3><ul class="article-list">{alist(PICKS['articles'], r)}</ul></div>
+      <div><h3 class="knit knit-m">כתבות</h3>{lead_article(PICKS['articles'][0], r)}<ul class="article-list">{alist(PICKS['articles'][1:], r)}</ul></div>
       <div class="newsbox"><h3 class="knit knit-m">אקטואליה</h3><ul class="news">{''.join(news)}</ul></div>
     </div>
   </div>
@@ -522,7 +691,14 @@ def build_review(v):
         cap = (f'<p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem"><span>{e(team_name(p["team"]))}</span>'
                f'<span>{e(p["position_he"])}</span><span><a href="{r}players/{p["slug"]}.html">לעמוד השחקן</a></span></p>')
     group = LEGENDS if v.get("legend") else FAILED if v in FAILED else CURRENT
-    k = group.index(v)
+    k = group.index(v) if v in group else -1
+    # the same player reviewed again later: each review points to the other
+    if v["slug"] in NEWER:
+        w = NEWER[v["slug"]]
+        cap += f'<p class="note">יש סיקור חדש יותר על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
+    if v["slug"] in OLDER:
+        w = OLDER[v["slug"]]
+        cap += f'<p class="note">סיקור קודם על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
     more = [m for m in (group[(k + j) % len(group)] for j in range(1, len(group))) if m["slug"] in PHOTOS][:3]
     out = [head(v["name"], f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, '\n<meta property="og:type" content="article">'),
            topbar(r, "reviews")]
@@ -530,13 +706,13 @@ def build_review(v):
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}reviews/index.html">סיקורים</a> / <time>{date_he(d['date'])}</time></p>
+    <p class="crumbs"><a href="{r}reviews/index.html">סיקורים</a> / <time>{date_he(d['date'])}</time> · {reading_time([v['id'], *v.get('parts', [])])}</p>
     <h1 class="knit knit-xl">{e(v['name'])}</h1>{cap}
   </div>
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{''.join(paras(i) for i in [v['id'], *v.get('parts', [])])}{tg_link(v['id'])}</div>
+  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
@@ -583,7 +759,7 @@ def build_player(p):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{story}</div>
+  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{story}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
 </section>
 """)
     if mates:
@@ -673,24 +849,28 @@ def build_article(a):
     """articles/<slug>.html: one article, as posted."""
     r = "../"
     d = post(a["id"])
-    others = [o for o in PICKS["articles"] if o["slug"] != a["slug"]][:5]
+    ids = [a["id"], *a.get("parts", [])]
+    mine = mentions(ids)
+    # related: the articles that name the most of the same players and teams, then the newest
+    others = sorted((o for o in PICKS["articles"] if o["slug"] != a["slug"]),
+                    key=lambda o: (-len(mine & mentions([o["id"], *o.get("parts", [])])), -o["id"]))[:4]
     out = [head(a["title"], excerpt(opening(a["id"]), 150), r, '\n<meta property="og:type" content="article">'), topbar(r, "articles")]
     out.append(f"""<main id="main">
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}index.html#articles">כתבות</a> / <time>{date_he(d['date'])}</time></p>
+    <p class="crumbs"><a href="{r}index.html#articles">כתבות</a> / <time>{date_he(d['date'])}</time> · {reading_time(ids)}</p>
     <h1 class="knit knit-xl" style="max-width:18ch">{e(a['title'])}</h1>
   </div>
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{''.join(paras(i) for i in [a['id'], *a.get('parts', [])])}{tg_link(a['id'])}</div>
+  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{linkify(''.join(paras(i) for i in ids), r)[0]}{tg_link(a['id'])}{share_bar(f"articles/{a['slug']}.html", a['title'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
 <section class="band navy" aria-labelledby="more-title"><div class="wrap">
-  <h2 class="knit knit-m" id="more-title">עוד כתבות</h2>
+  <h2 class="knit knit-m" id="more-title">כתבות קשורות</h2>
   <ul class="article-list">{alist(others, r)}</ul>
 </div></section>
 </main>""")
@@ -737,13 +917,13 @@ def build_news(it):
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}index.html#articles">אקטואליה</a> / <span class="{tag_cls}">{e(it['tag'])}</span> <time>{date_he(d['date'])}</time></p>
+    <p class="crumbs"><a href="{r}index.html#articles">אקטואליה</a> / <span class="{tag_cls}">{e(it['tag'])}</span> <time>{date_he(d['date'])}</time> · {reading_time([it['id']])}</p>
     <h1 class="knit knit-xl" style="max-width:18ch">{e(it['title'])}</h1>
   </div>
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{news_photos(it['id'], r, it['title'])}{paras(it['id'])}{tg_link(it['id'])}</div>
+  <div class="wrap prose">{news_photos(it['id'], r, it['title'])}{linkify(paras(it['id']), r)[0]}{tg_link(it['id'])}{share_bar(f"news/{it['id']}.html", it['title'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
@@ -890,6 +1070,40 @@ def build_lineup():
     (ROOT / "lineup.html").write_text("".join(out), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- search
+
+def build_search():
+    """assets/search.json: everything the search box can find: players (Hebrew and Latin names), teams, reviews,
+    articles and news. Addresses are from the site's root; site.js loads the file the first time someone searches."""
+    items, seen = [], set()
+    def add(t, k, h, sub, lat=""):
+        key = (t, h)
+        if key not in seen:
+            seen.add(key)
+            items.append({"t": t, "k": k, "h": h, "s": sub, "l": lat})
+    lat_of = {x["name_he"]: x.get("name_lat") or "" for x in ROSTER if x["name_he"]}
+    for p in D["players"]:
+        add(p["name_he"], "שחקן", f"players/{p['slug']}.html", team_name(p["team"]), p["name_lat"])
+    for _, rungs in LADDER:
+        for slug, name, lat, age, coach, src in rungs:
+            add(name, "קבוצה", f"teams/index.html#{slug}", f"מאמן: {coach}", lat)
+            squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])
+            for x in squad:
+                n = x["name_he"].replace(" (קפטן)", "")
+                href = _squad_href({"name_he": n}, "") or f"teams/index.html#{slug}"
+                add(n, "שחקן", href, f"{name} · {x['pos_short']}".strip(" ·"), lat_of.get(n, ""))
+    for v in LISTED:
+        add(v["name"], "סיקור", f"reviews/{v['slug']}.html", date_he(post(v["id"])["date"]), lat_of.get(v["name"], ""))
+    for a in PICKS["articles"]:
+        add(a["title"], "כתבה", f"articles/{a['slug']}.html", date_he(post(a["id"])["date"]))
+    for n in all_news():
+        add(n["title"], "אקטואליה", f"news/{n['id']}.html", f"{n['tag']} · {date_he(post(n['id'])['date'])}")
+    for m in D["transfers"]["arrivals"] + D["transfers"]["departures"]:
+        add(m["name_he"], "הגעות ועזיבות", "transfers.html", f"{team_name(m['team'])} · {m['club_he'] or 'טרם ידוע'}")
+    (ROOT / "assets/search.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(items)
+
+
 if __name__ == "__main__":
     build_home()
     build_reviews_index()
@@ -907,4 +1121,5 @@ if __name__ == "__main__":
     build_graduates()
     build_transfers()
     build_lineup()
+    build_search()
     print("built", 6 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]) + len(news), "pages")

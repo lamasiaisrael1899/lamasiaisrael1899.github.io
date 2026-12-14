@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#12397a">
 <link rel="icon" href="../assets/logo/medallion.webp">
 <link rel="preload" href="../assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=815a22db">
+<link rel="stylesheet" href="../assets/site.css?v=2b2a2bb9">
 <script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),c=document.querySelector('meta[name=theme-color]');d.classList.add('js');
 window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPick||localStorage.getItem('kit');d.dataset.tone=localStorage.getItem('tone')==='blend'?'blend':'sharp'}catch(e){}if(t!=='light'&&t!=='dark')t=m.matches?'dark':'light';d.dataset.theme=t;const K={third:['#2e1a6b','#1c0f45'],black:['#161512','#0e0d0a'],lace:['#172f34','#0d1d20']};if(K[k])d.dataset.kit=k;else delete d.dataset.kit;c.content=(K[k]||['#12397a','#0a1d45'])[t==='dark'?1:0]};setTheme();m.addEventListener('change',setTheme)})()</script>
 </head>
@@ -19,6 +19,11 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <div class="wrap top">
     <a class="brand" href="../index.html"><img src="../assets/logo/full.webp" alt="" width="48" height="50">לה מאסיה</a>
     <nav aria-label="ניווט ראשי"><ul><li><a href="../index.html#reviews" aria-current="page">סיקורים</a></li><li><a href="../index.html#articles">כתבות</a></li><li><a href="../teams/index.html">קבוצות</a></li><li><a href="../transfers.html">הגעות ועזיבות</a></li><li><a href="../israeli.html">הפינה הישראלית</a></li><li><a href="../graduates.html">בוגרים</a></li><li><a href="../lineup.html">בניית הרכב</a></li><li><a href="../index.html#about">אודות</a></li></ul></nav>
+    <button class="find" type="button" aria-haspopup="dialog" aria-controls="search" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <dialog class="search" id="search" aria-label="חיפוש באתר">
+      <form method="dialog" class="search-bar"><input type="search" id="search-q" placeholder="שחקן, קבוצה או כתבה, בעברית או באנגלית" autocomplete="off" aria-label="חיפוש"><button type="submit" class="lbtn">סגירה</button></form>
+      <ul class="search-results" id="search-results" aria-live="polite"></ul>
+    </dialog>
     <button class="gear" type="button" aria-expanded="false" aria-controls="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="settings" id="settings" hidden>
       <fieldset class="rack"><legend>איזו חולצה בא לכם שהאתר ילבש?</legend>
@@ -111,14 +116,9 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <span class="rfoot"><time>10.3.2025</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:1"><a href="../reviews/jofre-torrents.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/jofre-torrents/tg-16790.jpg&quot;, &quot;w&quot;: 1000, &quot;h&quot;: 1210, &quot;p&quot;: &quot;https://t.me/la_masiafcb/16790&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>ז׳ופרה טורנטס</h3>
+  <h3>ז&#x27;ופרה טורנטס</h3>
   <p>שנתון 2007 הוא אחד מהחריגים שנראו אי פעם בלה מאסיה, פאו קובארסי, לאמין יאמאל, מארק ברנאל, קים ג׳וניינט, חואן הרננדס, כל אלו…</p>
   <span class="rfoot"><time>20.5.2025</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:2"><a href="../reviews/lucas-bernal-2025.html">
-  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/lucas-bernal-2025/tg-17997.jpg&quot;, &quot;w&quot;: 872, &quot;h&quot;: 1080, &quot;p&quot;: &quot;https://t.me/la_masiafcb/17997&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>לוקאס ברנאל</h3>
-  <p>למי שעדיין לא מכיר את אחד הפרוספקטים ההגנתיים המעניינים ביותר בלה מאסיה זה הזמן להכיר את - לוקאס ברנאל.</p>
-  <span class="rfoot"><time>7.8.2025</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li></ul><h3 class="knit knit-s rgroup">בלמים</h3><ul class="reviews"><li class="rcard" style="--i:0"><a href="../reviews/baba-kourouma.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/baba-kourouma/tg-23485.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/23485&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
   <h3>באבא קורומה</h3>
@@ -139,32 +139,27 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <h3>חאפיז גאריבה</h3>
   <p>חאפיז גאריבה נולד ב-9/1/2007 בעיירה טשייה שבגאנה. גאריבה מביא איכות נדירה של בלם שמאלי טבעי, אך סיפור החיים שלו אינו דומה לזה של…</p>
   <span class="rfoot"><time>3.9.2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:4"><a href="../reviews/diego-almeida.html">
-  <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/diego-almeida/tg-6544.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 483, &quot;p&quot;: &quot;https://t.me/la_masiafcb/6544&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;../assets/players/diego-almeida/tg-35.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 800, &quot;p&quot;: &quot;https://t.me/la_masiafcb/35&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>דייגו אלמיידה</h3>
-  <p>דייגו אלמיידה(Diego Almeida): הבלם בן ה-18 החל את קריירת הכדורגל שלו במועדון קטן ששמו Juventud 25 de septiembre, לא הרבה זמן לאחר…</p>
-  <span class="rfoot"><time>8.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:5"><a href="../reviews/chadi-riad.html">
+</a></li><li class="rcard" style="--i:4"><a href="../reviews/chadi-riad.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/chadi-riad/tg-1968.jpg&quot;, &quot;w&quot;: 788, &quot;h&quot;: 684, &quot;p&quot;: &quot;https://t.me/la_masiafcb/1968&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
   <h3>צ&#x27;אדי ריאד</h3>
   <p>היום נציג בפניכם את אחד מהכשרונות ההגנתיים המעניינים ביותר בלה מאסיה - צ׳אדי ריאד.</p>
   <span class="rfoot"><time>2.7.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:6"><a href="../reviews/moussa-ndiaye.html">
+</a></li><li class="rcard" style="--i:5"><a href="../reviews/moussa-ndiaye.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/moussa-ndiaye/tg-44.jpg&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 675, &quot;p&quot;: &quot;https://t.me/la_masiafcb/44&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
   <h3>מוסא נדיה</h3>
   <p>מוסא נדיה(Moussa Ndiaye): מוסא בן ה-20 נרכש מAspire Academy Dreams עבור 500 אלף יורו (לא כולל בונוסים אפשריים), והוצמד לו סעיף…</p>
   <span class="rfoot"><time>9.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:7"><a href="../reviews/landry-farre.html">
+</a></li><li class="rcard" style="--i:6"><a href="../reviews/landry-farre.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/landry-farre/tg-18773.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 800, &quot;p&quot;: &quot;https://t.me/la_masiafcb/18773&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}, {&quot;s&quot;: &quot;../assets/players/landry-farre/tg-254.jpg&quot;, &quot;w&quot;: 473, &quot;h&quot;: 906, &quot;p&quot;: &quot;https://t.me/la_masiafcb/254&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
   <h3>לאנדרי פארה</h3>
   <p>לאנדרי פארה(Landry Farré): היהלום בן ה-16 נולד בחוף השנהב אך אומץ למשפחה בספרד, מה שמסביר את שם המשפחה הקטאלוני ואת המבטא שלו.</p>
   <span class="rfoot"><time>31.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:8"><a href="../reviews/cubarsi.html">
+</a></li><li class="rcard" style="--i:7"><a href="../reviews/cubarsi.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/cubarsi/1.jpg&quot;, &quot;w&quot;: 960, &quot;h&quot;: 1440, &quot;p&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-118.jpg&quot;, &quot;a&quot;: &quot;Bryan Berlin&quot;, &quot;l&quot;: &quot;CC BY-SA 4.0&quot;}, {&quot;s&quot;: &quot;../assets/players/cubarsi/2.jpg&quot;, &quot;w&quot;: 960, &quot;h&quot;: 1440, &quot;p&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-130.jpg&quot;, &quot;a&quot;: &quot;Bryan Berlin&quot;, &quot;l&quot;: &quot;CC BY-SA 4.0&quot;}, {&quot;s&quot;: &quot;../assets/players/cubarsi/3.jpg&quot;, &quot;w&quot;: 960, &quot;h&quot;: 1462, &quot;p&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_(cropped).jpg&quot;, &quot;a&quot;: &quot;Bryan Berlin&quot;, &quot;l&quot;: &quot;CC BY-SA 4.0&quot;}, {&quot;s&quot;: &quot;../assets/players/cubarsi/4.jpg&quot;, &quot;w&quot;: 960, &quot;h&quot;: 640, &quot;p&quot;: &quot;https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_France_v_Spain_7.24.26-042.jpg&quot;, &quot;a&quot;: &quot;Bryan Berlin / WikiPortraits&quot;, &quot;l&quot;: &quot;CC BY-SA 4.0&quot;}, {&quot;s&quot;: &quot;../assets/players/cubarsi/tg-198.jpg&quot;, &quot;w&quot;: 827, &quot;h&quot;: 578, &quot;p&quot;: &quot;https://t.me/la_masiafcb/198&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
   <h3>פאו קובארסי</h3>
   <p>פאו קובארסי(Pau Cubarsi): פאו החל את קריירת הכדורגל שלו בFC Vilablareix, ועבר למועדון הגדול בעיר בה נולד, ז׳ירונה, זמן לא רב לאחר…</p>
   <span class="rfoot"><time>24.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
-</a></li><li class="rcard" style="--i:0"><a href="../reviews/andres-cuenca.html">
+</a></li><li class="rcard" style="--i:8"><a href="../reviews/andres-cuenca.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/andres-cuenca/tg-9233.jpg&quot;, &quot;w&quot;: 1032, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/9233&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
   <h3>אנדרס קואנקה</h3>
   <p>הלה מאסיה לא ידועה כמייצרת בלמים דגולה, בשנים האחרונות המגמה הזאת משתנה, בפוסט הזה נסקר את אחד הבלמים הכי מעניינים בלה מאסיה -…</p>
@@ -221,7 +216,7 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <span class="rfoot"><time>31.3.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:1"><a href="../reviews/txus-alba.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/txus-alba/tg-98.jpg&quot;, &quot;w&quot;: 1024, &quot;h&quot;: 576, &quot;p&quot;: &quot;https://t.me/la_masiafcb/98&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>צ׳וס אלבה</h3>
+  <h3>צ&#x27;וס אלבה</h3>
   <p>צ׳וס אלבה(Txus Alba): הקשר בן ה-18 החל לשחק כדורגל  באקדמיה של אספניול בעונת 2010/11, ונשאר אצל התוכים למשך 4 עונות שבסופן נזרק…</p>
   <span class="rfoot"><time>13.1.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:2"><a href="../reviews/aleix-garrido.html">
@@ -241,12 +236,12 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <span class="rfoot"><time>18.6.2022</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:5"><a href="../reviews/ebrima-tunkara.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/ebrima-tunkara/tg-11889.jpg&quot;, &quot;w&quot;: 1280, &quot;h&quot;: 791, &quot;p&quot;: &quot;https://t.me/la_masiafcb/11889&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>אברימה טונקארה</h3>
+  <h3>אברימה טונקרה</h3>
   <p>רבות דיברנו על הרוח החדשה שנושבת בלה מאסיה בשנים האחרונות, שמביאה איתה עוצמה בנוסף אלגנטיות. לא רק טכניקה, אלא גם פיזיות…</p>
   <span class="rfoot"><time>27.5.2024</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:6"><a href="../reviews/quim-junyent.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/quim-junyent/tg-13315.jpg&quot;, &quot;w&quot;: 828, &quot;h&quot;: 537, &quot;p&quot;: &quot;https://t.me/la_masiafcb/13315&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>קים ז׳וניינט</h3>
+  <h3>קים ז&#x27;וניינט</h3>
   <p>ב2018 סקיי ספורט הלכו לספרד על מנת לסקר את כדורגל הנוער של ברצלונה, 2018 זו כזכור השנה בה אחד מהקשרים הטובים בהיסטוריה, אנדרס…</p>
   <span class="rfoot"><time>18.8.2024</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:7"><a href="../reviews/dro-fernandez.html">
@@ -306,7 +301,7 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <span class="rfoot"><time>1.4.2021</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:8"><a href="../reviews/jan-virgili.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/jan-virgili/tg-18438.jpg&quot;, &quot;w&quot;: 800, &quot;h&quot;: 773, &quot;p&quot;: &quot;https://t.me/la_masiafcb/18438&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>יאן וירג׳ילי</h3>
+  <h3>יאן וירג&#x27;ילי</h3>
   <p>בארסה ניצבת שוב מול מראה, מוכנה לענוד תכשיט חדש ונוצץ. הרצון להתקדם ולחדש הוא טבעי, זהו הטבע שלנו כחברה, איך אפשר להשאר במקום…</p>
   <span class="rfoot"><time>4.7.2025</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:0"><a href="../reviews/sama-nomoko.html">
@@ -351,7 +346,7 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <span class="rfoot"><time>5.4.2024</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:7"><a href="../reviews/oscar-gistau.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/oscar-gistau/tg-12620.jpg&quot;, &quot;w&quot;: 1048, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/12620&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>אוסקר ג׳יסטאו</h3>
+  <h3>אוסקר ג&#x27;יסטאו</h3>
   <p>לאחר העזיבה של גיו, הגיע הזמן להציג בפניכם את הכישרון שעתיד לרשת ממנו את מעמד החלוץ המוכשר ביותר בלה מאסיה - אוסקר ג׳יסטאו.</p>
   <span class="rfoot"><time>9.7.2024</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li></ul>
@@ -411,7 +406,7 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
   <span class="rfoot"><time>12.1.2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li><li class="rcard" style="--i:1"><a href="../reviews/giovani-dos-santos.html">
   <span class="rnum rphoto" aria-hidden="true" data-photos="[{&quot;s&quot;: &quot;../assets/players/giovani-dos-santos/tg-21052.jpg&quot;, &quot;w&quot;: 1023, &quot;h&quot;: 1280, &quot;p&quot;: &quot;https://t.me/la_masiafcb/21052&quot;, &quot;a&quot;: &quot;מתוך הרשתות החברתיות או לפי סעיף 27א&#x27; לחוק זכויות יוצרים&quot;, &quot;l&quot;: &quot;&quot;}]"><img alt="" loading="lazy"></span>
-  <h3>ג׳ובאני דוס סנטוס</h3>
+  <h3>ג&#x27;ובאני דוס סנטוס</h3>
   <p>הסיפור של ג&#x27;ובאני דוס סאנטוס מתחיל רחוק מאוד מהאורות הבוהקים של הקאמפ נואו, בעיר מונטריי שבמקסיקו, שם נולד ב-11 במאי 1989. כבן…</p>
   <span class="rfoot"><time>14.3.2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></span>
 </a></li></ul>
@@ -456,10 +451,11 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
       <a href="https://t.me/barcamaniail">טלגרם: בארסה מאניה</a>
       <a href="https://www.instagram.com/barcamanil/">אינסטגרם: בארסה מאניה</a>
     </div>
-    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-11.12.2026.</p>
+    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-14.12.2026.</p>
   </div>
 </footer>
 <div class="fringe" aria-hidden="true"></div>
-<script src="../assets/site.js?v=815a22db" defer></script>
+<a class="to-top" href="#main" aria-label="חזרה לראש העמוד" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a>
+<script src="../assets/site.js?v=2b2a2bb9" defer></script>
 </body>
 </html>
