@@ -916,14 +916,14 @@ def build_teams():
             rows = "".join(f"<li><span class='num'>{p.get('number') or ''}</span>{_squad_name(p, r)}"
                            f"{f'<span class=lat-s lang=en dir=ltr>{e(p[chr(108)+chr(97)+chr(116)])}</span>' if p.get('lat') else ''}<i>{e(p['pos'])}</i></li>" for p in t["players"])
             coach = f' · מאמן: {e(t["coach_he"])}' if t.get("coach_he") else ""
-            items.append(f"""<li class="past" id="s{s[:4]}-{slug}"><details><summary><b>{e(team_name(slug))}</b> <span class="num">({len(t['players'])})</span></summary>
-  <p class="meta">כפי שפורסם בערוץ ב-{date_he(t['date'])}{coach} · <a href="{TG}{t['source']}">לפוסט</a></p>
+            items.append(f"""<li class="past" id="s{s[:4]}-{slug}"><details><summary><b>{e(team_name(slug))}</b> <span class="num">({len(t['players'])})</span>{' <span class="tag">סגל חלקי</span>' if t.get('partial_he') else ''}</summary>
+  <p class="meta">{e(t['partial_he']) + ". " if t.get('partial_he') else ""}כפי שפורסם בערוץ ב-{date_he(t['date'])}{coach} · <a href="{TG}{t['source']}">לפוסט</a></p>
   <ol class="squadlist">{rows}</ol></details></li>""")
         blocks.append(f'<div class="season" id="s{s[:4]}"><h3 class="knit knit-m">עונת {s}</h3><ul class="pasts">{"".join(items)}</ul></div>')
     out.append(f"""<div class="rib" aria-hidden="true"></div>
 <section class="band navy" aria-labelledby="past-title"><div class="wrap">
   <h2 class="knit knit-l" id="past-title">עונות קודמות</h2>
-  <p class="lede">הסגלים שפורסמו בערוץ בתחילת כל עונה. בחלק מהעונות לא פורסם סגל לכל הקבוצות, ולכן חלקן חסרות.</p>
+  <p class="lede">הסגלים שפורסמו בערוץ בתחילת כל עונה. בעונות שבהן לא פורסם סגל מלא מופיע סגל של משחק או של טורניר, מסומן "סגל חלקי". קבוצות שלא נמצא עליהן פוסט חסרות.</p>
   <nav aria-label="עונות"><ul class="switch">{tabs}</ul></nav>
   {"".join(blocks)}
 </div></section>""")

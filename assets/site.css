@@ -882,7 +882,7 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .squadlist li { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; break-inside:avoid; padding:5px 0; border-bottom:1px solid rgb(var(--cream-rgb) / .15); }
 .squadlist li .num { min-width:2ch; font-weight:700; color:var(--gold); }
 .squadlist li i { margin-inline-start:auto; font-style:normal; font-size:.85rem; opacity:.75; }
-.squadlist .lat-s { flex-basis:100%; text-align:right; }
+.squadlist .lat-s { flex-basis:100%; text-align:right; order:3; }
 .path { clear:both; margin-top:30px; }
 .steps { list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
 .steps li { display:grid; gap:2px; padding:10px 14px; border:1.5px solid var(--rule); border-radius:6px; min-width:130px; }

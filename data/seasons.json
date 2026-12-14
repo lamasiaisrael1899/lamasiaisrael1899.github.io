@@ -1,5 +1,5 @@
 {
- "note_he": "סגלי עונות קודמות כפי שפורסמו בערוץ בתחילת כל עונה (לפעמים לפני סוף חלון ההעברות). השם כתוב כמו באתר; 'as_posted' הוא הכתיב בפוסט כשהוא שונה.",
+ "note_he": "סגלי עונות קודמות כפי שפורסמו בערוץ בתחילת כל עונה (לפעמים לפני סוף חלון ההעברות). השם כתוב כמו באתר; 'as_posted' הוא הכתיב בפוסט כשהוא שונה. קבוצה עם 'partial_he' היא סגל של משחק או של טורניר, ולא הסגל המלא של העונה.",
  "seasons": {
   "2025/26": {
    "barca-atletic": {
@@ -1473,6 +1473,573 @@
       "lat": "Oduro",
       "pos": "",
       "number": 25
+     }
+    ]
+   },
+   "juvenil-a": {
+    "source": 13742,
+    "date": "2024-09-18",
+    "partial_he": "סגל המשחק הראשון בליגת האלופות לנוער (מול מונאקו), לא הסגל המלא",
+    "coach_he": "ז'וליאנו בלטי",
+    "players": [
+     {
+      "name_he": "ארון יעקובישווילי",
+      "lat": "Yaakobishvili",
+      "pos": "שוער"
+     },
+     {
+      "name_he": "אדר אייר",
+      "lat": "Eder Aller",
+      "pos": "שוער"
+     },
+     {
+      "name_he": "ז'ופרה טורנטס",
+      "lat": "Jofre Torrents",
+      "pos": ""
+     },
+     {
+      "name_he": "אלכסנדר וולטון",
+      "lat": "Walton",
+      "pos": ""
+     },
+     {
+      "name_he": "לאו סאקה",
+      "lat": "Leo Saca",
+      "pos": ""
+     },
+     {
+      "name_he": "ראנחל",
+      "lat": "Rangel",
+      "pos": ""
+     },
+     {
+      "name_he": "אמן קוספו",
+      "lat": "Kospo",
+      "pos": ""
+     },
+     {
+      "name_he": "גיים ויקטור",
+      "lat": "Guillem Víctor",
+      "pos": ""
+     },
+     {
+      "name_he": "צ'אבי אספאר",
+      "lat": "Xavi Espart",
+      "pos": ""
+     },
+     {
+      "name_he": "טומי מארקס",
+      "lat": "Tomás Marqués",
+      "pos": ""
+     },
+     {
+      "name_he": "פדרו סומה",
+      "lat": "Pedro Soma",
+      "pos": ""
+     },
+     {
+      "name_he": "פדרו \"דרו\" פרננדס",
+      "lat": "Pedro F.",
+      "pos": ""
+     },
+     {
+      "name_he": "קים ז'וניינט",
+      "lat": "Quim Junyent",
+      "pos": ""
+     },
+     {
+      "name_he": "מרקוס פאריאגו",
+      "lat": "Parriego",
+      "pos": ""
+     },
+     {
+      "name_he": "בריאן פרניאס",
+      "lat": "Brian Fariñas",
+      "pos": ""
+     },
+     {
+      "name_he": "חואן הרננדס",
+      "lat": "Juan",
+      "pos": ""
+     },
+     {
+      "name_he": "ארנאו פראדאס",
+      "lat": "Arnau Pradas",
+      "pos": ""
+     },
+     {
+      "name_he": "יאן וירג'ילי",
+      "lat": "Jan Virgili",
+      "pos": ""
+     },
+     {
+      "name_he": "הוגו אלבה",
+      "lat": "Hugo Alba",
+      "pos": ""
+     },
+     {
+      "name_he": "אוסקר ג'יסטאו",
+      "lat": "Gistau",
+      "pos": ""
+     }
+    ]
+   }
+  },
+  "2023/24": {
+   "juvenil-a": {
+    "source": 7826,
+    "date": "2023-08-02",
+    "partial_he": "הסגל שיצא לטורניר באינדונזיה בקדם העונה, לא הסגל המלא",
+    "coach_he": "",
+    "players": [
+     {
+      "name_he": "ארון אלונסו",
+      "lat": "Aarón Alonso Rodríguez",
+      "pos": "שוער"
+     },
+     {
+      "name_he": "מקס בונפיל",
+      "lat": "Max Bonfill Coll",
+      "pos": "שוער"
+     },
+     {
+      "name_he": "אדר אייר",
+      "lat": "Eder Aller González",
+      "pos": "שוער"
+     },
+     {
+      "name_he": "אנדרס קואנקה",
+      "lat": "Andrés Cuenca Cejudo",
+      "pos": "הגנה"
+     },
+     {
+      "name_he": "אלברט נבארו",
+      "lat": "Albert Navarro Escriche",
+      "pos": "הגנה"
+     },
+     {
+      "name_he": "אלכסיס אולמדו",
+      "lat": "Alexis Olmedo Vila",
+      "pos": "הגנה"
+     },
+     {
+      "name_he": "ניקו טקהאשי",
+      "lat": "Niko Takahashi Cendagorta",
+      "pos": "הגנה"
+     },
+     {
+      "name_he": "אמן קוספו",
+      "lat": "Eman Kospo",
+      "pos": "הגנה"
+     },
+     {
+      "name_he": "ניל קלדרס",
+      "lat": "Nil Calders Soteres",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "בריאן פרניאס",
+      "lat": "Brian Fariñas Pérez",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "ארנאו פראדאס",
+      "lat": "Arnau Pradas Algaba",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "חואן הרננדס",
+      "lat": "Juan Hernández Torras",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "גייה פרננדס",
+      "lat": "Guillermo Fernández Casino",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "אדריאן סימון",
+      "lat": "Adrián Simón Gill",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "קים ז'וניינט",
+      "lat": "Quim Junyent Casanova",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "דני אבילה",
+      "lat": "Daniel Ávila Mármol",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "צ'אבי אספאר",
+      "lat": "Xavi Espart Font",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "כריסטובל מוניוס",
+      "lat": "Cristóbal Muñoz López",
+      "pos": "קשר"
+     },
+     {
+      "name_he": "הוגו אלבה",
+      "lat": "Hugo Alba Silveira",
+      "pos": "התקפה"
+     }
+    ]
+   },
+   "barca-atletic": {
+    "source": 8401,
+    "date": "2023-09-03",
+    "partial_he": "סגל המשחק במחזור השני בליגה (מול ריאל אוניון), לא הסגל המלא",
+    "coach_he": "רפא מארקס",
+    "players": [
+     {
+      "name_he": "אסטרלאגה",
+      "lat": "Astralaga",
+      "pos": "שוער",
+      "number": 1
+     },
+     {
+      "name_he": "ג'רארד מרטין",
+      "lat": "Gerard Martín",
+      "pos": "",
+      "number": 3
+     },
+     {
+      "name_he": "מוחה מ.",
+      "lat": "Moha M.",
+      "pos": "",
+      "number": 8
+     },
+     {
+      "name_he": "דייגו פרקאן",
+      "lat": "Diego Percan",
+      "pos": "",
+      "number": 9
+     },
+     {
+      "name_he": "אלייש גארידו",
+      "lat": "Aleix Garrido",
+      "pos": "",
+      "number": 10
+     },
+     {
+      "name_he": "איקר גוחון",
+      "lat": "Iker Goujón",
+      "pos": "",
+      "number": 12
+     },
+     {
+      "name_he": "מארק וידאל",
+      "lat": "Marc Vidal",
+      "pos": "שוער",
+      "number": 13
+     },
+     {
+      "name_he": "קואיאר",
+      "lat": "Cuéllar",
+      "pos": "",
+      "number": 14
+     },
+     {
+      "name_he": "מיקאיל",
+      "lat": "Mikayil",
+      "pos": "",
+      "number": 15
+     },
+     {
+      "name_he": "אדו סאנצ'ס",
+      "lat": "Edu Sánchez",
+      "pos": "",
+      "number": 16
+     },
+     {
+      "name_he": "פוצ'ו",
+      "lat": "Pocho",
+      "pos": "",
+      "number": 18
+     },
+     {
+      "name_he": "פאו ויקטור",
+      "lat": "Pau Víctor",
+      "pos": "",
+      "number": 19
+     },
+     {
+      "name_he": "אונאי הרננדס",
+      "lat": "Unai",
+      "pos": "",
+      "number": 20
+     },
+     {
+      "name_he": "נואה דרביץ'",
+      "lat": "Darvich",
+      "pos": "",
+      "number": 21
+     },
+     {
+      "name_he": "פלאיו",
+      "lat": "Pelayo",
+      "pos": "",
+      "number": 23
+     },
+     {
+      "name_he": "פאו פרים",
+      "lat": "Pau Prim",
+      "pos": "",
+      "number": 26
+     },
+     {
+      "name_he": "מארק ברנאל",
+      "lat": "Bernal",
+      "pos": "",
+      "number": 27
+     },
+     {
+      "name_he": "הקטור פורט",
+      "lat": "H. Fort",
+      "pos": "",
+      "number": 32
+     },
+     {
+      "name_he": "אלברו קורטס",
+      "lat": "Cortés",
+      "pos": "",
+      "number": 33
+     }
+    ]
+   }
+  },
+  "2022/23": {
+   "juvenil-a": {
+    "source": 5694,
+    "date": "2022-09-06",
+    "partial_he": "סגל המשחק הראשון בליגת האלופות לנוער (מול ויקטוריה פלזן), לא הסגל המלא",
+    "coach_he": "",
+    "players": [
+     {
+      "name_he": "אסטרלאגה",
+      "lat": "Astralaga",
+      "pos": "שוער"
+     },
+     {
+      "name_he": "הקטור פורט",
+      "lat": "Héctor Fort",
+      "pos": ""
+     },
+     {
+      "name_he": "קנטרו",
+      "lat": "Cantero",
+      "pos": ""
+     },
+     {
+      "name_he": "צ'אדי ריאד",
+      "lat": "Chadi Riad",
+      "pos": ""
+     },
+     {
+      "name_he": "א. קאסאס",
+      "lat": "A. Casas",
+      "pos": ""
+     },
+     {
+      "name_he": "אלכס ואיה",
+      "lat": "Àlex Valle",
+      "pos": ""
+     },
+     {
+      "name_he": "ביאל ויסנס",
+      "lat": "Biel Vicens",
+      "pos": ""
+     },
+     {
+      "name_he": "מארק קסאדו",
+      "lat": "M. Casadó",
+      "pos": ""
+     },
+     {
+      "name_he": "אלייש גארידו",
+      "lat": "Aleix Garrido",
+      "pos": ""
+     },
+     {
+      "name_he": "צ'וס אלבה",
+      "lat": "Txus Alba",
+      "pos": ""
+     },
+     {
+      "name_he": "אונאי הרננדס",
+      "lat": "Unai",
+      "pos": ""
+     },
+     {
+      "name_he": "איליאס אחומאש",
+      "lat": "I. Akhomach",
+      "pos": ""
+     },
+     {
+      "name_he": "אנחל אלרקון",
+      "lat": "A. Alarcón",
+      "pos": ""
+     },
+     {
+      "name_he": "לאמין ימאל",
+      "lat": "Lamine Yamal",
+      "pos": ""
+     },
+     {
+      "name_he": "דרק",
+      "lat": "Derek",
+      "pos": ""
+     },
+     {
+      "name_he": "ויקטור ברברה",
+      "lat": "V. Barberà",
+      "pos": ""
+     },
+     {
+      "name_he": "לוצי",
+      "lat": "Luzzi",
+      "pos": ""
+     },
+     {
+      "name_he": "צ'אבי מורנו",
+      "lat": "Xavi Moreno",
+      "pos": ""
+     },
+     {
+      "name_he": "אנטוניו גומס",
+      "lat": "Antonio Gómez",
+      "pos": ""
+     },
+     {
+      "name_he": "דייגו קוצ'ן",
+      "lat": "Diego Kochen",
+      "pos": "שוער"
+     }
+    ]
+   },
+   "barca-atletic": {
+    "source": 5819,
+    "date": "2022-09-17",
+    "partial_he": "סגל המשחק במחזור הרביעי בליגה (מול אמורבייטה), לא הסגל המלא",
+    "coach_he": "",
+    "players": [
+     {
+      "name_he": "ארנאו טנאס",
+      "lat": "Arnau Tenas",
+      "pos": "שוער",
+      "number": 1
+     },
+     {
+      "name_he": "צ'אדי ריאד",
+      "lat": "Chadi Riad",
+      "pos": "",
+      "number": 3
+     },
+     {
+      "name_he": "מארק קסאדו",
+      "lat": "M. Casadó",
+      "pos": "",
+      "number": 4
+     },
+     {
+      "name_he": "סאלאיה",
+      "lat": "Zalaya",
+      "pos": "",
+      "number": 5
+     },
+     {
+      "name_he": "דיונקו",
+      "lat": "Diounkou",
+      "pos": "",
+      "number": 6
+     },
+     {
+      "name_he": "אלברו סאנס",
+      "lat": "Alvaro Sanz",
+      "pos": "",
+      "number": 8
+     },
+     {
+      "name_he": "רוברטו פרננדס",
+      "lat": "Roberto",
+      "pos": "",
+      "number": 9
+     },
+     {
+      "name_he": "ניל רואיס",
+      "lat": "Nil Ruiz",
+      "pos": "",
+      "number": 12
+     },
+     {
+      "name_he": "אמרה דמיר",
+      "lat": "Emre Demir",
+      "pos": "",
+      "number": 14
+     },
+     {
+      "name_he": "א. נונייס",
+      "lat": "A. Nuñez",
+      "pos": "",
+      "number": 15
+     },
+     {
+      "name_he": "פאביו",
+      "lat": "Fabio",
+      "pos": "",
+      "number": 16
+     },
+     {
+      "name_he": "חואנדה",
+      "lat": "Juanda",
+      "pos": "",
+      "number": 17
+     },
+     {
+      "name_he": "צ'וס אלבה",
+      "lat": "Txus Alba",
+      "pos": "",
+      "number": 19
+     },
+     {
+      "name_he": "קרבונל",
+      "lat": "Carbonell",
+      "pos": "",
+      "number": 21
+     },
+     {
+      "name_he": "פלאיו",
+      "lat": "Pelayo",
+      "pos": "",
+      "number": 23
+     },
+     {
+      "name_he": "אלכס ואיה",
+      "lat": "Àlex Valle",
+      "pos": "",
+      "number": 25
+     },
+     {
+      "name_he": "אלייש גארידו",
+      "lat": "Aleix Garrido",
+      "pos": "",
+      "number": 28
+     },
+     {
+      "name_he": "ויקטור ברברה",
+      "lat": "V. Barberà",
+      "pos": "",
+      "number": 29
+     },
+     {
+      "name_he": "איליאס אחומאש",
+      "lat": "I. Akhomach",
+      "pos": "",
+      "number": 30
      }
     ]
    }
