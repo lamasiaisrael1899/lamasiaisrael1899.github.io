@@ -63,7 +63,8 @@ def page(before=None):
         when = re.search(r'<time datetime="([^"]+)"', b)
         date = datetime.datetime.fromisoformat(when.group(1)).astimezone().date().isoformat() if when else ""
         media = [k for k, c in (("תמונה", "message_photo_wrap"), ("וידאו", "message_video"), ("קובץ", "message_document")) if c in b]
-        out[i] = {"id": i, "date": date, "text": t.strip(), "media": media, "reply": "js-message_reply_text" in b,
+        photos = re.findall(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)", b)
+        out[i] = {"id": i, "date": date, "text": t.strip(), "media": media, "photos": photos, "reply": "js-message_reply_text" in b,
                   "pin": bool(re.search(r"\bpinned «", t))}
     return out
 
@@ -109,6 +110,15 @@ def record(i, kind, note):
     save(LOG, log)
 
 
+def save_photos(p):
+    """The post's photos -> assets/news/<id>-<n>.jpg, shown on its page. A post with no photo gets none."""
+    folder = SITE / "assets/news"
+    folder.mkdir(exist_ok=True)
+    for n, url in enumerate(p.get("photos", []), 1):
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        (folder / f"{p['id']}-{n}.jpg").write_bytes(urllib.request.urlopen(req, timeout=30).read())
+
+
 def add(i, title, tag):
     p = inbox_post(i)
     title = title.strip()
@@ -130,6 +140,7 @@ def add(i, title, tag):
     posts = load(POSTS, {})
     posts[str(i)] = {"date": p["date"], "paras": paras}
     save(POSTS, posts)
+    save_photos(p)
     picks["news"] = sorted([{"id": i, "title": title, "tag": tag}, *picks["news"]], key=lambda n: -n["id"])[:NEWS_MAX]
     PICKS.write_text(json.dumps(picks, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"נוסף: #{i} [{tag}] {title}")

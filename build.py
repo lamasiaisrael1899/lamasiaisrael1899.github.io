@@ -709,6 +709,17 @@ def all_news():
     return sorted(seen.values(), key=lambda n: -n["id"])
 
 
+def news_photos(i, r, alt):
+    """The photos of the original post (assets/news/<id>-<n>.jpg, saved by tools/news.py), or nothing."""
+    from PIL import Image
+    out = []
+    for f in sorted((ROOT / "assets/news").glob(f"{i}-*.jpg")):
+        w, h = Image.open(f).size
+        out.append(f'<figure class="pfig"><img src="{r}assets/news/{f.name}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async">'
+                   f'<figcaption>צילום: <a href="{TG}{i}">{e(SOCIAL)}</a></figcaption></figure>')
+    return "".join(out)
+
+
 def build_news(it):
     """news/<id>.html: one news item, as posted."""
     r = "../"
@@ -729,7 +740,7 @@ def build_news(it):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{paras(it['id'])}{tg_link(it['id'])}</div>
+  <div class="wrap prose">{news_photos(it['id'], r, it['title'])}{paras(it['id'])}{tg_link(it['id'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
