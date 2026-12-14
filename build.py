@@ -673,7 +673,7 @@ box.hidden=false}})()</script>
     out.append(f"""<section class="band yarn" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
     <h2 class="knit knit-l" id="reviews-title">סיקורים</h2>
-    <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT[4:13]))}</ul>
+    <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT[4:12]))}</ul>
     <p class="all"><a href="reviews/index.html">לכל הסיקורים {ARROW}</a></p>
   </div>
 </section>
