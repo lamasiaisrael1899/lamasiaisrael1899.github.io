@@ -53,6 +53,7 @@
 
 * { box-sizing:border-box; margin:0; padding:0; }
 html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:84px; }
+button, input, select, textarea { font-family:inherit; }
 body { background:var(--ground); color:var(--ink); font:400 1.0625rem/1.65 var(--body); }
 ::selection { background:var(--grana); color:var(--cream); }
 html { scrollbar-color:var(--blau) var(--ground); }
@@ -241,8 +242,8 @@ table.grid caption { text-align:start; font-family:var(--display); font-size:2re
 table.grid th { text-align:start; font-size:.85rem; font-weight:700; color:var(--ink-soft); padding:8px 10px 8px 0; border-bottom:1.5px solid var(--ink); }
 table.grid td { padding:10px 10px 10px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
 table.grid td.name { font-weight:700; white-space:nowrap; }
-.res { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:2px; font-weight:800; font-size:.85rem; color:var(--cream); }
-.res.w { background:var(--blau); } .res.d { background:#6b7080; } .res.l { background:var(--grana); }
+.res { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:2px; font-weight:800; font-size:.85rem; color:#fff; }
+.res.w { background:var(--blau); } .res.d { background:#50566a; } .res.l { background:var(--grana); }
 
 .facts { list-style:none; columns:2 340px; column-gap:56px; }
 .facts li { break-inside:avoid; padding:14px 0; border-top:1px solid rgb(var(--cream-rgb) / .25); }
@@ -573,6 +574,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .squad li { display:flex; gap:10px; align-items:baseline; break-inside:avoid; padding:6px 0; border-bottom:1px solid var(--rule); }
 .band.blau .squad li { border-color:rgb(var(--cream-rgb) / .22); }
 .squad li .num { min-width:2ch; font-weight:700; color:var(--gold); }
+.band.blau .squad li .num { color:var(--cream); }
 .squad li i { margin-inline-start:auto; font-style:normal; font-size:.85rem; opacity:.75; }
 /* the youngest: four age pairs, side by side */
 .ladder.small { display:grid; grid-template-columns:repeat(2, 1fr); column-gap:clamp(20px, 4vw, 56px); --age-w:96px; }
@@ -827,3 +829,44 @@ a.mention { text-decoration-thickness:1px; text-underline-offset:3px; }
   background:var(--gold); color:var(--navy); box-shadow:0 6px 18px rgb(0 0 0 / .35); }
 .to-top[hidden] { display:none; }
 .to-top svg { width:22px; height:22px; }
+
+/* ---------- arrivals and departures: filters and totals ---------- */
+.tfilter { display:flex; flex-wrap:wrap; gap:12px 16px; margin-top:26px; }
+.tfilter label { display:grid; gap:6px; font-size:.9rem; font-weight:700; }
+.tfilter .grow { flex:1 1 220px; }
+.tfilter select, .tfilter input { min-height:44px; padding:8px 12px; font:inherit; font-weight:400; color:var(--cream); background:var(--ground-2); border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; }
+.tsum { list-style:none; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-top:22px; max-width:560px; }
+.tsum li { display:grid; gap:2px; padding:14px 16px; border:1.5px solid rgb(var(--cream-rgb) / .3); border-radius:6px; }
+.tsum b { font-size:2rem; line-height:1; color:var(--gold); }
+.tnone { margin-top:16px; }
+.unknown { color:var(--ink-soft); font-style:italic; }
+.tteam[hidden], .tlist[hidden] { display:none; }
+
+/* a player's articles and reviews */
+.about-list { list-style:none; margin-top:16px; }
+.about-list a { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:6px 12px; padding:12px 0; border-top:1px solid var(--rule); text-decoration:none; }
+.about-list a:hover strong { text-decoration:underline; }
+.about-list .tag { margin:0; }
+.about-list time { font-size:.9rem; color:var(--ink-soft); }
+@media (max-width:560px) { .about-list a { grid-template-columns:auto 1fr; } .about-list time { grid-column:2; } }
+
+/* the players table */
+.pcount { margin-top:16px; }
+.tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table.sortable th button { font:inherit; font-weight:700; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:start; }
+table.sortable th button::after { content:" ↕"; opacity:.45; }
+table.sortable th[aria-sort="ascending"] button::after { content:" ↑"; opacity:1; }
+table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacity:1; }
+.lat-s { display:block; text-align:right; font-weight:400; font-size:.82rem; color:var(--ink-soft); }
+/* on a phone the players table becomes a list of cards: every detail stays, with its label */
+@media (max-width:640px) {
+  #ptable, #ptable tbody, #ptable thead { display:block; }
+  #ptable thead tr { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:12px; border-bottom:1.5px solid var(--ink); }
+  #ptable thead th { padding:0; border:0; }
+  #ptable thead th button { min-height:36px; padding:4px 10px; border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; }
+  #ptable tbody tr { display:flex; flex-wrap:wrap; gap:2px 14px; padding:10px 0; border-bottom:1px solid var(--rule); }
+  #ptable tbody tr[hidden] { display:none; }
+  #ptable td { padding:0; border:0; }
+  #ptable td.name { flex-basis:100%; white-space:normal; }
+  #ptable td[data-l]::before { content:attr(data-l) ": "; color:var(--ink-soft); font-size:.88rem; }
+}

@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הגעות ועזיבות · לה מאסיה</title>
 <meta name="description" content="מי הגיע לקבוצות האקדמיה של בארסה ומי עזב, קיץ 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="לה מאסיה">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="הגעות ועזיבות · לה מאסיה">
+<meta property="og:description" content="מי הגיע לקבוצות האקדמיה של בארסה ומי עזב, קיץ 2026.">
+<meta property="og:image" content="https://lamasiaisrael1899.github.io/assets/og.jpg">
+<meta property="og:url" content="https://lamasiaisrael1899.github.io/transfers.html">
+<link rel="canonical" href="https://lamasiaisrael1899.github.io/transfers.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#12397a">
 <link rel="icon" href="assets/logo/medallion.webp">
 <link rel="preload" href="assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2b2a2bb9">
+<link rel="stylesheet" href="assets/site.css?v=4daff7ca">
 <script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),c=document.querySelector('meta[name=theme-color]');d.classList.add('js');
 window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPick||localStorage.getItem('kit');d.dataset.tone=localStorage.getItem('tone')==='blend'?'blend':'sharp'}catch(e){}if(t!=='light'&&t!=='dark')t=m.matches?'dark':'light';d.dataset.theme=t;const K={third:['#2e1a6b','#1c0f45'],black:['#161512','#0e0d0a'],lace:['#172f34','#0d1d20']};if(K[k])d.dataset.kit=k;else delete d.dataset.kit;c.content=(K[k]||['#12397a','#0a1d45'])[t==='dark'?1:0]};setTheme();m.addEventListener('change',setTheme)})()</script>
 </head>
@@ -50,36 +59,49 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
 </header>
 <main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">הגעות ועזיבות</h1>
-  <p class="lede">קיץ 2026: מי הצטרף לכל קבוצה באקדמיה ומי עזב אותה.</p>
+  <p class="lede">מי הצטרף לכל קבוצה באקדמיה ומי עזב אותה, לפי חלון העברות.</p>
+  <form class="tfilter" id="tfilter" role="search" aria-label="סינון הגעות ועזיבות">
+    <label>חלון העברות<select name="w"><option value="2026-summer">קיץ 2026 (עונת 2026/27)</option></select></label>
+    <label>קבוצה<select name="team"><option value="">כל הקבוצות</option><option value="juvenil-a">נוער א&#x27;</option><option value="juvenil-b">נוער ב&#x27;</option><option value="cadete-a">קאדטים א&#x27;</option><option value="cadete-b">קאדטים ב&#x27;</option></select></label>
+    <label>סוג<select name="kind"><option value="">הכול</option><option value="in">הגעות</option><option value="out">עזיבות</option><option value="loan">השאלות</option></select></label>
+    <label class="grow">חיפוש<input type="search" name="q" placeholder="שם שחקן או מועדון" autocomplete="off"></label>
+  </form>
+  <ul class="tsum" aria-live="polite">
+    <li><b class="num" id="n-in">0</b><span>הגעות</span></li>
+    <li><b class="num" id="n-out">0</b><span>עזיבות</span></li>
+    <li><b class="num" id="n-loan">0</b><span>השאלות</span></li>
+  </ul>
+  <p class="tnone" id="tnone" hidden>לא נמצאו העברות שמתאימות לסינון.</p>
 </div></section><div class="rib" aria-hidden="true"></div>
-<section class="band yarn" aria-labelledby="t-juvenil-a"><div class="wrap">
+<section class="band yarn tteam" data-team="juvenil-a" aria-labelledby="t-juvenil-a"><div class="wrap">
   <h2 class="knit knit-l" id="t-juvenil-a"><a href="teams/index.html#juvenil-a">נוער א&#x27;</a></h2>
   <div class="split">
-    <table class="grid"><caption>הגיעו (1)</caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr><td class='name'>ראס נג&#x27;אי</td><td>פונדסיו טרסה</td></tr></tbody></table>
-    <table class="grid"><caption>עזבו (4)</caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr><td class='name'><a href="reviews/quim-junyent.html">קים ז&#x27;וניינט</a></td><td>אלמריה</td></tr><tr><td class='name'>פאו סיפואנטס</td><td>פובלה דה מאפומט</td></tr><tr><td class='name'>אורי פאיאס</td><td>ספורטינג אתלטיקו</td></tr><tr><td class='name'>לאו סאקה</td><td>קלוז&#x27;</td></tr></tbody></table>
+    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="juvenil-a" data-kind="in" data-text="ראס נג&#x27;אי פונדסיו טרסה"><td class='name'>ראס נג&#x27;אי</td><td>פונדסיו טרסה</td></tr></tbody></table>
+    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="juvenil-a" data-kind="out" data-text="קים ז&#x27;וניינט אלמריה"><td class='name'><a href="reviews/quim-junyent.html">קים ז&#x27;וניינט</a></td><td>אלמריה</td></tr><tr data-w="2026-summer" data-team="juvenil-a" data-kind="out" data-text="פאו סיפואנטס פובלה דה מאפומט"><td class='name'>פאו סיפואנטס</td><td>פובלה דה מאפומט</td></tr><tr data-w="2026-summer" data-team="juvenil-a" data-kind="out" data-text="אורי פאיאס ספורטינג אתלטיקו"><td class='name'>אורי פאיאס</td><td>ספורטינג אתלטיקו</td></tr><tr data-w="2026-summer" data-team="juvenil-a" data-kind="out" data-text="לאו סאקה קלוז&#x27;"><td class='name'>לאו סאקה</td><td>קלוז&#x27;</td></tr></tbody></table>
   </div>
 </div></section><div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2" aria-labelledby="t-juvenil-b"><div class="wrap">
+<section class="band yarn2 tteam" data-team="juvenil-b" aria-labelledby="t-juvenil-b"><div class="wrap">
   <h2 class="knit knit-l" id="t-juvenil-b"><a href="teams/index.html#juvenil-b">נוער ב&#x27;</a></h2>
   <div class="split">
-    <table class="grid"><caption>הגיעו (5)</caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr><td class='name'>מיקאל באזה</td><td>המבורג</td></tr><tr><td class='name'>ארנאו קאסאס</td><td>קורנייה</td></tr><tr><td class='name'>אריק דומינגס</td><td>קורנייה</td></tr><tr><td class='name'>מהדי אל-מאימוני</td><td>שרלרואה</td></tr><tr><td class='name'>דני פריירה</td><td>רסינג יוניון</td></tr></tbody></table>
-    <table class="grid"><caption>עזבו (5)</caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr><td class='name'>אדריה מוניוס</td><td>NC State (ארה&quot;ב)</td></tr><tr><td class='name'>פול מנצ&#x27;ניו</td><td>ויאריאל</td></tr><tr><td class='name'>אליאו דראמה</td><td>סבאדל <span class="tag">השאלה</span></td></tr><tr><td class='name'>אדריאן קואדרדו</td><td>סבאדל <span class="tag">השאלה</span></td></tr><tr><td class='name'>אלחנדרו פסטור</td><td>דאם <span class="tag">השאלה</span></td></tr></tbody></table>
+    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="juvenil-b" data-kind="in" data-text="מיקאל באזה המבורג"><td class='name'>מיקאל באזה</td><td>המבורג</td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="in" data-text="ארנאו קאסאס קורנייה"><td class='name'>ארנאו קאסאס</td><td>קורנייה</td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="in" data-text="אריק דומינגס קורנייה"><td class='name'>אריק דומינגס</td><td>קורנייה</td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="in" data-text="מהדי אל-מאימוני שרלרואה"><td class='name'>מהדי אל-מאימוני</td><td>שרלרואה</td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="in" data-text="דני פריירה רסינג יוניון"><td class='name'>דני פריירה</td><td>רסינג יוניון</td></tr></tbody></table>
+    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="juvenil-b" data-kind="out" data-text="אדריה מוניוס NC State (ארה&quot;ב)"><td class='name'>אדריה מוניוס</td><td>NC State (ארה&quot;ב)</td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="out" data-text="פול מנצ&#x27;ניו ויאריאל"><td class='name'>פול מנצ&#x27;ניו</td><td>ויאריאל</td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="loan" data-text="אליאו דראמה סבאדל"><td class='name'>אליאו דראמה</td><td>סבאדל <span class="tag">השאלה</span></td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="loan" data-text="אדריאן קואדרדו סבאדל"><td class='name'>אדריאן קואדרדו</td><td>סבאדל <span class="tag">השאלה</span></td></tr><tr data-w="2026-summer" data-team="juvenil-b" data-kind="loan" data-text="אלחנדרו פסטור דאם"><td class='name'>אלחנדרו פסטור</td><td>דאם <span class="tag">השאלה</span></td></tr></tbody></table>
   </div>
 </div></section><div class="rib" aria-hidden="true"></div>
-<section class="band yarn" aria-labelledby="t-cadete-a"><div class="wrap">
+<section class="band yarn tteam" data-team="cadete-a" aria-labelledby="t-cadete-a"><div class="wrap">
   <h2 class="knit knit-l" id="t-cadete-a"><a href="teams/index.html#cadete-a">קאדטים א&#x27;</a></h2>
   <div class="split">
-    <table class="grid"><caption>הגיעו (4)</caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr><td class='name'>ויקטור סנטיאגו</td><td>אסקולה גאווה</td></tr><tr><td class='name'>קארים מנדיקאנוב</td><td>סנט קוגאט</td></tr><tr><td class='name'>ויקטור ברבאני</td><td>לגאנס</td></tr><tr><td class='name'>איקר גרסיה</td><td>ג&#x27;ירונה</td></tr></tbody></table>
-    <table class="grid"><caption>עזבו (7)</caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr><td class='name'>פאומי מאטאוס</td><td>פארמה</td></tr><tr><td class='name'>אלחנדרו פרננדס</td><td>אלצ&#x27;ה</td></tr><tr><td class='name'>אלפרדו רודריגס</td><td>ג&#x27;ירונה</td></tr><tr><td class='name'>מילוש ז&#x27;וק</td><td>דאם</td></tr><tr><td class='name'>מארק ארמדה</td><td>דאם</td></tr><tr><td class='name'>אלכס ארסה</td><td>חימנסטיק טרגונה</td></tr><tr><td class='name'>ג&#x27;וד ברו</td><td>–</td></tr></tbody></table>
+    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="cadete-a" data-kind="in" data-text="ויקטור סנטיאגו אסקולה גאווה"><td class='name'>ויקטור סנטיאגו</td><td>אסקולה גאווה</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="in" data-text="קארים מנדיקאנוב סנט קוגאט"><td class='name'>קארים מנדיקאנוב</td><td>סנט קוגאט</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="in" data-text="ויקטור ברבאני לגאנס"><td class='name'>ויקטור ברבאני</td><td>לגאנס</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="in" data-text="איקר גרסיה ג&#x27;ירונה"><td class='name'>איקר גרסיה</td><td>ג&#x27;ירונה</td></tr></tbody></table>
+    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="פאומי מאטאוס פארמה"><td class='name'>פאומי מאטאוס</td><td>פארמה</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="אלחנדרו פרננדס אלצ&#x27;ה"><td class='name'>אלחנדרו פרננדס</td><td>אלצ&#x27;ה</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="אלפרדו רודריגס ג&#x27;ירונה"><td class='name'>אלפרדו רודריגס</td><td>ג&#x27;ירונה</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="מילוש ז&#x27;וק דאם"><td class='name'>מילוש ז&#x27;וק</td><td>דאם</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="מארק ארמדה דאם"><td class='name'>מארק ארמדה</td><td>דאם</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="אלכס ארסה חימנסטיק טרגונה"><td class='name'>אלכס ארסה</td><td>חימנסטיק טרגונה</td></tr><tr data-w="2026-summer" data-team="cadete-a" data-kind="out" data-text="ג&#x27;וד ברו טרם ידוע"><td class='name'>ג&#x27;וד ברו</td><td><span class="unknown">טרם ידוע</span></td></tr></tbody></table>
   </div>
 </div></section><div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2" aria-labelledby="t-cadete-b"><div class="wrap">
+<section class="band yarn2 tteam" data-team="cadete-b" aria-labelledby="t-cadete-b"><div class="wrap">
   <h2 class="knit knit-l" id="t-cadete-b"><a href="teams/index.html#cadete-b">קאדטים ב&#x27;</a></h2>
   <div class="split">
-    <table class="grid"><caption>הגיעו (4)</caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr><td class='name'>אהויאן לי</td><td>דאם</td></tr><tr><td class='name'>איוב חילאלי</td><td>באדאלונה</td></tr><tr><td class='name'>אנזו פרז</td><td>ג&#x27;ירונה</td></tr><tr><td class='name'>גאל סייחו</td><td>דפורטיבו לה קורוניה</td></tr></tbody></table>
-    <table class="grid"><caption>עזבו (3)</caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr><td class='name'>אריץ ליירדו</td><td>מונטקרלו</td></tr><tr><td class='name'>קים קרסל</td><td>ג&#x27;ירונה</td></tr><tr><td class='name'>ג&#x27;רארד מיאן</td><td>דאם</td></tr></tbody></table>
+    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="cadete-b" data-kind="in" data-text="אהויאן לי דאם"><td class='name'>אהויאן לי</td><td>דאם</td></tr><tr data-w="2026-summer" data-team="cadete-b" data-kind="in" data-text="איוב חילאלי באדאלונה"><td class='name'>איוב חילאלי</td><td>באדאלונה</td></tr><tr data-w="2026-summer" data-team="cadete-b" data-kind="in" data-text="אנזו פרז ג&#x27;ירונה"><td class='name'>אנזו פרז</td><td>ג&#x27;ירונה</td></tr><tr data-w="2026-summer" data-team="cadete-b" data-kind="in" data-text="גאל סייחו דפורטיבו לה קורוניה"><td class='name'>גאל סייחו</td><td>דפורטיבו לה קורוניה</td></tr></tbody></table>
+    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody><tr data-w="2026-summer" data-team="cadete-b" data-kind="out" data-text="אריץ ליירדו מונטקרלו"><td class='name'>אריץ ליירדו</td><td>מונטקרלו</td></tr><tr data-w="2026-summer" data-team="cadete-b" data-kind="out" data-text="קים קרסל ג&#x27;ירונה"><td class='name'>קים קרסל</td><td>ג&#x27;ירונה</td></tr><tr data-w="2026-summer" data-team="cadete-b" data-kind="out" data-text="ג&#x27;רארד מיאן דאם"><td class='name'>ג&#x27;רארד מיאן</td><td>דאם</td></tr></tbody></table>
   </div>
-</div></section></main><div class="rib" aria-hidden="true"></div>
+</div></section>
+</main><div class="rib" aria-hidden="true"></div>
 <footer class="band navy about" id="about">
   <div class="wrap">
     <h2 class="knit knit-l">אודות</h2>
@@ -94,6 +116,6 @@ window.setTheme=()=>{let t,k;try{t=localStorage.getItem('theme');k=window.kitPic
 </footer>
 <div class="fringe" aria-hidden="true"></div>
 <a class="to-top" href="#main" aria-label="חזרה לראש העמוד" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></a>
-<script src="assets/site.js?v=2b2a2bb9" defer></script>
+<script src="assets/site.js?v=4daff7ca" defer></script>
 </body>
 </html>

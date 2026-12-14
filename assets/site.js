@@ -306,3 +306,70 @@ document.querySelectorAll('.share').forEach(bar => {
   addEventListener('scroll', upd, { passive:true }); upd();
   b.addEventListener('click', ev => { ev.preventDefault(); scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
+
+// Arrivals and departures: choose a window, a team, a kind, or type a name or a club; the totals follow.
+(() => {
+  const f = document.getElementById('tfilter');
+  if (!f) return;
+  const rows = [...document.querySelectorAll('tr[data-kind]')], norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
+  function apply() {
+    const w = f.w.value, team = f.team.value, kind = f.kind.value, q = norm(f.q.value).trim();
+    const n = { in:0, out:0, loan:0 };
+    for (const tr of rows) {
+      const k = tr.dataset.kind;
+      const ok = tr.dataset.w === w && (!team || tr.dataset.team === team) &&
+                 (!kind || k === kind || (kind === 'out' && k === 'loan')) && (!q || norm(tr.dataset.text).includes(q));
+      tr.hidden = !ok;
+      if (ok) { n[k]++; if (k === 'loan') n.out++; }
+    }
+    document.querySelectorAll('.tlist').forEach(t => {
+      const c = t.querySelectorAll('tbody tr:not([hidden])').length;
+      t.hidden = !c; t.querySelector('.count').textContent = `(${c})`;
+    });
+    let any = false;
+    document.querySelectorAll('.tteam').forEach(s => { const show = !!s.querySelector('tbody tr:not([hidden])'); s.hidden = !show; s.previousElementSibling.hidden = !show; any ||= show; });
+    for (const k in n) document.getElementById('n-' + k).textContent = n[k];
+    document.getElementById('tnone').hidden = any;
+  }
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
+})();
+
+// Ages: worked out from the birth date on the reader's own day.
+(() => {
+  const t = new Date(), today = [t.getFullYear(), t.getMonth() + 1, t.getDate()];
+  document.querySelectorAll('[data-born]').forEach(el => {
+    const [y, m, d] = el.dataset.born.split('-').map(Number);
+    el.textContent = today[0] - y - ((today[1] < m || (today[1] === m && today[2] < d)) ? 1 : 0);
+  });
+})();
+
+// The players table: sort by any column (again to reverse), filter by team, position, birth year or a name.
+(() => {
+  const t = document.getElementById('ptable'), f = document.getElementById('pfilter');
+  if (!t) return;
+  const body = t.tBodies[0], rows = [...body.rows];
+  const val = (tr, k) => { const c = tr.cells[k]; return c.dataset.v ?? c.textContent.trim(); };
+  let key = -1, dir = 1;
+  t.querySelectorAll('th button').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k;
+    dir = key === k ? -dir : 1; key = k;
+    const rev = b.dataset.rev ? -1 : 1;   // age: the oldest first means the earliest birth date first
+    rows.sort((a, c) => { const x = val(a, k), y = val(c, k);
+      if (!x && y) return 1; if (x && !y) return -1;
+      return x.localeCompare(y, 'he') * dir * rev; });
+    body.append(...rows);
+    t.querySelectorAll('th').forEach(th => th.removeAttribute('aria-sort'));
+    b.parentElement.setAttribute('aria-sort', dir * rev > 0 ? 'ascending' : 'descending');
+  }));
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ'"׳״]/g, '');
+  function apply() {
+    const q = norm(f.q.value).trim(); let n = 0;
+    for (const tr of rows) {
+      const ok = (!f.team.value || tr.dataset.team === f.team.value) && (!f.pos.value || tr.dataset.pos === f.pos.value) &&
+                 (!f.year.value || tr.dataset.year === f.year.value) && (!q || norm(tr.cells[0].textContent).includes(q));
+      tr.hidden = !ok; n += ok;
+    }
+    document.getElementById('p-n').textContent = n;
+  }
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault());
+})();
