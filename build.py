@@ -1211,7 +1211,12 @@ def build_transfers():
 def build_graduates():
     """graduates.html: the academy's players in the first team today, the legends, and Messi on La Masia."""
     r = ""
-    grads = "".join(f"<tr><td class='name'>{e(g['name_he'])}</td><td>{e(g['position_he'])}</td><td class='num'>{g['debut_year'] or ''}</td></tr>"
+    # each graduate's name leads to the review about them (or their player page), where there is one
+    def grad_name(g):
+        rev = REVIEW_OF.get(next((p["slug"] for p in D["players"] if p["name_he"] == g["name_he"]), ""))
+        href = f"{r}reviews/{rev['slug']}.html" if rev else _squad_href(g, r)   # the review first, then the player page
+        return f'<a href="{href}">{e(g["name_he"])}</a>' if href else e(g["name_he"])
+    grads = "".join(f"<tr><td class='name'>{grad_name(g)}</td><td>{e(g['position_he'])}</td><td class='num'>{g['debut_year'] or ''}</td></tr>"
                     for g in D["graduates_first_team"])
     leg_review = {v["name"]: v for v in LEGENDS}
     def leg_name(l):
