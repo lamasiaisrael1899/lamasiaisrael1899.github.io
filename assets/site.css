@@ -1,10 +1,10 @@
 /* La Masia: the knitted-scarf site. Bands of yarn in blau and grana. */
 
-/* one font, Rubik, in two sizes: body text drawn as large as the old Assistant, headlines close to the old Karantina */
-@font-face { font-family:"Rubik Text"; size-adjust:92%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
-@font-face { font-family:"Rubik Text"; size-adjust:92%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family:"Rubik Display"; size-adjust:75%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
-@font-face { font-family:"Rubik Display"; size-adjust:75%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* one font, Rubik, in two sizes: each as wide as the old font it replaced (Assistant for text, Karantina for headlines) */
+@font-face { font-family:"Rubik Text"; size-adjust:89%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik Text"; size-adjust:89%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:"Rubik Display"; size-adjust:65%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik Display"; size-adjust:65%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   /* yarn colours */
@@ -124,10 +124,10 @@ h2.knit { margin-bottom:.4em; }
 /* ---------- header: the scarf's top end with name and nav plaques ---------- */
 .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px;
        padding-block:18px; }
-.top .brand { font-family:var(--display); font-weight:700; font-size:2.67rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
-.top .brand img { width:auto; height:44px; }
+.top .brand { font-family:var(--display); font-weight:700; font-size:2.4rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
+.top .brand img { width:auto; height:50px; }
 .top nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
-.top nav a { display:block; padding:5px 12px; font-family:var(--display); font-size:1.4rem; font-weight:500; line-height:1.1; text-decoration:none;
+.top nav a { display:block; padding:6px 14px 4px; font-family:var(--display); font-size:1.75rem; line-height:1.1; text-decoration:none;
              border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; transition:background .25s, border-color .25s, color .25s; }
 .top nav a:hover, .top nav a[aria-current="page"] { background:var(--cream); color:var(--blau-deep); border-color:var(--cream); }
 
@@ -275,7 +275,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .split { grid-template-columns:1fr; }
   .article-list a { grid-template-columns:1fr; }
   .article-list time { grid-row:auto; grid-column:1; }
-  .top nav a { font-size:1.33rem; padding:4px 10px; }
+  .top nav a { font-size:1.25rem; padding:5px 10px 3px; }
   table.grid .hide-s { display:none; }
 }
 
@@ -337,18 +337,18 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* the floating menu: one frame on every page, pinned to the top once the opening is past */
 .top-band.float { position:sticky; top:0; z-index:50; background:var(--blau-deep); }
 .float .top { padding-block:10px; flex-wrap:nowrap; }
-.float .brand { font-size:2.27rem; white-space:nowrap; flex:none; }
-.float .brand img { height:42px; margin-block:-4px; }
-.float nav a { font-size:1.4rem; }
+.float .brand { font-size:2rem; white-space:nowrap; flex:none; }
+.float .brand img { height:50px; margin-block:-4px; }
+.float nav a { font-size:1.5rem; }
 .float .rib { height:8px; }
-@media (max-width:1000px) { .float nav a { font-size:1.33rem; padding-inline:10px; } }
+@media (max-width:1000px) { .float nav a { font-size:1.2rem; padding-inline:11px; } }
 @media (max-width:860px) {
   .float .top { gap:12px; }
-  .float .brand { font-size:1.87rem; gap:8px; }
-  .float .brand img { height:36px; }
+  .float .brand { font-size:1.6rem; gap:8px; }
+  .float .brand img { height:42px; }
   .float nav { min-width:0; }
   .float nav ul { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .float nav a { font-size:1.33rem; white-space:nowrap; }
+  .float nav a { font-size:1.2rem; white-space:nowrap; }
 }
 /* settings: a gear in the menu opens the colour choice */
 .top { position:relative; }

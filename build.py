@@ -43,6 +43,9 @@ REFORM = (18500, ["עד היום בכדורגל הקטלוני השתמשו בש
                   "אבל בעונה הנוכחית, אנחנו נכנסים לחלק השני מתוך 3 של רפורמה חדשה, במסגרתה מבטלים את השמות האלו, ועוברים לשיטה העולמית שמבוססת על שנתונים לפי גיל",
                   "מה המשמעות? כל קבוצה תשחק מול יריבות באותו גיל בדיוק, במקום בליגות מעורבות עם שנתון אחד למעלה או למטה."])
 SITE = "לה מאסיה"
+# a version stamp on the stylesheet and script, so a browser fetches them again after every change
+import hashlib
+ASSET_V = hashlib.sha1((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 
 def team_name(slug):
@@ -86,7 +89,7 @@ def head(title, desc, r, extra=""):
 <meta name="theme-color" content="#12397a">
 <link rel="icon" href="{r}assets/logo/medallion.webp">
 <link rel="preload" href="{r}assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={ASSET_V}">
 <script>(()=>{{const d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),c=document.querySelector('meta[name=theme-color]');d.classList.add('js');
 window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitPick||localStorage.getItem('kit');d.dataset.tone=localStorage.getItem('tone')==='blend'?'blend':'sharp'}}catch(e){{}}if(t!=='light'&&t!=='dark')t=m.matches?'dark':'light';d.dataset.theme=t;const K={{third:['#2e1a6b','#1c0f45'],black:['#161512','#0e0d0a'],lace:['#172f34','#0d1d20']}};if(K[k])d.dataset.kit=k;else delete d.dataset.kit;c.content=(K[k]||['#12397a','#0a1d45'])[t==='dark'?1:0]}};setTheme();m.addEventListener('change',setTheme)}})()</script>{extra}
 </head>
@@ -159,7 +162,7 @@ def footer(r):
   </div>
 </footer>
 <div class="fringe" aria-hidden="true"></div>
-<script src="{r}assets/site.js" defer></script>
+<script src="{r}assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
