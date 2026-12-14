@@ -613,7 +613,7 @@ def build_teams():
             ours = [p for p in D["players"] if p["team"] == slug]
             ours = (f'<ul class="ours" aria-label="השחקנים שאנחנו עוקבים אחריהם">'
                     + "".join(f'<li><a href="{r}players/{p["slug"]}.html">{e(p["name_he"])}</a></li>' for p in ours) + "</ul>") if ours else ""
-            squad = TEAMS[slug]["squad"] if slug in TEAMS else []
+            squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])  # younger teams: just a squad list
             if squad:
                 rows = "".join(f"<li><span class='num'>{s.get('number') or ''}</span>{_squad_name(s, r)}<i>{e(s['pos_short'])}</i></li>" for s in squad)
                 squad = f'<details class="squad"><summary>סגל <span class="num">({len(squad)})</span></summary><ol>{rows}</ol></details>'
