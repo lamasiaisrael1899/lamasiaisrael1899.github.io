@@ -610,10 +610,15 @@ def build_teams():
         items = []
         for slug, name, lat, age, coach, src in rungs:
             who = f'<a href="{TG}{src}">{e(coach)}</a>' if src else e(coach)
-            ours = [p for p in D["players"] if p["team"] == slug]
-            ours = (f'<ul class="ours" aria-label="השחקנים שאנחנו עוקבים אחריהם">'
-                    + "".join(f'<li><a href="{r}players/{p["slug"]}.html">{e(p["name_he"])}</a></li>' for p in ours) + "</ul>") if ours else ""
             squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])  # younger teams: just a squad list
+            # shortcuts above the squad: our player pages first, then everyone in the squad with a review
+            ours = [(p["name_he"], f'{r}players/{p["slug"]}.html') for p in D["players"] if p["team"] == slug]
+            for s in squad:
+                href = _squad_href(s, r)
+                if href and all(href != h for _, h in ours):
+                    ours.append((s["name_he"], href))
+            ours = (f'<ul class="ours" aria-label="שחקנים עם עמוד או סיקור">'
+                    + "".join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in ours) + "</ul>") if ours else ""
             if squad:
                 rows = "".join(f"<li><span class='num'>{s.get('number') or ''}</span>{_squad_name(s, r)}<i>{e(s['pos_short'])}</i></li>" for s in squad)
                 squad = f'<details class="squad"><summary>סגל <span class="num">({len(squad)})</span></summary><ol>{rows}</ol></details>'
@@ -640,14 +645,21 @@ def build_teams():
 SQUAD_REVIEW = {"גאבי": "gavi"}
 
 
-def _squad_name(s, r):
-    """A squad member's name, linked to their player page, or else to the review about them."""
+def _squad_href(s, r):
+    """Where a squad member's name leads: their player page, or else the review about them (None if neither)."""
     match = next((p for p in D["players"] if p["name_he"] == s["name_he"]), None)
     if match:
-        return f'<a href="{r}players/{match["slug"]}.html">{e(s["name_he"])}</a>'
+        return f"{r}players/{match['slug']}.html"
     # a review under the same name, or one matched by hand where the spellings differ
-    rev = (ROSTER_REVIEW.get(s["name_he"]) or SQUAD_REVIEW.get(s["name_he"]) or next((v["slug"] for v in REVIEWS if v["name"] == s["name_he"]), None))
-    return f'<a href="{r}reviews/{rev}.html">{e(s["name_he"])}</a>' if rev else e(s["name_he"])
+    rev = (ROSTER_REVIEW.get(s["name_he"]) or SQUAD_REVIEW.get(s["name_he"])
+           or next((v["slug"] for v in REVIEWS if v["name"] == s["name_he"]), None))
+    return f"{r}reviews/{rev}.html" if rev else None
+
+
+def _squad_name(s, r):
+    """A squad member's name, linked to their player page or review when there is one."""
+    href = _squad_href(s, r)
+    return f'<a href="{href}">{e(s["name_he"])}</a>' if href else e(s["name_he"])
 
 
 # ---------------------------------------------------------------- articles
