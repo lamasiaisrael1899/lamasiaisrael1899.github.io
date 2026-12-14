@@ -1,7 +1,10 @@
 /* La Masia: the knitted-scarf site. Bands of yarn in blau and grana. */
 
-@font-face { font-family:"Rubik"; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
-@font-face { font-family:"Rubik"; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* one font, Rubik, in two sizes: body text drawn as large as the old Assistant, headlines close to the old Karantina */
+@font-face { font-family:"Rubik Text"; size-adjust:92%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik Text"; size-adjust:92%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:"Rubik Display"; size-adjust:75%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik Display"; size-adjust:75%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   /* yarn colours */
@@ -13,8 +16,8 @@
   --ground:#0a1430; --ground-2:#0f1c40; --ink:#f3ecdf; --ink-soft:#c9c3d6; --rule:rgb(var(--cream-rgb) / .22);
   --ladder-1:#16306a; --ladder-2:#1a3d86; --ladder-3:#12397a; --ladder-4:#5e0726;
   --stitch:rgba(255,255,255,.055); --stitch-dark:rgba(0,0,0,.16);
-  --display:"Rubik", system-ui, sans-serif;
-  --body:"Rubik", system-ui, sans-serif;
+  --display:"Rubik Display", system-ui, sans-serif;
+  --body:"Rubik Text", system-ui, sans-serif;
   --pad:clamp(20px, 5vw, 72px);
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:dark;
@@ -107,10 +110,10 @@ bdi.ltr { direction:ltr; unicode-bidi:isolate; }
 .measure { max-width:68ch; }
 
 /* ---------- type ---------- */
-.knit { font-family:var(--display); font-weight:700; line-height:1.1; letter-spacing:.005em; text-wrap:balance; }
-.knit-xl { font-size:clamp(2.4rem, 7vw, 4.2rem); }
-.knit-l  { font-size:clamp(2rem, 4.4vw, 3.2rem); }
-.knit-m  { font-size:clamp(1.6rem, 2.8vw, 2.1rem); line-height:1.1; }
+.knit { font-family:var(--display); font-weight:700; line-height:.86; letter-spacing:.005em; text-wrap:balance; }
+.knit-xl { font-size:clamp(3.4rem, 10.5vw, 6rem); }
+.knit-l  { font-size:clamp(2.6rem, 6vw, 4.4rem); }
+.knit-m  { font-size:clamp(2rem, 3.6vw, 2.8rem); line-height:.95; }
 .knit-s  { font-size:1.6rem; line-height:1; }
 .lat { font-family:var(--display); font-weight:400; font-size:1.25em; letter-spacing:.04em; opacity:.8; }
 h2.knit { margin-bottom:.4em; }
@@ -121,10 +124,10 @@ h2.knit { margin-bottom:.4em; }
 /* ---------- header: the scarf's top end with name and nav plaques ---------- */
 .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px;
        padding-block:18px; }
-.top .brand { font-family:var(--display); font-weight:700; font-size:2rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
+.top .brand { font-family:var(--display); font-weight:700; font-size:2.67rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
 .top .brand img { width:auto; height:44px; }
 .top nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
-.top nav a { display:block; padding:5px 12px; font-family:var(--display); font-size:1.05rem; font-weight:500; line-height:1.1; text-decoration:none;
+.top nav a { display:block; padding:5px 12px; font-family:var(--display); font-size:1.4rem; font-weight:500; line-height:1.1; text-decoration:none;
              border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; transition:background .25s, border-color .25s, color .25s; }
 .top nav a:hover, .top nav a[aria-current="page"] { background:var(--cream); color:var(--blau-deep); border-color:var(--cream); }
 
@@ -166,7 +169,7 @@ h2.knit { margin-bottom:.4em; }
 .latest article:first-child h3 { font-size:clamp(2.2rem, 4vw, 3.2rem); }
 .latest article:nth-child(2), .latest article:nth-child(3) { grid-column:span 5; }
 .latest article:nth-child(n+4) h3 { font-size:1.55rem; }
-.latest h3 { font-family:var(--display); font-weight:700; font-size:2rem; line-height:1.1; margin:6px 0 8px; }
+.latest h3 { font-family:var(--display); font-weight:700; font-size:2rem; line-height:.95; margin:6px 0 8px; }
 .latest p { color:var(--ink-soft); font-size:1rem; }
 .latest article:nth-child(n+4) p { font-size:.95rem; }
 .tag { display:inline-block; font-size:.8rem; font-weight:700; padding:1px 8px; border-radius:2px; background:var(--blau); color:var(--cream); margin-inline-end:8px; }
@@ -225,7 +228,7 @@ h2.knit { margin-bottom:.4em; }
 .article-list { list-style:none; display:grid; gap:0; }
 .article-list a { display:grid; grid-template-columns:1fr auto; gap:6px 30px; padding:26px 0; border-top:1.5px solid rgb(var(--cream-rgb) / .35); text-decoration:none; }
 .article-list a:hover h3 { text-decoration:underline; text-decoration-thickness:3px; }
-.article-list h3 { font-family:var(--display); font-size:clamp(1.5rem, 3vw, 2.4rem); line-height:1.15; }
+.article-list h3 { font-family:var(--display); font-size:clamp(2.1rem, 4.2vw, 3.4rem); line-height:.92; }
 .article-list p { grid-column:1; max-width:70ch; color:rgb(var(--cream-rgb) / .85); }
 .article-list time { grid-row:1; grid-column:2; font-size:.95rem; color:rgb(var(--cream-rgb) / .8); }
 
@@ -272,7 +275,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .split { grid-template-columns:1fr; }
   .article-list a { grid-template-columns:1fr; }
   .article-list time { grid-row:auto; grid-column:1; }
-  .top nav a { font-size:1rem; padding:4px 10px; }
+  .top nav a { font-size:1.33rem; padding:4px 10px; }
   table.grid .hide-s { display:none; }
 }
 
@@ -334,18 +337,18 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* the floating menu: one frame on every page, pinned to the top once the opening is past */
 .top-band.float { position:sticky; top:0; z-index:50; background:var(--blau-deep); }
 .float .top { padding-block:10px; flex-wrap:nowrap; }
-.float .brand { font-size:1.7rem; white-space:nowrap; flex:none; }
+.float .brand { font-size:2.27rem; white-space:nowrap; flex:none; }
 .float .brand img { height:42px; margin-block:-4px; }
-.float nav a { font-size:1.05rem; }
+.float nav a { font-size:1.4rem; }
 .float .rib { height:8px; }
-@media (max-width:1000px) { .float nav a { font-size:1rem; padding-inline:10px; } }
+@media (max-width:1000px) { .float nav a { font-size:1.33rem; padding-inline:10px; } }
 @media (max-width:860px) {
   .float .top { gap:12px; }
-  .float .brand { font-size:1.4rem; gap:8px; }
+  .float .brand { font-size:1.87rem; gap:8px; }
   .float .brand img { height:36px; }
   .float nav { min-width:0; }
   .float nav ul { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .float nav a { font-size:1rem; white-space:nowrap; }
+  .float nav a { font-size:1.33rem; white-space:nowrap; }
 }
 /* settings: a gear in the menu opens the colour choice */
 .top { position:relative; }
@@ -548,7 +551,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .rung .age small { display:block; font-size:1.05rem; letter-spacing:.02em; opacity:.8; }
 .rung .age b { display:block; font-size:clamp(3.4rem, 7vw, 5.6rem); line-height:.82; color:var(--gold); }
 .rung .age.top { width:22px; min-width:0; height:22px; margin-top:10px; padding:0; border-radius:50%; background:var(--gold); box-shadow:0 0 0 6px var(--rung-bg); }
-.rung h3.knit { display:inline; font-size:clamp(1.6rem, 3vw, 2.2rem); }
+.rung h3.knit { display:inline; font-size:clamp(2.2rem, 4.4vw, 3.2rem); }
 .rung h3.knit + .lat { margin-inline-start:12px; }
 .rung .lat { display:inline-block; margin-inline-start:12px; font-size:1.15rem; }
 .rung .coach { margin-top:8px; font-size:1.05rem; }
@@ -573,7 +576,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .ladder.small .rung .body { border:0; margin:0; padding:0; }
 .ladder.small .rung { border-top:1px solid var(--rule); align-items:center; }
 .ladder.small .age b { font-size:3.4rem; }
-.ladder.small h3.knit { font-size:1.6rem; }
+.ladder.small h3.knit { font-size:2.2rem; }
 @media (max-width:640px) {
   .ladder { --age-w:76px; }
   .rung .age { min-width:68px; }
@@ -589,7 +592,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   opacity:0; transition:opacity .5s var(--ease); }
 .rcard .rnum { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); color:var(--gold);
   font-family:var(--display); font-size:1.5rem; line-height:1; transition:transform .5s var(--ease); }
-.rcard h3 { font-family:var(--display); font-size:2.3rem; line-height:1.1; }
+.rcard h3 { font-family:var(--display); font-size:2.3rem; line-height:.95; }
 .rcard p { color:var(--ink-soft); font-size:.98rem; line-height:1.55; flex:1; transition:color .5s var(--ease); }
 .rfoot { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; color:var(--ink-soft); }
 .rfoot .arrow { color:var(--gold); transition:transform .5s var(--ease); }
@@ -601,7 +604,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* ---------- articles and news, side by side ---------- */
 .press { display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(28px, 5vw, 72px); margin-top:20px; }
 .press h3.knit { margin-bottom:10px; }
-.press .article-list h3 { font-size:clamp(1.4rem, 2.2vw, 1.8rem); }
+.press .article-list h3 { font-size:clamp(1.8rem, 3vw, 2.4rem); }
 .press .article-list a { padding:18px 0; }
 .article-list h3 { transition:transform .5s var(--ease); }
 .news { list-style:none; }
@@ -719,7 +722,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .pcard { display:grid; grid-template-rows:auto 1fr auto; overflow:hidden; background:var(--navy); color:var(--cream); border:1.5px solid var(--gold); border-radius:5px; text-align:center; }
 .ppic { display:grid; place-items:center; aspect-ratio:1; overflow:hidden; background:var(--blau); color:var(--gold); font:700 2.4rem/1 var(--display); }
 .ppic img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
-.pcard strong { display:grid; place-items:center; min-height:2.1em; padding:3px 2px 1px; font:700 1.5rem/1.1 var(--display); }
+.pcard strong { display:grid; place-items:center; min-height:2.1em; padding:3px 2px 1px; font:700 1.5rem/.9 var(--display); }
 .pcard small { padding:0 2px 5px; font-size:.8rem; line-height:1.2; color:rgb(var(--cream-rgb) / .82); }
 .slot .ppic { aspect-ratio:1/.92; font-size:9cqw; }
 .slot strong { font-size:max(1.05rem, 4.1cqw); }
