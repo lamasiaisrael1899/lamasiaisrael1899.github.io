@@ -1319,6 +1319,19 @@ def build_search():
     return len(items)
 
 
+def open_outside_links():
+    """Every link that leaves the site (the channel, Instagram, photo credits, sharing) opens in a new tab,
+    so the reader's place on the site stays open. Done over the finished pages, so every page and every link is covered."""
+    tag = re.compile(r'<a (?![^>]*\btarget=)([^>]*\bhref="https?://(?!lamasiaisrael1899\.github\.io)[^"]*"[^>]*)>')
+    for f in ROOT.rglob("*.html"):
+        if ".git" in f.parts:
+            continue
+        html = f.read_text(encoding="utf-8")
+        new = tag.sub(lambda m: f'<a {m.group(1)} target="_blank" rel="noopener">', html)
+        if new != html:
+            f.write_text(new, encoding="utf-8")
+
+
 if __name__ == "__main__":
     build_home()
     build_reviews_index()
@@ -1338,4 +1351,5 @@ if __name__ == "__main__":
     build_transfers()
     build_lineup()
     build_search()
+    open_outside_links()
     print("built", 7 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]) + len(news), "pages")

@@ -379,3 +379,9 @@ document.querySelectorAll('.share').forEach(bar => {
   const open = () => { const t = location.hash ? document.getElementById(location.hash.slice(1)) : null; t?.querySelector(':scope > details')?.setAttribute('open', ''); };
   open(); addEventListener('hashchange', open);
 })();
+
+// Links that leave the site open in a new tab (the pages already say so; this also covers links added by scripts).
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[href^="http"]');
+  if (a && a.host !== location.host && !a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+}, true);
