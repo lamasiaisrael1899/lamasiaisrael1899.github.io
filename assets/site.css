@@ -121,10 +121,10 @@ h2.knit { margin-bottom:.4em; }
 /* ---------- header: the scarf's top end with name and nav plaques ---------- */
 .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px;
        padding-block:18px; }
-.top .brand { font-family:var(--display); font-weight:700; font-size:2.4rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
-.top .brand img { width:auto; height:50px; }
+.top .brand { font-family:var(--display); font-weight:700; font-size:2rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
+.top .brand img { width:auto; height:44px; }
 .top nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
-.top nav a { display:block; padding:6px 14px 6px; font-family:var(--display); font-size:1.3rem; line-height:1.1; text-decoration:none;
+.top nav a { display:block; padding:5px 12px; font-family:var(--display); font-size:1.05rem; font-weight:500; line-height:1.1; text-decoration:none;
              border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; transition:background .25s, border-color .25s, color .25s; }
 .top nav a:hover, .top nav a[aria-current="page"] { background:var(--cream); color:var(--blau-deep); border-color:var(--cream); }
 
@@ -272,7 +272,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .split { grid-template-columns:1fr; }
   .article-list a { grid-template-columns:1fr; }
   .article-list time { grid-row:auto; grid-column:1; }
-  .top nav a { font-size:1.25rem; padding:5px 10px 3px; }
+  .top nav a { font-size:1rem; padding:4px 10px; }
   table.grid .hide-s { display:none; }
 }
 
@@ -334,18 +334,18 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 /* the floating menu: one frame on every page, pinned to the top once the opening is past */
 .top-band.float { position:sticky; top:0; z-index:50; background:var(--blau-deep); }
 .float .top { padding-block:10px; flex-wrap:nowrap; }
-.float .brand { font-size:2rem; white-space:nowrap; flex:none; }
-.float .brand img { height:50px; margin-block:-4px; }
-.float nav a { font-size:1.5rem; }
+.float .brand { font-size:1.7rem; white-space:nowrap; flex:none; }
+.float .brand img { height:42px; margin-block:-4px; }
+.float nav a { font-size:1.05rem; }
 .float .rib { height:8px; }
-@media (max-width:1000px) { .float nav a { font-size:1.2rem; padding-inline:11px; } }
+@media (max-width:1000px) { .float nav a { font-size:1rem; padding-inline:10px; } }
 @media (max-width:860px) {
   .float .top { gap:12px; }
-  .float .brand { font-size:1.6rem; gap:8px; }
-  .float .brand img { height:42px; }
+  .float .brand { font-size:1.4rem; gap:8px; }
+  .float .brand img { height:36px; }
   .float nav { min-width:0; }
   .float nav ul { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
-  .float nav a { font-size:1.2rem; white-space:nowrap; }
+  .float nav a { font-size:1rem; white-space:nowrap; }
 }
 /* settings: a gear in the menu opens the colour choice */
 .top { position:relative; }
