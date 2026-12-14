@@ -78,6 +78,13 @@
   const layers = [...stage.querySelectorAll('img[data-depth]')].map(el => ({ el, d: +el.dataset.depth }));
   const medallion = layers[3].el;
   const real = stage.querySelector('.real');   // photo version of the medallion, same box
+  // The photo is also drawn outside the zooming logo, at its true on-screen size on every frame. Phones keep a
+  // zoomed layer as the small picture they first drew and just stretch it, which blurred the photo; an image
+  // whose real width and height change is drawn again at full resolution each time, as sharp as on a computer.
+  const sharp = real.cloneNode();
+  sharp.className = 'real-sharp';
+  sharp.alt = '';
+  veil.before(sharp);
 
   let tx = 0, ty = 0, x = 0, y = 0;   // pointer target / eased value, range -1..1
   let p = 0;                          // dive progress 0..1
@@ -120,7 +127,11 @@
       if (el !== medallion) el.style.opacity = (1 - Math.max(0, (e - 0.35) / 0.4)).toFixed(3);
     }
     real.style.transform = medallion.style.transform;
-    real.style.opacity = Math.max(0, Math.min(1, (e - 0.3) / 0.35)).toFixed(3);   // drawing turns real, fully real before the veil
+    const realOn = Math.max(0, Math.min(1, (e - 0.3) / 0.35));   // drawing turns real, fully real before the veil
+    if (realOn > 0) {
+      const b = real.getBoundingClientRect();   // where the zoomed medallion is on screen right now
+      sharp.style.cssText = `left:${b.left.toFixed(1)}px;top:${b.top.toFixed(1)}px;width:${b.width.toFixed(1)}px;height:${b.height.toFixed(1)}px;opacity:${realOn.toFixed(3)}`;
+    } else sharp.style.opacity = 0;
     veil.style.opacity = Math.max(0, (p - 0.82) / 0.18).toFixed(3);
     hint.style.opacity = p > 0.02 ? 0 : '';
     if (p > 0.02) hint.style.animation = 'none';   // a dive started while the hint was still rising in: let it fade out at once

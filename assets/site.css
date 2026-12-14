@@ -302,7 +302,8 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .captain { left:19.71%; top:.5%; width:67.49%; }
 .banner { left:6.6%; top:62.55%; width:86.74%; }
 .medallion, .real { left:38.85%; top:74.65%; width:21.62%; }
-.real { opacity:0; }
+.real { opacity:0; visibility:hidden; }   /* kept only to measure the zoomed box; the photo shown is .real-sharp (intro.js) */
+.real-sharp { position:absolute; opacity:0; max-width:none; pointer-events:none; user-select:none; }
 /* the big logo stays hidden until all its layers are loaded, then appears whole in one fade (intro.js adds .ready) */
 .js .stage { opacity:0; transition:opacity .7s ease-out; }
 .js .stage.ready { opacity:1; }
