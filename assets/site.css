@@ -1,10 +1,12 @@
 /* La Masia: the knitted-scarf site. Bands of yarn in blau and grana. */
 
-/* one font, Rubik, in two sizes: each as wide as the old font it replaced (Assistant for text, Karantina for headlines) */
-@font-face { font-family:"Rubik Text"; size-adjust:86%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
-@font-face { font-family:"Rubik Text"; size-adjust:86%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family:"Rubik Display"; size-adjust:56%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
-@font-face { font-family:"Rubik Display"; size-adjust:56%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* one font, Rubik, in three sizes (text, headlines, menu and buttons): each as wide as the old font it replaced (Assistant for text, Karantina for headlines) */
+@font-face { font-family:"Rubik Text"; size-adjust:90%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik Text"; size-adjust:90%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:"Rubik Display"; size-adjust:52%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik Display"; size-adjust:52%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:"Rubik UI"; size-adjust:60%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-hebrew.woff2) format("woff2"); unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family:"Rubik UI"; size-adjust:60%; font-weight:300 900; font-display:swap; src:url(fonts/rubik-latin.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   /* yarn colours */
@@ -17,6 +19,7 @@
   --ladder-1:#16306a; --ladder-2:#1a3d86; --ladder-3:#12397a; --ladder-4:#5e0726;
   --stitch:rgba(255,255,255,.055); --stitch-dark:rgba(0,0,0,.16);
   --display:"Rubik Display", system-ui, sans-serif;
+  --ui:"Rubik UI", system-ui, sans-serif; /* menu, buttons, labels and team names */
   --body:"Rubik Text", system-ui, sans-serif;
   --pad:clamp(20px, 5vw, 72px);
   --ease:cubic-bezier(.16,1,.3,1);
@@ -115,7 +118,7 @@ bdi.ltr { direction:ltr; unicode-bidi:isolate; }
 .knit-l  { font-size:clamp(2.6rem, 6vw, 4.4rem); }
 .knit-m  { font-size:clamp(2rem, 3.6vw, 2.8rem); line-height:.95; }
 .knit-s  { font-size:1.6rem; line-height:1; }
-.lat { font-family:var(--display); font-weight:400; font-size:1.25em; letter-spacing:.04em; opacity:.8; }
+.lat { font-family:var(--ui); font-weight:400; font-size:1.25em; letter-spacing:.04em; opacity:.8; }
 h2.knit { margin-bottom:.4em; }
 .dek { font-size:clamp(1.15rem, 1.8vw, 1.35rem); line-height:1.55; max-width:62ch; }
 .meta { font-size:.92rem; color:var(--ink-soft); }
@@ -124,10 +127,10 @@ h2.knit { margin-bottom:.4em; }
 /* ---------- header: the scarf's top end with name and nav plaques ---------- */
 .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px;
        padding-block:18px; }
-.top .brand { font-family:var(--display); font-weight:700; font-size:2.4rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
+.top .brand { font-family:var(--ui); font-weight:700; font-size:2.4rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
 .top .brand img { width:auto; height:50px; }
 .top nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
-.top nav a { display:block; padding:6px 14px 4px; font-family:var(--display); font-size:1.75rem; line-height:1.1; text-decoration:none;
+.top nav a { display:block; padding:6px 14px 4px; font-family:var(--ui); font-size:1.75rem; line-height:1.1; text-decoration:none;
              border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; transition:background .25s, border-color .25s, color .25s; }
 .top nav a:hover, .top nav a[aria-current="page"] { background:var(--cream); color:var(--blau-deep); border-color:var(--cream); }
 
@@ -206,7 +209,7 @@ h2.knit { margin-bottom:.4em; }
 .plate .face::before { content:""; position:absolute; inset:0; z-index:-1;
   background:repeating-linear-gradient(90deg, transparent 0 22px, rgba(0,0,0,.14) 22px 44px); }
 .plate .face b { font-family:var(--display); font-size:6rem; line-height:1; }
-.plate .face i { position:absolute; bottom:12px; inset-inline-start:14px; font-style:normal; font-family:var(--display); font-size:1.4rem; letter-spacing:.05em; opacity:.85; }
+.plate .face i { position:absolute; bottom:12px; inset-inline-start:14px; font-style:normal; font-family:var(--ui); font-size:1.4rem; letter-spacing:.05em; opacity:.85; }
 .plate .face img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 6%; }
 .plate .face img:not([src]) { display:none; }
 .plate a:hover .face { transform:translateY(-4px); }
@@ -255,7 +258,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 
 /* lettered switch between age groups: only the active one is lit */
 .switch { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin-top:26px; }
-.switch a { display:block; padding:8px 16px 6px; font-family:var(--display); font-size:1.5rem; line-height:1; text-decoration:none;
+.switch a { display:block; padding:8px 16px 6px; font-family:var(--ui); font-size:1.5rem; line-height:1; text-decoration:none;
             border:1.5px solid rgb(var(--cream-rgb) / .4); border-radius:3px; color:rgb(var(--cream-rgb) / .7); }
 .switch a:hover { color:var(--cream); border-color:var(--cream); }
 .switch a[aria-current="page"] { background:var(--gold); color:var(--navy); border-color:var(--gold); }
@@ -312,7 +315,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   background:radial-gradient(ellipse at 50% 40%, var(--glow) 0%, var(--navy) 65%); }
 .logo-fly { position:fixed; z-index:70; pointer-events:none; will-change:transform; }
 .logo-fly img { position:absolute; display:block; max-width:none; }
-.hint { position:absolute; bottom:3vh; inset-inline:0; text-align:center; font-family:var(--display); font-size:1.6rem; color:var(--cream); opacity:.8; transition:opacity .3s; }
+.hint { position:absolute; bottom:3vh; inset-inline:0; text-align:center; font-family:var(--ui); font-size:1.6rem; color:var(--cream); opacity:.8; transition:opacity .3s; }
 .hint::after { content:""; display:block; width:2px; height:28px; margin:6px auto 0; background:var(--gold); }
 /* the dive lands in the crimson of the first scarf band */
 .veil { position:absolute; inset:0; background:var(--grana); opacity:0; pointer-events:none; }
@@ -361,7 +364,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .settings { position:absolute; top:calc(100% + 4px); inset-inline-end:0; z-index:60; min-width:220px; padding:16px 18px 14px;
             background:var(--navy); color:var(--ink); border:1.5px solid var(--blau); border-radius:4px; box-shadow:0 14px 40px rgb(0 0 0 / .5); }
 .settings fieldset { border:0; }
-.settings legend { font-family:var(--display); font-size:1.6rem; line-height:1; margin-bottom:10px; }
+.settings legend { font-family:var(--ui); font-size:1.6rem; line-height:1; margin-bottom:10px; }
 .settings label { display:flex; align-items:center; gap:10px; padding:6px 0; cursor:pointer; font-weight:600; }
 .settings input { accent-color:var(--grana); width:18px; height:18px; }
 @media (max-width:860px) { .gear { width:34px; height:34px; } .settings { inset-inline-end:var(--pad); } }
@@ -547,11 +550,11 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .rung { display:grid; grid-template-columns:var(--age-w) 1fr; gap:clamp(18px, 3vw, 36px); padding-block:22px; position:relative; scroll-margin-top:96px; }
 .rung + .rung .body { border-top:1px solid var(--rule); padding-top:22px; margin-top:-22px; }
 .band.blau .rung + .rung .body { border-color:rgb(var(--cream-rgb) / .25); }
-.rung .age { position:relative; justify-self:center; text-align:center; font-family:var(--display); line-height:1; background:var(--rung-bg); padding-block:4px 8px; min-width:96px; }
+.rung .age { position:relative; justify-self:center; text-align:center; font-family:var(--ui); line-height:1; background:var(--rung-bg); padding-block:4px 8px; min-width:96px; }
 .rung .age small { display:block; font-size:1.05rem; letter-spacing:.02em; opacity:.8; }
 .rung .age b { display:block; font-size:clamp(3.4rem, 7vw, 5.6rem); line-height:.82; color:var(--gold); }
 .rung .age.top { width:22px; min-width:0; height:22px; margin-top:10px; padding:0; border-radius:50%; background:var(--gold); box-shadow:0 0 0 6px var(--rung-bg); }
-.rung h3.knit { display:inline; font-size:clamp(2.2rem, 4.4vw, 3.2rem); }
+.rung h3.knit { font-family:var(--ui); display:inline; font-size:clamp(2.2rem, 4.4vw, 3.2rem); }
 .rung h3.knit + .lat { margin-inline-start:12px; }
 .rung .lat { display:inline-block; margin-inline-start:12px; font-size:1.15rem; }
 .rung .coach { margin-top:8px; font-size:1.05rem; }
@@ -560,7 +563,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .ours a { display:block; padding:3px 12px 4px; border:1.5px solid currentColor; border-radius:2px; font-size:.95rem; font-weight:700; text-decoration:none; transition:background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
 .ours a:hover { background:var(--gold); border-color:var(--gold); color:var(--navy); }
 .squad { margin-top:14px; }
-.squad summary { display:inline-flex; align-items:center; gap:10px; cursor:pointer; list-style:none; font-family:var(--display); font-size:1.6rem; line-height:1; }
+.squad summary { display:inline-flex; align-items:center; gap:10px; cursor:pointer; list-style:none; font-family:var(--ui); font-size:1.6rem; line-height:1; }
 .squad summary::-webkit-details-marker { display:none; }
 .squad summary::after { content:""; width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-3px) rotate(45deg); transition:transform .35s var(--ease); }
 .squad[open] summary::after { transform:translateY(2px) rotate(225deg); }
@@ -700,7 +703,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .forms legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .forms label { position:relative; cursor:pointer; }
 .forms input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; }
-.forms bdi, .lbtn, .phead select { display:block; min-height:44px; padding:11px 16px 7px; font:700 1.5rem/1 var(--display); color:var(--cream); background:none;
+.forms bdi, .lbtn, .phead select { display:block; min-height:44px; padding:11px 16px 7px; font:700 1.5rem/1 var(--ui); color:var(--cream); background:none;
   border:1.5px solid rgb(var(--cream-rgb) / .45); border-radius:3px; transition:border-color .25s, background .25s, color .25s; }
 .forms input:hover + bdi, .lbtn:hover:not(:disabled), .phead select:hover { border-color:var(--cream); }
 .forms input:checked + bdi { background:var(--gold); color:var(--navy); border-color:var(--gold); }
@@ -716,13 +719,13 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .pitch > svg { position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:rgb(var(--cream-rgb) / .4); stroke-width:.5; }
 .slot { position:absolute; translate:-50% -50%; width:17.5cqw; padding:0; border:0; background:none; color:inherit; cursor:pointer; direction:rtl; border-radius:5px; }
 .slot[data-current] { outline:3px solid var(--gold); outline-offset:3px; }
-.pempty { display:grid; justify-items:center; align-content:center; gap:4px; aspect-ratio:3/4; font:700 max(1.15rem, 4.2cqw)/1 var(--display); color:var(--cream);
+.pempty { display:grid; justify-items:center; align-content:center; gap:4px; aspect-ratio:3/4; font:700 max(1.15rem, 4.2cqw)/1 var(--ui); color:var(--cream);
   background:rgb(0 0 0 / .35); border:1.5px dashed rgb(var(--cream-rgb) / .6); border-radius:5px; }
 .pempty svg { width:38%; }
 .pcard { display:grid; grid-template-rows:auto 1fr auto; overflow:hidden; background:var(--navy); color:var(--cream); border:1.5px solid var(--gold); border-radius:5px; text-align:center; }
-.ppic { display:grid; place-items:center; aspect-ratio:1; overflow:hidden; background:var(--blau); color:var(--gold); font:700 2.4rem/1 var(--display); }
+.ppic { display:grid; place-items:center; aspect-ratio:1; overflow:hidden; background:var(--blau); color:var(--gold); font:700 2.4rem/1 var(--ui); }
 .ppic img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
-.pcard strong { display:grid; place-items:center; min-height:2.1em; padding:3px 2px 1px; font:700 1.5rem/.9 var(--display); }
+.pcard strong { display:grid; place-items:center; min-height:2.1em; padding:3px 2px 1px; font:700 1.5rem/.9 var(--ui); }
 .pcard small { padding:0 2px 5px; font-size:.8rem; line-height:1.2; color:rgb(var(--cream-rgb) / .82); }
 .slot .ppic { aspect-ratio:1/.92; font-size:9cqw; }
 .slot strong { font-size:max(1.05rem, 4.1cqw); }
