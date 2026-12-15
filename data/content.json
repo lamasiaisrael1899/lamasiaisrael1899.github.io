@@ -2675,6 +2675,501 @@
           "name_he": "ג'רארד מיאן",
           "club_he": "דאם"
         }
+      ],
+      "unknown_he": "טרם ידוע"
+    },
+    {
+      "id": "2025-summer",
+      "season": "2025/26",
+      "window_he": "קיץ 2025",
+      "unknown_he": "לא צוין בערוץ",
+      "note_he": "נאסף מהפוסטים בערוץ: הפוסט המתעדכן 'רכשים ללה מאסיה 25/26' (#17218) ופוסטים על כל שחקן. ייתכן שחסרים מעברים שלא דווחו בערוץ.",
+      "arrivals": [
+        {
+          "team": "barca-atletic",
+          "name_he": "רוג'ר מרטינז",
+          "club_he": "",
+          "source": 17798
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אמיליו ברנד",
+          "club_he": "ראסינג פרול",
+          "source": 18558
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "חמזה עבדלקארים",
+          "club_he": "",
+          "source": 17218
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "פטריסיו פסיפיקו",
+          "club_he": "",
+          "source": 17218
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "נונו פופאנה",
+          "club_he": "קורנייה",
+          "source": 17688
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "פאו סיפואנטס",
+          "club_he": "דאם",
+          "source": 12314
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "לוברו צ'לאפי",
+          "club_he": "",
+          "source": 17553
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "אוריול פאלאס",
+          "club_he": "אספניול",
+          "source": 18555
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "אייג'יי טבארס",
+          "club_he": "",
+          "source": 17218
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "אלכס גונסאלס",
+          "club_he": "",
+          "source": 17218
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "יואנסלי אונשטיין",
+          "club_he": "",
+          "source": 17218
+        },
+        {
+          "team": "juvenil-b",
+          "name_he": "פול מנצ'ניו",
+          "club_he": "אספניול",
+          "source": 18101
+        },
+        {
+          "team": "juvenil-b",
+          "name_he": "איברהים באבייב",
+          "club_he": "",
+          "source": 18479
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "ג'וד ברו",
+          "club_he": "",
+          "source": 17218
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "מינגוק לי",
+          "club_he": "אספניול",
+          "source": 17227
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "דהאן לי",
+          "club_he": "אספניול",
+          "source": 17227
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "פאו סאריה",
+          "club_he": "דאם",
+          "source": 17263
+        },
+        {
+          "team": "infantil-a",
+          "name_he": "אדגר דובלס",
+          "club_he": "נאסטיק טרגונה",
+          "source": 17222
+        },
+        {
+          "team": "infantil-a",
+          "name_he": "אלכס גואדרדו",
+          "club_he": "גראניורס",
+          "source": 17446
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "אנאס סגדאני",
+          "club_he": "דאם",
+          "source": 17165
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "ביאל בלנקו",
+          "club_he": "נאסטיק טרגונה",
+          "source": 17224
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "אנסו מארקס",
+          "club_he": "",
+          "source": 17319
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "מונירו קנדה",
+          "club_he": "מנרסה",
+          "source": 17796
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "הוגו גלדאנו",
+          "club_he": "",
+          "source": 17267
+        }
+      ],
+      "departures": [
+        {
+          "team": "barca-atletic",
+          "name_he": "אלייש גארידו",
+          "club_he": "",
+          "source": 17371
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "פאו פרים",
+          "club_he": "",
+          "source": 17506
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "סרג'י דומינגס",
+          "club_he": "דינמו זאגרב",
+          "source": 17511
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "נואה דרביץ'",
+          "club_he": "שטוטגרט",
+          "source": 17461
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אנדר אסטרלאגה",
+          "club_he": "גרנדה",
+          "source": 17450,
+          "loan": true
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "ארנאו פראדאס",
+          "club_he": "",
+          "source": 17526
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "הוגו אלבה",
+          "club_he": "",
+          "source": 18188
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "יאן וירג'ילי",
+          "club_he": "מיורקה",
+          "source": 18455
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "ארון יעקובישווילי",
+          "club_he": "אנדורה",
+          "source": 18188,
+          "loan": true
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "אליו גומז",
+          "club_he": "אייאקס",
+          "source": 17991
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "ג'רארד מיוראל",
+          "club_he": "אתלטיקו מדריד",
+          "source": 18108
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "רוק בזה",
+          "club_he": "",
+          "source": 17904
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "פרנק סאנצ'ס",
+          "club_he": "",
+          "source": 17904
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "רוג'ר מורנו",
+          "club_he": "",
+          "source": 17904
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "דיאקבי אוסאבי",
+          "club_he": "",
+          "source": 17904
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "אראן אפאריסיו",
+          "club_he": "אתלטיק בילבאו",
+          "source": 17904
+        }
+      ]
+    },
+    {
+      "id": "2024-summer",
+      "season": "2024/25",
+      "window_he": "קיץ 2024",
+      "unknown_he": "לא צוין בערוץ",
+      "note_he": "נאסף מהפוסטים בערוץ: 'רכשים שאושרו עד עכשיו ללה מאסיה' (#12576) ופוסטים על כל שחקן. ייתכן שחסרים מעברים שלא דווחו בערוץ.",
+      "arrivals": [
+        {
+          "team": "barca-atletic",
+          "name_he": "ראול דאקוסטה",
+          "club_he": "פונפרדינה",
+          "source": 12853
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אדלר טגיזדה",
+          "club_he": "לוגו",
+          "source": 13188
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "ויקטור ברברה",
+          "club_he": "",
+          "source": 13496
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "דוד אודורו",
+          "club_he": "",
+          "source": 13511
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "רובן לופס",
+          "club_he": "דפורטיבו לה קורוניה",
+          "source": 13512,
+          "loan": true
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "איבן סדריק",
+          "club_he": "לאס פלמאס",
+          "source": 13514,
+          "loan": true
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "יאן וירג'ילי",
+          "club_he": "חימנסטיק טרגונה",
+          "source": 13321
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "מרקוס פאריאגו",
+          "club_he": "ראיו וייקאנו",
+          "source": 13173
+        },
+        {
+          "team": "juvenil-b",
+          "name_he": "חאפיז גאריבה",
+          "club_he": "האקדמיה של Marcet",
+          "source": 12316
+        },
+        {
+          "team": "juvenil-b",
+          "name_he": "אחמד אלמסרי",
+          "club_he": "ראיו וייקאנו",
+          "source": 13363
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "צ'אבי גונזאלס",
+          "club_he": "אספניול",
+          "source": 12568
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "ביירון מנדוסה",
+          "club_he": "לגאנס",
+          "source": 12289
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "אלברו גומס",
+          "club_he": "",
+          "source": 13836
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "צ'אבי מירנגלס",
+          "club_he": "",
+          "source": 13836
+        },
+        {
+          "team": "cadete-a",
+          "name_he": "גורקה בויל",
+          "club_he": "סרגוסה",
+          "source": 12721
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "אלכס ארסה",
+          "club_he": "אמפוסטה",
+          "source": 12380
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "אחמד אברקאן",
+          "club_he": "ג'ירונה",
+          "source": 12542
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "אונאי באלמון",
+          "club_he": "אספניול",
+          "source": 12567
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "פרה וייה",
+          "club_he": "אספניול",
+          "source": 17005
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "רוברט אוליברס",
+          "club_he": "דאם",
+          "source": 12518
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "סאמו בורניקל",
+          "club_he": "סרגוסה",
+          "source": 12798
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "אוסקר מדינה",
+          "club_he": "",
+          "source": 12576
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "אלחנדרו פרננדס",
+          "club_he": "",
+          "source": 12576
+        },
+        {
+          "team": "infantil-a",
+          "name_he": "ג'רארד מיאן",
+          "club_he": "דאם",
+          "source": 13246
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "סאנה קונטה",
+          "club_he": "",
+          "source": 12168
+        },
+        {
+          "team": "infantil-b",
+          "name_he": "ז'אן מונטה",
+          "club_he": "",
+          "source": 13231
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "ז'אן גומס",
+          "club_he": "גאווה",
+          "source": 12617
+        },
+        {
+          "team": "infantil-c",
+          "name_he": "ג'יידן אספינאל",
+          "club_he": "ג'ירונה",
+          "source": 12652
+        }
+      ],
+      "departures": [
+        {
+          "team": "barca-atletic",
+          "name_he": "פלאיו פרננדס",
+          "club_he": "ראיו וייקאנו",
+          "source": 12582
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "ניל קלדרס",
+          "club_he": "ג'ירונה",
+          "source": 12889
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "כריסטובל מוניוס",
+          "club_he": "",
+          "source": 12417
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "אלברט נבארו",
+          "club_he": "אטלנטה",
+          "source": 13341
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "חורחה אספינאל",
+          "club_he": "",
+          "source": 12517
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "ארון אלונסו",
+          "club_he": "",
+          "source": 12517
+        },
+        {
+          "team": "juvenil-a",
+          "name_he": "ניקו טקהאשי",
+          "club_he": "",
+          "source": 12517
+        },
+        {
+          "team": "cadete-b",
+          "name_he": "פראן אורדונייה",
+          "club_he": "",
+          "source": 13836
+        },
+        {
+          "team": "infantil-a",
+          "name_he": "דניאל גליאגו",
+          "club_he": "בטיס",
+          "source": 11942
+        },
+        {
+          "team": "infantil-a",
+          "name_he": "אלחנדרו אוביידו",
+          "club_he": "",
+          "source": 12244
+        }
       ]
     }
   ]

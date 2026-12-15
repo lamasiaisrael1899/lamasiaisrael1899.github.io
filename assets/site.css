@@ -893,3 +893,5 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .steps li a:not(.src) { font-weight:800; text-decoration:none; }
 .steps li .src { font-size:.8rem; color:var(--ink-soft); }
 .steps li:last-child { border-color:var(--gold); }
+.wnote { margin-top:14px; font-size:.92rem; color:rgb(var(--cream-rgb) / .8); max-width:70ch; }
+.tlist .src { font-size:.8rem; color:var(--ink-soft); margin-inline-start:6px; }

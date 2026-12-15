@@ -1172,12 +1172,14 @@ def build_transfers():
     def row(m, kind, w):
         href = _squad_href(m, r)
         name = f'<a href="{href}">{e(m["name_he"])}</a>' if href else e(m["name_he"])
-        k = "loan" if m.get("loan") else kind
-        club = e(m["club_he"]) if m["club_he"] else '<span class="unknown">טרם ידוע</span>'
+        k = kind
+        unknown = w.get("unknown_he", "טרם ידוע")
+        club = e(m["club_he"]) if m["club_he"] else f'<span class="unknown">{e(unknown)}</span>'
         note = ' <span class="tag">השאלה</span>' if m.get("loan") else ""
-        text = f'{m["name_he"]} {m["club_he"] or "טרם ידוע"}'
-        return (f'<tr data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{k}" data-text="{e(text)}">'
-                f"<td class='name'>{name}</td><td>{club}{note}</td></tr>")
+        src = f' <a class="src" href="{TG}{m["source"]}">מקור</a>' if m.get("source") else ""
+        text = f'{m["name_he"]} {m["club_he"] or unknown}'
+        return (f'<tr data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{k}"{" data-loan" if m.get("loan") else ""} data-text="{e(text)}">'
+                f"<td class='name'>{name}</td><td>{club}{note}{src}</td></tr>")
     teams = list(dict.fromkeys(m["team"] for w in W for m in w["arrivals"] + w["departures"]))
     order = [slug for _, rungs in LADDER for slug, *_ in rungs]
     teams.sort(key=order.index)
@@ -1210,6 +1212,7 @@ def build_transfers():
     <li><b class="num" id="n-out">0</b><span>עזיבות</span></li>
     <li><b class="num" id="n-loan">0</b><span>השאלות</span></li>
   </ul>
+  {"".join(f'<p class="wnote" data-w="{w["id"]}">{e(w["note_he"])}</p>' for w in W if w.get("note_he"))}
   <p class="tnone" id="tnone" hidden>לא נמצאו העברות שמתאימות לסינון.</p>
 </div></section>{"".join(sections)}
 </main>""")
