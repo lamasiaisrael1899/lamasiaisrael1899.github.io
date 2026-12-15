@@ -982,3 +982,22 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .gchips li[hidden] { display:none; }
 .gchips button { min-height:36px; padding:4px 12px; border:1.5px solid rgb(var(--cream-rgb) / .45); border-radius:3px; background:none; color:inherit; font-weight:600; cursor:pointer; }
 .gchips button[aria-pressed="true"], .gchips button:hover { background:var(--cream); color:var(--navy); border-color:var(--cream); }
+
+/* ---------- the Israeli corner: the site's own look, with a light touch of Israel's blue and white ---------- */
+.il-rib { height:12px; background:linear-gradient(#fff 0 3px, #0038b8 3px 6px, #fff 6px 9px, #0038b8 9px); }
+.il-top h1::after { content:""; display:block; width:84px; height:4px; margin-top:14px; background:linear-gradient(90deg, #0038b8 0 33%, #fff 33% 67%, #0038b8 67%); }
+.il-wrap { display:grid; gap:56px; }
+.il-player { display:grid; gap:8px; padding-bottom:40px; border-bottom:1.5px solid var(--rule); }
+.il-player:last-child { border-bottom:0; }
+.il-head { display:grid; grid-template-columns:minmax(0, 260px) 1fr; gap:28px; align-items:start; }
+.il-head .pfig { margin:0; }
+.il-player section { margin-top:18px; }
+.il-facts { list-style:none; display:grid; gap:8px; margin-top:10px; }
+.il-facts li { padding-inline-start:18px; position:relative; }
+.il-facts li::before { content:""; position:absolute; inset-inline-start:0; top:.55em; width:8px; height:8px; background:#0038b8; outline:2px solid #fff; }
+.il-time { list-style:none; margin-top:12px; border-inline-start:2px solid rgb(var(--cream-rgb) / .3); padding-inline-start:20px; display:grid; gap:16px; }
+.il-time li { position:relative; display:grid; gap:2px; }
+.il-time li::before { content:""; position:absolute; inset-inline-start:-27px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--gold); }
+.il-time time { font-size:.85rem; color:var(--ink-soft); }
+.il-time span { color:rgb(var(--cream-rgb) / .85); }
+@media (max-width:760px) { .il-head { grid-template-columns:1fr; } }

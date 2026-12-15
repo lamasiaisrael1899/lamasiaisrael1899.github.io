@@ -1582,20 +1582,52 @@ def build_news(it):
 # ---------------------------------------------------------------- Israeli corner, graduates
 
 def build_israeli():
-    """israeli.html: the Israeli players and the channel's posts about them."""
+    """israeli.html: the Israeli players of La Masia: for each, his card, his way through the academy, a timeline of the
+    moments the channel covered, his achievements, and the texts about him; then Guy Assulin, the Israeli who came before."""
     r = ""
-    isr = [PLAYERS[s] for s in D["israeli_corner"]["players"]]
-    items = "".join(f"""<li><p class="meta"><time>{date_he(post(i['id'])['date'])}</time></p><h3>{e(i['title'])}</h3>
-  <div class="prose">{paras(i['id'])}</div><p class="sources"><a href="{TG}{i['id']}">לפוסט בערוץ</a></p></li>"""
-                    for i in PICKS["israeli"])
-    out = [head("הפינה הישראלית", "הישראלים של לה מאסיה: אוריין גורן ועומרי וייס שרעבי.", r, path="israeli.html"), topbar(r, "israeli")]
-    out.append(f"""<main id="main"><section class="band blau page-head"><div class="wrap">
+    ic = D["israeli_corner"]
+    first = {"orian-goren": "אוריין", "omri-weiss-sharabi": "עומרי"}
+    blocks = []
+    for slug in ic["players"]:
+        p, x = PLAYERS[slug], PDB_ID[slug]
+        name = first.get(slug, p["name_he"].split()[0])
+        events = [i for i in ic["items"] if name in i["title"] + i["summary"] or p["name_he"] in i["title"] + i["summary"]]
+        tl = "".join(f'<li><time>{date_he(i["date"])}</time><strong>{e(i["title"])}</strong><span>{e(i["summary"])}</span>'
+                     f'{"".join(f" <a class=src href={TG}{n}>מקור</a>" for n in i["source_post_ids"][:1])}</li>' for i in sorted(events, key=lambda i: i["date"]))
+        about = texts_about({f"players/{slug}.html"} | ({f"reviews/{REVIEW_OF[slug]['slug']}.html"} if slug in REVIEW_OF else set()))
+        blocks.append(f"""<article class="il-player" aria-labelledby="il-{slug}">
+  <div class="il-head">{photo(slug, r, p['name_he'])}
+    <div><h2 class="knit knit-l" id="il-{slug}"><a href="{r}players/{slug}.html">{e(p['name_he'])}</a></h2>
+    <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
+    <p class="lede">{e(p['bio_he'])}</p>
+    <p class="all"><a href="{r}players/{slug}.html">לעמוד השחקן {ARROW}</a></p></div>
+  </div>
+  {player_facts(x, r)}
+  {timeline(p['name_he'], r)}
+  {f'<section><h3 class="knit knit-m">הישגים</h3><ul class="il-facts">{"".join(f"<li>{e(f)}</li>" for f in p["facts"])}</ul></section>' if p.get("facts") else ""}
+  {f'<section><h3 class="knit knit-m">ציר זמן</h3><ol class="il-time">{tl}</ol></section>' if tl else ""}
+  {f'<section><h3 class="knit knit-m">כתבות ועדכונים <span class="num">({len(about)})</span></h3><ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(t)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, t, h, i, _ in about[:10])}</ul></section>' if about else ""}
+</article>""")
+    general = [i for i in ic["items"] if not any((first.get(sl) or PLAYERS[sl]["name_he"]) in i["title"] + i["summary"] for sl in ic["players"])]
+    gen = "".join(f'<li><time>{date_he(i["date"])}</time><strong>{e(i["title"])}</strong><span>{e(i["summary"])}</span>'
+                  f'{"".join(f" <a class=src href={TG}{n}>מקור</a>" for n in i["source_post_ids"][:1])}</li>' for i in sorted(general, key=lambda i: i["date"], reverse=True))
+    v = next(v for v in REVIEWS if v["slug"] == "gai-assulin")
+    out = [head("הפינה הישראלית", "הישראלים של לה מאסיה: אוריין גורן ועומרי וייס שרעבי, המסלול שלהם, ציר זמן והישגים, וגיא אסולין שקדם להם.", r, path="israeli.html"), topbar(r, "israeli")]
+    out.append(f"""<main id="main"><section class="band blau page-head il-top"><div class="wrap">
   <h1 class="knit knit-xl">הפינה הישראלית</h1>
+  <p class="lede">{e(ic['intro_he'])}</p>
 </div></section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band yarn"><div class="wrap split">
-  <div><h2 class="knit knit-m">השחקנים</h2><ul class="plates" style="grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));margin-top:20px">{''.join(plate(p, r) for p in isr)}</ul></div>
-  <div><h2 class="knit knit-m">מהערוץ</h2><ul class="items">{items}</ul></div>
+<div class="rib il-rib" aria-hidden="true"></div>
+<section class="band yarn"><div class="wrap il-wrap">{"".join(blocks)}</div></section>
+{f'<div class="rib il-rib" aria-hidden="true"></div><section class="band yarn2"><div class="wrap"><h2 class="knit knit-l">ישראל ולה מאסיה</h2><ol class="il-time">{gen}</ol></div></section>' if gen else ""}
+<div class="rib il-rib" aria-hidden="true"></div>
+<section class="band navy il-past" aria-labelledby="past-il"><div class="wrap">
+  <h2 class="knit knit-l" id="past-il">מהעבר: גיא אסולין</h2>
+  <div class="il-head">{photo(v['slug'], r, v['name'])}
+    <div><p class="lede">הישראלי שעבר באקדמיה לפניהם. מתוך הסיקור בערוץ:</p>
+    {paras(v['id'], 2)}
+    <p class="all"><a href="{r}reviews/{v['slug']}.html">לסיקור המלא על גיא אסולין {ARROW}</a></p></div>
+  </div>
 </div></section>
 </main>""")
     out.append(footer(r))
