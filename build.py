@@ -1802,7 +1802,7 @@ def graduates_world(r):
   <ul class="gcards" id="gcards">{"".join(cards)}</ul>
   <table class="grid glist" id="glist" hidden><thead><tr><th>שחקן</th><th>גיל</th><th>עמדה</th><th>מועדון</th><th>מדינה</th><th>ליגה</th><th>בלה מאסיה</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
   <p class="tnone" id="gnone" hidden>לא נמצאו בוגרים שמתאימים לסינון.</p>
-  <p class="note">מקור המפה: Natural Earth (נחלת הכלל). סטטיסטיקות עונתיות יתווספו כשיהיו בידינו.</p>
+  <p class="note">מקור המפה: Natural Earth (נחלת הכלל).</p>
 </div></section>"""
 
 
