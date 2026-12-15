@@ -1983,6 +1983,10 @@ def graduates_world(r):
         to = c.get("to") if isinstance(c.get("to"), int) else ""
         return (f'<li><bdi class="num" dir="ltr">{c.get("from", "")}{"–" + str(to) if to else "–" if c.get("from") else ""}</bdi> <bdi>{e(c["club"])}</bdi>'
                 f'{" <small>(השאלה)</small>" if c.get("loan") else ""}</li>')
+    def from_barca(career):
+        """The career as the page shows it: from Barcelona on (the clubs before it stay in graduates.json)."""
+        k = next((i for i, c in enumerate(career) if re.search(r"barcelona|barça|barca", c["club"], re.I)), 0)
+        return career[k:]
     def review(g):
         v = next((v for v in LISTED if v["name"] == g["name_he"]), None)
         return f'<a class="more" href="{r}reviews/{v["slug"]}.html">לסיקור {ARROW}</a>' if v else ""
@@ -2007,7 +2011,7 @@ def graduates_world(r):
   <p class="gmeta">{e(g.get('pos', ''))}{' · ' + e(g['pos2']) if g.get('pos2') else ''} · בן {age}</p>
   <p class="gclub">{club or 'ללא קבוצה'}</p><p class="gmeta">{where or 'שחקן חופשי'}</p>
   <p class="gmeta">בלה מאסיה: <bdi class="num" dir="ltr">{yrs(g)}</bdi></p>
-  {f'<details class="gcareer"><summary>מסלול הקריירה</summary><ol>{"".join(step(c) for c in g["career"])}</ol></details>' if g.get('career') else ''}
+  {f'<details class="gcareer"><summary>מסלול הקריירה</summary><ol>{"".join(step(c) for c in from_barca(g["career"]))}</ol></details>' if g.get('career') else ''}
   {review(g)}</div>
 </li>""")
         rows.append(f'<tr {attrs}><td class="name">{e(g["name_he"])}</td><td class="num" data-l="גיל">{age}</td><td data-l="עמדה">{e(g.get("pos", ""))}</td>'
