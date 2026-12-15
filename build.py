@@ -2112,7 +2112,7 @@ def build_lineup():
     <button type="button" class="lbtn" id="export" disabled>ייצוא לתמונה</button>
     <button type="button" class="lbtn" id="share" disabled>שיתוף קישור</button>
   </div>
-  <p class="lnote" id="lnote" aria-live="polite">בחרו מקום על המגרש או על הספסל ואז שחקן. אפשר לגרור שחקן על המגרש: על שחקן אחר כדי להחליף ביניהם, או לכל מקום אחר.</p>
+  <p class="lnote" id="lnote" aria-live="polite">בחרו מקום על המגרש או על הספסל ואז שחקן. המערך קובע איפה כל שחקן עומד. כדי להחליף בין שני שחקנים, גוררים אחד מהם אל השני.</p>
   <div class="lboard">
     <div class="pitchcol"><div class="pitch" id="pitch"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4h92v132H4zM4 70h92M24 4v20h52V4M38 4v7h24V4M24 136v-20h52v20M38 136v-7h24v7M41 24a11 11 0 0 0 18 0M41 116a11 11 0 0 1 18 0"/><circle cx="50" cy="70" r="13"/></svg></div>
     <h2 class="knit knit-s bench-title">ספסל</h2><div class="bench" id="bench"></div></div>

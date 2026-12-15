@@ -1,5 +1,5 @@
 // "בניית הרכב": pick a formation, tap a place on the pitch (or on the bench), tap a player.
-// A player on the pitch can be dragged, with a mouse or a finger: onto another player to swap them, anywhere else to move.
+// The formation decides where each player stands. A player dragged (mouse or finger) onto another swaps places with him.
 // The lineup is kept on this device (and several can be saved by name), can be shared as a link, and exported as a picture.
 (() => {
   const P = JSON.parse(document.getElementById('lineup-data').textContent);
@@ -55,7 +55,7 @@
     return s;
   }
   function snapshot() {   // what is kept: ids, not names, so a renamed player keeps his place
-    return { f: formation(), s: slots.map(s => s.p ? [s.p.id, s.want, s.moved ? [+s.x.toFixed(1), +s.y.toFixed(1)] : 0] : 0),
+    return { f: formation(), s: slots.map(s => s.p ? [s.p.id, s.want] : 0),
              b: benchSlots.map(s => s.p ? s.p.id : 0), c: cap };
   }
   function load(st) {
@@ -63,9 +63,8 @@
     radio(st.f).checked = true;
     pitch.querySelectorAll('.slot').forEach(el => el.remove());
     slots = places(st.f).map((s, i) => {
-      const [id, want, at] = st.s[i] || [];
+      const [id, want] = st.s[i] || [];
       s.p = BY_ID[id] || null; s.want = want || s.g;   // a player who has since left the squads leaves an empty place
-      if (s.p && at) { s.x = at[0]; s.y = at[1]; s.moved = true; }
       return make(s, false);
     });
     benchSlots = Array.from({ length: BENCH }, (_, i) => make({ g: '', p: BY_ID[(st.b || [])[i]] || null }, true));
@@ -186,16 +185,15 @@
       if (!moved) return;
       s.dragged = true;   // the click that follows a drag does not open the list
       const near = nearest(s);
-      if (near) {   // dropped on another player: the two swap players, each place stays where it stood
-        [s.p, near.p] = [near.p, s.p]; [s.want, near.want] = [near.want, s.want];
-        s.x = s.px; s.y = s.py; s.moved = s.movedBefore;
-        draw(s); draw(near);
-      } else { s.moved = true; }
+      // dropped on another player: the two swap; anywhere else: back to its place (the formation decides where players stand)
+      if (near) { [s.p, near.p] = [near.p, s.p]; [s.want, near.want] = [near.want, s.want]; }
+      s.x = s.px; s.y = s.py;
+      draw(s); if (near) draw(near);
       save();
     };
     s.el.addEventListener('pointerup', end);
     s.el.addEventListener('pointercancel', end);
-    s.el.addEventListener('pointerdown', () => { s.movedBefore = s.moved; s.px = s.x; s.py = s.y; });
+    s.el.addEventListener('pointerdown', () => { s.px = s.x; s.py = s.y; });
   }
   function nearest(s) {
     let best = null, d = 9;
@@ -251,14 +249,15 @@
     // scarf stripes at top and bottom, like the site's ribs
     [[0, grana], [10, gold], [14, blau], [24, gold]].forEach(([y, f]) => { g.fillStyle = f; g.fillRect(0, y, W, y < 20 ? 10 : 4); g.fillRect(0, H - y - (y < 20 ? 10 : 4), W, y < 20 ? 10 : 4); });
     const logo = await loadImg(document.querySelector('.brand img').src);
-    const top = 60, head = ratio === '1:1' ? 110 : 150;
-    if (logo) g.drawImage(logo, W - 60 - head * .96, top, head * .96, head);
+    const top = 44, head = ratio === '9:16' ? 120 : 96;
+    if (logo) g.drawImage(logo, W - 50 - head * .96, top, head * .96, head);
     g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = cream;
-    g.font = font(800, ratio === '1:1' ? 54 : 66); g.fillText('ההרכב שלי', W - 90 - head, top + head * .5);
-    g.font = font(600, 34); g.fillStyle = gold; g.fillText(`לה מאסיה · ${formation()}`, W - 90 - head, top + head * .5 + 50);
+    g.font = font(800, head * .44); g.fillText('ההרכב שלי', W - 74 - head, top + head * .48);
+    g.font = font(600, head * .27); g.fillStyle = gold; g.fillText(`לה מאסיה · ${formation()}`, W - 74 - head, top + head * .9);
     // the pitch
-    const benchH = ratio === '9:16' ? 360 : ratio === '4:5' ? 210 : 40, foot = 80;
-    const ph = H - top - head - 40 - benchH - foot, pw = Math.min(W - 120, ph / 1.42), px = (W - pw) / 2, py = top + head + 30;
+    const on = benchSlots.filter(s => s.p).map(s => s.p);
+    const benchH = !on.length ? 0 : ratio === '9:16' ? 210 : ratio === '4:5' ? 170 : 44, foot = 64;
+    const py = top + head + 22, ph = H - py - benchH - foot, pw = Math.min(W - 70, ph / (ratio === '1:1' ? .95 : 1.15)), px = (W - pw) / 2;
     g.fillStyle = grana; g.fillRect(px, py, pw, ph);   // the site's pitch: grana, with a darker stripe every other tenth
     for (let i = 0; i < 10; i += 2) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(px, py + i * ph / 10, pw, ph / 10); }
     g.strokeStyle = 'rgba(243,236,223,.45)'; g.lineWidth = 3;
@@ -267,7 +266,7 @@
     g.beginPath(); g.moveTo(...L(4, 70)); g.lineTo(...L(96, 70)); g.stroke();
     g.beginPath(); g.arc(...L(50, 70), pw * .13, 0, Math.PI * 2); g.stroke();
     g.strokeRect(...L(24, 4), pw * .52, ph * 20 / 140); g.strokeRect(...L(24, 116), pw * .52, ph * 20 / 140);
-    const R = Math.min(pw, ph / 1.42) * .075;
+    const R = Math.min(pw * .078, ph * .062);
     async function token(p, x, y, r) {
       g.save(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = blau; g.fill(); g.clip();
       const img = p.ph ? await loadImg(p.ph.s) : null;
@@ -278,25 +277,23 @@
       if (p.id === cap) { g.beginPath(); g.arc(x + r * .75, y - r * .75, r * .32, 0, Math.PI * 2); g.fillStyle = gold; g.fill();
         g.fillStyle = navy; g.font = font(800, r * .4); g.textAlign = 'center'; g.fillText('C', x + r * .75, y - r * .6); }
       const nm = p.n.split(' ').slice(-1)[0];
-      g.font = font(700, Math.max(22, r * .5)); g.textAlign = 'center'; g.direction = 'rtl';
+      g.font = font(700, Math.max(24, r * .48)); g.textAlign = 'center'; g.direction = 'rtl';
       const tw = g.measureText(nm).width + 18;
       g.fillStyle = 'rgba(10,20,48,.85)'; g.fillRect(x - tw / 2, y + r + 6, tw, r * .62);
       g.fillStyle = cream; g.fillText(nm, x, y + r + 6 + r * .47);
     }
     for (const s of slots) if (s.p) await token(s.p, px + s.x / 100 * pw, py + s.y / 100 * ph, R);
     // the bench: names in a row (in a square picture, a single line of names)
-    const on = benchSlots.filter(s => s.p).map(s => s.p);
     g.direction = 'rtl'; g.textAlign = 'right';
     if (on.length && ratio !== '1:1') {
-      const by = py + ph + 20;
-      g.fillStyle = gold; g.font = font(700, 34); g.fillText('ספסל', W - 60, by + 34);
-      const per = ratio === '9:16' ? 4 : 7, r = ratio === '9:16' ? 50 : 40, gap = (W - 120) / per;
-      for (const [i, p] of on.entries()) await token(p, W - 60 - gap * (i % per) - gap / 2, by + 56 + r + Math.floor(i / per) * (r * 2.7 + 24), r);
+      const by = py + ph + 14, r = ratio === '9:16' ? 54 : 42, gap = (W - 160) / 7;
+      g.fillStyle = gold; g.font = font(700, 30); g.fillText('ספסל', W - 40, by + r + 10);
+      for (const [i, p] of on.entries()) await token(p, W - 150 - gap * i - gap / 2, by + 8 + r, r);
     } else if (on.length) {
-      g.fillStyle = cream; g.font = font(600, 26); g.fillText('ספסל: ' + on.map(p => p.n).join(', '), W - 60, py + ph + 34);
+      g.fillStyle = cream; g.font = font(600, 26); g.fillText('ספסל: ' + on.map(p => p.n).join(', '), W - 40, py + ph + 34);
     }
     g.fillStyle = 'rgba(243,236,223,.75)'; g.font = font(500, 26); g.textAlign = 'center';
-    g.fillText('lamasiaisrael1899.github.io · בארסה מאניה: לה מאסיה', W / 2, H - 44);
+    g.fillText('lamasiaisrael1899.github.io · בארסה מאניה: לה מאסיה', W / 2, H - 34);
     return new Promise(ok => c.toBlob(ok, 'image/png'));
   }
   const dlg = $('exporter');
