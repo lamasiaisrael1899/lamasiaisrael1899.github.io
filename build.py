@@ -543,8 +543,11 @@ def latest_results():
 
 
 def upcoming():
-    """Games that have not been played yet (by the build date), soonest first."""
-    return sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT), key=lambda x: (x["date"], x.get("time") or "99"))
+    """Games that have not been played yet (by the build date): team by team down the academy's ladder
+    (the first team, Barça Atlètic, Juvenil A...), each team's games soonest first."""
+    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
+    return sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT),
+                  key=lambda x: (order.index(x["team"]), x["date"], x.get("time") or "99"))
 
 
 def result_li(x, r):
