@@ -41,6 +41,7 @@
 
   function fill() {
     const p = L.data[k], kit = p.gk ? '-gk' : '';
+    stage.classList.toggle('gk', p.gk);
     stage.querySelector('.front use').setAttribute('href', '#lk-front' + kit);
     stage.querySelector('.back use').setAttribute('href', '#lk-back' + kit);
     stage.querySelector('.front .num').textContent = p.num || '';

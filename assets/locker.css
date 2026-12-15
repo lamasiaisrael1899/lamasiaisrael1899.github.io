@@ -25,8 +25,9 @@
 .hang .hook { display:block; width:64px; height:19px; margin:0 auto; position:relative; z-index:1; }
 .hang .tee { display:block; position:relative; margin-top:-5px; filter:drop-shadow(-6px 8px 9px rgb(0 0 0 / .55)); }
 .hang .tee svg { display:block; width:100%; height:auto; }
-.hang .tee .num { position:absolute; top:30%; inset-inline:0; text-align:center; font:800 1.9rem/1 var(--display); color:#f3ecdf;
+.hang .tee .num { position:absolute; top:30%; inset-inline:0; text-align:center; font:800 1.9rem/1 var(--display); color:#f0b93a;
   text-shadow:0 1px 0 rgb(0 0 0 / .35); }
+.hang.gk .tee .num { color:#fff; }
 .hang:hover, .hang:focus-visible { transform:translateY(-12px) rotate(-2.5deg); }
 .hang:focus-visible { outline:3px solid var(--gold); outline-offset:4px; border-radius:8px; }
 .hang.away { opacity:.18; }
@@ -42,10 +43,12 @@
 .lk-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; filter:drop-shadow(0 26px 30px rgb(0 0 0 / .6)); }
 .lk-face svg { display:block; width:100%; height:100%; }
 .lk-face.back { transform:rotateY(180deg); }
-.lk-face .num { position:absolute; inset-inline:0; text-align:center; color:#f3ecdf; text-shadow:0 2px 0 rgb(0 0 0 / .3); }
+.lk-face .num { position:absolute; inset-inline:0; text-align:center; color:#f0b93a; text-shadow:0 2px 0 rgb(0 0 0 / .3); }
+/* this season's lettering: gold on the outfield shirts, white on the goalkeepers' */
+.lk-stage.gk .lk-face .num, .lk-stage.gk .lk-name { color:#fff; }
 .lk-face.front .num { top:30%; font:800 clamp(2.6rem, 8vw, 4.4rem)/1 var(--display); }
 .lk-name { position:absolute; top:19%; inset-inline:16%; text-align:center; font:800 clamp(1.5rem, 4.6vw, 2.6rem)/1.05 var(--display);
-  color:#f3ecdf; letter-spacing:.02em; text-shadow:0 2px 0 rgb(0 0 0 / .3); overflow-wrap:anywhere; }
+  color:#f0b93a; letter-spacing:.02em; text-shadow:0 2px 0 rgb(0 0 0 / .3); overflow-wrap:anywhere; }
 .lk-face.back .num { top:34%; font:800 clamp(6rem, 22vw, 11rem)/1 var(--display); }
 .lk-face.back .num:empty + .lk-pos { display:block; }
 .lk-pos { display:none; position:absolute; top:40%; inset-inline:0; text-align:center; font:700 clamp(1.2rem, 3.6vw, 2rem)/1 var(--display); color:#e9b949; }

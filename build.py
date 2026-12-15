@@ -1031,19 +1031,22 @@ def timeline(name, r):
 LOCKER_GROUPS = [("שוער", "שוערים"), ("הגנה", "הגנה"), ("קשר", "קשר"), ("התקפה", "התקפה")]
 
 SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<pattern id="lk-stripes" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#1a4fa0"/><rect x="22" width="22" height="10" fill="#8a0c38"/></pattern>
-<pattern id="lk-gk" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#16696f"/><rect width="5" height="14" fill="#1a7a80"/></pattern>
+<!-- this season's kit: blau and grana stripes with a thin dark stripe between them; the goalkeepers in green with a yellow zigzag -->
+<pattern id="lk-stripes" width="40" height="10" patternUnits="userSpaceOnUse"><rect width="40" height="10" fill="#151b45"/><rect x="1.5" width="17" height="10" fill="#a51443"/><rect x="21.5" width="17" height="10" fill="#1d3f9e"/></pattern>
+<pattern id="lk-gk" width="18" height="12" patternUnits="userSpaceOnUse"><rect width="18" height="12" fill="#14a04a"/><path d="M0 9 L4.5 4 L9 9 L13.5 4 L18 9" fill="none" stroke="#c6e43a" stroke-width="2.2" stroke-linejoin="miter"/></pattern>
+<linearGradient id="lk-gkfade" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#14a04a" stop-opacity=".9"/><stop offset=".75" stop-color="#14a04a" stop-opacity="0"/></linearGradient>
 <linearGradient id="lk-shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
 <linearGradient id="lk-fold" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
 <path id="lk-body" d="M70 24 L36 36 L4 82 L34 100 L46 80 L46 232 Q100 240 154 232 L154 80 L166 100 L196 82 L164 36 L130 24 C120 42 80 42 70 24 Z"/>
+<path id="lk-body-gk" d="M70 24 L38 36 L18 76 L6 196 L30 200 L42 104 L48 90 L48 232 Q100 240 152 232 L152 90 L158 104 L170 200 L194 196 L182 76 L162 36 L130 24 C120 42 80 42 70 24 Z"/>
 <symbol id="lk-front" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-stripes)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
-<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#e9b949" stroke-width="5"/></symbol>
+<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#151b45" stroke-width="7"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#151b45" stroke-width="6"/></symbol>
 <symbol id="lk-back" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-stripes)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
-<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#e9b949" stroke-width="5"/></symbol>
-<symbol id="lk-front-gk" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-gk)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
-<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#0d3d41" stroke-width="5"/></symbol>
-<symbol id="lk-back-gk" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-gk)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
-<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#0d3d41" stroke-width="5"/></symbol>
+<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#151b45" stroke-width="7"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#151b45" stroke-width="6"/></symbol>
+<symbol id="lk-front-gk" viewBox="0 0 200 240"><use href="#lk-body-gk" fill="url(#lk-gk)"/><use href="#lk-body-gk" fill="url(#lk-gkfade)"/><use href="#lk-body-gk" fill="url(#lk-shade)"/><use href="#lk-body-gk" fill="url(#lk-fold)"/>
+<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#0e6b30" stroke-width="7"/></symbol>
+<symbol id="lk-back-gk" viewBox="0 0 200 240"><use href="#lk-body-gk" fill="url(#lk-gk)"/><use href="#lk-body-gk" fill="url(#lk-gkfade)"/><use href="#lk-body-gk" fill="url(#lk-shade)"/><use href="#lk-body-gk" fill="url(#lk-fold)"/>
+<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#0e6b30" stroke-width="7"/></symbol>
 <symbol id="lk-hanger" viewBox="0 0 200 60"><path d="M100 30 V16 a8 8 0 1 0 -8 -8" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linecap="round"/><path d="M100 30 L40 56 H160 Z" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linejoin="round"/></symbol>
 </defs></svg>"""
 
