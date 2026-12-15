@@ -1890,28 +1890,47 @@ def build_lineup():
         t = team_name(p["team"])
         if t not in teams:
             teams.append(t)
-        players.append({"n": name, "a": initials(name), "t": t, "ph": pics[0] if pics else None,
+        players.append({"id": p["id"], "n": name, "a": initials(name), "t": t, "ph": pics[0] if pics else None,
                         "g": {"שוער": "G", "הגנה": "D", "קשר": "M", "התקפה": "A"}.get(p["pos_short"], "")})
     data = json.dumps(players, ensure_ascii=False).replace("</", "<\\/")
     forms = "".join(f'<label><input type="radio" name="formation" value="{f}"{" checked" if f == "4-3-3" else ""}><bdi class="ltr">{f}</bdi></label>'
-                    for f in ("4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "3-5-2"))
-    out = [head("בניית הרכב", "בונים הרכב משחקני לה מאסיה.", r, path="lineup.html"), topbar(r, "lineup")]
+                    for f in ("4-3-3", "4-2-3-1", "4-4-2", "4-1-4-1", "3-4-3", "3-5-2", "5-3-2"))
+    out = [head("בניית הרכב", "בונים הרכב משחקני כל קבוצות לה מאסיה: מערך, ספסל וקפטן, שמירה במכשיר, ייצוא לתמונה ושיתוף.", r, path="lineup.html"), topbar(r, "lineup")]
     out.append(f"""<main id="main"><section class="band navy lineup"><div class="wrap">
   <div class="lbar">
     <h1 class="knit knit-l">בניית הרכב</h1>
     <fieldset class="forms"><legend class="sr">מערך</legend>{forms}</fieldset>
-    <button type="button" class="lbtn" id="clear" disabled>ניקוי</button>
   </div>
+  <div class="lactions">
+    <button type="button" class="lbtn" id="clear" disabled>איפוס</button>
+    <button type="button" class="lbtn" id="store" disabled>שמירה במכשיר</button>
+    <select id="saved" class="lsel" aria-label="הרכבים שמורים"></select>
+    <button type="button" class="lbtn" id="unsave" hidden>מחיקה מהרשימה</button>
+    <button type="button" class="lbtn" id="export" disabled>ייצוא לתמונה</button>
+    <button type="button" class="lbtn" id="share" disabled>שיתוף קישור</button>
+  </div>
+  <p class="lnote" id="lnote" aria-live="polite">בחרו מקום על המגרש או על הספסל ואז שחקן. אפשר לגרור שחקן על המגרש: על שחקן אחר כדי להחליף ביניהם, או לכל מקום אחר.</p>
   <div class="lboard">
-    <div class="pitch" id="pitch"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4h92v132H4zM4 70h92M24 4v20h52V4M38 4v7h24V4M24 136v-20h52v20M38 136v-7h24v7M41 24a11 11 0 0 0 18 0M41 116a11 11 0 0 1 18 0"/><circle cx="50" cy="70" r="13"/></svg></div>
+    <div class="pitchcol"><div class="pitch" id="pitch"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4h92v132H4zM4 70h92M24 4v20h52V4M38 4v7h24V4M24 136v-20h52v20M38 136v-7h24v7M41 24a11 11 0 0 0 18 0M41 116a11 11 0 0 1 18 0"/><circle cx="50" cy="70" r="13"/></svg></div>
+    <h2 class="knit knit-s bench-title">ספסל</h2><div class="bench" id="bench"></div></div>
     <dialog class="picker" id="picker" aria-labelledby="picker-title">
       <div class="phead">
         <h2 class="knit knit-m" id="picker-title" tabindex="-1">שחקנים</h2>
+        <button type="button" class="lbtn" id="picker-cap" hidden aria-pressed="false">קפטן</button>
         <button type="button" class="lbtn" id="picker-drop" hidden>הסרה</button>
         <select id="picker-team" aria-label="קבוצה"><option value="">כל הקבוצות</option>{''.join(f"<option>{e(t)}</option>" for t in teams)}</select>
         <button type="button" class="lbtn" id="picker-close">סגירה</button>
       </div>
       <div class="plist" id="picker-list"></div>
+    </dialog>
+    <dialog class="exporter" id="exporter" aria-labelledby="ex-title">
+      <h2 class="knit knit-m" id="ex-title">ייצוא ההרכב לתמונה</h2>
+      <fieldset class="forms"><legend>גודל</legend>
+        <label><input type="radio" name="ratio" value="4:5" checked><bdi class="ltr">4:5</bdi><small>פוסט</small></label>
+        <label><input type="radio" name="ratio" value="9:16"><bdi class="ltr">9:16</bdi><small>סטורי</small></label>
+        <label><input type="radio" name="ratio" value="1:1"><bdi class="ltr">1:1</bdi><small>ריבוע</small></label>
+      </fieldset>
+      <div class="lactions"><button type="button" class="lbtn" id="ex-download">הורדה</button><button type="button" class="lbtn" id="ex-share">שיתוף התמונה</button><button type="button" class="lbtn" id="ex-close">סגירה</button></div>
     </dialog>
   </div>
 </div></section>
