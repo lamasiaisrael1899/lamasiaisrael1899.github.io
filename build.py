@@ -1112,7 +1112,19 @@ def locker_player(m, slug, r):
     return {"n": n, "back": n.split()[-1] if len(n.split()) > 1 else n, "num": m.get("number") if slug in NUMBERED else None,
             "pos": m["pos_short"], "gk": m["pos_short"] == "שוער", "lat": (born.get(n) or {}).get("name_lat") or "",
             "born": b if len(b) == 10 else "", "cap": "(קפטן)" in m["name_he"], "path": path if len({x["s"] for x in path}) > 1 else [],
-            "review": review, "player": player, **{k: v for k, v in tm_of(slug, n).items() if v}}
+            "review": review, "player": player, **({"ph": ph} if (ph := locker_photo(n, player, review, r)) else {}),
+            **{k: v for k, v in tm_of(slug, n).items() if v}}
+
+
+def locker_photo(n, player, review, r):
+    """The player's first photo on the site (his page, his review, or a face crop kept under his Hebrew name), cropped to his face, with its credit."""
+    keys = [x.rsplit("/", 1)[-1].removesuffix(".html") for x in (player, review) if x] + [n]
+    p = next((PHOTOS[k][0] for k in keys if PHOTOS.get(k)), None)
+    if not p:
+        return None
+    x, y, w = p.get("head") or p.get("face", [.5, .18, .42])   # "head": the face found in the photo (centre x, centre y, width), for this round crop
+    credit = SOCIAL if p["license"] == "טלגרם" else f'{p["artist"]}, {p["license"]}'
+    return {"s": r + p["src"], "x": x, "y": y, "w": w, "r": p["h"] / p["w"], "c": credit, "p": p["page"]}
 
 
 def locker(slug, r, defs=True):

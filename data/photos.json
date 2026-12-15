@@ -184,7 +184,12 @@
    "h": 1200,
    "artist": "Bryan Berlin / WikiPortraits",
    "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hamza_Abdelkarim_Argentina_v_Egypt_7_July_2026-005.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Hamza_Abdelkarim_Argentina_v_Egypt_7_July_2026-005.jpg",
+   "head": [
+    0.588,
+    0.265,
+    0.677
+   ]
   }
  ],
  "hafiz-gariba": [
@@ -194,7 +199,12 @@
    "h": 723,
    "artist": "Niikwabena",
    "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Gariba_Hafiz.jpg"
+   "page": "https://commons.wikimedia.org/wiki/File:Gariba_Hafiz.jpg",
+   "head": [
+    0.512,
+    0.295,
+    0.679
+   ]
   },
   {
    "src": "assets/players/hafiz-gariba/tg-22561.jpg",
@@ -217,7 +227,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23485"
+   "page": "https://t.me/la_masiafcb/23485",
+   "head": [
+    0.516,
+    0.174,
+    0.468
+   ]
   }
  ],
  "guillem-victor": [
@@ -227,7 +242,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23198"
+   "page": "https://t.me/la_masiafcb/23198",
+   "head": [
+    0.338,
+    0.195,
+    0.767
+   ]
   }
  ],
  "alan-guerra": [
@@ -237,7 +257,12 @@
    "h": 991,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22717"
+   "page": "https://t.me/la_masiafcb/22717",
+   "head": [
+    0.467,
+    0.103,
+    0.223
+   ]
   }
  ],
  "brian-farinas": [
@@ -267,7 +292,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23099"
+   "page": "https://t.me/la_masiafcb/23099",
+   "head": [
+    0.757,
+    0.181,
+    0.179
+   ]
   }
  ],
  "jordi-pesquer": [
@@ -282,7 +312,12 @@
    "h": 1001,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23588"
+   "page": "https://t.me/la_masiafcb/23588",
+   "head": [
+    0.56,
+    0.21,
+    0.22
+   ]
   }
  ],
  "iker-rodriguez": [
@@ -292,7 +327,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22752"
+   "page": "https://t.me/la_masiafcb/22752",
+   "head": [
+    0.6,
+    0.24,
+    0.22
+   ]
   }
  ],
  "xavi-espart": [
@@ -312,7 +352,12 @@
    "h": 1001,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22483"
+   "page": "https://t.me/la_masiafcb/22483",
+   "head": [
+    0.503,
+    0.163,
+    0.228
+   ]
   }
  ],
  "roberto-tomas": [
@@ -322,7 +367,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22982"
+   "page": "https://t.me/la_masiafcb/22982",
+   "head": [
+    0.479,
+    0.147,
+    0.217
+   ]
   }
  ],
  "ruslan-mbe": [
@@ -332,7 +382,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23270"
+   "page": "https://t.me/la_masiafcb/23270",
+   "head": [
+    0.651,
+    0.218,
+    0.523
+   ]
   }
  ],
  "alex-campos": [
@@ -342,7 +397,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23060"
+   "page": "https://t.me/la_masiafcb/23060",
+   "head": [
+    0.376,
+    0.161,
+    0.25
+   ]
   },
   {
    "src": "assets/players/alex-campos/tg-23491.jpg",
@@ -365,7 +425,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23332"
+   "page": "https://t.me/la_masiafcb/23332",
+   "head": [
+    0.638,
+    0.198,
+    0.426
+   ]
   }
  ],
  "pedro-rodriguez": [
@@ -380,7 +445,12 @@
    "h": 1001,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23776"
+   "page": "https://t.me/la_masiafcb/23776",
+   "head": [
+    0.77,
+    0.2,
+    0.24
+   ]
   }
  ],
  "sergi-mayans": [
@@ -400,7 +470,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22646"
+   "page": "https://t.me/la_masiafcb/22646",
+   "head": [
+    0.45,
+    0.16,
+    0.25
+   ]
   }
  ],
  "gorka-boyle": [
@@ -410,7 +485,12 @@
    "h": 978,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23463"
+   "page": "https://t.me/la_masiafcb/23463",
+   "head": [
+    0.47,
+    0.32,
+    0.16
+   ]
   }
  ],
  "jesse-bisiwu": [
@@ -420,7 +500,12 @@
    "h": 1000,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22083"
+   "page": "https://t.me/la_masiafcb/22083",
+   "head": [
+    0.551,
+    0.222,
+    0.6
+   ]
   }
  ],
  "ebrima-tunkara": [
@@ -570,7 +655,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/15623"
+   "page": "https://t.me/la_masiafcb/15623",
+   "head": [
+    0.63,
+    0.2,
+    0.35
+   ]
   }
  ],
  "jofre-torrents": [
@@ -648,6 +738,11 @@
     0.41,
     0.16,
     0.42
+   ],
+   "head": [
+    0.434,
+    0.194,
+    0.289
    ]
   },
   {
@@ -766,7 +861,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22354"
+   "page": "https://t.me/la_masiafcb/22354",
+   "head": [
+    0.649,
+    0.155,
+    0.432
+   ]
   },
   {
    "src": "assets/players/david-moreno/tg-22912.jpg",
@@ -854,7 +954,12 @@
    "h": 977,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/12620"
+   "page": "https://t.me/la_masiafcb/12620",
+   "head": [
+    0.396,
+    0.2,
+    0.275
+   ]
   }
  ],
  "sergi-samper": [
@@ -1040,7 +1145,12 @@
    "h": 917,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21932"
+   "page": "https://t.me/la_masiafcb/21932",
+   "head": [
+    0.534,
+    0.233,
+    0.588
+   ]
   }
  ],
  "aj-tavares": [
@@ -1050,7 +1160,12 @@
    "h": 1067,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/20918"
+   "page": "https://t.me/la_masiafcb/20918",
+   "head": [
+    0.548,
+    0.232,
+    0.264
+   ]
   }
  ],
  "sama-nomoko": [
@@ -1060,7 +1175,12 @@
    "h": 803,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23788"
+   "page": "https://t.me/la_masiafcb/23788",
+   "head": [
+    0.521,
+    0.224,
+    0.602
+   ]
   },
   {
    "src": "assets/players/sama-nomoko/tg-21171.jpg",
@@ -1086,7 +1206,12 @@
    "h": 916,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb"
+   "page": "https://t.me/la_masiafcb",
+   "head": [
+    0.453,
+    0.259,
+    0.529
+   ]
   },
   {
    "src": "assets/players/omri-weiss-sharabi/omri-2.webp",
@@ -1157,7 +1282,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22079"
+   "page": "https://t.me/la_masiafcb/22079",
+   "head": [
+    0.594,
+    0.416,
+    0.74
+   ]
   }
  ],
  "אלכסנדר וולטון": [
@@ -1177,7 +1307,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/20227"
+   "page": "https://t.me/la_masiafcb/20227",
+   "head": [
+    0.55,
+    0.3,
+    0.45
+   ]
   }
  ],
  "ניל טקסידור": [
@@ -1187,7 +1322,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/11454"
+   "page": "https://t.me/la_masiafcb/11454",
+   "head": [
+    0.518,
+    0.447,
+    0.87
+   ]
   }
  ],
  "דני אבילה": [
@@ -1197,7 +1337,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22927"
+   "page": "https://t.me/la_masiafcb/22927",
+   "head": [
+    0.398,
+    0.289,
+    0.71
+   ]
   }
  ],
  "אדם ארגמי": [
@@ -1207,7 +1352,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/12006"
+   "page": "https://t.me/la_masiafcb/12006",
+   "head": [
+    0.496,
+    0.424,
+    0.856
+   ]
   }
  ],
  "חואן הרננדס": [
@@ -1217,7 +1367,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/20565"
+   "page": "https://t.me/la_masiafcb/20565",
+   "head": [
+    0.563,
+    0.354,
+    0.833
+   ]
   }
  ],
  "ג'וני הרננדס": [
@@ -1227,7 +1382,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22214"
+   "page": "https://t.me/la_masiafcb/22214",
+   "head": [
+    0.58,
+    0.375,
+    0.831
+   ]
   }
  ],
  "איברהים דיארה": [
@@ -1237,7 +1397,12 @@
    "h": 760,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/15137"
+   "page": "https://t.me/la_masiafcb/15137",
+   "head": [
+    0.478,
+    0.293,
+    0.654
+   ]
   }
  ],
  "נונו פופאנה": [
@@ -1247,7 +1412,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17688"
+   "page": "https://t.me/la_masiafcb/17688",
+   "head": [
+    0.529,
+    0.379,
+    0.67
+   ]
   }
  ],
  "ג'רארד סאלה": [
@@ -1257,7 +1427,12 @@
    "h": 760,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/19582"
+   "page": "https://t.me/la_masiafcb/19582",
+   "head": [
+    0.615,
+    0.34,
+    0.773
+   ]
   }
  ],
  "ג'רארד ואלס": [
@@ -1267,7 +1442,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21371"
+   "page": "https://t.me/la_masiafcb/21371",
+   "head": [
+    0.55,
+    0.3,
+    0.45
+   ]
   }
  ],
  "ניקו מרסיפר": [
@@ -1277,7 +1457,12 @@
    "h": 680,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22665"
+   "page": "https://t.me/la_masiafcb/22665",
+   "head": [
+    0.481,
+    0.374,
+    0.582
+   ]
   }
  ],
  "ז'ואן אינגלס": [
@@ -1287,7 +1472,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17622"
+   "page": "https://t.me/la_masiafcb/17622",
+   "head": [
+    0.467,
+    0.382,
+    0.742
+   ]
   }
  ],
  "לורנצו אורטלי": [
@@ -1297,7 +1487,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22765"
+   "page": "https://t.me/la_masiafcb/22765",
+   "head": [
+    0.59,
+    0.386,
+    0.682
+   ]
   }
  ],
  "מיכל זוק": [
@@ -1307,7 +1502,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22762"
+   "page": "https://t.me/la_masiafcb/22762",
+   "head": [
+    0.484,
+    0.311,
+    0.55
+   ]
   }
  ],
  "ניל ויסנס": [
@@ -1317,7 +1517,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/13564"
+   "page": "https://t.me/la_masiafcb/13564",
+   "head": [
+    0.483,
+    0.335,
+    0.777
+   ]
   }
  ],
  "פבלו פנייה": [
@@ -1327,7 +1532,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17702"
+   "page": "https://t.me/la_masiafcb/17702",
+   "head": [
+    0.574,
+    0.35,
+    0.718
+   ]
   }
  ],
  "פאו אספי": [
@@ -1337,7 +1547,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17985"
+   "page": "https://t.me/la_masiafcb/17985",
+   "head": [
+    0.366,
+    0.391,
+    0.849
+   ]
   }
  ],
  "מיקאל באזה": [
@@ -1347,7 +1562,12 @@
    "h": 680,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22920"
+   "page": "https://t.me/la_masiafcb/22920",
+   "head": [
+    0.461,
+    0.312,
+    0.489
+   ]
   }
  ],
  "פרה וייאקורטה": [
@@ -1357,7 +1577,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21970"
+   "page": "https://t.me/la_masiafcb/21970",
+   "head": [
+    0.473,
+    0.365,
+    0.746
+   ]
   }
  ],
  "אחמד אברקאן": [
@@ -1367,7 +1592,12 @@
    "h": 680,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21576"
+   "page": "https://t.me/la_masiafcb/21576",
+   "head": [
+    0.501,
+    0.379,
+    0.738
+   ]
   }
  ],
  "אלברו גומס": [
@@ -1377,7 +1607,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/10602"
+   "page": "https://t.me/la_masiafcb/10602",
+   "head": [
+    0.499,
+    0.33,
+    0.968
+   ]
   }
  ],
  "גיו שוקלה": [
@@ -1387,7 +1622,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/19531"
+   "page": "https://t.me/la_masiafcb/19531",
+   "head": [
+    0.496,
+    0.384,
+    0.395
+   ]
   }
  ],
  "אוסקר מדינה": [
@@ -1397,7 +1637,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21701"
+   "page": "https://t.me/la_masiafcb/21701",
+   "head": [
+    0.523,
+    0.339,
+    0.674
+   ]
   }
  ],
  "ג'רארד מויול": [
@@ -1407,7 +1652,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/11487"
+   "page": "https://t.me/la_masiafcb/11487",
+   "head": [
+    0.498,
+    0.372,
+    0.674
+   ]
   }
  ],
  "רוברט אוליברס": [
@@ -1417,7 +1667,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/18114"
+   "page": "https://t.me/la_masiafcb/18114",
+   "head": [
+    0.499,
+    0.344,
+    0.734
+   ]
   }
  ],
  "איגנאסי בסאס": [
@@ -1427,7 +1682,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21472"
+   "page": "https://t.me/la_masiafcb/21472",
+   "head": [
+    0.466,
+    0.351,
+    0.615
+   ]
   }
  ],
  "אונאי באלמון": [
@@ -1437,7 +1697,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21636"
+   "page": "https://t.me/la_masiafcb/21636",
+   "head": [
+    0.513,
+    0.369,
+    0.588
+   ]
   }
  ],
  "נואה גרסיה": [
@@ -1447,7 +1712,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23372"
+   "page": "https://t.me/la_masiafcb/23372",
+   "head": [
+    0.469,
+    0.368,
+    0.646
+   ]
   }
  ],
  "אריק דומינגס": [
@@ -1457,7 +1727,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22761"
+   "page": "https://t.me/la_masiafcb/22761",
+   "head": [
+    0.52,
+    0.341,
+    0.721
+   ]
   }
  ],
  "יסמאל זיאני": [
@@ -1477,7 +1752,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22721"
+   "page": "https://t.me/la_masiafcb/22721",
+   "head": [
+    0.515,
+    0.333,
+    0.699
+   ]
   }
  ],
  "שיין קלייברט": [
@@ -1487,7 +1767,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21356"
+   "page": "https://t.me/la_masiafcb/21356",
+   "head": [
+    0.405,
+    0.458,
+    1
+   ]
   }
  ],
  "ויקטור לאו": [
@@ -1497,7 +1782,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23660"
+   "page": "https://t.me/la_masiafcb/23660",
+   "head": [
+    0.705,
+    0.564,
+    0.801
+   ]
   }
  ],
  "איברהים באבייב": [
@@ -1507,7 +1797,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21065"
+   "page": "https://t.me/la_masiafcb/21065",
+   "head": [
+    0.55,
+    0.2,
+    0.5
+   ]
   }
  ],
  "ז'וסואה קאיסדו": [
@@ -1517,7 +1812,12 @@
    "h": 632,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23230"
+   "page": "https://t.me/la_masiafcb/23230",
+   "head": [
+    0.456,
+    0.334,
+    0.606
+   ]
   }
  ],
  "מאדו מורסיה": [
@@ -1527,7 +1827,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17700"
+   "page": "https://t.me/la_masiafcb/17700",
+   "head": [
+    0.452,
+    0.378,
+    0.571
+   ]
   }
  ],
  "מקס בונפיל": [
@@ -1537,7 +1842,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21626"
+   "page": "https://t.me/la_masiafcb/21626",
+   "head": [
+    0.559,
+    0.307,
+    0.715
+   ]
   }
  ],
  "אדר אייר": [
@@ -1547,7 +1857,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21408"
+   "page": "https://t.me/la_masiafcb/21408",
+   "head": [
+    0.565,
+    0.331,
+    0.945
+   ]
   }
  ],
  "יואנסלי אונשטיין": [
@@ -1557,7 +1872,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/20532"
+   "page": "https://t.me/la_masiafcb/20532",
+   "head": [
+    0.494,
+    0.481,
+    1
+   ]
   }
  ],
  "חואן יבארה": [
@@ -1567,7 +1887,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22070"
+   "page": "https://t.me/la_masiafcb/22070",
+   "head": [
+    0.476,
+    0.362,
+    0.815
+   ]
   }
  ],
  "חאבי קסטרו": [
@@ -1577,7 +1902,12 @@
    "h": 190,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23298"
+   "page": "https://t.me/la_masiafcb/23298",
+   "head": [
+    0.62,
+    0.33,
+    0.45
+   ]
   }
  ],
  "מירזה צ'אטוביץ'": [
@@ -1587,7 +1917,12 @@
    "h": 680,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23316"
+   "page": "https://t.me/la_masiafcb/23316",
+   "head": [
+    0.488,
+    0.348,
+    0.867
+   ]
   }
  ],
  "אלכס גונסאלס": [
@@ -1597,7 +1932,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/20850"
+   "page": "https://t.me/la_masiafcb/20850",
+   "head": [
+    0.449,
+    0.566,
+    1
+   ]
   }
  ],
  "עזיז איסה": [
@@ -1607,7 +1947,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23354"
+   "page": "https://t.me/la_masiafcb/23354",
+   "head": [
+    0.3,
+    0.45,
+    0.65
+   ]
   }
  ],
  "סמו בורניקל": [
@@ -1627,7 +1972,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17678"
+   "page": "https://t.me/la_masiafcb/17678",
+   "head": [
+    0.424,
+    0.339,
+    0.636
+   ]
   }
  ],
  "אדריאן גררו": [
@@ -1637,7 +1987,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/12796"
+   "page": "https://t.me/la_masiafcb/12796",
+   "head": [
+    0.55,
+    0.45,
+    0.75
+   ]
   }
  ],
  "רוק מרטינס": [
@@ -1647,7 +2002,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb"
+   "page": "https://t.me/la_masiafcb",
+   "head": [
+    0.563,
+    0.366,
+    0.828
+   ]
   }
  ],
  "לוקה פרס": [
@@ -1657,7 +2017,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22760"
+   "page": "https://t.me/la_masiafcb/22760",
+   "head": [
+    0.5,
+    0.22,
+    0.5
+   ]
   }
  ],
  "פאו ברגס": [
@@ -1667,7 +2032,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17217"
+   "page": "https://t.me/la_masiafcb/17217",
+   "head": [
+    0.498,
+    0.395,
+    0.77
+   ]
   }
  ],
  "ג'ניס קלואה": [
@@ -1677,7 +2047,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/21207"
+   "page": "https://t.me/la_masiafcb/21207",
+   "head": [
+    0.483,
+    0.436,
+    0.681
+   ]
   }
  ],
  "ביירון מנדוסה": [
@@ -1687,7 +2062,12 @@
    "h": 640,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/17976"
+   "page": "https://t.me/la_masiafcb/17976",
+   "head": [
+    0.532,
+    0.419,
+    0.925
+   ]
   }
  ],
  "איגנסי קר": [
@@ -1697,7 +2077,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://www.3cat.cat/esport3/qui-es-ignasi-quer-de-la-lliga-elit-a-ser-lheroi-del-barca-atletic-amb-un-poquer/noticia/3427446/"
+   "page": "https://www.3cat.cat/esport3/qui-es-ignasi-quer-de-la-lliga-elit-a-ser-lheroi-del-barca-atletic-amb-un-poquer/noticia/3427446/",
+   "head": [
+    0.484,
+    0.477,
+    1
+   ]
   }
  ],
  "אליוט דאוסי": [
@@ -1707,7 +2092,12 @@
    "h": 800,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://barcauniversal.com/official-barcelona-secure-contract-renewals-of-two-la-masia-gems/"
+   "page": "https://barcauniversal.com/official-barcelona-secure-contract-renewals-of-two-la-masia-gems/",
+   "head": [
+    0.521,
+    0.503,
+    1
+   ]
   }
  ],
  "מהדי אל-מאימוני": [
@@ -1717,7 +2107,12 @@
    "h": 200,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://africasoccer.com/morocco-mehdi-el-maimouni-barcelona-la-masia-transfer/"
+   "page": "https://africasoccer.com/morocco-mehdi-el-maimouni-barcelona-la-masia-transfer/",
+   "head": [
+    0.5,
+    0.409,
+    0.946
+   ]
   }
  ]
 }

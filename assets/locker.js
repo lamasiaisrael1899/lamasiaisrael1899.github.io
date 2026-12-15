@@ -27,10 +27,12 @@
     </div>
     <section class="lk-card" aria-live="polite">
       <p class="lk-kicker"><span class="lk-team"></span><span class="lk-posk"></span></p>
+      <figure class="lk-photo" hidden><img alt="" decoding="async"></figure>
       <div class="lk-head"><span class="num"></span><div><h2 id="lk-title"></h2><p class="lat-n" lang="en" dir="ltr"></p></div></div>
       <dl></dl>
       <div class="lk-links"></div>
       <p class="lk-src"></p>
+      <p class="lk-credit" hidden>צילום: <a target="_blank" rel="noopener"></a></p>
       <p class="lk-hint">מעבר בין שחקנים: החצים, המקלדת או החלקה על החולצה.</p>
     </section>
     <button type="button" class="lk-btn lk-close" aria-label="סגירה">✕</button>`;
@@ -72,6 +74,17 @@
       dd.append(ol); dl.append(dt, dd);
     }
     stage.querySelector('.lk-src').textContent = p.src || '';
+    // his photo, cropped to the face, pops in when the site has one
+    const fig = stage.querySelector('.lk-photo'), img = fig.querySelector('img'), cr = stage.querySelector('.lk-credit');
+    fig.hidden = cr.hidden = !p.ph;
+    if (p.ph) {
+      const { s, x, y, w, r } = p.ph;
+      img.src = s; img.alt = p.n;
+      Object.assign(img.style, { width:`${100 / w}%`, left:`${50 - 100 * x / w}%`, top:`${50 - 100 * y * r / w}%` });
+      cr.querySelector('a').href = p.ph.p; cr.querySelector('a').textContent = p.ph.c;
+      if (!still) fig.animate([{ transform:'scale(.4)', opacity:0 }, { transform:'scale(1.08)', opacity:1, offset:.7 }, { transform:'scale(1)' }],
+                              { duration:520, delay:220, easing:'cubic-bezier(.3,.7,.3,1)', fill:'backwards' });
+    } else img.removeAttribute('src');
     const links = stage.querySelector('.lk-links');
     links.replaceChildren();
     for (const [href, label] of [[p.review, 'לסיקור'], [p.player, 'לעמוד השחקן']]) {

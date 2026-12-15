@@ -92,6 +92,13 @@
 .lk-hint { margin-top:10px; font-size:.85rem; color:rgb(var(--cream-rgb) / .55); }
 .lk-src { margin-top:10px; font-size:.8rem; color:rgb(var(--cream-rgb) / .55); }
 .lk-src:empty { display:none; }
+/* the player's face at the top of his card */
+.lk-photo { position:relative; width:112px; aspect-ratio:1; margin:6px 0 0; border-radius:50%; overflow:hidden; background:#2a2620;
+  box-shadow:0 0 0 3px var(--gold), 0 10px 24px rgb(0 0 0 / .5); }
+.lk-photo img { position:absolute; max-width:none; height:auto; }
+.lk-credit { margin-top:6px; font-size:.75rem; color:rgb(var(--cream-rgb) / .5); }
+.lk-credit a { color:inherit; }
+@media (max-width:760px) { .lk-photo { width:84px; } }
 html.lk-open { overflow:hidden; }
 
 @media (max-width:760px) {
