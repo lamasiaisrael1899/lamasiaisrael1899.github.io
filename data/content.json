@@ -10,7 +10,7 @@
     "פורמט התוצאות: ציון בארסה ראשון. בפוסטי הסיכום (#23408, #23511) הפורמט דו-משמעי לגבי בית/חוץ, ולכן home=null",
     "תוצאות סוף השבוע (results): הסדר בכל תוצאה הוא שערי בארסה קודם. בפוסט #23839 הניקוד כתוב הפוך (למשל 'ניצחון 3:4'). אלבין ובנחמין לא נכנסו כי לא ברור לאיזו קבוצה עד-גיל כל אחת מהן מתאימה.",
     "upcoming: תאריך משחק הגביע מול סראגוסה הוא 'מחר' בפוסט #23850 מ-14.12, כלומר 15.12. משחק מכבי ת\"א: '2 או 3 בפברואר' לפי סיכום latest.",
-    "upcoming מ-lapreferente (צילום מסך, 15.12.2026): נכנסו רק משחקי כדורגל של קבוצות הגברים שבאתר. בלי כדורסל, פוטסל (הקבוצות בשם 'Barça' ובליגות 'Divisió D'Honor' / 'Nacional' / 'Prime Futsal' / 'F.S.') ונשים. התאמת קטגוריות: Cadete S15 = קאדטים ב', Infantil S13 = אינפאנטיל ב', Benjamín Sub10 = עד 10 א', Benjamín S9 = עד 9 א', Alevín A Preferente = עד 11 א'. משחק נוער א' מול Valle de Aranguren (16.12) לא נכנס: לא ברור אם הוא כדורגל או פוטסל."
+    "upcoming מ-lapreferente (צילום מסך, 15.12.2026): נכנסו רק משחקי כדורגל של קבוצות הגברים שבאתר. בלי כדורסל, פוטסל (הקבוצות בשם 'Barça' ובליגות 'Divisió D'Honor' / 'Nacional' / 'Prime Futsal' / 'F.S.') ונשים. התאמת קטגוריות: Cadete S15 = קאדטים ב', Infantil S13 = אינפאנטיל ב', Benjamín Sub10 = עד 10 א', Benjamín S9 = עד 9 א', Alevín A Preferente = עד 11 א'. משחק נוער א' מול Valle de Aranguren (16.12) נכנס אחרי שמנהל העמוד אישר שזה כדורגל."
   ],
   "headline": {
     "kicker": "מונדיאל עד גיל 17",
@@ -2275,6 +2275,16 @@
       "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html",
       "note_he": "אוריין, קאמפוס וביסוו צפויים להיות בסגל",
       "source": 23850
+    },
+    {
+      "date": "2026-12-16",
+      "time": "12:00",
+      "team": "juvenil-a",
+      "opponent_he": "ואיה דה ארנגורן",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3, מחזור 14",
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
       "date": "2026-12-16",
