@@ -895,3 +895,16 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .steps li:last-child { border-color:var(--gold); }
 .wnote { margin-top:14px; font-size:.92rem; color:rgb(var(--cream-rgb) / .8); max-width:70ch; }
 .tlist .src { font-size:.8rem; color:var(--ink-soft); margin-inline-start:6px; }
+
+/* a player's facts on his page: label and value in two columns, one line each */
+.pfacts { margin:28px 0 8px; }
+.pfacts dl { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:0 32px; margin-top:12px; }
+.pfacts dl div { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-top:1px solid var(--rule); }
+.pfacts dt { color:var(--ink-soft); font-size:.92rem; }
+.pfacts dd { margin:0; font-weight:600; text-align:start; }
+.pfacts .note { margin-top:10px; font-size:.82rem; opacity:.7; }
+.muted { opacity:.7; font-weight:400; }
+/* the rest of his team, as a plain list of names */
+.mates { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:0 28px; margin-top:16px; }
+.mates li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--rule); }
+.mates li span { font-size:.85rem; opacity:.7; }

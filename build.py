@@ -431,6 +431,9 @@ def name_links():
     out = {}
     for p in D["players"]:
         out.setdefault(p["name_he"], f"players/{p['slug']}.html")
+    for x in PDB:
+        if pdb_by_name(x["name_he"]):
+            out.setdefault(x["name_he"], f"players/{x['id']}.html")
     for v in LISTED:
         out.setdefault(v["name"], f"reviews/{v['slug']}.html")
     for n, slug in {**ROSTER_REVIEW, **SQUAD_REVIEW}.items():
@@ -812,9 +815,10 @@ def build_review(v):
     d = post(v["id"])
     p = PLAYERS.get(v.get("player"))
     cap = ""
-    if p:
-        cap = (f'<p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem"><span>{e(team_name(p["team"]))}</span>'
-               f'<span>{e(p["position_he"])}</span><span><a href="{r}players/{p["slug"]}.html">לעמוד השחקן</a></span></p>')
+    x = PDB_ID.get(p["slug"]) if p else next((y for y in PDB if review_of_player(y) is v), None)
+    if x:
+        cap = (f'<p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem"><span>{e(team_name(x["team"]))}</span>'
+               f'<span>{e(x.get("position_he") or x["pos"])}</span><span><a href="{r}players/{x["id"]}.html">לעמוד השחקן</a></span></p>')
     group = LEGENDS if v.get("legend") else FAILED if v in FAILED else CURRENT
     k = group.index(v) if v in group else -1
     # the same player reviewed again later: each review points to the other
@@ -884,7 +888,7 @@ def build_player(p):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{story}{timeline(p['name_he'], r)}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
+  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{player_facts(PDB_ID[p['slug']], r)}{story}{timeline(p['name_he'], r)}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
 </section>
 """)
     mine = {f"players/{p['slug']}.html"} | ({f"reviews/{v['slug']}.html"} if v else set())
@@ -904,6 +908,118 @@ def build_player(p):
     out.append("</main>")
     out.append(footer(r))
     (ROOT / f"players/{p['slug']}.html").write_text("".join(out), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- profiles: a page for every player in players.json
+
+NO_BIRTHDATE = {"omri-weiss-sharabi"}   # kept off his page, as before
+
+
+def pdb_by_name(name):
+    """The one player in players.json with this name, or None (no one, or two players share it)."""
+    found = [x for x in PDB if x["name_he"] == name]
+    return found[0] if len(found) == 1 else None
+
+
+def review_of_player(x):
+    """The review about this player, if the channel wrote one (matched by his page, by hand, or by a name only he has)."""
+    if x.get("page") in REVIEW_OF:
+        return REVIEW_OF[x["page"]]
+    slug = ROSTER_REVIEW.get(x["name_he"]) or SQUAD_REVIEW.get(x["name_he"])
+    if not slug and pdb_by_name(x["name_he"]):
+        slug = next((v["slug"] for v in LISTED if v["name"] == x["name_he"] and v not in LEGENDS and v not in FAILED), None)
+    return next((v for v in REVIEWS if v["slug"] == slug), None) if slug else None
+
+
+def arrival_of(x):
+    """The transfer that brought him to the academy, if the transfers page has it: (club, window)."""
+    for w in D["transfer_windows"]:
+        for m in w["arrivals"]:
+            if m["name_he"] == x["name_he"] and m.get("club_he"):
+                return m["club_he"], w["window_he"]
+    return None
+
+
+def player_photo_key(x):
+    v = review_of_player(x)
+    return next((k for k in (x.get("page"), v and v["slug"], x["id"], x["name_he"]) if k and PHOTOS.get(k)), None)
+
+
+def player_facts(x, r):
+    """The facts the site holds about a player, as a list; a fact it does not hold is left out, never guessed."""
+    t = tm_of(x["team"], x["name_he"])
+    tm_pos = t.get("tm_pos") if TM_GROUP.get(t.get("tm_pos")) == x["pos"] else ""
+    rows = []
+    pos = x.get("position_he") or tm_pos or x["pos"]
+    if pos:
+        rows.append(("עמדה", e(pos)))
+    if x["team"] in NUMBERED and x.get("number") is not None:
+        rows.append(("מספר חולצה", f'<span class="num">{x["number"]}</span>'))
+    born = x.get("born") or t.get("born") or ""
+    if len(born) == 10 and x["id"] not in NO_BIRTHDATE:
+        rows.append(("נולד", f'<span class="num">{date_he(born)}</span>{age_span(born)}'))
+    for label, key in (("לאום", "nat"), ("רגל חזקה", "foot"), ("גובה", "height")):
+        if t.get(key):
+            rows.append((label, e(t[key])))
+    team = "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])
+    rows.append(("קבוצה", f'<a href="{r}teams/index.html#{x["team"]}">{e(team)}</a>'))
+    arr = arrival_of(x)
+    if arr:
+        rows.append(("הגיע מ", f'{e(arr[0])} <span class="muted">({e(arr[1])})</span>'))
+    if t.get("contract"):
+        rows.append(("חוזה עד", f'<span class="num">{t["contract"]}</span>'))
+    src = f'<p class="note">{e(t["src"])}</p>' if t else ""
+    return (f'<section class="pfacts" aria-labelledby="facts-{x["id"]}"><h2 class="knit knit-m" id="facts-{x["id"]}">פרטים</h2>'
+            f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)}</dl>{src}</section>')
+
+
+def build_profile(x):
+    """players/<id>.html for a player without a full page: what the site knows about him, his way through the academy,
+    the review about him (if any) and every text that names him."""
+    r = "../"
+    v = review_of_player(x)
+    team = "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])
+    key = player_photo_key(x)
+    lat = x.get("name_lat") or ""
+    pos = x.get("position_he") or x["pos"]
+    desc = f"{x['name_he']}{f' ({lat})' if lat else ''}{f', {pos}' if pos else ''} ב{team}: פרטים, המסלול באקדמיה וכל מה שנכתב עליו באתר."
+    if v:   # the opening of the review, and the way to the rest
+        story = (f'<h2 class="knit knit-m">מתוך הסיקור</h2>{paras(v["id"], 2)}'
+                 f'<p class="all"><a href="{r}reviews/{v["slug"]}.html">לסיקור המלא {ARROW}</a></p>')
+    else:
+        story = ""
+    href = f"players/{x['id']}.html"
+    out = [head(x["name_he"], desc, r, path=href, image=first_src(key) if key else None, kind="profile"), topbar(r, "teams")]
+    out.append(f"""<main id="main">
+<section class="band blau page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/index.html#{x['team']}">{e(team)}</a></p>
+    <h1 class="knit knit-xl">{e(x['name_he'])}</h1>
+    {f'<p class="lat" lang="en" dir="ltr" style="text-align:right">{e(lat)}</p>' if lat else ''}
+  </div>
+</section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band yarn">
+  <div class="wrap prose">{photo(key, r, x['name_he']) if key else ''}{player_facts(x, r)}{story}{timeline(x['name_he'], r)}{share_bar(href, x['name_he'])}</div>
+</section>
+""")
+    about = [a for a in texts_about({href} | ({f"reviews/{v['slug']}.html"} if v else set())) if not (v and a[2] == f"reviews/{v['slug']}.html")]
+    if about:
+        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
+<section class="band yarn2" aria-labelledby="about-title"><div class="wrap">
+  <h2 class="knit knit-m" id="about-title">כתבות ועדכונים שמזכירים אותו <span class="num">({len(about)})</span></h2>
+  <ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(t)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, t, h, i, _ in about)}</ul>
+</div></section>""")
+    mates = [y for y in PDB if y["team"] == x["team"] and y["id"] != x["id"]]
+    if mates:
+        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
+<section class="band yarn2"><div class="wrap">
+  <h2 class="knit knit-m">עוד ב{e(team)}</h2>
+  <ul class="mates">{"".join(f'<li><a href="{y["id"]}.html">{e(y["name_he"])}</a><span>{e(y["pos"])}</span></li>' for y in mates)}</ul>
+</div></section>""")
+    out.append("</main>")
+    out.append(footer(r))
+    (ROOT / href).write_text("".join(out), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- teams
@@ -1206,7 +1322,11 @@ SQUAD_REVIEW = {"גאבי": "gavi"}
 
 
 def _squad_href(s, r):
-    """Where a squad member's name leads: their player page, or else the review about them (None if neither)."""
+    """Where a player's name leads: his profile (every player in players.json has one); for a name that is not
+    one current player, his full page or the review about him (None if neither)."""
+    x = PDB_ID.get(s.get("id")) or pdb_by_name(s["name_he"].replace(" (קפטן)", ""))
+    if x:
+        return f"{r}players/{x['id']}.html"
     match = next((p for p in D["players"] if p["name_he"] == s["name_he"]), None)
     if match:
         return f"{r}players/{match['slug']}.html"
@@ -1398,10 +1518,11 @@ def build_transfers():
 def build_graduates():
     """graduates.html: the academy's players in the first team today, the legends, and Messi on La Masia."""
     r = ""
-    # each graduate's name leads to the review about them (or their player page), where there is one
+    # each graduate's name leads to his profile (which opens the review about him), or else to the review
     def grad_name(g):
+        x = pdb_by_name(g["name_he"])
         rev = REVIEW_OF.get(next((p["slug"] for p in D["players"] if p["name_he"] == g["name_he"]), ""))
-        href = f"{r}reviews/{rev['slug']}.html" if rev else _squad_href(g, r)   # the review first, then the player page
+        href = f"{r}players/{x['id']}.html" if x else f"{r}reviews/{rev['slug']}.html" if rev else _squad_href(g, r)
         return f'<a href="{href}">{e(g["name_he"])}</a>' if href else e(g["name_he"])
     grads = "".join(f"<tr><td class='name'>{grad_name(g)}</td><td>{e(g['position_he'])}</td><td class='num'>{g['debut_year'] or ''}</td></tr>"
                     for g in D["graduates_first_team"])
@@ -1531,6 +1652,9 @@ if __name__ == "__main__":
         build_review(v)
     for p in D["players"]:
         build_player(p)
+    for x in PDB:
+        if not x.get("page"):
+            build_profile(x)
     build_teams()
     build_locker_trial()
     build_players_index()
@@ -1545,4 +1669,4 @@ if __name__ == "__main__":
     build_lineup()
     build_search()
     open_outside_links()
-    print("built", 7 + 1 + len(REVIEWS) + len(D["players"]) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 7 + 1 + len(REVIEWS) + len(PDB) + 1 + len(PICKS["articles"]) + len(news), "pages")
