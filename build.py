@@ -550,10 +550,12 @@ def upcoming():
 def result_li(x, r):
     a, b = (int(n) for n in x["score"].split("-"))
     res, label = ("w", "נ") if a > b else ("l", "ה") if a < b else ("d", "ת")
-    src = f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else ""
+    src = (f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else "") + \
+          (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url") else "")
+    where = {True: "בבית", False: "בחוץ"}.get(x.get("home"), "")
     return (f'<li><span class="res {res}" title="{ {"w": "ניצחון", "d": "תיקו", "l": "הפסד"}[res] }">{label}</span>'
             f'<span class="g-body"><span><a class="g-team" href="{r}teams/index.html#{x["team"]}">{e(team_name(x["team"]))}</a>'
-            f' <b class="num g-score" dir="ltr">{x["score"]}</b></span><span class="g-line">מול {e(x["opponent_he"])}</span>'
+            f' <b class="num g-score" dir="ltr">{x["score"]}</b></span><span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
             f'<span class="g-meta"><time>{date_he(x["date"])}</time>{" · " + e(x["comp"]) if x.get("comp") else ""}{src}</span></span></li>')
 
 

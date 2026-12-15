@@ -10,7 +10,8 @@
     "פורמט התוצאות: ציון בארסה ראשון. בפוסטי הסיכום (#23408, #23511) הפורמט דו-משמעי לגבי בית/חוץ, ולכן home=null",
     "תוצאות סוף השבוע (results): הסדר בכל תוצאה הוא שערי בארסה קודם. בפוסט #23839 הניקוד כתוב הפוך (למשל 'ניצחון 3:4'). אלבין ובנחמין לא נכנסו כי לא ברור לאיזו קבוצה עד-גיל כל אחת מהן מתאימה.",
     "upcoming: תאריך משחק הגביע מול סראגוסה הוא 'מחר' בפוסט #23850 מ-14.12, כלומר 15.12. משחק מכבי ת\"א: '2 או 3 בפברואר' לפי סיכום latest.",
-    "upcoming מ-lapreferente (צילום מסך, 15.12.2026): נכנסו רק משחקי כדורגל של קבוצות הגברים שבאתר. בלי כדורסל, פוטסל (הקבוצות בשם 'Barça' ובליגות 'Divisió D'Honor' / 'Nacional' / 'Prime Futsal' / 'F.S.') ונשים. התאמת קטגוריות: Cadete S15 = קאדטים ב', Infantil S13 = אינפאנטיל ב', Benjamín Sub10 = עד 10 א', Benjamín S9 = עד 9 א', Alevín A Preferente = עד 11 א'. משחק נוער א' מול Valle de Aranguren (16.12) נכנס אחרי שמנהל העמוד אישר שזה כדורגל."
+    "upcoming מ-lapreferente (צילום מסך, 15.12.2026): נכנסו רק משחקי כדורגל של קבוצות הגברים שבאתר. בלי כדורסל, פוטסל (הקבוצות בשם 'Barça' ובליגות 'Divisió D'Honor' / 'Nacional' / 'Prime Futsal' / 'F.S.') ונשים. התאמת קטגוריות: Cadete S15 = קאדטים ב', Infantil S13 = אינפאנטיל ב', Benjamín Sub10 = עד 10 א', Benjamín S9 = עד 9 א', Alevín A Preferente = עד 11 א'. משחק נוער א' מול Valle de Aranguren (16.12) נכנס אחרי שמנהל העמוד אישר שזה כדורגל.",
+    "results מ-lapreferente (צילום מסך, 15.12.2026): רק כדורגל של קבוצות הגברים שבאתר. קאדטים א'/ב' ואינפאנטיל א'/ב' שוחקו ב-12.12 (בפוסט #23839 הם בסיכום של סוף השבוע 13.12). אינפאנטיל ג' 12-0 לא מופיע בצילום ונשאר לפי הערוץ."
   ],
   "headline": {
     "kicker": "מונדיאל עד גיל 17",
@@ -2204,7 +2205,11 @@
       "opponent_he": "ראוס",
       "score": "2-2",
       "comp": "סגונדה פדרסיון",
-      "source": 23861
+      "source": 23861,
+      "time": "16:00",
+      "home": true,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
       "date": "2026-12-13",
@@ -2212,7 +2217,11 @@
       "opponent_he": "ג'ירונה",
       "score": "4-3",
       "comp": "ליגה",
-      "source": 23839
+      "source": 23839,
+      "time": "12:00",
+      "home": false,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
       "date": "2026-12-13",
@@ -2220,39 +2229,59 @@
       "opponent_he": "מרקנטיל",
       "score": "3-2",
       "comp": "ליגה",
-      "source": 23839
+      "source": 23839,
+      "time": "16:15",
+      "home": false,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "team": "cadete-a",
       "opponent_he": "ז'ימנסטיק מנרסה",
       "score": "0-0",
       "comp": "ליגה",
-      "source": 23839
+      "source": 23839,
+      "time": "12:30",
+      "home": true,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "team": "cadete-b",
       "opponent_he": "ז'ימנסטיק מנרסה",
       "score": "1-1",
       "comp": "ליגה",
-      "source": 23839
+      "source": 23839,
+      "time": "13:45",
+      "home": false,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "team": "infantil-a",
       "opponent_he": "מרקנטיל",
       "score": "3-0",
       "comp": "ליגה",
-      "source": 23839
+      "source": 23839,
+      "time": "10:30",
+      "home": true,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "team": "infantil-b",
       "opponent_he": "מרקנטיל",
       "score": "4-0",
       "comp": "ליגה",
-      "source": 23839
+      "source": 23839,
+      "time": "16:45",
+      "home": false,
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     },
     {
       "date": "2026-12-13",
@@ -2261,6 +2290,50 @@
       "score": "12-0",
       "comp": "ליגה",
       "source": 23839
+    },
+    {
+      "date": "2026-12-12",
+      "time": "18:30",
+      "team": "first-team",
+      "opponent_he": "מלאגה",
+      "score": "6-0",
+      "home": false,
+      "comp": "לה ליגה, מחזור 16",
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "09:00",
+      "team": "u9-a",
+      "opponent_he": "קאן בושרס",
+      "score": "10-1",
+      "home": true,
+      "comp": "פרפרנטה עד 9",
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "12:00",
+      "team": "u11-a",
+      "opponent_he": "ז'ימנסטיק מנרסה",
+      "score": "2-5",
+      "home": true,
+      "comp": "פרפרנטה קטלאנית",
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "10:45",
+      "team": "u10-a",
+      "opponent_he": "ז'ימנסטיק מנרסה",
+      "score": "8-3",
+      "home": false,
+      "comp": "פרפרנטה קטלאנית עד 10",
+      "source_he": "lapreferente",
+      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
     }
   ],
   "upcoming": [
