@@ -1719,5 +1719,35 @@
    "license": "טלגרם",
    "page": "https://africasoccer.com/morocco-mehdi-el-maimouni-barcelona-la-masia-transfer/"
   }
+ ],
+ "zaragoza-four": [
+  {
+   "src": "assets/articles/zaragoza-four.jpg",
+   "w": 639,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23868"
+  }
+ ],
+ "graduates-abroad-december": [
+  {
+   "src": "assets/articles/graduates-abroad-december.jpg",
+   "w": 639,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23869"
+  }
+ ],
+ "zaragoza-former": [
+  {
+   "src": "assets/articles/zaragoza-former.jpg",
+   "w": 639,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23867"
+  }
  ]
 }

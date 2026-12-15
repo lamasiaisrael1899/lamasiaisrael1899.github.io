@@ -539,6 +539,21 @@
  "review_failed": "הכשרונות הגדולים שנכשלו במעבר לקבוצה הבוגרת",
  "articles": [
   {
+   "id": 23869,
+   "slug": "graduates-abroad-december",
+   "title": "הבוגרים בעולם: הסקירה הראשונה"
+  },
+  {
+   "id": 23868,
+   "slug": "zaragoza-four",
+   "title": "ארבעה מסראגוסה בלה מאסיה"
+  },
+  {
+   "id": 23867,
+   "slug": "zaragoza-former",
+   "title": "שלושה עם עבר בבארסה בסראגוסה"
+  },
+  {
    "id": 23855,
    "slug": "mayans-u17-summary",
    "title": "סיכום המונדיאל של מאייאנס",
