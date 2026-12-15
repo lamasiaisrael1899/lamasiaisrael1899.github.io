@@ -107,9 +107,16 @@ html.lk-open { overflow:hidden; }
 .team-head .coach b { color:var(--gold); }
 .team-head .ours { margin-top:14px; }
 
-/* the name under a shirt when it is pointed at (like a label on the rail) */
-.hang .hname { position:absolute; top:calc(100% + 6px); inset-inline:-40px; text-align:center; font:700 .9rem/1.25 var(--body); color:var(--cream);
-  opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s; pointer-events:none; text-wrap:balance; }
+/* every shirt has its player's name under it: the surname, in two staggered rows so neighbours never collide;
+   pointed at, the label grows to the full name (with the number) */
+.rack { padding-bottom:58px; }
+.rack li { margin-inline-start:-54px; }
+.hang .hname { position:absolute; top:calc(100% + 6px); inset-inline:-10px; text-align:center; font:700 .8rem/1.2 var(--body);
+  color:rgb(var(--cream-rgb) / .85); pointer-events:none; white-space:nowrap; }
+.rack li:nth-child(even) .hname { top:calc(100% + 26px); }
+.hang .hname .full { display:none; }
 .hang .hname b { color:var(--gold); margin-inline-end:4px; }
-.hang:hover .hname, .hang:focus-visible .hname { opacity:1; transform:none; }
-@media (hover:none) { .hang .hname { display:none; } }
+.hang:hover .hname, .hang:focus-visible .hname { z-index:4; color:var(--cream); }
+.hang:hover .hname .short, .hang:focus-visible .hname .short { display:none; }
+.hang:hover .hname .full, .hang:focus-visible .hname .full { display:inline-block; padding:3px 8px; border-radius:4px; background:rgb(14 13 11 / .92); }
+@media (max-width:760px) { .rack li { margin-inline-start:-50px; } }

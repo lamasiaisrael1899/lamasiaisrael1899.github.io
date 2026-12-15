@@ -1093,7 +1093,7 @@ def locker(slug, r, defs=True):
             shirts.append(f'<li><button type="button" class="hang{" gk" if d["gk"] else ""}" data-k="{k}" aria-label="{e(d["n"])}{", מספר " + str(d["num"]) if d["num"] else ""}">'
                           f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
                           f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-front{kit}"/></svg>{num}</span>'
-                          f'<span class="hname" aria-hidden="true">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></button></li>')
+                          f'<span class="hname" aria-hidden="true"><span class="short">{e(d["back"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}">'
