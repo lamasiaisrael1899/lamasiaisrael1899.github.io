@@ -46,7 +46,7 @@
     stage.querySelector('.back use').setAttribute('href', '#lk-back' + kit);
     stage.querySelector('.front .num').textContent = p.num || '';
     stage.querySelector('.back .num').textContent = p.num || '';
-    stage.querySelector('.lk-name').textContent = p.back;
+    const nm = stage.querySelector('.lk-name'); nm.textContent = p.back; nm.style.setProperty('--len', Math.max(p.back.length, 4));
     stage.querySelector('.lk-pos').textContent = p.num ? '' : p.pos;
     stage.querySelector('.lk-team').textContent = L.team;
     stage.querySelector('.lk-posk').textContent = p.pos;

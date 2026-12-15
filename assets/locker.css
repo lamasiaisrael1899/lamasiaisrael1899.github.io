@@ -47,8 +47,10 @@
 /* this season's lettering: gold on the outfield shirts, white on the goalkeepers' */
 .lk-stage.gk .lk-face .num, .lk-stage.gk .lk-name { color:#fff; }
 .lk-face.front .num { top:30%; font:800 clamp(3.6rem, 11vw, 6rem)/1 var(--display); }
-.lk-name { position:absolute; top:19%; inset-inline:16%; text-align:center; font:800 clamp(1.5rem, 4.6vw, 2.6rem)/1.05 var(--display);
-  color:#f0b93a; letter-spacing:.02em; text-shadow:0 2px 0 rgb(0 0 0 / .3); overflow-wrap:anywhere; }
+.lk-name { position:absolute; top:19%; inset-inline:16%; text-align:center; font:800 min(15cqw, calc(118cqw / var(--len, 6)))/1.05 var(--display);
+  color:#f0b93a; letter-spacing:.02em; text-shadow:0 2px 0 rgb(0 0 0 / .3); white-space:nowrap; }
+/* the name is as big as the shirt's back allows: short names large, long ones scaled down to fit (--len is set by locker.js) */
+.lk-face.back { container-type:inline-size; }
 .lk-face.back .num { top:34%; font:800 clamp(6rem, 22vw, 11rem)/1 var(--display); }
 .lk-face.back .num:empty + .lk-pos { display:block; }
 .lk-pos { display:none; position:absolute; top:40%; inset-inline:0; text-align:center; font:700 clamp(1.2rem, 3.6vw, 2rem)/1 var(--display); color:#e9b949; }
