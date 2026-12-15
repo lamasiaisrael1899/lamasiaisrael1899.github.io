@@ -56,8 +56,8 @@
 .lk-face.back { container-type:inline-size; }
 .lk-face.back .num { top:34%; font:800 clamp(6rem, 22vw, 11rem)/1 var(--display); }
 .lk-face.back .num:empty + .lk-pos { display:block; }
-.lk-pos { display:none; position:absolute; top:36%; inset-inline:0; text-align:center; font:800 24cqw/1 var(--display); color:#f0b93a;
-  white-space:nowrap; text-shadow:0 2px 0 rgb(0 0 0 / .3); }   /* where no number is known, the position stands big in its place */
+.lk-pos { display:none; position:absolute; top:36%; inset-inline:0; text-align:center; font:800 calc(min(15cqw, 118cqw / var(--len, 6)) * .75)/1 var(--display); color:#f0b93a;
+  white-space:nowrap; text-shadow:0 2px 0 rgb(0 0 0 / .3); }   /* where no number is known, the position stands in its place, a size below the name */
 .lk-stage.gk .lk-pos { color:#fff; }
 
 .lk-card { align-self:center; max-height:100%; overflow:auto; padding:22px 22px 18px; border-radius:14px;
