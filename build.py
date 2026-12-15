@@ -1259,10 +1259,7 @@ def build_teams():
             ours = (f'<ul class="ours" aria-label="שחקנים עם עמוד או סיקור">'
                     + "".join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in ours) + "</ul>") if ours else ""
             age_txt = f'עד גיל <b class="num">{age}</b> · ' if age else ""
-            if slug == "first-team":   # the first team keeps its squad as a list
-                rows = "".join(f"<li><span class='num'>{x.get('number') or ''}</span>{_squad_name(x, r)}<i>{e(x['pos_short'])}</i></li>" for x in squad)
-                body = f'<div class="wrap"><details class="squad" open><summary>סגל <span class="num">({len(squad)})</span></summary><ol>{rows}</ol></details></div>' if squad else ""
-            elif squad:
+            if squad:
                 body = f'<div class="wrap">{locker(slug, r, defs=False)}</div>'
             else:
                 body = '<div class="wrap"><p class="lede">הסגל של הקבוצה עוד לא באתר.</p></div>'
@@ -1283,12 +1280,10 @@ def build_teams():
 
 
 def team_body(slug, r):
-    """A team's squad: the locker room, or for the first team its graduates as a list."""
+    """A team's squad: the locker room (for the first team, its graduates)."""
     squad = squad_of(slug)
-    if slug == "first-team":
-        rows = "".join(f"<li><span class='num'>{x.get('number') or ''}</span>{_squad_name(x, r)}<i>{e(x['pos_short'])}</i></li>" for x in squad)
-        return (f'<div class="wrap"><details class="squad" open><summary>{FIRST_TEAM_TITLE} <span class="num">({len(squad)})</span></summary><ol>{rows}</ol>'
-                f'<p class="note">רק שחקני הסגל שגדלו בלה מאסיה, לא הסגל המלא של ברצלונה.</p></details></div>') if squad else ""
+    if slug == "first-team" and squad:   # the first team's graduates hang in a locker room too
+        return f'<div class="wrap">{locker(slug, r, defs=False)}<p class="note">רק שחקני הסגל שגדלו בלה מאסיה, לא הסגל המלא של ברצלונה.</p></div>'
     if squad:
         return f'<div class="wrap">{locker(slug, r, defs=False)}</div>'
     return '<div class="wrap"><p class="lede">הסגל של הקבוצה עוד לא באתר.</p></div>'
