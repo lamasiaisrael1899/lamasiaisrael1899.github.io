@@ -1102,6 +1102,10 @@ TM_POS = {"Goalkeeper": "שוער", "Centre-Back": "בלם", "Left-Back": "מג�
           "Defensive Midfield": "קשר אחורי", "Central Midfield": "קשר מרכזי", "Attacking Midfield": "קשר התקפי",
           "Left Midfield": "קשר שמאלי", "Right Midfield": "קשר ימני", "Left Winger": "כנף שמאל", "Right Winger": "כנף ימין",
           "Second Striker": "חלוץ שני", "Centre-Forward": "חלוץ"}
+# Transfermarkt's detailed position is shown only where it agrees with the site's own (players.json decides)
+TM_GROUP = {"שוער": "שוער", "בלם": "הגנה", "מגן שמאלי": "הגנה", "מגן ימני": "הגנה", "קשר אחורי": "קשר", "קשר מרכזי": "קשר",
+            "קשר התקפי": "קשר", "קשר שמאלי": "קשר", "קשר ימני": "קשר", "כנף שמאל": "התקפה", "כנף ימין": "התקפה",
+            "חלוץ שני": "התקפה", "חלוץ": "התקפה"}
 TM_FOOT = {"right": "ימין", "left": "שמאל", "both": "שתיהן"}
 TM_NAT = {"ES": "ספרד", "NL": "הולנד", "SR": "סורינאם", "GH": "גאנה", "UY": "אורוגוואי", "IT": "איטליה", "EC": "אקוודור",
           "EN": "אנגליה", "CI": "חוף השנהב", "DE": "גרמניה", "RS": "סרביה", "IL": "ישראל", "CZ": "צ'כיה", "GM": "גמביה",
@@ -1147,7 +1151,7 @@ def locker_player(m, slug, r):
             "pos": m["pos_short"], "gk": m["pos_short"] == "שוער", "lat": (born.get(n) or {}).get("name_lat") or "",
             "born": b if len(b) == 10 else "", "cap": "(קפטן)" in m["name_he"], "path": path if len({x["s"] for x in path}) > 1 else [],
             "review": review, "player": player, **({"ph": ph} if (ph := locker_photo(n, player, review, r)) else {}),
-            **{k: v for k, v in tm_of(slug, n).items() if v}}
+            **{k: v for k, v in tm_of(slug, n).items() if v and not (k == "tm_pos" and TM_GROUP.get(v) != m["pos_short"])}}
 
 
 def locker_photo(n, player, review, r):
