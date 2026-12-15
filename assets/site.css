@@ -941,3 +941,4 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
   .tlist td.name { flex-basis:100%; }
   .tlist td[data-l]:not([data-l="סוג"])::before { content:attr(data-l) ": "; color:var(--ink-soft); font-size:.85rem; }
 }
+.results li[hidden] { display:none; }

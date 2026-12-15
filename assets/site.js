@@ -386,3 +386,27 @@ document.addEventListener('click', ev => {
   const a = ev.target.closest('a[href^="http"]');
   if (a && a.host !== location.host && !a.target) { a.target = '_blank'; a.rel = 'noopener'; }
 }, true);
+
+// The games page: filter by team, competition and month. The choice is kept in the address, so going back
+// to the page (or sharing it) shows the same games.
+(() => {
+  const f = document.getElementById('mfilter');
+  if (!f) return;
+  const q = new URLSearchParams(location.search);
+  for (const k of ['team', 'comp', 'month']) if (q.get(k)) f[k].value = q.get(k);
+  function apply() {
+    const v = { team:f.team.value, comp:f.comp.value, month:f.month.value };
+    document.querySelectorAll('.mgames').forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll('li[data-team]').forEach(li => {
+        const ok = (!v.team || li.dataset.team === v.team) && (!v.comp || li.dataset.comp === v.comp) && (!v.month || li.dataset.month === v.month);
+        li.hidden = !ok; n += ok;
+      });
+      sec.querySelector('.mcount').textContent = `(${n})`;
+      sec.querySelector('.mnone').hidden = n > 0;
+    });
+    const p = new URLSearchParams(Object.entries(v).filter(([, x]) => x));
+    history.replaceState(history.state, '', p.toString() ? `?${p}` : location.pathname);
+  }
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
+})();

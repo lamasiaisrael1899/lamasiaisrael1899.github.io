@@ -143,7 +143,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 # the menu links: (address, label, section)
 NAV = [("reviews/index.html", "סיקורים", "reviews"), ("articles/index.html", "כתבות", "articles"),
-       ("teams/index.html", "קבוצות", "teams"), ("transfers.html", "הגעות ועזיבות", "transfers"),
+       ("teams/index.html", "קבוצות", "teams"), ("matches.html", "משחקים", "matches"), ("transfers.html", "הגעות ועזיבות", "transfers"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("lineup.html", "בניית הרכב", "lineup"),
        ("index.html#about", "אודות", "about")]
@@ -607,6 +607,30 @@ def upcoming():
     return [x for k, x in enumerate(games) if k == 0 or games[k - 1]["team"] != x["team"]]
 
 
+def il_time(x):
+    """A game's kick-off in Israel time. The times come from Spanish sources (lapreferente, the club), in Spain's time."""
+    if not x.get("time") or not x.get("date"):
+        return ""
+    t = datetime.datetime.fromisoformat(f'{x["date"]}T{x["time"]}').replace(tzinfo=ZoneInfo("Europe/Madrid"))
+    return t.astimezone(ZoneInfo("Asia/Jerusalem")).strftime("%H:%M")
+
+
+def comp_parts(comp):
+    """'ליגת הכבוד, בית 3, מחזור 14' -> ('ליגת הכבוד', 'בית 3, מחזור 14'): the competition, and the round or stage."""
+    a, _, b = (comp or "").partition(", ")
+    return a, b
+
+
+def scorers_line(x):
+    """Who scored and who set them up, only where the game's record says so."""
+    parts = []
+    if x.get("scorers_he"):
+        parts.append("כבשו: " + e(x["scorers_he"]))
+    if x.get("assists_he"):
+        parts.append("בישלו: " + e(x["assists_he"]))
+    return f'<span class="g-meta">{" · ".join(parts)}</span>' if parts else ""
+
+
 def result_li(x, r):
     a, b = (int(n) for n in x["score"].split("-"))
     res, label = ("w", "נ") if a > b else ("l", "ה") if a < b else ("d", "ת")
@@ -616,11 +640,11 @@ def result_li(x, r):
     return (f'<li><span class="res {res}" title="{ {"w": "ניצחון", "d": "תיקו", "l": "הפסד"}[res] }">{label}</span>'
             f'<span class="g-body"><span><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
             f' <b class="num g-score" dir="ltr">{x["score"]}</b></span><span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
-            f'<span class="g-meta"><time>{date_he(x["date"])}</time>{" · " + e(x["comp"]) if x.get("comp") else ""}{src}</span></span></li>')
+            f'<span class="g-meta"><time>{date_he(x["date"])}</time>{" · " + e(x["comp"]) if x.get("comp") else ""}{src}</span>{scorers_line(x)}</span></li>')
 
 
 def upcoming_li(x, r):
-    when = e(x.get("date_he") or date_he(x["date"])) + (f' <span class="num">{x["time"]}</span>' if x.get("time") else "")
+    when = e(x.get("date_he") or date_he(x["date"])) + (f' <span class="num">{il_time(x)}</span>' if x.get("time") else "")
     where = {True: "בבית", False: "בחוץ"}.get(x.get("home"), "")
     src = (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url")
            else f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else "")
@@ -1577,6 +1601,59 @@ def build_israeli():
     (ROOT / "israeli.html").write_text("".join(out), encoding="utf-8")
 
 
+def all_results():
+    """Every result the site has (the weekend summaries and the teams' recent results), newest first, each game once."""
+    allr = [{**x, "team": t["slug"]} for t in D["teams"] for x in t.get("recent_results", [])] + D.get("results", [])
+    best = {}
+    for x in allr:   # the same game in both lists: the fuller record wins
+        k = (x["team"], x["date"])
+        if k not in best or len(x) > len(best[k]):
+            best[k] = x
+    return sorted(best.values(), key=lambda x: (x["date"], x.get("time") or ""), reverse=True)
+
+
+def build_matches():
+    """matches.html: the academy's games: every upcoming game and every result the site has, filtered by team,
+    competition and month in the page (site.js). Nothing here is live: it is what the admin's sources gave."""
+    r = ""
+    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
+    nxt = sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT), key=lambda x: (x["date"], x.get("time") or "99", order.index(x["team"])))
+    res = all_results()
+    games = nxt + res
+    comps = sorted({comp_parts(x["comp"])[0] for x in games if x.get("comp")})
+    months = sorted({x["date"][:7] for x in games}, reverse=True)
+    MONTHS_HE = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+    teams = [t for t in order if any(x["team"] == t for x in games)]
+    def li(x, html):
+        return html.replace("<li>", f'<li data-team="{x["team"]}" data-comp="{e(comp_parts(x.get("comp"))[0])}" data-month="{x["date"][:7]}">', 1)
+    out = [head("משחקים ותוצאות", "כל המשחקים הקרובים והתוצאות האחרונות של קבוצות לה מאסיה, עם סינון לפי קבוצה, תחרות וחודש. השעות לפי שעון ישראל.", r, path="matches.html"),
+           topbar(r, "matches")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">משחקים ותוצאות</h1>
+  <p class="lede">כל המשחקים של קבוצות האקדמיה שיש באתר. השעות לפי שעון ישראל. התוצאות והמשחקים מתעדכנים ידנית מהמקורות שמצוינים ליד כל משחק, ואינם בזמן אמת.</p>
+  <form class="tfilter" id="mfilter" aria-label="סינון משחקים">
+    <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{"".join(f'<option value="{t}">{e(team_name(t))}</option>' for t in teams)}</select></label>
+    <label>תחרות<select name="comp"><option value="">כל התחרויות</option>{"".join(f'<option>{e(c)}</option>' for c in comps)}</select></label>
+    <label>חודש<select name="month"><option value="">כל החודשים</option>{"".join(f'<option value="{m}">{MONTHS_HE[int(m[5:]) - 1]} {m[:4]}</option>' for m in months)}</select></label>
+  </form>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band navy mgames" aria-labelledby="next-title"><div class="wrap">
+  <h2 class="knit knit-l" id="next-title">משחקים קרובים <span class="num mcount"></span></h2>
+  <ul class="results">{"".join(li(x, upcoming_li(x, r)) for x in nxt)}</ul>
+  <p class="mnone" hidden>אין משחקים קרובים שמתאימים לסינון.</p>
+</div></section>
+<div class="rib alt" aria-hidden="true"></div>
+<section class="band yarn mgames" aria-labelledby="res-title"><div class="wrap">
+  <h2 class="knit knit-l" id="res-title">תוצאות <span class="num mcount"></span></h2>
+  <ul class="results">{"".join(li(x, result_li(x, r)) for x in res)}</ul>
+  <p class="mnone" hidden>אין תוצאות שמתאימות לסינון.</p>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "matches.html").write_text("".join(out), encoding="utf-8")
+
+
 def build_transfers():
     """transfers.html: who joined the academy's teams and who left, window by window and team by team, from the club's graphics.
     Filters (window, team, kind, a name or club) work in the page itself (site.js)."""
@@ -1801,6 +1878,7 @@ if __name__ == "__main__":
             build_team_page(g, *t)
     build_articles_index()
     build_news_index()
+    build_matches()
     build_teams()
     build_locker_trial()
     build_players_index()
@@ -1815,4 +1893,4 @@ if __name__ == "__main__":
     build_lineup()
     build_search()
     open_outside_links()
-    print("built", 7 + 1 + 2 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 7 + 1 + 3 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")
