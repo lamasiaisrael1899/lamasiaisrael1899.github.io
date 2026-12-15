@@ -544,7 +544,7 @@ def latest_results():
 
 def upcoming():
     """Games that have not been played yet (by the build date), soonest first."""
-    return sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT), key=lambda x: x["date"])
+    return sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT), key=lambda x: (x["date"], x.get("time") or "99"))
 
 
 def result_li(x, r):
@@ -558,12 +558,14 @@ def result_li(x, r):
 
 
 def upcoming_li(x, r):
-    when = e(x.get("date_he") or date_he(x["date"]))
+    when = e(x.get("date_he") or date_he(x["date"])) + (f' <span class="num">{x["time"]}</span>' if x.get("time") else "")
+    where = {True: "בבית", False: "בחוץ"}.get(x.get("home"), "")
+    src = (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url")
+           else f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else "")
     return (f'<li><span class="res d" aria-hidden="true">·</span>'
             f'<span class="g-body"><a class="g-team" href="{r}teams/index.html#{x["team"]}">{e(team_name(x["team"]))}</a>'
-            f'<span class="g-line">מול {e(x["opponent_he"])}</span>'
-            f'<span class="g-meta"><time>{when}</time> · {e(x["comp"])}{" · " + e(x["note_he"]) if x.get("note_he") else ""}'
-            f' · <a href="{TG}{x["source"]}">מקור</a></span></span></li>')
+            f'<span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
+            f'<span class="g-meta"><time>{when}</time> · {e(x["comp"])}{" · " + e(x["note_he"]) if x.get("note_he") else ""}{src}</span></span></li>')
 
 
 # ---------------------------------------------------------------- home

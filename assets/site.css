@@ -779,7 +779,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 }
 
 /* ---------- home: results, upcoming games and the way to each team ---------- */
-.games { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); gap:24px clamp(28px, 5vw, 72px); margin-top:20px; }
+.games { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:24px clamp(28px, 5vw, 72px); margin-top:20px; }
 .results { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); column-gap:24px; }
 .results li { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid rgb(var(--cream-rgb) / .25); }
 .results .res { flex:none; margin-top:2px; }
