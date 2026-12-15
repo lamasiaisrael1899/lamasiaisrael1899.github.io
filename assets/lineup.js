@@ -276,13 +276,16 @@
       g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.lineWidth = 4; g.strokeStyle = gold; g.stroke();
       if (p.id === cap) { g.beginPath(); g.arc(x + r * .75, y - r * .75, r * .32, 0, Math.PI * 2); g.fillStyle = gold; g.fill();
         g.fillStyle = navy; g.font = font(800, r * .4); g.textAlign = 'center'; g.fillText('C', x + r * .75, y - r * .6); }
-      const nm = p.n.split(' ').slice(-1)[0];
-      g.font = font(700, Math.max(24, r * .48)); g.textAlign = 'center'; g.direction = 'rtl';
-      const tw = g.measureText(nm).width + 18;
-      g.fillStyle = 'rgba(10,20,48,.85)'; g.fillRect(x - tw / 2, y + r + 6, tw, r * .62);
-      g.fillStyle = cream; g.fillText(nm, x, y + r + 6 + r * .47);
+      // the full name under the face: first name(s), then the surname, each on its own line
+      const words = p.n.split(' '), lines = words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [p.n];
+      const fs = Math.max(22, r * .42), lh = fs * 1.18;
+      g.font = font(700, fs); g.textAlign = 'center'; g.direction = 'rtl';
+      const tw = Math.max(...lines.map(t => g.measureText(t).width)) + 18;
+      g.fillStyle = 'rgba(10,20,48,.85)'; g.fillRect(x - tw / 2, y + r + 6, tw, lh * lines.length + 8);
+      g.fillStyle = cream; lines.forEach((t, k) => g.fillText(t, x, y + r + 6 + lh * (k + 1) - fs * .2));
     }
-    for (const s of slots) if (s.p) await token(s.p, px + s.x / 100 * pw, py + s.y / 100 * ph, R);
+    // a little higher than on the page, so the goalkeeper's two-line name stays on the pitch
+    for (const s of slots) if (s.p) await token(s.p, px + s.x / 100 * pw, py + (s.y / 100 * .9 - .01) * ph, R);
     // the bench: names in a row (in a square picture, a single line of names)
     g.direction = 'rtl'; g.textAlign = 'right';
     if (on.length && ratio !== '1:1') {
@@ -293,7 +296,7 @@
       g.fillStyle = cream; g.font = font(600, 26); g.fillText('ספסל: ' + on.map(p => p.n).join(', '), W - 40, py + ph + 34);
     }
     g.fillStyle = 'rgba(243,236,223,.75)'; g.font = font(500, 26); g.textAlign = 'center';
-    g.fillText('lamasiaisrael1899.github.io · בארסה מאניה: לה מאסיה', W / 2, H - 34);
+    g.fillText('בארסה מאניה: לה מאסיה', W / 2, H - 34);
     return new Promise(ok => c.toBlob(ok, 'image/png'));
   }
   const dlg = $('exporter');
