@@ -95,3 +95,21 @@ html.lk-open { overflow:hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hang, .hang:hover, .hang:focus-visible { transition:none; transform:none; }
 }
+
+/* ---------- the teams page: a team picker, then the chosen team's panel ---------- */
+.team-picker { display:grid; gap:14px; margin-top:26px; }
+.pick-label { font:700 .85rem/1 var(--body); letter-spacing:.06em; color:rgb(var(--cream-rgb) / .6); margin-bottom:8px; }
+.team-picker .chips a[aria-current] { background:var(--cream); color:var(--navy); border-color:var(--cream); }
+.team-panel[hidden] { display:none; }
+.team-head { padding-block:clamp(26px, 4vw, 44px) 18px; }
+.team-head h2 .lat { display:inline; font-size:.45em; margin-inline-start:10px; }
+.team-head .coach { margin-top:8px; color:rgb(var(--cream-rgb) / .85); }
+.team-head .coach b { color:var(--gold); }
+.team-head .ours { margin-top:14px; }
+
+/* the name under a shirt when it is pointed at (like a label on the rail) */
+.hang .hname { position:absolute; top:calc(100% + 6px); inset-inline:-40px; text-align:center; font:700 .9rem/1.25 var(--body); color:var(--cream);
+  opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s; pointer-events:none; text-wrap:balance; }
+.hang .hname b { color:var(--gold); margin-inline-end:4px; }
+.hang:hover .hname, .hang:focus-visible .hname { opacity:1; transform:none; }
+@media (hover:none) { .hang .hname { display:none; } }

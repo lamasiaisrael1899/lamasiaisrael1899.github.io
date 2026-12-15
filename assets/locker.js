@@ -153,3 +153,26 @@
   box.addEventListener('pointerup', ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
   box.addEventListener('pointercancel', () => { x0 = null; });
 })();
+
+// The teams page: one team at a time. The address's #team picks it (so every link to a team still works);
+// the picker above switches between them. Without JS every team is simply shown one after another.
+(() => {
+  const panels = [...document.querySelectorAll('.team-panel')];
+  if (!panels.length) return;
+  const ids = new Set(panels.map(p => p.id)), chips = [...document.querySelectorAll('.team-picker a[data-team]')];
+  const fallback = ids.has('barca-atletic') ? 'barca-atletic' : panels[0].id;
+  function show(id, scroll) {
+    if (!ids.has(id)) id = fallback;
+    panels.forEach(p => { p.hidden = p.id !== id; });
+    chips.forEach(c => c.toggleAttribute('aria-current', c.dataset.team === id) || c.removeAttribute('aria-current'));
+    chips.forEach(c => { if (c.dataset.team === id) c.setAttribute('aria-current', 'true'); });
+    const panel = document.getElementById(id);
+    panel.querySelectorAll('.band').forEach(b => b.classList.add('is-open'));
+    if (scroll) panel.scrollIntoView({ block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  chips.forEach(c => c.addEventListener('click', ev => { ev.preventDefault(); history.pushState(null, '', '#' + c.dataset.team); show(c.dataset.team, true); }));
+  addEventListener('popstate', () => show(location.hash.slice(1), false));
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (ids.has(id)) show(id, true); });
+  const first = location.hash.slice(1);
+  show(first, ids.has(first));
+})();

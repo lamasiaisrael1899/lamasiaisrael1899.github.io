@@ -875,46 +875,52 @@ def build_player(p):
 # ---------------------------------------------------------------- teams
 
 def build_teams():
-    """teams/index.html: the academy's ladder, first team down to the youngest, each with its age and coach."""
+    """teams/index.html: a team picker down the academy's ladder, then one panel per team: its age, coach, the players
+    with a page or a review, and its locker room (every team but the first team, whose squad stays a list).
+    Only the chosen team is shown (site.js, by the address's #team); without JS every panel is simply there."""
     r = "../"
-    jump = "".join(f'<li><a href="#g{n}">{e(g)}</a></li>' for n, (g, _) in enumerate(LADDER))
-    out = [head("קבוצות", "קבוצות לה מאסיה בעונת 2026/27: מהקבוצה הבוגרת ועד הקבוצה עד גיל 8, עם הגיל והמאמן של כל אחת.", r, path="teams/"),
+    out = [head("קבוצות", "קבוצות לה מאסיה בעונת 2026/27: כל קבוצה בחדר ההלבשה שלה, מבארסה אתלטיק ועד הקבוצה עד גיל 8.", r, path="teams/",
+                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">'),
            topbar(r, "teams")]
+    picker = "".join(f'<div class="pick-group"><p class="pick-label">{e(g)}</p><ul class="chips">'
+                     + "".join(f'<li><a href="#{slug}" data-team="{slug}">{e(name)}</a></li>' for slug, name, *_ in rungs) + "</ul></div>"
+                     for g, rungs in LADDER)
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">קבוצות</h1>
   <blockquote class="reform">{"".join(f"<p>{e(x)}</p>" for x in REFORM[1])}</blockquote>
   <p class="sources"><a href="{TG}{REFORM[0]}">לפוסט בערוץ</a> · גילאים: <a href="{TG}21448">#21448</a>, <a href="{TG}21489">#21489</a> · מאמנים: <a href="{TG}22062">#22062</a></p>
-  <nav aria-label="חלקי הסולם"><ul class="switch">{jump}<li><a href="{r}players/index.html">כל השחקנים בטבלה</a></li></ul></nav>
-</div></section>""")
-    for n, (g, rungs) in enumerate(LADDER):
-        items = []
+  <nav class="team-picker" aria-label="בחירת קבוצה">{picker}</nav>
+  <p class="all" style="margin-top:20px"><a href="{r}players/index.html">כל השחקנים בטבלה {ARROW}</a></p>
+</div></section>
+{SHIRT_DEFS}""")
+    for g, rungs in LADDER:
         for slug, name, lat, age, coach, src in rungs:
             who = f'<a href="{TG}{src}">{e(coach)}</a>' if src else e(coach)
-            squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])  # younger teams: just a squad list
-            # shortcuts above the squad: our player pages first, then everyone in the squad with a review
+            squad = squad_of(slug)
+            # shortcuts: our player pages first, then everyone in the squad with a review
             ours = [(p["name_he"], f'{r}players/{p["slug"]}.html') for p in D["players"] if p["team"] == slug]
-            for s in squad:
-                href = _squad_href(s, r)
+            for x in squad:
+                href = _squad_href(x, r)
                 if href and all(href != h for _, h in ours):
-                    ours.append((s["name_he"], href))
+                    ours.append((x["name_he"], href))
             ours = (f'<ul class="ours" aria-label="שחקנים עם עמוד או סיקור">'
                     + "".join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in ours) + "</ul>") if ours else ""
-            if squad:
-                rows = "".join(f"<li><span class='num'>{s.get('number') or ''}</span>{_squad_name(s, r)}<i>{e(s['pos_short'])}</i></li>" for s in squad)
-                squad = f'<details class="squad"><summary>סגל <span class="num">({len(squad)})</span></summary><ol>{rows}</ol></details>'
+            age_txt = f'עד גיל <b class="num">{age}</b> · ' if age else ""
+            if slug == "first-team":   # the first team keeps its squad as a list
+                rows = "".join(f"<li><span class='num'>{x.get('number') or ''}</span>{_squad_name(x, r)}<i>{e(x['pos_short'])}</i></li>" for x in squad)
+                body = f'<div class="wrap"><details class="squad" open><summary>סגל <span class="num">({len(squad)})</span></summary><ol>{rows}</ol></details></div>' if squad else ""
+            elif squad:
+                body = f'<div class="wrap">{locker(slug, r, defs=False)}</div>'
             else:
-                squad = ""
-            badge = (f'<p class="age"><small>עד גיל</small><b class="num">{age}</b></p>' if age
-                     else '<p class="age top" aria-hidden="true"></p>')
-            items.append(f"""<li class="rung" id="{slug}">{badge}<div class="body">
-  <h3 class="knit">{e(name)}</h3><p class="lat" lang="en" dir="ltr">{e(lat)}</p>
-  <p class="coach">מאמן: {who}</p>{ours}{squad}</div></li>""")
-        band = ("blau", "yarn", "yarn2")[n]
-        out.append(f"""<div class="rib{' alt' if n % 2 else ''}" aria-hidden="true"></div>
-<section class="band {band}" aria-labelledby="g{n}"><div class="wrap">
-  <h2 class="knit knit-l" id="g{n}">{e(g)}</h2>
-  <ol class="ladder{' small' if n == 2 else ''}">{''.join(items)}</ol>
-</div></section>""")
+                body = '<div class="wrap"><p class="lede">הסגל של הקבוצה עוד לא באתר.</p></div>'
+            out.append(f"""<section class="team-panel" id="{slug}" aria-labelledby="h-{slug}">
+<div class="band navy team-head"><div class="wrap">
+  <p class="crumbs">{e(g)}</p>
+  <h2 class="knit knit-l" id="h-{slug}">{e(name)} <span class="lat" lang="en" dir="ltr">{e(lat)}</span></h2>
+  <p class="coach">{age_txt}מאמן: {who}{f' · <span class="num">{len(squad)}</span> שחקנים' if squad else ""}</p>{ours}
+</div></div>
+<div class="band locker-band">{body}</div>
+</section>""")
     # past seasons: the squads the channel published at the start of each season
     tabs = "".join(f'<li><a href="#s{s[:4]}">{s}</a></li>' for s in SEASONS)
     blocks = []
@@ -937,7 +943,7 @@ def build_teams():
   <nav aria-label="עונות"><ul class="switch">{tabs}</ul></nav>
   {"".join(blocks)}
 </div></section>""")
-    out.append("</main>")
+    out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>')
     out.append(footer(r))
     (ROOT / "teams").mkdir(exist_ok=True)
     (ROOT / "teams/index.html").write_text("".join(out), encoding="utf-8")
@@ -1069,7 +1075,7 @@ def locker_player(m, slug, r):
             "review": review, "player": player}
 
 
-def locker(slug, r):
+def locker(slug, r, defs=True):
     """A team's locker room: its shirts on a rack, grouped by position. A shirt opens to its back and the player's card (assets/locker.js)."""
     squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])
     data, groups = [], []
@@ -1086,30 +1092,24 @@ def locker(slug, r):
             num = f'<b class="num">{d["num"]}</b>' if d["num"] else ""
             shirts.append(f'<li><button type="button" class="hang{" gk" if d["gk"] else ""}" data-k="{k}" aria-label="{e(d["n"])}{", מספר " + str(d["num"]) if d["num"] else ""}">'
                           f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
-                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-front{kit}"/></svg>{num}</span></button></li>')
+                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-front{kit}"/></svg>{num}</span>'
+                          f'<span class="hname" aria-hidden="true">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></button></li>')
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return (f'{SHIRT_DEFS}<div class="locker" data-team="{e(team_name(slug))}">'
+    return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}">'
             f'<div class="lgroups">{"".join(groups)}</div></div>'
             f'<script type="application/json" class="locker-data">{blob}</script>')
 
 
 def build_locker_trial():
-    """teams/locker.html: the locker room, first for Barça Atlètic only, to be seen before it replaces the teams page."""
-    r = "../"
-    slug = "barca-atletic"
-    out = [head("חדר ההלבשה: בארסה אתלטיק", "הסגל של בארסה אתלטיק על המתלה: לוחצים על חולצה ורואים את השחקן.", r, path="teams/locker.html",
-                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">'), topbar(r, "teams")]
-    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
-  <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / גרסת ניסיון</p>
-  <h1 class="knit knit-xl">{e(team_name(slug))}</h1>
-  <p class="lede">מאמן: {e(RUNGS[slug][4])}. לוחצים על חולצה כדי לראות את השחקן, ועוברים בין השחקנים עם החצים או בהחלקה.</p>
-</div></section>
-<section class="band locker-band" aria-label="חדר ההלבשה"><div class="wrap">{locker(slug, r)}</div></section>
-</main>
-<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>""")
-    out.append(footer(r))
-    (ROOT / "teams/locker.html").write_text("".join(out), encoding="utf-8")
+    """teams/locker.html was the locker room's trial page (Barça Atlètic); it now leads to that team on the teams page."""
+    url = "index.html#barca-atletic"
+    (ROOT / "teams/locker.html").write_text(f"""<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{SITE}</title>
+<meta http-equiv="refresh" content="0; url={url}"><link rel="canonical" href="{SITE_URL}teams/"><meta name="robots" content="noindex">
+<script>location.replace({json.dumps(url)})</script></head>
+<body><p><a href="{url}">לחדר ההלבשה של בארסה אתלטיק</a></p></body></html>
+""", encoding="utf-8")
 
 
 # squad names whose review spells the name differently
