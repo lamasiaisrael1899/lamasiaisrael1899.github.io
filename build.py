@@ -1071,7 +1071,8 @@ TM_POS = {"Goalkeeper": "שוער", "Centre-Back": "בלם", "Left-Back": "מג�
 TM_FOOT = {"right": "ימין", "left": "שמאל", "both": "שתיהן"}
 TM_NAT = {"ES": "ספרד", "NL": "הולנד", "SR": "סורינאם", "GH": "גאנה", "UY": "אורוגוואי", "IT": "איטליה", "EC": "אקוודור",
           "EN": "אנגליה", "CI": "חוף השנהב", "DE": "גרמניה", "RS": "סרביה", "IL": "ישראל", "CZ": "צ'כיה", "GM": "גמביה",
-          "BE": "בלגיה", "ML": "מאלי", "FR": "צרפת", "PT": "פורטוגל", "MA": "מרוקו", "SN": "סנגל", "NG": "ניגריה", "CM": "קמרון"}
+          "BE": "בלגיה", "ML": "מאלי", "FR": "צרפת", "PT": "פורטוגל", "MA": "מרוקו", "SN": "סנגל", "NG": "ניגריה", "CM": "קמרון",
+          "CU": "קובה", "UA": "אוקראינה", "MX": "מקסיקו", "GQ": "גינאה המשוונית", "LU": "לוקסמבורג"}
 
 
 def tm_value(v):
@@ -1086,7 +1087,9 @@ def tm_of(slug, n):
     x = next((p for p in TM["teams"].get(slug, []) if p.get("name_he") == n), None)
     if not x:
         return {}
-    return {"tm_pos": TM_POS.get(x["pos"], ""), "born": x.get("born") or "",
+    # 1 January is often only the year of birth, so it is not shown as a date
+    born = x.get("born") or ""
+    return {"tm_pos": TM_POS.get(x["pos"], ""), "born": "" if born.endswith("-01-01") else born,
             "height": f'{x["height_m"]:.2f} מ\'' if x.get("height_m") else "", "foot": TM_FOOT.get(x.get("foot") or "", ""),
             "nat": ", ".join(TM_NAT[c] for c in x.get("nat") or [] if c in TM_NAT),
             "contract": date_he(x["contract_until"]) if x.get("contract_until") else "", "value": tm_value(x.get("market_value_eur")),

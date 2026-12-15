@@ -476,6 +476,366 @@
     "contract_until": "2028-06-30",
     "market_value_eur": "50K"
    }
+  ],
+  "juvenil-b": [
+   {
+    "name_he": "פבלו פנייה",
+    "name_lat": "Pablo Peña",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2010-03-25",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פאו אספי",
+    "name_lat": "Pau Espí",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2009-03-28",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אליוט דאוסי",
+    "name_lat": "Elyott Daussy",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2010-01-14",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "FR",
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "רוק מרטינס",
+    "name_lat": "Roc Martínez",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2010-03-04",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "Mikael Baza",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2010-01-12",
+    "height_m": 1.93,
+    "foot": "left",
+    "nat": [
+     "DE"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "לוקה פרס",
+    "name_lat": "Luca Pérez",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2010-01-10",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פרה וייאקורטה",
+    "name_lat": "Pere Villacorta",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2010-04-06",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "CU"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אחמד אברקאן",
+    "name_lat": "Ahmed Abarkane",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2010-01-12",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "MA"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אלברו גומס",
+    "name_lat": "Álvaro Gómez",
+    "number": null,
+    "pos": "Right-Back",
+    "born": "2009-05-15",
+    "height_m": 1.73,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "גיו שוקלה",
+    "name_lat": "Guiu Xuclá",
+    "number": null,
+    "pos": "Right-Back",
+    "born": "2010-01-17",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אוסקר מדינה",
+    "name_lat": "Óscar Medina",
+    "number": null,
+    "pos": "Right-Back",
+    "born": "2010-01-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ג'רארד מויול",
+    "name_lat": "Gerard Mullol",
+    "number": null,
+    "pos": "Defensive Midfield",
+    "born": "2010-10-11",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "מהדי אל-מאימוני",
+    "name_lat": "Mahdi El Maimouni",
+    "number": null,
+    "pos": "Defensive Midfield",
+    "born": "2009-06-30",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "MA",
+     "BE"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "רוברט אוליברס",
+    "name_lat": "Róbert Oliveras",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2010-11-23",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "MX",
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "איגנאסי בסאס",
+    "name_lat": "Ignasi Bassas",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2010-02-04",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ג'ניס קלואה",
+    "name_lat": "Genís Clua",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2009-01-02",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ארטם ריבאק",
+    "name_lat": "Artem Rybak",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2010-04-17",
+    "height_m": 1.64,
+    "foot": "left",
+    "nat": [
+     "UA"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "הוגו גראסס",
+    "name_lat": "Hugo Garcés",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2010-01-11",
+    "height_m": 1.68,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אונאי באלמון",
+    "name_lat": "Unai Balmón",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2010-01-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "רוסלן מבה",
+    "name_lat": "Ruslan Mba",
+    "number": null,
+    "pos": "Left Winger",
+    "born": "2010-02-27",
+    "height_m": 1.65,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "GQ"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "נואה גרסיה",
+    "name_lat": "Noah García",
+    "number": null,
+    "pos": "Left Winger",
+    "born": "2010-01-22",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ביירון מנדוסה",
+    "name_lat": "Byron Mendoza",
+    "number": null,
+    "pos": "Right Winger",
+    "born": "2009-02-20",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אריק דומינגס",
+    "name_lat": "Erik Domínguez",
+    "number": null,
+    "pos": "Right Winger",
+    "born": "2010-01-01",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "איסמעיל זיאני",
+    "name_lat": "Ismael Ziani",
+    "number": null,
+    "pos": "Centre-Forward",
+    "born": "2009-11-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "MA",
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "דני פריירה",
+    "name_lat": "Dany Freire",
+    "number": null,
+    "pos": "Centre-Forward",
+    "born": "2010-09-19",
+    "height_m": 1.82,
+    "foot": "right",
+    "nat": [
+     "PT",
+     "LU"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   }
   ]
  }
 }
