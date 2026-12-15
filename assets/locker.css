@@ -102,9 +102,17 @@
 html.lk-open { overflow:hidden; }
 
 @media (max-width:760px) {
-  .lk-stage { grid-template-columns:1fr; align-content:start; overflow-y:auto; padding:64px 16px 32px; gap:44px; }
-  .lk-shirtbox { width:min(300px, 78vw); }
-  .lk-prev { inset-inline-start:-30px; } .lk-next { inset-inline-end:-30px; }
+  /* on a phone: the shirt takes a quarter of the screen's height, the player's card the other three quarters (it scrolls inside) */
+  .lk-stage { grid-template-columns:1fr; grid-template-rows:minmax(0, 25fr) minmax(0, 75fr); align-items:stretch; overflow:hidden;
+    height:100dvh; padding:64px 16px 16px; gap:40px; }
+  .lk-shirtbox { height:100%; width:auto; max-width:60vw; aspect-ratio:200 / 240; }
+  .lk-shirt { height:100%; }
+  .lk-face.front { container-type:inline-size; }
+  .lk-face.front .num { font-size:19cqw; }
+  .lk-face.back .num { font-size:32cqw; }
+  .lk-count { bottom:-26px; font-size:.85rem; }
+  .lk-card { align-self:stretch; max-height:none; min-height:0; }
+  .lk-prev { inset-inline-start:-56px; } .lk-next { inset-inline-end:-56px; }
   .lk-prev, .lk-next { width:42px; height:42px; }
   .hang { width:104px; } .rack li { margin-inline-start:-58px; }
 }
