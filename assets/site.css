@@ -1031,3 +1031,4 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .exporter .forms small { font-size:.85rem; }
 @media (max-width:640px) { .lactions .lbtn, .lsel { flex:1 1 auto; } }
 .pitch .slot img { -webkit-user-drag:none; user-select:none; }
+.search-results a[aria-selected="true"] { background:rgb(var(--cream-rgb) / .12); outline:2px solid var(--gold); outline-offset:-2px; }

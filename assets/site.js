@@ -259,36 +259,91 @@ document.querySelectorAll('[data-photos]').forEach(box => {
   addEventListener('load', fit);
 })();
 
-// Search: the magnifier opens a box that looks through players (Hebrew or Latin names), teams, reviews, articles and news.
+// Search: the magnifier opens a box that looks through players (Hebrew or Latin names), teams, reviews, articles, news,
+// graduates, transfers and games. Results come as you type; small spelling slips and the different ways a foreign name
+// is written in Hebrew (קסטרו / קאסטרו, פרננדס / פרננדז) still find it. Arrow keys move through the results, Enter opens one.
 (() => {
   const btn = document.querySelector('.find'), dlg = document.getElementById('search');
   if (!btn || !dlg) return;
   const q = document.getElementById('search-q'), list = document.getElementById('search-results');
   const root = new URL('../', document.querySelector('script[src*="assets/site.js"]').src);
-  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['"׳״`’\-]/g, '').replace(/\s+/g, ' ').trim();
-  let data = null;
+  const FINAL = { 'ך':'כ', 'ם':'מ', 'ן':'נ', 'ף':'פ', 'ץ':'צ' };
+  // one spelling for the sounds Hebrew writes in more than one way
+  const heb = w => w.replace(/[ךםןףץ]/g, c => FINAL[c]).replace(/[׳'`’]/g, '').replace(/ז/g, 'ס').replace(/ת/g, 'ט').replace(/כ/g, 'ק')
+    .replace(/(.)\1+/g, '$1').replace(/(?!^)[אע]/g, '').replace(/ה$/, '').replace(/^ו(?=ו)/, '');
+  const lat = w => w.replace(/l·l/g, 'll').replace(/ph/g, 'f').replace(/(.)\1+/g, '$1');
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/["״\-–.,:()]/g, ' ')
+    .split(/\s+/).filter(Boolean).map(w => /[֐-׿]/.test(w) ? heb(w) : lat(w)).join(' ');
+  function near(a, b) {   // at most one slip in a short word, two in a long one (insert, drop or change a letter)
+    const max = a.length >= 7 ? 2 : a.length >= 4 ? 1 : 0;
+    if (!max || Math.abs(a.length - b.length) > max) return false;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+      if (best > max) return false;
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  let data = null, sel = -1, shown = [];
   const load = () => data ? Promise.resolve(data) : fetch(new URL('assets/search.json', root)).then(r => r.json()).then(d => {
-    data = d.map(x => ({ ...x, n: norm(x.t + ' ' + x.l + ' ' + x.s) })); return data; });
+    data = d.map(x => { const name = norm(x.t + ' ' + x.l); return { ...x, name, all: norm(x.t + ' ' + x.l + ' ' + x.s), words: name.split(' ') }; });
+    return data; });
+  const ORDER = ['שחקן', 'קבוצה', 'בוגר', 'סיקור', 'כתבה', 'אקטואליה', 'משחק', 'הגעות ועזיבות'];
+  function find(words) {
+    let fuzzy = false;
+    let hits = data.filter(x => words.every(w => x.all.includes(w)));
+    if (!hits.length) {   // nothing as typed: allow a slip in each word, against the names
+      fuzzy = true;
+      hits = data.filter(x => words.every(w => x.all.includes(w) || x.words.some(t => near(w, t) || (t.length > w.length && near(w, t.slice(0, w.length))))));
+    }
+    const allWords = x => (x.all.split(' '));
+    // whole words first, then names that hold the words, then names that start with them; the rest after
+    const rank = x => (words.every(w => allWords(x).includes(w)) ? 0 : 4) + (words.every(w => x.name.includes(w)) ? 0 : 2) + (x.words.some(t => t.startsWith(words[0])) ? 0 : 1);
+    hits.sort((a, b) => rank(a) - rank(b) || ORDER.indexOf(a.k) - ORDER.indexOf(b.k));
+    const seen = new Set();   // one line per page: a player found as a squad member and as a review shows twice only if they are two pages
+    return { fuzzy, hits: hits.filter(x => !seen.has(x.h + x.k) && seen.add(x.h + x.k)).slice(0, 24) };
+  }
+  function mark(i) {
+    sel = i;
+    shown.forEach((a, k) => a.setAttribute('aria-selected', k === sel));
+    if (shown[sel]) { shown[sel].scrollIntoView({ block:'nearest' }); q.setAttribute('aria-activedescendant', shown[sel].id); }
+    else q.removeAttribute('aria-activedescendant');
+  }
   function show() {
     const words = norm(q.value).split(' ').filter(Boolean);
-    list.replaceChildren();
-    if (!words.length || !data) return;
-    const inTitle = x => words.every(w => norm(x.t + ' ' + x.l).includes(w)) ? 0 : 1;
-    const hits = data.filter(x => words.every(w => x.n.includes(w))).sort((a, b) => inTitle(a) - inTitle(b)).slice(0, 30);
+    list.replaceChildren(); shown = []; sel = -1;
+    if (!data) return;
+    if (!words.length) {   // before typing: where people usually go
+      const li = document.createElement('li'); li.className = 'none';
+      li.textContent = 'למשל: שם של שחקן (בעברית או באנגלית), קבוצה כמו "נוער א\'", מועדון של בוגר, או יריבה במשחק.';
+      list.append(li); return;
+    }
+    const { fuzzy, hits } = find(words);
     if (!hits.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'לא נמצאו תוצאות'; list.append(li); return; }
-    for (const x of hits) {
+    if (fuzzy) { const li = document.createElement('li'); li.className = 'none'; li.textContent = 'לא נמצא בדיוק כמו שנכתב. אולי התכוונתם ל:'; list.append(li); }
+    hits.forEach((x, k) => {
       const li = document.createElement('li'), a = document.createElement('a');
-      a.href = new URL(x.h, root).href;
+      a.href = new URL(x.h, root).href; a.id = 'sr-' + k; a.setAttribute('role', 'option');
       a.innerHTML = '<span class="tag"></span><strong></strong><span class="meta"></span>';
       a.querySelector('.tag').textContent = x.k; a.querySelector('strong').textContent = x.t;
       a.querySelector('.meta').textContent = [x.s, x.l].filter(Boolean).join(' · ');
       a.addEventListener('click', () => dlg.close());
-      li.append(a); list.append(li);
-    }
+      li.append(a); list.append(li); shown.push(a);
+    });
+    mark(0);
   }
+  list.setAttribute('role', 'listbox'); q.setAttribute('role', 'combobox'); q.setAttribute('aria-controls', list.id); q.setAttribute('aria-autocomplete', 'list');
+  q.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (shown.length) mark((sel + (ev.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length); }
+    else if (ev.key === 'Enter' && shown[sel]) { ev.preventDefault(); dlg.close(); location.href = shown[sel].href; }
+  });
   btn.addEventListener('click', () => { dlg.showModal(); q.focus(); load().then(show); });
   q.addEventListener('input', () => load().then(show));
   dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+  // "/" opens the search from anywhere on the page (not while typing in a field)
+  addEventListener('keydown', ev => { if (ev.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName) && !dlg.open) { ev.preventDefault(); btn.click(); } });
 })();
 
 // Sharing a page: the device's own share sheet where there is one, otherwise WhatsApp, Telegram or copying the link.

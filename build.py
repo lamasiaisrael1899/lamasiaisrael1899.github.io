@@ -1952,7 +1952,7 @@ def build_search():
         if key not in seen:
             seen.add(key)
             items.append({"t": t, "k": k, "h": h, "s": sub, "l": lat})
-    lat_of = {x["name_he"]: x.get("name_lat") or "" for x in ROSTER if x["name_he"]}
+    lat_of = {x["name_he"]: x.get("name_lat") or "" for x in PDB if x["name_he"]}   # the first team's too
     for p in D["players"]:
         add(p["name_he"], "שחקן", f"players/{p['slug']}.html", team_name(p["team"]), p["name_lat"])
     for _, rungs in LADDER:
@@ -1969,9 +1969,14 @@ def build_search():
         add(a["title"], "כתבה", f"articles/{a['slug']}.html", date_he(post(a["id"])["date"]))
     for n in all_news():
         add(n["title"], "אקטואליה", f"news/{n['id']}.html", f"{n['tag']} · {date_he(post(n['id'])['date'])}")
+    for x in D.get("upcoming", []) + all_results():   # games: a result, or a game to come
+        if x in D.get("upcoming", []) and x["date"] < BUILT:
+            continue
+        what = f'{team_name(x["team"])} מול {x["opponent_he"]}' + (f' {x["score"]}' if x.get("score") else "")
+        add(what, "משחק", f"matches.html?team={x['team']}", f'{date_he(x["date"])} · {x.get("comp", "")}'.strip(" ·"), RUNGS[x["team"]][2])
     for g in GRAD["graduates"]:
         add(g["name_he"], "בוגר", f"graduates.html?view=cards&q={urllib.parse.quote(g['name_lat'])}#world",
-            " · ".join(x for x in (g.get("club_he"), g.get("country")) if x), g["name_lat"])
+            " · ".join(x for x in (g.get("club_he"), g.get("country")) if x), " · ".join(x for x in (g["name_lat"], g.get("club")) if x))
     for w in D["transfer_windows"]:
         for m in w["arrivals"] + w["departures"]:
             add(m["name_he"], "הגעות ועזיבות", "transfers.html", f"{team_name(m['team'])} · {m['club_he'] or 'טרם ידוע'} · {w['window_he']}")
