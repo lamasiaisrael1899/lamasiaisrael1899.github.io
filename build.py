@@ -63,6 +63,8 @@ LADDER = [
         ("u8-b", "עד 8 ב'", "U8 B", 8, "אוריול חואן", 22062)]),
 ]
 RUNGS = {t[0]: t for _, ts in LADDER for t in ts}
+# the first team's list on the site is its La Masia graduates only, not Barcelona's whole squad: its headings say so
+FIRST_TEAM_TITLE = "בוגרי לה מאסיה בקבוצה הראשונה"
 # why the teams are named by age: the reform post #18500, as written (its 26/27 forecast for נוער ב' is left out: later posts give U18)
 REFORM = (18500, ["עד היום בכדורגל הקטלוני השתמשו בשמות המסורתיים והמוכרים לקבוצות נוער: בנחמין, אלבין, אינפנטיל, קאדטים וחובניל.",
                   "אבל בעונה הנוכחית, אנחנו נכנסים לחלק השני מתוך 3 של רפורמה חדשה, במסגרתה מבטלים את השמות האלו, ועוברים לשיטה העולמית שמבוססת על שנתונים לפי גיל",
@@ -441,7 +443,7 @@ def name_links():
     for _, rungs in LADDER:
         for slug, name, *_ in rungs:
             if slug != "first-team":
-                out.setdefault(name, f"teams/index.html#{slug}")
+                out.setdefault(name, f"teams/{slug}.html")
     return sorted(out.items(), key=lambda x: -len(x[0]))
 
 
@@ -597,7 +599,7 @@ def result_li(x, r):
           (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url") else "")
     where = {True: "בבית", False: "בחוץ"}.get(x.get("home"), "")
     return (f'<li><span class="res {res}" title="{ {"w": "ניצחון", "d": "תיקו", "l": "הפסד"}[res] }">{label}</span>'
-            f'<span class="g-body"><span><a class="g-team" href="{r}teams/index.html#{x["team"]}">{e(team_name(x["team"]))}</a>'
+            f'<span class="g-body"><span><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
             f' <b class="num g-score" dir="ltr">{x["score"]}</b></span><span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
             f'<span class="g-meta"><time>{date_he(x["date"])}</time>{" · " + e(x["comp"]) if x.get("comp") else ""}{src}</span></span></li>')
 
@@ -608,7 +610,7 @@ def upcoming_li(x, r):
     src = (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url")
            else f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else "")
     return (f'<li><span class="res d" aria-hidden="true">·</span>'
-            f'<span class="g-body"><a class="g-team" href="{r}teams/index.html#{x["team"]}">{e(team_name(x["team"]))}</a>'
+            f'<span class="g-body"><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
             f'<span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
             f'<span class="g-meta"><time>{when}</time> · {e(x["comp"])}{" · " + e(x["note_he"]) if x.get("note_he") else ""}{src}</span></span></li>')
 
@@ -710,7 +712,7 @@ box.hidden=false}})()</script>
       <div><h3 class="knit knit-m">משחקים קרובים</h3><ul class="results">{"".join(upcoming_li(x, r) for x in upcoming())}</ul></div>
     </div>
     <h3 class="knit knit-m teams-title">לקבוצות האקדמיה</h3>
-    <nav aria-label="מעבר מהיר לקבוצות"><ul class="chips">{"".join(f'<li><a href="{r}teams/index.html#{slug}">{e(name)}</a></li>' for _, rungs in LADDER for slug, name, *_ in rungs)}</ul></nav>
+    <nav aria-label="מעבר מהיר לקבוצות"><ul class="chips">{"".join(f'<li><a href="{r}teams/{slug}.html">{e(name)}</a></li>' for _, rungs in LADDER for slug, name, *_ in rungs)}</ul></nav>
   </div>
 </section>
 <div class="rib" aria-hidden="true"></div>
@@ -860,7 +862,7 @@ def build_player(p):
     """players/<slug>.html: one player's page: the data, then the channel's words about them."""
     r = "../"
     band = "grana" if p["slug"] in ("orian-goren", "omri-weiss-sharabi") else "blau"
-    team_link = f'<a href="{r}teams/index.html#{p["team"]}">{e(team_name(p["team"]))}</a>'
+    team_link = f'<a href="{r}teams/{p["team"]}.html">{e(team_name(p["team"]))}</a>'
     cap = [team_link, e(p["position_he"])]
     if p.get("born") and p["slug"] != "omri-weiss-sharabi":
         cap.append(f'<span class="num">נולד {date_he(p["born"])}{age_span(p["born"])}</span>')
@@ -879,7 +881,7 @@ def build_player(p):
     out.append(f"""<main id="main">
 <section class="band {band} page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/index.html#{p['team']}">{e(team_name(p['team']))}</a></p>
+    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{p['team']}.html">{e(team_name(p['team']))}</a></p>
     <h1 class="knit knit-xl">{e(p['name_he'])}</h1>
     <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
     <p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem">{''.join(f'<span>{c}</span>' for c in cap)}</p>
@@ -962,7 +964,7 @@ def player_facts(x, r):
         if t.get(key):
             rows.append((label, e(t[key])))
     team = "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])
-    rows.append(("קבוצה", f'<a href="{r}teams/index.html#{x["team"]}">{e(team)}</a>'))
+    rows.append(("קבוצה", f'<a href="{r}teams/{x["team"]}.html">{e(team)}</a>'))
     arr = arrival_of(x)
     if arr:
         rows.append(("הגיע מ", f'{e(arr[0])} <span class="muted">({e(arr[1])})</span>'))
@@ -993,7 +995,7 @@ def build_profile(x):
     out.append(f"""<main id="main">
 <section class="band blau page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/index.html#{x['team']}">{e(team)}</a></p>
+    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a></p>
     <h1 class="knit knit-xl">{e(x['name_he'])}</h1>
     {f'<p class="lat" lang="en" dir="ltr" style="text-align:right">{e(lat)}</p>' if lat else ''}
   </div>
@@ -1051,8 +1053,8 @@ def build_teams():
             ours = [(p["name_he"], f'{r}players/{p["slug"]}.html') for p in D["players"] if p["team"] == slug]
             for x in squad:
                 href = _squad_href(x, r)
-                if href and all(href != h for _, h in ours):
-                    ours.append((x["name_he"], href))
+                if href and review_of_player(PDB_ID[x["id"]]) and all(href != h for _, h in ours):
+                    ours.append((x["name_he"].replace(" (קפטן)", ""), href))
             ours = (f'<ul class="ours" aria-label="שחקנים עם עמוד או סיקור">'
                     + "".join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in ours) + "</ul>") if ours else ""
             age_txt = f'עד גיל <b class="num">{age}</b> · ' if age else ""
@@ -1066,8 +1068,9 @@ def build_teams():
             out.append(f"""<section class="team-panel" id="{slug}" aria-labelledby="h-{slug}">
 <div class="band navy team-head"><div class="wrap">
   <p class="crumbs">{e(g)}</p>
-  <h2 class="knit knit-l" id="h-{slug}">{e(name)} <span class="lat" lang="en" dir="ltr">{e(lat)}</span></h2>
-  <p class="coach">{age_txt}מאמן: {who}{f' · <span class="num">{len(squad)}</span> שחקנים' if squad else ""}</p>{ours}
+  <h2 class="knit knit-l" id="h-{slug}">{e(FIRST_TEAM_TITLE if slug == "first-team" else name)} <span class="lat" lang="en" dir="ltr">{e(lat)}</span></h2>
+  <p class="coach">{age_txt}מאמן: {who}{f' · <span class="num">{len(squad)}</span> {"בוגרים" if slug == "first-team" else "שחקנים"}' if squad else ""}</p>{ours}
+  <p class="all"><a href="{r}teams/{slug}.html">לעמוד הקבוצה {ARROW}</a></p>
 </div></div>
 <div class="band locker-band">{body}</div>
 </section>""")
@@ -1099,6 +1102,78 @@ def build_teams():
     (ROOT / "teams/index.html").write_text("".join(out), encoding="utf-8")
 
 
+def team_body(slug, r):
+    """A team's squad: the locker room, or for the first team its graduates as a list."""
+    squad = squad_of(slug)
+    if slug == "first-team":
+        rows = "".join(f"<li><span class='num'>{x.get('number') or ''}</span>{_squad_name(x, r)}<i>{e(x['pos_short'])}</i></li>" for x in squad)
+        return (f'<div class="wrap"><details class="squad" open><summary>{FIRST_TEAM_TITLE} <span class="num">({len(squad)})</span></summary><ol>{rows}</ol>'
+                f'<p class="note">רק שחקני הסגל שגדלו בלה מאסיה, לא הסגל המלא של ברצלונה.</p></details></div>') if squad else ""
+    if squad:
+        return f'<div class="wrap">{locker(slug, r, defs=False)}</div>'
+    return '<div class="wrap"><p class="lede">הסגל של הקבוצה עוד לא באתר.</p></div>'
+
+
+def build_team_page(group, slug, name, lat, age, coach, src):
+    """teams/<slug>.html: one team: who coaches it, its squad (the locker room), its latest results and next games,
+    its squads of past seasons, and every text that names it."""
+    r = "../"
+    t = TEAMS.get(slug, {})
+    squad = squad_of(slug)
+    title = FIRST_TEAM_TITLE if slug == "first-team" else name
+    who = f'<a href="{TG}{src}">{e(coach)}</a>' if src else e(coach)
+    facts = [f'עד גיל <b class="num">{age}</b>' if age else "", f"מאמן: {who}",
+             f'<span class="num">{len(squad)}</span> {"בוגרים" if slug == "first-team" else "שחקנים"}' if squad else "",
+             e(t["competition_he"]) if t.get("competition_he") else ""]
+    href = f"teams/{slug}.html"
+    desc = f"{title} ({lat}): הסגל בחדר ההלבשה, המאמן, תוצאות ומשחקים קרובים, ומה שנכתב על הקבוצה." if slug != "first-team" else \
+           "בוגרי לה מאסיה בסגל הקבוצה הראשונה של ברצלונה, עם תוצאות ומשחקים קרובים."
+    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">'), topbar(r, "teams")]
+    about = ""
+    if t.get("summary_he") or t.get("standing_he"):
+        about = (f'<p class="lede" style="margin-top:16px;max-width:70ch">{e(t.get("summary_he") or "")}</p>'
+                 + (f'<p class="note">{e(t["standing_he"])}</p>' if t.get("standing_he") and t["standing_he"] != "לא נמצא" else ""))
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / {e(group)}</p>
+  <h1 class="knit knit-xl">{e(title)} <span class="lat" lang="en" dir="ltr">{e(lat)}</span></h1>
+  <p class="coach">{" · ".join(f for f in facts if f)}</p>{about}
+</div></section>
+{SHIRT_DEFS}
+<div class="band locker-band">{team_body(slug, r)}</div>""")
+    allr = [{**x, "team": slug} for x in t.get("recent_results", [])] + [x for x in D.get("results", []) if x["team"] == slug]
+    seen, res = set(), []
+    for x in sorted(allr, key=lambda x: x["date"], reverse=True):
+        if (x["date"], x["opponent_he"]) not in seen:
+            seen.add((x["date"], x["opponent_he"])); res.append(x)
+    nxt = sorted((x for x in D.get("upcoming", []) if x["team"] == slug and x["date"] >= BUILT), key=lambda x: (x["date"], x.get("time") or ""))
+    if res or nxt:
+        out.append(f"""<div class="rib" aria-hidden="true"></div>
+<section class="band navy" aria-labelledby="games-title"><div class="wrap">
+  <h2 class="knit knit-l" id="games-title">משחקים</h2>
+  <div class="games">
+    {f'<div><h3 class="knit knit-m">המשחקים הבאים</h3><ul class="results">{"".join(upcoming_li(x, r) for x in nxt)}</ul></div>' if nxt else ''}
+    {f'<div><h3 class="knit knit-m">תוצאות אחרונות</h3><ul class="results">{"".join(result_li(x, r) for x in res[:6])}</ul></div>' if res else ''}
+  </div>
+</div></section>""")
+    pasts = []
+    for season in sorted(SEASONS, reverse=True):
+        if slug in SEASONS[season]:
+            ps = SEASONS[season][slug]
+            pasts.append(f'<li><a href="{r}teams/index.html#s{season[:4]}-{slug}"><span class="num">{season}</span> '
+                         f'<span>{len(ps["players"])} שחקנים{" · סגל חלקי" if ps.get("partial_he") else ""}</span></a></li>')
+    texts = texts_about({href})
+    if pasts or texts:
+        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
+<section class="band yarn2"><div class="wrap">
+  {f'<h2 class="knit knit-m">עונות קודמות</h2><ul class="about-list">{"".join(pasts)}</ul>' if pasts else ''}
+  {f'<h2 class="knit knit-m" style="margin-top:32px">כתבות ועדכונים על הקבוצה <span class="num">({len(texts)})</span></h2><ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(tt)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, tt, h, i, _ in texts)}</ul>' if texts else ''}
+</div></section>""")
+    out.append(f'<div class="wrap" style="padding-block:24px">{share_bar(href, title)}</div>')
+    out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>')
+    out.append(footer(r))
+    (ROOT / href).write_text("".join(out), encoding="utf-8")
+
+
 def build_players_index():
     """players/index.html: every player in the academy's squads in one table: team, position, birth date and age.
     Sorting and filters (team, position, birth year) work in the page (site.js)."""
@@ -1119,7 +1194,7 @@ def build_players_index():
                 years.add(b[:4])
             rows.append(f'<tr data-team="{slug}" data-pos="{e(m["pos_short"])}" data-year="{b[:4]}">'
                         f'<td class="name">{_squad_name({"name_he": n}, r)}{f"<span class=lat-s lang=en dir=ltr>{e(lat)}</span>" if lat else ""}</td>'
-                        f'<td data-l="קבוצה" data-v="{order.index(slug):02d}"><a href="{r}teams/index.html#{slug}">{e(team_name(slug))}</a></td>'
+                        f'<td data-l="קבוצה" data-v="{order.index(slug):02d}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></td>'
                         f'<td data-l="עמדה">{e(m["pos_short"]) or "–"}</td><td class="num" data-l="לידה" data-v="{b}">{date_he(b) if b else "–"}</td>'
                         f'<td class="num" data-l="גיל" data-v="{b}">{f'<span data-born="{b}">{age_on(b, BUILT)}</span>' if b else "–"}</td></tr>')
     teams = "".join(f'<option value="{slug}">{e(team_name(slug))}</option>' for slug in order
@@ -1178,7 +1253,7 @@ def timeline(name, r):
     c = career(name)
     if len({s for s, *_ in c}) < 2:
         return ""
-    steps = "".join(f'<li><span class="num">{s}</span><a href="{r}teams/index.html#{slug if s == NOW else "s" + s[:4] + "-" + slug}">{e(team_name(slug))}</a>'
+    steps = "".join(f'<li><span class="num">{s}</span><a href="{r}teams/{slug + ".html" if s == NOW else "index.html#s" + s[:4] + "-" + slug}">{e(team_name(slug))}</a>'
                     f'{f" <a class=src href={TG}{src}>מקור</a>" if src else ""}</li>' for s, slug, src in c)
     return f'<section class="path" aria-labelledby="path-title"><h2 class="knit knit-m" id="path-title">המסלול באקדמיה</h2><ol class="steps">{steps}</ol></section>'
 
@@ -1484,7 +1559,7 @@ def build_transfers():
         went = "".join(row(m, "out", w) for w in W for m in w["departures"] if m["team"] == slug)
         sections.append(f"""<div class="rib{' alt' if n % 2 else ''}" aria-hidden="true"></div>
 <section class="band {('yarn', 'yarn2')[n % 2]} tteam" data-team="{slug}" aria-labelledby="t-{slug}"><div class="wrap">
-  <h2 class="knit knit-l" id="t-{slug}"><a href="{r}teams/index.html#{slug}">{e(team_name(slug))}</a></h2>
+  <h2 class="knit knit-l" id="t-{slug}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></h2>
   <div class="split">
     <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody>{came}</tbody></table>
     <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody>{went}</tbody></table>
@@ -1613,11 +1688,11 @@ def build_search():
         add(p["name_he"], "שחקן", f"players/{p['slug']}.html", team_name(p["team"]), p["name_lat"])
     for _, rungs in LADDER:
         for slug, name, lat, age, coach, src in rungs:
-            add(name, "קבוצה", f"teams/index.html#{slug}", f"מאמן: {coach}", lat)
+            add(name, "קבוצה", f"teams/{slug}.html", f"מאמן: {coach}", lat)
             squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])
             for x in squad:
                 n = x["name_he"].replace(" (קפטן)", "")
-                href = _squad_href({"name_he": n}, "") or f"teams/index.html#{slug}"
+                href = _squad_href({"name_he": n}, "") or f"teams/{slug}.html"
                 add(n, "שחקן", href, f"{name} · {x['pos_short']}".strip(" ·"), lat_of.get(n, ""))
     for v in LISTED:
         add(v["name"], "סיקור", f"reviews/{v['slug']}.html", date_he(post(v["id"])["date"]), lat_of.get(v["name"], ""))
@@ -1655,6 +1730,9 @@ if __name__ == "__main__":
     for x in PDB:
         if not x.get("page"):
             build_profile(x)
+    for g, rungs in LADDER:
+        for t in rungs:
+            build_team_page(g, *t)
     build_teams()
     build_locker_trial()
     build_players_index()
@@ -1669,4 +1747,4 @@ if __name__ == "__main__":
     build_lineup()
     build_search()
     open_outside_links()
-    print("built", 7 + 1 + len(REVIEWS) + len(PDB) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 7 + 1 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")

@@ -32,7 +32,7 @@
       <dl></dl>
       <div class="lk-links"></div>
       <p class="lk-src"></p>
-      <p class="lk-credit" hidden>צילום: <a target="_blank" rel="noopener"></a></p>
+      <p class="lk-credit" hidden></p>
       <p class="lk-hint">מעבר בין שחקנים: החצים, המקלדת או החלקה על החולצה.</p>
     </section>
     <button type="button" class="lk-btn lk-close" aria-label="סגירה">✕</button>`;
@@ -79,7 +79,8 @@
     fig.hidden = cr.hidden = !p.ph;
     if (p.ph) {
       img.src = p.ph.s; img.alt = p.n; img.style.aspectRatio = `1 / ${p.ph.r}`;
-      cr.querySelector('a').href = p.ph.p; cr.querySelector('a').textContent = p.ph.c;
+      const ca = Object.assign(document.createElement('a'), { href:p.ph.p, target:'_blank', rel:'noopener', textContent:p.ph.c });
+      cr.replaceChildren('צילום: ', ca);
       if (!still) fig.animate([{ transform:'scale(.4)', opacity:0 }, { transform:'scale(1.08)', opacity:1, offset:.7 }, { transform:'scale(1)' }],
                               { duration:520, delay:220, easing:'cubic-bezier(.3,.7,.3,1)', fill:'backwards' });
     } else img.removeAttribute('src');
