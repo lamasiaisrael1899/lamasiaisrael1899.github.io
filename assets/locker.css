@@ -25,7 +25,7 @@
 .hang .hook { display:block; width:64px; height:19px; margin:0 auto; position:relative; z-index:1; }
 .hang .tee { display:block; position:relative; margin-top:-5px; filter:drop-shadow(-6px 8px 9px rgb(0 0 0 / .55)); }
 .hang .tee svg { display:block; width:100%; height:auto; }
-.hang .tee .num { position:absolute; top:30%; inset-inline:0; text-align:center; font:800 1.9rem/1 var(--display); color:#f0b93a;
+.hang .tee .num { position:absolute; top:25%; inset-inline:0; text-align:center; font:800 2.9rem/1 var(--display); color:#f0b93a;
   text-shadow:0 1px 0 rgb(0 0 0 / .35); }
 .hang.gk .tee .num { color:#fff; }
 .hang:hover, .hang:focus-visible { transform:translateY(-12px) rotate(-2.5deg); }
@@ -46,7 +46,7 @@
 .lk-face .num { position:absolute; inset-inline:0; text-align:center; color:#f0b93a; text-shadow:0 2px 0 rgb(0 0 0 / .3); }
 /* this season's lettering: gold on the outfield shirts, white on the goalkeepers' */
 .lk-stage.gk .lk-face .num, .lk-stage.gk .lk-name { color:#fff; }
-.lk-face.front .num { top:30%; font:800 clamp(2.6rem, 8vw, 4.4rem)/1 var(--display); }
+.lk-face.front .num { top:30%; font:800 clamp(3.6rem, 11vw, 6rem)/1 var(--display); }
 .lk-name { position:absolute; top:19%; inset-inline:16%; text-align:center; font:800 clamp(1.5rem, 4.6vw, 2.6rem)/1.05 var(--display);
   color:#f0b93a; letter-spacing:.02em; text-shadow:0 2px 0 rgb(0 0 0 / .3); overflow-wrap:anywhere; }
 .lk-face.back .num { top:34%; font:800 clamp(6rem, 22vw, 11rem)/1 var(--display); }
