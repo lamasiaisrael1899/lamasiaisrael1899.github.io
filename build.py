@@ -394,17 +394,51 @@ def rcard(v, r, i):
     ps = photo_set(v["slug"], r)
     badge = (f'<span class="rnum rphoto" aria-hidden="true" data-photos="{e(json.dumps(ps, ensure_ascii=False))}"><img alt="" loading="lazy"></span>'
              if ps else f'<span class="rnum num" aria-hidden="true">{initials(v["name"])}</span>')
-    return f"""<li class="rcard" style="--i:{i % 9}"><a href="{r}reviews/{v['slug']}.html">
+    x = REVIEW_PLAYER.get(v["slug"])
+    born = (x or {}).get("born") or ""
+    team = ("הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])) if x else ""
+    info = " · ".join(f for f in (team, (x.get("position_he") or x["pos"]) if x else "", f'בן <span data-born="{born}">{age_on(born, BUILT)}</span>' if len(born) == 10 and x["id"] not in NO_BIRTHDATE else "") if f)
+    attrs = f' data-team="{x["team"] if x else ""}" data-year="{born[:4] if x and x["id"] not in NO_BIRTHDATE else ""}" data-group="{e(v.get("group", ""))}" data-month="{d["date"][:7]}"'
+    return f"""<li class="rcard" style="--i:{i % 9}"{attrs}><a href="{r}reviews/{v['slug']}.html">
   {badge}
-  <h3>{e(v['name'])}</h3>
+  <h3>{e(v['name'])}</h3>{f'<p class="rinfo">{info}</p>' if info else ''}
   <p>{e(excerpt(opening(v['id']), 130))}</p>
   <span class="rfoot"><time>{date_he(d['date'])}</time>{ARROW}</span>
 </a></li>"""
 
 
+def text_tags(ids, tag=""):
+    """What a text can be filtered by: the teams and players it names (and a news item's own team tag), its month."""
+    found = mentions(ids)
+    teams = {h[6:-5] for h in found if h.startswith("teams/")}
+    teams |= {sl for _, rungs in LADDER for sl, name, *_ in rungs if tag and (tag == name or (tag == "אתלטיק" and sl == "barca-atletic") or (tag == "קבוצה בוגרת" and sl == "first-team"))}
+    players = {h[8:-5] for h in found if h.startswith("players/")}
+    return f' data-teams=" {" ".join(sorted(teams))} " data-players=" {" ".join(sorted(players))} " data-month="{post(ids[0])["date"][:7]}"'
+
+
+def text_filter(items_sel, texts):
+    """The filter form over a list of texts: team, player and month (assets/site.js, the .lfilter part)."""
+    MONTHS_HE = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+    teams, players, months = set(), set(), set()
+    for ids, tag in texts:
+        found = mentions(ids)
+        teams |= {h[6:-5] for h in found if h.startswith("teams/")}
+        players |= {h[8:-5] for h in found if h.startswith("players/")}
+        months.add(post(ids[0])["date"][:7])
+    names = {f"players/{x['id']}.html": x["name_he"] for x in PDB}
+    opt_t = "".join(f'<option value="{sl}">{e(n)}</option>' for _, rungs in LADDER for sl, n, *_ in rungs if sl in teams or True)
+    opt_p = "".join(f'<option value="{pid}">{e(names.get(f"players/{pid}.html", pid))}</option>' for pid in sorted(players, key=lambda p_: names.get(f"players/{p_}.html", p_)))
+    opt_m = "".join(f'<option value="{m}">{MONTHS_HE[int(m[5:]) - 1]} {m[:4]}</option>' for m in sorted(months, reverse=True))
+    return (f'<form class="tfilter lfilter" data-items="{items_sel}" aria-label="סינון">'
+            f'<label>קבוצה<select name="teams"><option value="">כל הקבוצות</option>{opt_t}</select></label>'
+            f'<label>שחקן<select name="players"><option value="">כל השחקנים</option>{opt_p}</select></label>'
+            f'<label>חודש<select name="month"><option value="">כל החודשים</option>{opt_m}</select></label></form>'
+            f'<p class="tnone lnone" hidden>אין פריטים שמתאימים לסינון.</p>')
+
+
 def alist(items, r):
     """Articles as a list: headline, date, the article's opening words."""
-    return "".join(f"""<li style="--i:{n}"><a href="{r}articles/{a['slug']}.html"><h3>{e(a['title'])}</h3><time>{date_he(post(a['id'])['date'])} · {reading_time([a['id'], *a.get('parts', [])])}</time><p>{e(excerpt(opening(a['id']), 150))}</p></a></li>"""
+    return "".join(f"""<li style="--i:{n}"{text_tags([a['id'], *a.get('parts', [])])}><a href="{r}articles/{a['slug']}.html"><h3>{e(a['title'])}</h3><time>{date_he(post(a['id'])['date'])} · {reading_time([a['id'], *a.get('parts', [])])}</time><p>{e(excerpt(opening(a['id']), 150))}</p></a></li>"""
                    for n, a in enumerate(items))
 
 
@@ -835,7 +869,7 @@ c.href=p.h;c.querySelector('.medal b').textContent=p.a;c.querySelector('strong')
 def news_li(it, n, r):
     d = post(it["id"])
     tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
-    return f"""<li style="--i:{n}"><a href="{r}news/{it['id']}.html">
+    return f"""<li style="--i:{n}"{text_tags([it['id']], it['tag'])}><a href="{r}news/{it['id']}.html">
   <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
   <h4>{e(it['title'])}</h4>
   <p>{e(excerpt(opening(it['id']), 200))}</p>
@@ -853,8 +887,8 @@ def build_articles_index():
 </div></section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band grana"><div class="wrap">
-  {lead_article(arts[0], r)}
-  <ul class="article-list">{alist(arts[1:], r)}</ul>
+  {text_filter(".article-list.all-arts li", [([a["id"], *a.get("parts", [])], "") for a in arts])}
+  <ul class="article-list all-arts">{alist(arts, r)}</ul>
 </div></section>
 </main>""")
     out.append(footer(r))
@@ -872,11 +906,34 @@ def build_news_index():
 </div></section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn"><div class="wrap">
+  {text_filter(".news-all li", [([it["id"]], it["tag"]) for it in items])}
   <ul class="news news-all">{"".join(news_li(it, n, r) for n, it in enumerate(items))}</ul>
 </div></section>
 </main>""")
     out.append(footer(r))
     (ROOT / "news/index.html").write_text("".join(out), encoding="utf-8")
+
+
+_RP = None
+
+
+class _ReviewPlayers(dict):
+    """review slug -> the player in players.json it is about (worked out once, on first use)."""
+    def get(self, k, d=None):
+        global _RP
+        if _RP is None:
+            _RP = {}
+            for y in PDB:
+                w = review_of_player(y)
+                if w:
+                    _RP.setdefault(w["slug"], y)
+            for w in REVIEWS:   # an older review of the same player points to him too
+                if w["slug"] in NEWER and NEWER[w["slug"]]["slug"] in _RP:
+                    _RP.setdefault(w["slug"], _RP[NEWER[w["slug"]]["slug"]])
+        return _RP.get(k, d)
+
+
+REVIEW_PLAYER = _ReviewPlayers()
 
 
 def build_reviews_index():
@@ -889,7 +946,15 @@ def build_reviews_index():
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
   <h2 class="knit knit-m" id="cur-title">שחקני האקדמיה</h2>
-  {''.join(f'<h3 class="knit knit-s rgroup">{e(g)}</h3><ul class="reviews">' + ''.join(rcard(v, r, i) for i, v in enumerate(x for x in CURRENT if x["group"] == g)) + '</ul>' for g in GROUPS)}
+  <form class="tfilter lfilter" data-items="#cur-list .rcard" data-groups="#cur-list .rblock" aria-label="סינון סיקורים">
+    <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{"".join(f'<option value="{sl}">{e("הקבוצה הבוגרת" if sl == "first-team" else team_name(sl))}</option>' for _, rungs in LADDER for sl, *_ in rungs if any((REVIEW_PLAYER.get(v["slug"]) or {}).get("team") == sl for v in CURRENT))}</select></label>
+    <label>שנתון<select name="year"><option value="">כל השנתונים</option>{"".join(f"<option>{y}</option>" for y in sorted({(REVIEW_PLAYER.get(v["slug"]) or {}).get("born", "")[:4] for v in CURRENT} - {""}, reverse=True))}</select></label>
+    <label>עמדה<select name="group"><option value="">כל העמדות</option>{"".join(f"<option>{e(g)}</option>" for g in GROUPS)}</select></label>
+  </form>
+  <p class="tnone lnone" hidden>אין סיקורים שמתאימים לסינון.</p>
+  <div id="cur-list">
+  {''.join(f'<div class="rblock"><h3 class="knit knit-s rgroup">{e(g)}</h3><ul class="reviews">' + ''.join(rcard(v, r, i) for i, v in enumerate(x for x in CURRENT if x["group"] == g)) + '</ul></div>' for g in GROUPS)}
+  </div>
 </div></section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn" aria-labelledby="fail-title"><div class="wrap">

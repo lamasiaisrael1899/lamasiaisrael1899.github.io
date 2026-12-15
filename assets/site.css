@@ -966,7 +966,7 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .gface img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; }
 .gbody { min-width:0; display:grid; gap:3px; align-content:start; }
 .gcard h3 { font-size:1.1rem; font-weight:800; line-height:1.25; }
-.gcard h3 .lat-s { display:block; font-size:.8rem; font-weight:500; opacity:.75; }
+.gcard h3 .lat-s { display:block; font-size:.82rem; font-weight:500; color:rgb(var(--cream-rgb) / .88); opacity:1; }
 .gclub { font-weight:700; } .gclub .loan { display:block; font-weight:500; font-size:.82rem; color:var(--gold); }
 .gmeta { font-size:.88rem; color:rgb(var(--cream-rgb) / .78); }
 .gcareer { margin-top:6px; font-size:.88rem; } .gcareer summary { cursor:pointer; font-weight:700; }
@@ -1093,3 +1093,7 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .gclub .loan, .gcareer small { font-size:.85rem; }
 .about .links a { display:inline-block; padding-block:7px; }
 table.grid td a, .about-list a { display:inline-block; padding-block:4px; }
+.rinfo { font-size:.88rem; color:var(--ink-soft); margin-top:-4px; }
+.rcard[hidden], .rblock[hidden], .article-list li[hidden], .news li[hidden] { display:none; }
+.lfilter { margin:8px 0 20px; }
+.band.grana .sources, .band.blau .sources, .band.navy .sources { color:rgb(var(--cream-rgb) / .88); }

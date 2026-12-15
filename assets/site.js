@@ -576,3 +576,40 @@ document.querySelectorAll('.fav[data-fav]').forEach(b => {
   nav.addEventListener('click', ev => { if (ev.target.closest('a')) set(false); });
   matchMedia('(min-width:861px)').addEventListener('change', () => set(false));
 })();
+
+// List filters (reviews, articles, news): each select filters by the item's data attribute of its name; an attribute
+// that holds several values (" a b ") matches any of them. The choice stays in the address, so going back keeps it.
+document.querySelectorAll('.lfilter').forEach(f => {
+  const items = [...document.querySelectorAll(f.dataset.items)], groups = f.dataset.groups ? [...document.querySelectorAll(f.dataset.groups)] : [];
+  const none = f.nextElementSibling && f.nextElementSibling.classList.contains('lnone') ? f.nextElementSibling : null;
+  const fields = [...f.elements].filter(x => x.name);
+  const q = new URLSearchParams(location.search);
+  fields.forEach(x => { if (q.get(x.name)) x.value = q.get(x.name); });
+  function apply() {
+    let n = 0;
+    for (const li of items) {
+      const ok = fields.every(x => { const v = x.value, d = li.dataset[x.name] ?? ''; return !v || d === v || d.includes(` ${v} `); });
+      li.hidden = !ok; n += ok;
+    }
+    groups.forEach(g => { g.hidden = !g.querySelector(f.dataset.items.split(' ').pop() + ':not([hidden])'); });
+    if (none) none.hidden = n > 0;
+    const p = new URLSearchParams(fields.filter(x => x.value).map(x => [x.name, x.value]));
+    history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
+  }
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
+});
+
+// The transfers and the players table keep their filters in the address too, for going back to them.
+['tfilter', 'pfilter'].forEach(id => {
+  const f = document.getElementById(id);
+  if (!f) return;
+  const fields = [...f.elements].filter(x => x.name);
+  const q = new URLSearchParams(location.search);
+  let changed = false;
+  fields.forEach(x => { if (q.has(x.name)) { x.value = q.get(x.name); changed = true; } });
+  if (changed) f.dispatchEvent(new Event('input', { bubbles:true }));
+  f.addEventListener('input', () => {
+    const p = new URLSearchParams(fields.filter(x => x.value !== (x.defaultValue ?? '') || (x.tagName === 'SELECT' && x.selectedIndex !== 0)).map(x => [x.name, x.value]));
+    history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
+  });
+});
