@@ -1057,6 +1057,10 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 </defs></svg>"""
 
 
+# only these teams wear personal numbers; the academy teams below them have none, so none is shown there
+NUMBERED = {"barca-atletic", "first-team"}
+
+
 def locker_player(m, slug, r):
     """One shirt's data for the player card: what the site knows, nothing more."""
     born = {x["name_he"]: x for x in ROSTER if x["name_he"]}
@@ -1069,7 +1073,7 @@ def locker_player(m, slug, r):
     review = f"{r}reviews/{rev['slug']}.html" if rev else (page if page and "/reviews/" in page else "")
     player = page if page and "/players/" in page else ""
     path = [{"s": s, "t": team_name(t)} for s, t, _ in career(n)]
-    return {"n": n, "back": n.split()[-1] if len(n.split()) > 1 else n, "num": m.get("number"),
+    return {"n": n, "back": n.split()[-1] if len(n.split()) > 1 else n, "num": m.get("number") if slug in NUMBERED else None,
             "pos": m["pos_short"], "gk": m["pos_short"] == "שוער", "lat": (born.get(n) or {}).get("name_lat") or "",
             "born": b if len(b) == 10 else "", "cap": "(קפטן)" in m["name_he"], "path": path if len({x["s"] for x in path}) > 1 else [],
             "review": review, "player": player}
