@@ -5,6 +5,7 @@ Run:  python build.py   (writes index.html, israeli.html, graduates.html, review
 import datetime
 import json
 import re
+import urllib.parse
 from html import escape as e
 from pathlib import Path
 
@@ -1733,6 +1734,78 @@ def build_transfers():
     (ROOT / "transfers.html").write_text("".join(out), encoding="utf-8")
 
 
+GRAD = json.loads((ROOT / "data/graduates.json").read_text(encoding="utf-8"))
+# the workbook's countries (Hebrew) as the world map names them (England plays in the United Kingdom's shape)
+GEO = {"ספרד": "Spain", "איטליה": "Italy", "אנגליה": "United Kingdom", 'ארה"ב': "United States of America", "קטאר": "Qatar",
+       "צרפת": "France", "פורטוגל": "Portugal", "יוון": "Greece", "הולנד": "Netherlands", "קרואטיה": "Croatia", "גרמניה": "Germany",
+       "טורקיה": "Turkey", "בלגיה": "Belgium", "דנמרק": "Denmark", "יפן": "Japan", "הונגריה": "Hungary", "מקסיקו": "Mexico", "ברזיל": "Brazil"}
+
+
+def graduates_world(r):
+    """The graduates playing outside Barcelona's first team (data/graduates.json): a world map, cards and a list,
+    with filters by country, league, position, age and club (site.js draws the map and does the filtering)."""
+    gs = sorted(GRAD["graduates"], key=lambda g: (g.get("tier") or 9, g.get("country") or "", g["name_he"]))
+    def yrs(g):
+        a, b = g.get("masia_from"), g.get("masia_to")
+        return f"{a}–{b}" if a and b else str(a or b or "")
+    def step(c):
+        to = c.get("to") if isinstance(c.get("to"), int) else ""
+        return (f'<li><bdi class="num" dir="ltr">{c.get("from", "")}{"–" + str(to) if to else "–" if c.get("from") else ""}</bdi> <bdi>{e(c["club"])}</bdi>'
+                f'{" <small>(השאלה)</small>" if c.get("loan") else ""}</li>')
+    def review(g):
+        v = next((v for v in LISTED if v["name"] == g["name_he"]), None)
+        return f'<a class="more" href="{r}reviews/{v["slug"]}.html">לסיקור {ARROW}</a>' if v else ""
+    def face(g):
+        v = next((v for v in LISTED if v["name"] == g["name_he"]), None)
+        key = next((k for k in (g["name_he"], v and v["slug"]) if k and PHOTOS.get(k)), None)
+        if key:
+            return f'<img src="{r}{PHOTOS[key][0]["src"]}" alt="" loading="lazy" decoding="async" width="72" height="72">'
+        return f'<b>{e(initials(g["name_he"]))}</b>'
+    cards, rows = [], []
+    for g in gs:
+        club = e(g.get("club_he") or "")
+        if g.get("loan") and g.get("parent"):
+            club += f' <small class="loan">בהשאלה מ־<bdi>{e(g["parent"])}</bdi></small>'
+        attrs = (f'data-country="{e(g.get("country", ""))}" data-geo="{GEO.get(g.get("country"), "")}" data-league="{e(g.get("league", ""))}" '
+                 f'data-pos="{e(g.get("pos", ""))}" data-b="{g.get("born", "")}" data-text="{e(" ".join(str(g.get(k, "")) for k in ("name_he", "name_lat", "club_he", "club")))}"')
+        where = " · ".join(e(x) for x in (g.get("country"), g.get("league")) if x)
+        age = f'<span data-born="{g["born"]}">{age_on(g["born"], BUILT)}</span>' if g.get("born") else "–"
+        cards.append(f"""<li class="gcard" {attrs}>
+  <span class="gface" aria-hidden="true">{face(g)}</span>
+  <div class="gbody"><h3>{e(g['name_he'])} <span class="lat-s" lang="en" dir="ltr">{e(g['name_lat'])}</span></h3>
+  <p class="gmeta">{e(g.get('pos', ''))}{' · ' + e(g['pos2']) if g.get('pos2') else ''} · בן {age}</p>
+  <p class="gclub">{club or 'ללא קבוצה'}</p><p class="gmeta">{where or 'שחקן חופשי'}</p>
+  <p class="gmeta">בלה מאסיה: <bdi class="num" dir="ltr">{yrs(g)}</bdi></p>
+  {f'<details class="gcareer"><summary>מסלול הקריירה</summary><ol>{"".join(step(c) for c in g["career"])}</ol></details>' if g.get('career') else ''}
+  {review(g)}</div>
+</li>""")
+        rows.append(f'<tr {attrs}><td class="name">{e(g["name_he"])}</td><td class="num" data-l="גיל">{age}</td><td data-l="עמדה">{e(g.get("pos", ""))}</td>'
+                    f'<td data-l="מועדון">{club or "ללא קבוצה"}</td><td data-l="מדינה">{e(g.get("country", "")) or "–"}</td><td data-l="ליגה">{e(g.get("league", "")) or "–"}</td>'
+                    f'<td class="num" data-l="בלה מאסיה"><bdi dir="ltr">{yrs(g)}</bdi></td></tr>')
+    opts = lambda key: "".join(f"<option>{e(v)}</option>" for v in sorted({g.get(key) for g in gs if g.get(key)}))
+    return f"""<div class="rib alt" aria-hidden="true"></div>
+<section class="band navy gworld" id="world" aria-labelledby="world-title"><div class="wrap">
+  <h2 class="knit knit-l" id="world-title">בוגרי לה מאסיה בעולם</h2>
+  <p class="lede">{len(gs)} בוגרים שמשחקים מחוץ לקבוצה הראשונה של ברצלונה, ב־{len({g['country'] for g in gs if g.get('country')})} מדינות. הנתונים מהמאגר של הדף, נכון ל־{date_he(GRAD['as_of'])}. לחיצה על מדינה במפה מציגה את השחקנים שמשחקים בה.</p>
+  <div class="gviews" role="group" aria-label="תצוגה">
+    <button type="button" data-view="map" aria-pressed="true">מפה</button><button type="button" data-view="cards" aria-pressed="false">כרטיסים</button><button type="button" data-view="list" aria-pressed="false">רשימה</button>
+  </div>
+  <form class="tfilter" id="gfilter" aria-label="סינון בוגרים">
+    <label>מדינה<select name="country"><option value="">כל המדינות</option>{opts('country')}</select></label>
+    <label>ליגה<select name="league"><option value="">כל הליגות</option>{opts('league')}</select></label>
+    <label>עמדה<select name="pos"><option value="">כל העמדות</option>{opts('pos')}</select></label>
+    <label>גיל<select name="age"><option value="">כל הגילים</option><option value="0-21">עד 21</option><option value="22-25">22–25</option><option value="26-29">26–29</option><option value="30-99">30 ומעלה</option></select></label>
+    <label class="grow">מועדון או שם<input type="search" name="q" placeholder="למשל ג'ירונה או Kubo" autocomplete="off"></label>
+  </form>
+  <p class="gcount" aria-live="polite"><b class="num" id="gn">{len(gs)}</b> בוגרים</p>
+  <div class="gmap" id="gmap" data-src="{r}assets/world.json" aria-label="מפת העולם: מדינות עם בוגרי לה מאסיה"></div>
+  <ul class="gcards" id="gcards">{"".join(cards)}</ul>
+  <table class="grid glist" id="glist" hidden><thead><tr><th>שחקן</th><th>גיל</th><th>עמדה</th><th>מועדון</th><th>מדינה</th><th>ליגה</th><th>בלה מאסיה</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+  <p class="tnone" id="gnone" hidden>לא נמצאו בוגרים שמתאימים לסינון.</p>
+  <p class="note">מקור המפה: Natural Earth (נחלת הכלל). סטטיסטיקות עונתיות יתווספו כשיהיו בידינו.</p>
+</div></section>"""
+
+
 def build_graduates():
     """graduates.html: the academy's players in the first team today, the legends, and Messi on La Masia."""
     r = ""
@@ -1751,7 +1824,8 @@ def build_graduates():
     legends = "".join(f"<tr><td class='name'>{leg_name(l)}</td><td class='num'><bdi class='ltr'>{e(l['years'])}</bdi></td></tr>"
                       for l in D["legends"])
     q = PICKS["messi_quote"]
-    out = [head("בוגרים", "בוגרי לה מאסיה בסגל הבוגרת של ברצלונה, והאגדות שיצאו מהאקדמיה.", r, path="graduates.html"), topbar(r, "graduates")]
+    world = graduates_world(r)
+    out = [head("בוגרים", "בוגרי לה מאסיה בעולם: מפה, כרטיסים ורשימה של הבוגרים שמשחקים מחוץ לברצלונה, הבוגרים בסגל הבוגרת והאגדות.", r, path="graduates.html"), topbar(r, "graduates")]
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">בוגרים ואגדות</h1>
 </div></section>
@@ -1762,6 +1836,7 @@ def build_graduates():
   <table class="grid"><caption>אגדות</caption>
     <thead><tr><th>שחקן</th><th>שנים</th></tr></thead><tbody>{legends}</tbody></table>
 </div></section>
+{world}
 <div class="rib alt" aria-hidden="true"></div>
 <section class="band grana"><div class="wrap">
   <blockquote class="quote">{paras(q)}</blockquote>
@@ -1843,6 +1918,9 @@ def build_search():
         add(a["title"], "כתבה", f"articles/{a['slug']}.html", date_he(post(a["id"])["date"]))
     for n in all_news():
         add(n["title"], "אקטואליה", f"news/{n['id']}.html", f"{n['tag']} · {date_he(post(n['id'])['date'])}")
+    for g in GRAD["graduates"]:
+        add(g["name_he"], "בוגר", f"graduates.html?view=cards&q={urllib.parse.quote(g['name_lat'])}#world",
+            " · ".join(x for x in (g.get("club_he"), g.get("country")) if x), g["name_lat"])
     for w in D["transfer_windows"]:
         for m in w["arrivals"] + w["departures"]:
             add(m["name_he"], "הגעות ועזיבות", "transfers.html", f"{team_name(m['team'])} · {m['club_he'] or 'טרם ידוע'} · {w['window_he']}")

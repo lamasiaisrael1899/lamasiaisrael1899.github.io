@@ -942,3 +942,43 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
   .tlist td[data-l]:not([data-l="סוג"])::before { content:attr(data-l) ": "; color:var(--ink-soft); font-size:.85rem; }
 }
 .results li[hidden] { display:none; }
+
+/* ---------- graduates in the world: map, cards, list ---------- */
+.gviews { display:flex; gap:8px; margin:18px 0 6px; }
+.gviews button { min-height:40px; padding:6px 16px; border:1.5px solid rgb(var(--cream-rgb) / .45); border-radius:3px; background:none; color:inherit; font-weight:700; cursor:pointer; }
+.gviews button[aria-pressed="true"] { background:var(--cream); color:var(--navy); border-color:var(--cream); }
+.gcount { margin:14px 0 6px; } .gcount b { color:var(--gold); font-size:1.3rem; }
+.gmap { margin:8px 0 22px; min-height:120px; }
+.gmap svg { display:block; width:100%; height:auto; }
+.gmap path { fill:rgb(var(--cream-rgb) / .12); stroke:rgb(var(--cream-rgb) / .25); stroke-width:.4; }
+.gmap path.has { fill:color-mix(in oklab, var(--blau), var(--cream) 18%); cursor:pointer; transition:fill .2s; }
+.gmap path.has:hover, .gmap path.on { fill:var(--grana); }
+.gmap .pin { cursor:pointer; }
+.gmap .pin circle { fill:var(--gold); stroke:var(--navy); stroke-width:2; transition:r .25s; }
+.gmap .pin text { font:800 11px var(--body); fill:var(--navy); pointer-events:none; }
+.gmap .pin.on circle { fill:var(--cream); }
+.gmap .pin.empty { opacity:.35; }
+.gmap .pin:focus-visible circle { stroke:var(--cream); stroke-width:3; }
+.gmap[hidden], .gcards[hidden], .glist[hidden], .gcard[hidden], .glist tr[hidden] { display:none; }
+.gcards { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px; }
+.gcard { display:flex; gap:14px; padding:16px; border:1.5px solid rgb(var(--cream-rgb) / .22); border-radius:8px; }
+.gface { flex:none; display:grid; place-items:center; width:72px; height:72px; border-radius:50%; overflow:hidden; background:rgb(var(--cream-rgb) / .1); font-weight:800; }
+.gface img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; }
+.gbody { min-width:0; display:grid; gap:3px; align-content:start; }
+.gcard h3 { font-size:1.1rem; font-weight:800; line-height:1.25; }
+.gcard h3 .lat-s { display:block; font-size:.8rem; font-weight:500; opacity:.75; }
+.gclub { font-weight:700; } .gclub .loan { display:block; font-weight:500; font-size:.82rem; color:var(--gold); }
+.gmeta { font-size:.88rem; color:rgb(var(--cream-rgb) / .78); }
+.gcareer { margin-top:6px; font-size:.88rem; } .gcareer summary { cursor:pointer; font-weight:700; }
+.gcareer ol { list-style:none; margin-top:6px; display:grid; gap:3px; } .gcareer .num { display:inline-block; min-width:78px; color:var(--gold); }
+.gcard .more { font-size:.9rem; font-weight:700; margin-top:6px; }
+@media (max-width:760px) {
+  .glist, .glist tbody { display:block; } .glist thead { display:none; }
+  .glist tbody tr { display:flex; flex-wrap:wrap; gap:2px 14px; padding:10px 0; border-bottom:1px solid var(--rule); }
+  .glist td { padding:0 !important; border:0 !important; } .glist td.name { flex-basis:100%; font-weight:800; }
+  .glist td[data-l]::before { content:attr(data-l) ": "; color:var(--ink-soft); font-size:.85rem; }
+}
+.gchips { margin-top:14px; }
+.gchips li[hidden] { display:none; }
+.gchips button { min-height:36px; padding:4px 12px; border:1.5px solid rgb(var(--cream-rgb) / .45); border-radius:3px; background:none; color:inherit; font-weight:600; cursor:pointer; }
+.gchips button[aria-pressed="true"], .gchips button:hover { background:var(--cream); color:var(--navy); border-color:var(--cream); }

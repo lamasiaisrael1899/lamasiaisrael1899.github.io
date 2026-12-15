@@ -410,3 +410,91 @@ document.addEventListener('click', ev => {
   }
   f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
 })();
+
+// Graduates in the world: a map, cards or a list, one filter for all three. A country on the map (or its marker)
+// filters to the graduates who play there. The map is fetched only the first time it is shown.
+(() => {
+  const f = document.getElementById('gfilter');
+  if (!f) return;
+  const box = document.getElementById('gmap'), cards = document.getElementById('gcards'), list = document.getElementById('glist');
+  const items = [...document.querySelectorAll('.gcard, #glist tbody tr')];
+  const NS = 'http://www.w3.org/2000/svg';
+  const q0 = new URLSearchParams(location.search);
+  for (const k of ['country', 'league', 'pos', 'age', 'q']) if (q0.get(k)) f[k].value = q0.get(k);
+  let view = q0.get('view') || 'map', drawn = false;
+  const ageOf = b => { if (!b) return null; const t = new Date(), [y, m, d] = b.split('-').map(Number);
+    return t.getFullYear() - y - ((t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) ? 1 : 0); };
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ'"׳״]/g, '');
+  function counts() {   // graduates per country, under the filters other than the country
+    const n = {};
+    for (const el of document.querySelectorAll('.gcard')) if (el.dataset.geo && match(el, true)) n[el.dataset.geo] = (n[el.dataset.geo] || 0) + 1;
+    return n;
+  }
+  function match(el, anyCountry) {
+    const [lo, hi] = (f.age.value || '0-999').split('-').map(Number), a = ageOf(el.dataset.b);   // data-b: data-born would be filled with the age
+    return (anyCountry || !f.country.value || el.dataset.country === f.country.value) && (!f.league.value || el.dataset.league === f.league.value)
+      && (!f.pos.value || el.dataset.pos === f.pos.value) && (!f.age.value || (a !== null && a >= lo && a <= hi))
+      && (!f.q.value.trim() || norm(el.dataset.text).includes(norm(f.q.value.trim())));
+  }
+  async function draw() {
+    drawn = true;
+    const w = await (await fetch(box.dataset.src)).json();
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${w.w} ${w.h}`); svg.setAttribute('role', 'img');
+    const byGeo = {};
+    for (const el of document.querySelectorAll('.gcard')) if (el.dataset.geo) byGeo[el.dataset.geo] = el.dataset.country;
+    for (const c of w.countries) {
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', c.d); p.dataset.geo = c.n;
+      if (byGeo[c.n]) { p.classList.add('has'); p.addEventListener('click', () => pick(byGeo[c.n])); }
+      svg.append(p);
+    }
+    for (const [n, [x, y]] of Object.entries(w.pins)) {
+      if (!byGeo[n]) continue;
+      const g = document.createElementNS(NS, 'g'); g.classList.add('pin'); g.dataset.geo = n;
+      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+      g.innerHTML = `<circle cx="${x}" cy="${y}" r="11"></circle><text x="${x}" y="${y + 4}" text-anchor="middle"></text>`;
+      g.addEventListener('click', () => pick(byGeo[n]));
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(byGeo[n]); } });
+      svg.append(g);
+    }
+    box.append(svg);
+    const chips = document.createElement('ul'); chips.className = 'chips gchips'; chips.setAttribute('aria-label', 'מדינות');
+    for (const [geo, name] of Object.entries(byGeo)) {
+      const li = document.createElement('li'), btn = document.createElement('button');
+      btn.type = 'button'; btn.dataset.geo = geo; btn.dataset.name = name; btn.addEventListener('click', () => pick(name));
+      li.append(btn); chips.append(li);
+    }
+    box.append(chips); paint();
+  }
+  function pick(country) { f.country.value = f.country.value === country ? '' : country; apply(); cards.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  function paint() {
+    if (!drawn || !box.firstChild) return;
+    const n = counts(), byGeo = {};
+    for (const el of document.querySelectorAll('.gcard')) if (el.dataset.geo) byGeo[el.dataset.geo] = el.dataset.country;
+    box.querySelectorAll('.pin').forEach(g => {
+      const k = n[g.dataset.geo] || 0, name = byGeo[g.dataset.geo];
+      g.querySelector('text').textContent = k; g.classList.toggle('empty', !k);
+      g.classList.toggle('on', f.country.value === name);
+      g.setAttribute('aria-label', `${name}: ${k} בוגרים`);
+      g.querySelector('circle').setAttribute('r', 9 + Math.min(10, Math.sqrt(k) * 3));
+    });
+    box.querySelectorAll('path.has').forEach(p => p.classList.toggle('on', f.country.value === byGeo[p.dataset.geo]));
+    [...box.querySelectorAll('.gchips button')].sort((x, y) => (n[y.dataset.geo] || 0) - (n[x.dataset.geo] || 0)).forEach(btn => {
+      btn.textContent = `${btn.dataset.name} ${n[btn.dataset.geo] || 0}`; btn.setAttribute('aria-pressed', f.country.value === btn.dataset.name);
+      btn.parentElement.hidden = !n[btn.dataset.geo]; btn.parentElement.parentElement.append(btn.parentElement);
+    });
+  }
+  function apply() {
+    let shown = 0;
+    for (const el of items) { const ok = match(el); el.hidden = !ok; if (ok && el.classList.contains('gcard')) shown++; }
+    document.getElementById('gn').textContent = shown;
+    document.getElementById('gnone').hidden = shown > 0;
+    box.hidden = view !== 'map'; cards.hidden = view === 'list'; list.hidden = view !== 'list';
+    document.querySelectorAll('.gviews button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+    if (view === 'map' && !drawn) draw(); else paint();
+    const p = new URLSearchParams([...['country', 'league', 'pos', 'age', 'q'].map(k => [k, f[k].value.trim()]), ['view', view === 'map' ? '' : view]].filter(([, v]) => v));
+    history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
+  }
+  document.querySelectorAll('.gviews button').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; apply(); }));
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
+})();

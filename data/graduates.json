@@ -1,0 +1,3960 @@
+{
+ "_about": "La Masia graduates playing outside Barcelona's first team, from the page admin's workbook (f.xlsx). Imported as given by tools/import_graduates.py; 'pending' lists the fields the workbook itself marks as still open.",
+ "as_of": "2026-12-15",
+ "graduates": [
+  {
+   "id": "LM001",
+   "name_he": "צ'אבי סימונס",
+   "name_lat": "Xavi Simons",
+   "born": "2003-04-21",
+   "pos": "קשר התקפי",
+   "pos2": "כנף שמאל, כנף ימין",
+   "club_he": "טוטנהאם הוטספר",
+   "club": "Tottenham Hotspur",
+   "country": "אנגליה",
+   "league": "Premier League",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2019,
+   "left_barca": 2019,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2019
+    },
+    {
+     "club": "Paris Saint-Germain",
+     "country": "צרפת",
+     "from": 2019,
+     "to": 2022
+    },
+    {
+     "club": "PSV Eindhoven",
+     "country": "הולנד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "RB Leipzig",
+     "country": "גרמניה",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Tottenham Hotspur",
+     "country": "אנגליה",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM002",
+   "name_he": "אונאי הרננדס",
+   "name_lat": "Unai Hernández",
+   "born": "2004-12-14",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר התקפי, כנף שמאל",
+   "club_he": "ג'ירונה",
+   "club": "Girona FC",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2022,
+   "masia_to": 2023,
+   "left_barca": 2025,
+   "loan": true,
+   "parent": "Al-Ittihad Club",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Girona Youth",
+     "country": "ספרד",
+     "from": 2022,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona U19",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Al-Ittihad",
+     "country": "ערב הסעודית",
+     "from": 2025,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Girona FC",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM003",
+   "name_he": "דרו פרננדס",
+   "name_lat": "Dro Fernández",
+   "born": "2008-01-12",
+   "pos": "קשר התקפי",
+   "pos2": "כנף שמאל, קשר מרכזי",
+   "club_he": "פריז סן-ז'רמן",
+   "club": "Paris Saint-Germain",
+   "country": "צרפת",
+   "league": "Ligue 1",
+   "tier": 1,
+   "masia_from": 2022,
+   "masia_to": 2025,
+   "left_barca": 2025,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "ED Val Miñor",
+     "from": 2022,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "club": "Paris Saint-Germain",
+     "country": "צרפת",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM004",
+   "name_he": "אילאש מוריבה",
+   "name_lat": "Ilaix Moriba",
+   "born": "2003-01-19",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר אחורי",
+   "club_he": "סלטה ויגו",
+   "club": "RC Celta de Vigo",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2020,
+   "left_barca": 2021,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2020
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2021
+    },
+    {
+     "club": "RB Leipzig",
+     "country": "גרמניה",
+     "from": 2021,
+     "to": 2025
+    },
+    {
+     "club": "Valencia / Getafe / Celta Vigo",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "RC Celta de Vigo",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM005",
+   "name_he": "איניאקי פנייה",
+   "name_lat": "Iñaki Peña",
+   "born": "1999-03-02",
+   "pos": "שוער",
+   "club_he": "פנאתינאיקוס",
+   "club": "Panathinaikos FC",
+   "country": "יוון",
+   "league": "Super League Greece",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2018,
+   "left_barca": 2025,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2022
+    },
+    {
+     "club": "Galatasaray",
+     "country": "טורקיה",
+     "from": 2022,
+     "to": 2022,
+     "loan": true
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "club": "Panathinaikos FC",
+     "country": "יוון",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM006",
+   "name_he": "ליונל מסי",
+   "name_lat": "Lionel Messi",
+   "born": "1987-06-24",
+   "pos": "כנף ימין",
+   "pos2": "קשר התקפי, חלוץ",
+   "club_he": "אינטר מיאמי",
+   "club": "Inter Miami CF",
+   "country": "ארה\"ב",
+   "league": "MLS",
+   "tier": 1,
+   "masia_from": 2000,
+   "masia_to": 2004,
+   "left_barca": 2021,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Newell's Old Boys Youth",
+     "country": "ארגנטינה",
+     "from": 2000,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2000,
+     "to": 2004
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2004,
+     "to": 2021
+    },
+    {
+     "club": "Paris Saint-Germain",
+     "country": "צרפת",
+     "from": 2021,
+     "to": 2023
+    },
+    {
+     "club": "Inter Miami CF",
+     "country": "ארה\"ב",
+     "from": 2023,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM007",
+   "name_he": "סרג'י רוברטו",
+   "name_lat": "Sergi Roberto",
+   "born": "1992-02-07",
+   "pos": "קשר מרכזי",
+   "pos2": "מגן ימני",
+   "club_he": "לוס אנג'לס גלאקסי",
+   "club": "LA Galaxy",
+   "country": "ארה\"ב",
+   "league": "MLS",
+   "tier": 1,
+   "masia_from": 2006,
+   "masia_to": 2009,
+   "left_barca": 2024,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Gimnàstic Youth",
+     "country": "ספרד",
+     "from": 2006,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2006,
+     "to": 2009
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2009,
+     "to": 2013
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2024
+    },
+    {
+     "club": "Como 1907",
+     "country": "איטליה",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "LA Galaxy",
+     "country": "ארה\"ב",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM008",
+   "name_he": "מארק קסאדו",
+   "name_lat": "Marc Casadó",
+   "born": "2003-09-14",
+   "pos": "קשר אחורי",
+   "pos2": "קשר מרכזי, מגן ימני",
+   "club_he": "דפורטיבו לה קורוניה",
+   "club": "RC Deportivo de La Coruña",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2016,
+   "masia_to": 2022,
+   "loan": true,
+   "parent": "FC Barcelona",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Damm Youth",
+     "country": "ספרד",
+     "from": 2016,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2016,
+     "to": 2022
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2024
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2024,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Deportivo La Coruña",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM009",
+   "name_he": "אנסו פאטי",
+   "name_lat": "Ansu Fati",
+   "born": "2002-10-31",
+   "pos": "כנף שמאל",
+   "pos2": "חלוץ, כנף ימין",
+   "club_he": "מונקו",
+   "club": "AS Monaco",
+   "country": "צרפת",
+   "league": "Ligue 1",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2019,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Sevilla Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2019
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2026
+    },
+    {
+     "club": "Brighton",
+     "country": "אנגליה",
+     "from": 2023,
+     "to": 2024,
+     "loan": true
+    },
+    {
+     "club": "AS Monaco",
+     "country": "צרפת",
+     "from": 2025,
+     "to": 2026,
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM010",
+   "name_he": "מארק קוקורייה",
+   "name_lat": "Marc Cucurella",
+   "born": "1998-07-22",
+   "pos": "מגן שמאלי",
+   "pos2": "קשר שמאלי, בלם",
+   "club_he": "ריאל מדריד",
+   "club": "Real Madrid CF",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2017,
+   "left_barca": 2020,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2017
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2020
+    },
+    {
+     "club": "Eibar / Getafe",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2021
+    },
+    {
+     "club": "Brighton",
+     "country": "אנגליה",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "Chelsea",
+     "country": "אנגליה",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "club": "Real Madrid",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM011",
+   "name_he": "אלכס גרימלדו",
+   "name_lat": "Alejandro Grimaldo",
+   "born": "1995-09-20",
+   "pos": "מגן שמאלי",
+   "pos2": "קשר שמאלי",
+   "club_he": "אתלטיקו מדריד",
+   "club": "Atlético Madrid",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2008,
+   "masia_to": 2011,
+   "left_barca": 2016,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Valencia Youth",
+     "country": "ספרד",
+     "from": 2008,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2008,
+     "to": 2011
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2011,
+     "to": 2016
+    },
+    {
+     "club": "Benfica",
+     "country": "פורטוגל",
+     "from": 2016,
+     "to": 2023
+    },
+    {
+     "club": "Bayer Leverkusen",
+     "country": "גרמניה",
+     "from": 2023,
+     "to": 2026
+    },
+    {
+     "club": "Atlético Madrid",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM012",
+   "name_he": "אוסקר מינגסה",
+   "name_lat": "Óscar Mingueza",
+   "born": "1999-05-13",
+   "pos": "בלם",
+   "pos2": "מגן ימני, מגן שמאלי",
+   "club_he": "קריסטל פאלאס",
+   "club": "Crystal Palace",
+   "country": "אנגליה",
+   "league": "Premier League",
+   "tier": 1,
+   "masia_from": 2007,
+   "masia_to": 2018,
+   "left_barca": 2022,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2007,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2020
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2022
+    },
+    {
+     "club": "Celta Vigo",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "club": "Crystal Palace",
+     "country": "אנגליה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM013",
+   "name_he": "שאדי ריאד",
+   "name_lat": "Chadi Riad",
+   "born": "2003-06-17",
+   "pos": "בלם",
+   "club_he": "קריסטל פאלאס",
+   "club": "Crystal Palace",
+   "country": "אנגליה",
+   "league": "Premier League",
+   "tier": 1,
+   "masia_from": 2019,
+   "masia_to": 2022,
+   "left_barca": 2024,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Mallorca Youth",
+     "country": "ספרד",
+     "from": 2019,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2022
+    },
+    {
+     "club": "Sabadell",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2021,
+     "loan": true
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "club": "Crystal Palace",
+     "country": "אנגליה",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM014",
+   "name_he": "ניקו גונסאלס",
+   "name_lat": "Nico González",
+   "born": "2002-01-03",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר אחורי",
+   "club_he": "ניוקאסל יונייטד",
+   "club": "Newcastle United",
+   "country": "אנגליה",
+   "league": "Premier League",
+   "tier": 1,
+   "masia_from": 2013,
+   "masia_to": 2020,
+   "left_barca": 2023,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Montañeros Youth",
+     "from": 2013,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2020
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2023
+    },
+    {
+     "club": "Valencia",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023,
+     "loan": true
+    },
+    {
+     "club": "FC Porto",
+     "country": "פורטוגל",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Manchester City",
+     "country": "אנגליה",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "club": "Newcastle United",
+     "country": "אנגליה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM015",
+   "name_he": "מיקה מרמול",
+   "name_lat": "Mika Mármol",
+   "born": "2001-07-01",
+   "pos": "בלם",
+   "pos2": "מגן שמאלי",
+   "club_he": "פיינורד",
+   "club": "Feyenoord",
+   "country": "הולנד",
+   "league": "Eredivisie",
+   "tier": 1,
+   "masia_from": 2018,
+   "masia_to": 2020,
+   "left_barca": 2022,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2020
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2022
+    },
+    {
+     "club": "FC Andorra",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "UD Las Palmas",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2026
+    },
+    {
+     "club": "Feyenoord",
+     "country": "הולנד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM016",
+   "name_he": "טאקפוסה קובו",
+   "name_lat": "Takefusa Kubo",
+   "born": "2001-06-04",
+   "pos": "כנף ימין",
+   "pos2": "קשר התקפי, כנף שמאל",
+   "club_he": "ריאל סוסיאדד",
+   "club": "Real Sociedad",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2011,
+   "masia_to": 2015,
+   "left_barca": 2015,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2011,
+     "to": 2015
+    },
+    {
+     "club": "FC Tokyo / Yokohama F. Marinos",
+     "country": "יפן",
+     "from": 2016,
+     "to": 2019
+    },
+    {
+     "club": "Real Madrid",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2022
+    },
+    {
+     "club": "Mallorca / Villarreal / Getafe",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Real Sociedad",
+     "country": "ספרד",
+     "from": 2022,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM017",
+   "name_he": "סרחיו גומס",
+   "name_lat": "Sergio Gómez",
+   "born": "2000-09-04",
+   "pos": "מגן שמאלי",
+   "pos2": "קשר שמאלי, כנף שמאל",
+   "club_he": "ריאל סוסיאדד",
+   "club": "Real Sociedad",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2018,
+   "left_barca": 2018,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2018
+    },
+    {
+     "club": "Borussia Dortmund",
+     "country": "גרמניה",
+     "from": 2018,
+     "to": 2021
+    },
+    {
+     "club": "Huesca",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2021,
+     "loan": true
+    },
+    {
+     "club": "Anderlecht",
+     "country": "בלגיה",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "Manchester City",
+     "country": "אנגליה",
+     "from": 2022,
+     "to": 2024
+    },
+    {
+     "club": "Real Sociedad",
+     "country": "ספרד",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM018",
+   "name_he": "הקטור פורט",
+   "name_lat": "Héctor Fort",
+   "born": "2006-08-02",
+   "pos": "מגן ימני",
+   "pos2": "מגן שמאלי",
+   "club_he": "ריאל סוסיאדד",
+   "club": "Real Sociedad",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2013,
+   "masia_to": 2023,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic / First Team",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2026
+    },
+    {
+     "club": "Real Sociedad",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM019",
+   "name_he": "איליאס אחומאש",
+   "name_lat": "Ilias Akhomach",
+   "born": "2004-04-16",
+   "pos": "כנף ימין",
+   "pos2": "קשר התקפי, כנף שמאל",
+   "club_he": "ויאריאל",
+   "club": "Villarreal CF",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2013,
+   "masia_to": 2022,
+   "left_barca": 2023,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2022
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2023
+    },
+    {
+     "club": "Villarreal CF",
+     "country": "ספרד",
+     "from": 2023,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Rayo Vallecano",
+     "country": "ספרד",
+     "from": 2026,
+     "to": 2026,
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM020",
+   "name_he": "ארנאו מרטינס",
+   "name_lat": "Arnau Martínez",
+   "born": "2003-04-25",
+   "pos": "מגן ימני",
+   "pos2": "בלם, קשר ימני",
+   "club_he": "ולנסיה",
+   "club": "Valencia CF",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2016,
+   "left_barca": 2016,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2016
+    },
+    {
+     "club": "L'Hospitalet Youth",
+     "country": "ספרד",
+     "from": 2016,
+     "to": 2018
+    },
+    {
+     "club": "Girona FC",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2026
+    },
+    {
+     "club": "Valencia CF",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM021",
+   "name_he": "סרז'י אלטימירה",
+   "name_lat": "Sergi Altimira",
+   "born": "2001-08-25",
+   "pos": "קשר אחורי",
+   "pos2": "קשר מרכזי",
+   "club_he": "ספורטינג ליסבון",
+   "club": "Sporting CP",
+   "country": "פורטוגל",
+   "league": "Primeira Liga",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2019,
+   "left_barca": 2019,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2019
+    },
+    {
+     "club": "Sabadell",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2023
+    },
+    {
+     "club": "Getafe",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2023
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2026
+    },
+    {
+     "club": "Sporting CP",
+     "country": "פורטוגל",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM022",
+   "name_he": "חואן מירנדה",
+   "name_lat": "Juan Miranda",
+   "born": "2000-01-19",
+   "pos": "מגן שמאלי",
+   "club_he": "בולוניה",
+   "club": "Bologna FC 1909",
+   "country": "איטליה",
+   "league": "Serie A",
+   "tier": 1,
+   "masia_from": 2014,
+   "masia_to": 2018,
+   "left_barca": 2021,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Real Betis Youth",
+     "country": "ספרד",
+     "from": 2014,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2014,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2019
+    },
+    {
+     "club": "Schalke 04",
+     "country": "גרמניה",
+     "from": 2019,
+     "to": 2020,
+     "loan": true
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2024
+    },
+    {
+     "club": "Bologna FC 1909",
+     "country": "איטליה",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM023",
+   "name_he": "אלכס ואיה",
+   "name_lat": "Álex Valle",
+   "born": "2004-04-25",
+   "pos": "מגן שמאלי",
+   "club_he": "קומו 1907",
+   "club": "Como 1907",
+   "country": "איטליה",
+   "league": "Serie A",
+   "tier": 1,
+   "masia_from": 2014,
+   "masia_to": 2022,
+   "left_barca": 2025,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Sant Gabriel Youth",
+     "from": 2014,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2014,
+     "to": 2022
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Andorra / Levante / Celtic",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Como 1907",
+     "country": "איטליה",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM024",
+   "name_he": "מארק ברטרה",
+   "name_lat": "Marc Bartra",
+   "born": "1991-01-15",
+   "pos": "בלם",
+   "pos2": "מגן ימני",
+   "club_he": "ריאל בטיס",
+   "club": "Real Betis",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2002,
+   "masia_to": 2009,
+   "left_barca": 2016,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2002,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2002,
+     "to": 2009
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2009,
+     "to": 2016
+    },
+    {
+     "club": "Borussia Dortmund",
+     "country": "גרמניה",
+     "from": 2016,
+     "to": 2018
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2022
+    },
+    {
+     "club": "Trabzonspor",
+     "country": "טורקיה",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2023,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM025",
+   "name_he": "הקטור ביירין",
+   "name_lat": "Héctor Bellerín",
+   "born": "1995-03-19",
+   "pos": "מגן ימני",
+   "pos2": "קשר ימני",
+   "club_he": "ריאל בטיס",
+   "club": "Real Betis",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2003,
+   "masia_to": 2011,
+   "left_barca": 2011,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2003,
+     "to": 2011
+    },
+    {
+     "club": "Arsenal",
+     "country": "אנגליה",
+     "from": 2011,
+     "to": 2022
+    },
+    {
+     "club": "Watford / Real Betis",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Sporting CP",
+     "country": "פורטוגל",
+     "from": 2023,
+     "to": 2023
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2023,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM026",
+   "name_he": "קרלס אלנייה",
+   "name_lat": "Carles Aleñá",
+   "born": "1998-01-05",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר התקפי, קשר ימני",
+   "club_he": "דפורטיבו אלאבס",
+   "club": "Deportivo Alavés",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2005,
+   "masia_to": 2016,
+   "left_barca": 2021,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2005,
+     "to": 2016
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2016,
+     "to": 2021
+    },
+    {
+     "club": "Real Betis / Getafe",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Getafe CF",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2025
+    },
+    {
+     "club": "Deportivo Alavés",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM027",
+   "name_he": "אדאמה טראורה",
+   "name_lat": "Adama Traoré",
+   "born": "1996-01-25",
+   "pos": "כנף ימין",
+   "pos2": "קשר ימני",
+   "club_he": "דפורטיבו לה קורוניה",
+   "club": "RC Deportivo de La Coruña",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2004,
+   "masia_to": 2013,
+   "left_barca": 2015,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2004,
+     "to": 2013
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2015
+    },
+    {
+     "club": "Aston Villa",
+     "country": "אנגליה",
+     "from": 2015,
+     "to": 2016
+    },
+    {
+     "club": "Middlesbrough",
+     "country": "אנגליה",
+     "from": 2016,
+     "to": 2018
+    },
+    {
+     "club": "Wolverhampton",
+     "country": "אנגליה",
+     "from": 2018,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2022,
+     "loan": true
+    },
+    {
+     "club": "Fulham",
+     "country": "אנגליה",
+     "from": 2023,
+     "to": 2026
+    },
+    {
+     "club": "Deportivo La Coruña",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM028",
+   "name_he": "מארק גיו",
+   "name_lat": "Marc Guiu",
+   "born": "2006-01-04",
+   "pos": "חלוץ",
+   "club_he": "ר.ב. לייפציג",
+   "club": "RB Leipzig",
+   "country": "גרמניה",
+   "league": "Bundesliga",
+   "tier": 1,
+   "masia_from": 2013,
+   "masia_to": 2023,
+   "left_barca": 2024,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic / First Team",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "club": "Chelsea",
+     "country": "אנגליה",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "RB Leipzig",
+     "country": "גרמניה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM029",
+   "name_he": "אבל רואיס",
+   "name_lat": "Abel Ruiz",
+   "born": "2000-01-28",
+   "pos": "חלוץ",
+   "pos2": "כנף שמאל",
+   "club_he": "ג'ירונה",
+   "club": "Girona FC",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2012,
+   "masia_to": 2017,
+   "left_barca": 2020,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Valencia Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2017
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2020
+    },
+    {
+     "club": "SC Braga",
+     "country": "פורטוגל",
+     "from": 2020,
+     "to": 2024
+    },
+    {
+     "club": "Girona FC",
+     "country": "ספרד",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM030",
+   "name_he": "ארנאו טנאס",
+   "name_lat": "Arnau Tenas",
+   "born": "2001-05-30",
+   "pos": "שוער",
+   "club_he": "מיורקה",
+   "club": "RCD Mallorca",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2010,
+   "masia_to": 2019,
+   "left_barca": 2023,
+   "loan": true,
+   "parent": "Villarreal CF",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2019
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2023
+    },
+    {
+     "club": "Paris Saint-Germain",
+     "country": "צרפת",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Villarreal CF",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "RCD Mallorca",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM031",
+   "name_he": "גייה פרננדס",
+   "name_lat": "Guille Fernández",
+   "born": "2008-06-18",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר התקפי",
+   "club_he": "מיורקה",
+   "club": "RCD Mallorca",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2018,
+   "masia_to": 2024,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "RCD Mallorca",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM032",
+   "name_he": "מוניר אל-חדאדי",
+   "name_lat": "Munir El Haddadi",
+   "born": "1995-09-01",
+   "pos": "חלוץ",
+   "pos2": "כנף ימין, כנף שמאל",
+   "club_he": "אלבסטה",
+   "club": "Albacete Balompié",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2011,
+   "masia_to": 2014,
+   "left_barca": 2019,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Rayo Majadahonda Youth",
+     "country": "ספרד",
+     "from": 2011,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2011,
+     "to": 2014
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2014,
+     "to": 2019
+    },
+    {
+     "club": "Valencia / Alavés",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Sevilla",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2022
+    },
+    {
+     "club": "Getafe / Las Palmas / Leganés",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "club": "Albacete",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM033",
+   "name_he": "אנדרה אוננה",
+   "name_lat": "André Onana",
+   "born": "1996-04-02",
+   "pos": "שוער",
+   "club_he": "טרבזונספור",
+   "club": "Trabzonspor",
+   "country": "טורקיה",
+   "league": "Süper Lig",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2015,
+   "left_barca": 2015,
+   "loan": true,
+   "parent": "Manchester United",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Samuel Eto'o Academy",
+     "from": 2010,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2015
+    },
+    {
+     "club": "Ajax",
+     "country": "הולנד",
+     "from": 2015,
+     "to": 2022
+    },
+    {
+     "club": "Inter Milan",
+     "country": "איטליה",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Manchester United",
+     "country": "אנגליה",
+     "from": 2023,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Trabzonspor",
+     "country": "טורקיה",
+     "from": 2025,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM034",
+   "name_he": "מאורו איקרדי",
+   "name_lat": "Mauro Icardi",
+   "born": "1993-02-19",
+   "pos": "חלוץ",
+   "club_he": "ללא קבוצה (שחקן חופשי)",
+   "club": "Free Agent",
+   "masia_from": 2008,
+   "masia_to": 2011,
+   "left_barca": 2011,
+   "loan": false,
+   "free": true,
+   "verified": true,
+   "career": [
+    {
+     "club": "Vecindario Youth",
+     "from": 2008,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2008,
+     "to": 2011
+    },
+    {
+     "club": "Sampdoria",
+     "country": "איטליה",
+     "from": 2011,
+     "to": 2013
+    },
+    {
+     "club": "Inter Milan",
+     "country": "איטליה",
+     "from": 2013,
+     "to": 2020
+    },
+    {
+     "club": "Paris Saint-Germain",
+     "country": "צרפת",
+     "from": 2019,
+     "to": 2023
+    },
+    {
+     "club": "Galatasaray",
+     "country": "טורקיה",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "club": "Free Agent",
+     "country": "ללא",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM035",
+   "name_he": "ז'ופרה טורנטס",
+   "name_lat": "Jofre Torrents",
+   "born": "2007-01-28",
+   "pos": "מגן שמאלי",
+   "pos2": "בלם",
+   "club_he": "אייאקס",
+   "club": "AFC Ajax",
+   "country": "הולנד",
+   "league": "Eredivisie",
+   "tier": 1,
+   "masia_from": 2017,
+   "masia_to": 2025,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Reus Deportiu Youth",
+     "country": "ספרד",
+     "from": 2017,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2025
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "club": "AFC Ajax",
+     "country": "הולנד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM036",
+   "name_he": "טומי מרקס",
+   "name_lat": "Tommy Marqués",
+   "born": "2006-10-30",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר אחורי",
+   "club_he": "ספורטינג בראגה",
+   "club": "SC Braga",
+   "country": "פורטוגל",
+   "league": "Primeira Liga",
+   "tier": 1,
+   "masia_from": 2022,
+   "masia_to": 2025,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Damm Youth",
+     "country": "ספרד",
+     "from": 2022,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "club": "SC Braga",
+     "country": "פורטוגל",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM037",
+   "name_he": "טוני פרננדס",
+   "name_lat": "Toni Fernández",
+   "born": "2008-07-15",
+   "pos": "כנף ימין",
+   "pos2": "חלוץ, קשר התקפי",
+   "club_he": "ונציה",
+   "club": "Venezia FC",
+   "country": "איטליה",
+   "league": "Serie A",
+   "tier": 1,
+   "masia_from": 2018,
+   "masia_to": 2024,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Venezia FC",
+     "country": "איטליה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM038",
+   "name_he": "אלבארו קורטס",
+   "name_lat": "Álvaro Cortés",
+   "born": "2005-03-17",
+   "pos": "בלם",
+   "club_he": "רויאל אנטוורפן",
+   "club": "Royal Antwerp FC",
+   "country": "בלגיה",
+   "league": "Belgian Pro League",
+   "tier": 1,
+   "masia_from": 2022,
+   "masia_to": 2024,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Real Zaragoza Youth",
+     "from": 2022,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Royal Antwerp FC",
+     "country": "בלגיה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM039",
+   "name_he": "ארון יעקובישווילי",
+   "name_lat": "Áron Yaakobishvili",
+   "born": "2006-03-06",
+   "pos": "שוער",
+   "club_he": "אלמריה",
+   "club": "UD Almería",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2018,
+   "masia_to": 2025,
+   "loan": true,
+   "parent": "FC Barcelona",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "MTK Budapest Youth",
+     "country": "הונגריה",
+     "from": 2018,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2025
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2025
+    },
+    {
+     "club": "FC Andorra",
+     "country": "ספרד",
+     "from": 2025,
+     "to": 2026,
+     "loan": true
+    },
+    {
+     "club": "UD Almería",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM040",
+   "name_he": "דייגו קוכן",
+   "name_lat": "Diego Kochen",
+   "born": "2006-03-19",
+   "pos": "שוער",
+   "club_he": "לינגבי בולקלוב",
+   "club": "Lyngby Boldklub",
+   "country": "דנמרק",
+   "league": "Danish Superliga",
+   "tier": 1,
+   "masia_from": 2019,
+   "masia_to": 2024,
+   "loan": true,
+   "parent": "FC Barcelona",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Marcet Academy",
+     "from": 2019,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Lyngby Boldklub",
+     "country": "דנמרק",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM041",
+   "name_he": "אלכסיס אולמדו",
+   "name_lat": "Alexis Olmedo",
+   "born": "2006-01-02",
+   "pos": "בלם",
+   "pos2": "מגן ימני",
+   "club_he": "סלטה פורטונה",
+   "club": "Celta Fortuna",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2017,
+   "masia_to": 2024,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Gimnàstic Manresa Youth",
+     "country": "ספרד",
+     "from": 2017,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Celta Fortuna",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM042",
+   "name_he": "ריקי פוץ'",
+   "name_lat": "Riqui Puig",
+   "born": "1999-08-13",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר התקפי",
+   "club_he": "לוס אנג'לס גלאקסי",
+   "club": "LA Galaxy",
+   "country": "ארה\"ב",
+   "league": "MLS",
+   "tier": 1,
+   "masia_from": 2013,
+   "masia_to": 2018,
+   "left_barca": 2022,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Jàbac Terrassa Youth",
+     "from": 2013,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2022
+    },
+    {
+     "club": "LA Galaxy",
+     "country": "ארה\"ב",
+     "from": 2022,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM043",
+   "name_he": "ויקטור ברברה",
+   "name_lat": "Víctor Barberá",
+   "born": "2004-08-20",
+   "pos": "חלוץ",
+   "club_he": "ריאל ויאדוליד",
+   "club": "Real Valladolid",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2020,
+   "masia_to": 2023,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Damm Youth",
+     "country": "ספרד",
+     "from": 2020,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona U19",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Club Brugge",
+     "country": "בלגיה",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Real Valladolid",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM044",
+   "name_he": "אנדר אסטרלגה",
+   "name_lat": "Ander Astralaga",
+   "born": "2004-05-03",
+   "pos": "שוער",
+   "club_he": "אתלטיקו מדרילניו",
+   "club": "Atlético Madrileño",
+   "country": "ספרד",
+   "league": "Primera Federación",
+   "tier": 3,
+   "masia_from": 2018,
+   "masia_to": 2023,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Athletic Bilbao Youth",
+     "from": 2018,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Granada CF",
+     "from": 2025,
+     "to": 2026,
+     "loan": true
+    },
+    {
+     "club": "Atlético Madrileño",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM045",
+   "name_he": "דני רודריגס",
+   "name_lat": "Dani Rodríguez",
+   "born": "2005-08-09",
+   "pos": "כנף שמאל",
+   "pos2": "כנף ימין, קשר התקפי",
+   "club_he": "דינמו זאגרב",
+   "club": "GNK Dinamo Zagreb",
+   "country": "קרואטיה",
+   "league": "HNL",
+   "tier": 1,
+   "masia_from": 2020,
+   "masia_to": 2024,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Real Sociedad Youth",
+     "country": "ספרד",
+     "from": 2020,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "GNK Dinamo Zagreb",
+     "country": "קרואטיה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM046",
+   "name_he": "דוד אודורו",
+   "name_lat": "David Oduro",
+   "born": "2006-06-12",
+   "pos": "מגן שמאלי",
+   "club_he": "אנסי",
+   "club": "FC Annecy",
+   "country": "צרפת",
+   "league": "Ligue 2",
+   "tier": 2,
+   "masia_from": 2024,
+   "masia_to": 2025,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Accra Lions FC",
+     "country": "גאנה",
+     "from": 2024,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona U19 / Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "FC Annecy",
+     "country": "צרפת",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM047",
+   "name_he": "ז'ואן אנאיה",
+   "name_lat": "Joan Anaya",
+   "born": "2005-02-16",
+   "pos": "מגן ימני",
+   "club_he": "סנט אנדראו",
+   "club": "UE Sant Andreu",
+   "country": "ספרד",
+   "league": "Primera Federación",
+   "tier": 3,
+   "masia_from": 2015,
+   "masia_to": 2024,
+   "left_barca": 2026,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "UE Sant Andreu",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM048",
+   "name_he": "אוריול רומאו",
+   "name_lat": "Oriol Romeu",
+   "born": "1991-09-24",
+   "pos": "קשר אחורי",
+   "pos2": "בלם",
+   "club_he": "אביספה פוקואוקה",
+   "club": "Avispa Fukuoka",
+   "country": "יפן",
+   "league": "J1 League",
+   "tier": 1,
+   "masia_from": 2004,
+   "masia_to": 2008,
+   "left_barca": 2011,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2004,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2004,
+     "to": 2008
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2008,
+     "to": 2011
+    },
+    {
+     "club": "Chelsea",
+     "country": "אנגליה",
+     "from": 2011,
+     "to": 2015
+    },
+    {
+     "club": "Valencia / Stuttgart",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Southampton",
+     "country": "אנגליה",
+     "from": 2015,
+     "to": 2022
+    },
+    {
+     "club": "Girona",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Girona",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2025,
+     "loan": true
+    },
+    {
+     "club": "Avispa Fukuoka",
+     "country": "יפן",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM049",
+   "name_he": "קרלס פרס",
+   "name_lat": "Carles Pérez",
+   "born": "1998-02-16",
+   "pos": "כנף ימין",
+   "pos2": "כנף שמאל, חלוץ",
+   "club_he": "ג'ירונה",
+   "club": "Girona FC",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2012,
+   "masia_to": 2017,
+   "left_barca": 2020,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2017
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2020
+    },
+    {
+     "club": "AS Roma",
+     "country": "איטליה",
+     "from": 2020,
+     "to": 2023
+    },
+    {
+     "club": "Celta Vigo",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "club": "Getafe / Aris",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Girona FC",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM050",
+   "name_he": "סרג'י סאמפר",
+   "name_lat": "Sergi Samper",
+   "born": "1995-01-20",
+   "pos": "קשר אחורי",
+   "pos2": "קשר מרכזי",
+   "club_he": "דברצן",
+   "club": "Debreceni VSC",
+   "country": "הונגריה",
+   "league": "Nemzeti Bajnokság I",
+   "tier": 1,
+   "masia_from": 2001,
+   "masia_to": 2013,
+   "left_barca": 2019,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2001,
+     "to": 2013
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2019
+    },
+    {
+     "club": "Granada / Las Palmas",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Vissel Kobe",
+     "country": "יפן",
+     "from": 2019,
+     "to": 2023
+    },
+    {
+     "club": "FC Andorra",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "club": "Motor Lublin",
+     "country": "פולין",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Debreceni VSC",
+     "country": "הונגריה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM051",
+   "name_he": "ג'ורדי מבולה",
+   "name_lat": "Jordi Mboula",
+   "born": "1999-03-16",
+   "pos": "כנף ימין",
+   "pos2": "כנף שמאל",
+   "club_he": "קיפיסיה",
+   "club": "AE Kifisia FC",
+   "country": "יוון",
+   "league": "Super League Greece",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2017,
+   "left_barca": 2017,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2017
+    },
+    {
+     "club": "AS Monaco",
+     "country": "צרפת",
+     "from": 2017,
+     "to": 2020
+    },
+    {
+     "club": "Cercle Brugge / Huesca",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Mallorca",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2023
+    },
+    {
+     "club": "Estoril / Racing Santander",
+     "country": "פורטוגל",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Hellas Verona / Cultural Leonesa",
+     "country": "איטליה",
+     "from": 2023,
+     "to": 2026
+    },
+    {
+     "club": "AE Kifisia FC",
+     "country": "יוון",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM052",
+   "name_he": "רפא מוחיקה",
+   "name_lat": "Rafa Mujica",
+   "born": "1998-10-29",
+   "pos": "חלוץ",
+   "pos2": "כנף שמאל",
+   "club_he": "אל-סאד",
+   "club": "Al Sadd SC",
+   "country": "קטאר",
+   "league": "Qatar Stars League",
+   "tier": 1,
+   "masia_from": 2015,
+   "masia_to": 2016,
+   "left_barca": 2019,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Las Palmas Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona U19",
+     "country": "ספרד",
+     "from": 2015,
+     "to": 2016
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2016,
+     "to": 2019
+    },
+    {
+     "club": "Leeds United",
+     "country": "אנגליה",
+     "from": 2019,
+     "to": 2021
+    },
+    {
+     "club": "Las Palmas",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "FC Arouca",
+     "country": "פורטוגל",
+     "from": 2022,
+     "to": 2024
+    },
+    {
+     "club": "Al Sadd SC",
+     "country": "קטאר",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM053",
+   "name_he": "אלברט נבארו",
+   "name_lat": "Albert Navarro",
+   "born": "2007-05-24",
+   "pos": "בלם",
+   "pos2": "מגן שמאלי",
+   "club_he": "אטאלנטה עד 23",
+   "club": "Atalanta U23",
+   "country": "איטליה",
+   "league": "Serie C",
+   "tier": 3,
+   "masia_from": 2015,
+   "masia_to": 2024,
+   "left_barca": 2024,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": 2024
+    },
+    {
+     "club": "Atalanta U23",
+     "country": "איטליה",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM054",
+   "name_he": "ויקטור מוניוס",
+   "name_lat": "Víctor Muñoz",
+   "born": "2003-07-13",
+   "pos": "כנף שמאל",
+   "pos2": "כנף ימין, חלוץ",
+   "club_he": "ליברפול",
+   "club": "Liverpool FC",
+   "country": "אנגליה",
+   "league": "Premier League",
+   "tier": 1,
+   "masia_from": 2011,
+   "masia_to": 2017,
+   "left_barca": 2017,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2011,
+     "to": 2017
+    },
+    {
+     "club": "Damm Youth",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2021
+    },
+    {
+     "club": "Real Madrid Castilla",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2025
+    },
+    {
+     "club": "CA Osasuna",
+     "country": "ספרד",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "club": "Liverpool FC",
+     "country": "אנגליה",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM055",
+   "name_he": "רוברט נבארו",
+   "name_lat": "Robert Navarro",
+   "born": "2002-04-12",
+   "pos": "קשר התקפי",
+   "pos2": "כנף שמאל, כנף ימין",
+   "club_he": "אתלטיק בילבאו",
+   "club": "Athletic Club",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2013,
+   "masia_to": 2018,
+   "left_barca": 2018,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Osasuna Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2018
+    },
+    {
+     "club": "AS Monaco",
+     "country": "צרפת",
+     "from": 2018,
+     "to": 2019
+    },
+    {
+     "club": "Real Sociedad",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2024
+    },
+    {
+     "club": "Cádiz",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2024,
+     "loan": true
+    },
+    {
+     "club": "RCD Mallorca",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2025
+    },
+    {
+     "club": "Athletic Club",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM056",
+   "name_he": "חואן לריוס",
+   "name_lat": "Juan Larios",
+   "born": "2004-01-12",
+   "pos": "מגן שמאלי",
+   "club_he": "אלדנסה",
+   "club": "CD Eldense",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2016,
+   "masia_to": 2020,
+   "left_barca": 2020,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Sevilla Youth",
+     "country": "ספרד",
+     "from": 2016,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2016,
+     "to": 2020
+    },
+    {
+     "club": "Manchester City Youth",
+     "country": "אנגליה",
+     "from": 2020,
+     "to": 2022
+    },
+    {
+     "club": "Southampton",
+     "country": "אנגליה",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "club": "Cultural Leonesa",
+     "from": 2025,
+     "to": 2026,
+     "loan": true
+    },
+    {
+     "club": "CD Eldense",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM057",
+   "name_he": "אלכס קולאדו",
+   "name_lat": "Álex Collado",
+   "born": "1999-04-22",
+   "pos": "קשר התקפי",
+   "pos2": "כנף ימין, קשר מרכזי",
+   "club_he": "אל-שמאל",
+   "club": "Al-Shamal SC",
+   "country": "קטאר",
+   "league": "Qatar Stars League",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2018,
+   "left_barca": 2023,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2023
+    },
+    {
+     "club": "Granada / Elche",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Real Betis",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Al-Okhdood / Al-Kholood",
+     "country": "ערב הסעודית",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Al-Shamal SC",
+     "country": "קטאר",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM058",
+   "name_he": "מונצ'ו",
+   "name_lat": "Monchu",
+   "born": "1999-09-13",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר אחורי",
+   "club_he": "פ.ק. חוארז",
+   "club": "FC Juárez",
+   "country": "מקסיקו",
+   "league": "Liga MX",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2018,
+   "left_barca": 2021,
+   "loan": true,
+   "parent": "Aris Thessaloniki",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Mallorca Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2021
+    },
+    {
+     "club": "Girona",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2021,
+     "loan": true
+    },
+    {
+     "club": "Granada",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "Real Valladolid",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2024
+    },
+    {
+     "club": "Aris Thessaloniki",
+     "country": "יוון",
+     "from": 2024,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "FC Juárez",
+     "country": "מקסיקו",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM059",
+   "name_he": "חנדרו אורייאנה",
+   "name_lat": "Jandro Orellana",
+   "born": "2000-08-07",
+   "pos": "קשר אחורי",
+   "pos2": "קשר מרכזי",
+   "club_he": "קאדיס",
+   "club": "Cádiz CF",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2014,
+   "masia_to": 2018,
+   "left_barca": 2022,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Espanyol Youth",
+     "country": "ספרד",
+     "from": 2014,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2014,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2022
+    },
+    {
+     "club": "FC Andorra",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2024
+    },
+    {
+     "club": "Estoril Praia",
+     "country": "פורטוגל",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Cádiz CF",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM060",
+   "name_he": "קונרד דה לה פואנטה",
+   "name_lat": "Konrad de la Fuente",
+   "born": "2001-07-16",
+   "pos": "כנף שמאל",
+   "pos2": "כנף ימין",
+   "club_he": "ספורטינג חיחון",
+   "club": "Sporting de Gijón",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2013,
+   "masia_to": 2020,
+   "left_barca": 2021,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Damm Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2020
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2021
+    },
+    {
+     "club": "Olympique Marseille",
+     "country": "צרפת",
+     "from": 2021,
+     "to": 2024
+    },
+    {
+     "club": "Olympiacos / Eibar",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Lausanne-Sport",
+     "country": "שווייץ",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Ceuta",
+     "country": "ספרד",
+     "from": 2025,
+     "to": 2026,
+     "loan": true
+    },
+    {
+     "club": "Sporting de Gijón",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM061",
+   "name_he": "ג'ורדי אלבה",
+   "name_lat": "Jordi Alba",
+   "born": "1989-03-21",
+   "pos": "מגן שמאלי",
+   "pos2": "קשר שמאלי",
+   "club_he": "אינטר מיאמי",
+   "club": "Inter Miami CF",
+   "country": "ארה\"ב",
+   "league": "MLS",
+   "tier": 1,
+   "masia_from": 1998,
+   "masia_to": 2005,
+   "left_barca": 2005,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 1998,
+     "to": 2005
+    },
+    {
+     "club": "Cornellà / Gimnàstic",
+     "country": "ספרד",
+     "from": 2005,
+     "to": 2009
+    },
+    {
+     "club": "Valencia CF",
+     "country": "ספרד",
+     "from": 2009,
+     "to": 2012
+    },
+    {
+     "club": "FC Barcelona",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2023
+    },
+    {
+     "club": "Inter Miami CF",
+     "country": "ארה\"ב",
+     "from": 2023,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM062",
+   "name_he": "פטריסיו גברון (פטריק)",
+   "name_lat": "Patric",
+   "born": "1993-04-17",
+   "pos": "בלם",
+   "pos2": "מגן ימני",
+   "club_he": "לאציו",
+   "club": "SS Lazio",
+   "country": "איטליה",
+   "league": "Serie A",
+   "tier": 1,
+   "masia_from": 2008,
+   "masia_to": 2012,
+   "left_barca": 2015,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Villarreal Youth",
+     "country": "ספרד",
+     "from": 2008,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2008,
+     "to": 2012
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2015
+    },
+    {
+     "club": "SS Lazio",
+     "country": "איטליה",
+     "from": 2015,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM063",
+   "name_he": "קייטה באלדה",
+   "name_lat": "Keita Baldé",
+   "born": "1995-03-08",
+   "pos": "כנף שמאל",
+   "pos2": "חלוץ, כנף ימין",
+   "club_he": "מונצה",
+   "club": "AC Monza",
+   "country": "איטליה",
+   "league": "Serie B",
+   "tier": 2,
+   "masia_from": 2004,
+   "masia_to": 2011,
+   "left_barca": 2011,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2004,
+     "to": 2011
+    },
+    {
+     "club": "Cornellà",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2011,
+     "loan": true
+    },
+    {
+     "club": "SS Lazio",
+     "country": "איטליה",
+     "from": 2011,
+     "to": 2017
+    },
+    {
+     "club": "AS Monaco",
+     "country": "צרפת",
+     "from": 2017,
+     "to": 2021
+    },
+    {
+     "club": "Inter Milan / Sampdoria",
+     "country": "איטליה",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Cagliari / Spartak Moscow / Espanyol / Sivasspor",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2025
+    },
+    {
+     "club": "AC Monza",
+     "country": "איטליה",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM064",
+   "name_he": "סנדרו רמירס",
+   "name_lat": "Sandro Ramírez",
+   "born": "1995-07-09",
+   "pos": "חלוץ",
+   "pos2": "כנף שמאל, כנף ימין",
+   "club_he": "לאס פאלמאס",
+   "club": "UD Las Palmas",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2009,
+   "masia_to": 2013,
+   "left_barca": 2016,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Las Palmas Youth",
+     "country": "ספרד",
+     "from": 2009,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2009,
+     "to": 2013
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2013,
+     "to": 2016
+    },
+    {
+     "club": "Málaga",
+     "from": 2016,
+     "to": 2017
+    },
+    {
+     "club": "Everton",
+     "country": "אנגליה",
+     "from": 2017,
+     "to": 2020
+    },
+    {
+     "club": "Sevilla / Real Sociedad / Valladolid",
+     "country": "ספרד",
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Huesca / Getafe",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2023
+    },
+    {
+     "club": "UD Las Palmas",
+     "country": "ספרד",
+     "from": 2022,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM065",
+   "name_he": "מארק מונייסה",
+   "name_lat": "Marc Muniesa",
+   "born": "1992-03-27",
+   "pos": "בלם",
+   "pos2": "מגן שמאלי",
+   "club_he": "אל-שחנייה",
+   "club": "Al-Shahania SC",
+   "country": "קטאר",
+   "league": "Qatar Stars League",
+   "tier": 1,
+   "masia_from": 2002,
+   "masia_to": 2009,
+   "left_barca": 2013,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2002,
+     "to": 2009
+    },
+    {
+     "club": "Barcelona B / First Team",
+     "country": "ספרד",
+     "from": 2009,
+     "to": 2013
+    },
+    {
+     "club": "Stoke City",
+     "country": "אנגליה",
+     "from": 2013,
+     "to": 2018
+    },
+    {
+     "club": "Girona FC",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2019
+    },
+    {
+     "club": "Al-Arabi SC",
+     "country": "קטאר",
+     "from": 2019,
+     "to": 2023
+    },
+    {
+     "club": "Lyngby BK",
+     "country": "דנמרק",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "club": "Al-Shahania SC",
+     "country": "קטאר",
+     "from": 2024,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM066",
+   "name_he": "פראן ז'וטגלה",
+   "name_lat": "Ferran Jutglà",
+   "born": "1999-02-01",
+   "pos": "חלוץ",
+   "pos2": "כנף שמאל",
+   "club_he": "סלטה ויגו",
+   "club": "RC Celta de Vigo",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2015,
+   "left_barca": 2022,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2015
+    },
+    {
+     "club": "Sant Andreu / Espanyol B",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2021
+    },
+    {
+     "club": "Barcelona Atlètic / First Team",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "Club Brugge",
+     "country": "בלגיה",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "club": "RC Celta de Vigo",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM067",
+   "name_he": "ארנאו קומאס",
+   "name_lat": "Arnau Comas",
+   "born": "2000-04-11",
+   "pos": "בלם",
+   "club_he": "דפורטיבו לה קורוניה",
+   "club": "RC Deportivo de La Coruña",
+   "country": "ספרד",
+   "league": "La Liga",
+   "tier": 1,
+   "masia_from": 2010,
+   "masia_to": 2019,
+   "left_barca": 2022,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2010,
+     "to": 2019
+    },
+    {
+     "club": "Olot",
+     "country": "ספרד",
+     "from": 2019,
+     "to": 2020,
+     "loan": true
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2022
+    },
+    {
+     "club": "FC Basel",
+     "country": "שווייץ",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "club": "Eibar",
+     "country": "ספרד",
+     "from": 2025,
+     "to": 2025,
+     "loan": true
+    },
+    {
+     "club": "Deportivo La Coruña",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM068",
+   "name_he": "מתאו מוריי",
+   "name_lat": "Mateu Morey",
+   "born": "2000-03-02",
+   "pos": "מגן ימני",
+   "club_he": "ג'ירונה",
+   "club": "Girona FC",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2015,
+   "masia_to": 2019,
+   "left_barca": 2019,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Mallorca Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": 2019
+    },
+    {
+     "club": "Borussia Dortmund",
+     "country": "גרמניה",
+     "from": 2019,
+     "to": 2024
+    },
+    {
+     "club": "RCD Mallorca",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "club": "Girona FC",
+     "country": "ספרד",
+     "from": 2026,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM069",
+   "name_he": "סרג'י דומינגס",
+   "name_lat": "Sergi Domínguez",
+   "born": "2005-04-01",
+   "pos": "בלם",
+   "club_he": "דינמו זאגרב",
+   "club": "GNK Dinamo Zagreb",
+   "country": "קרואטיה",
+   "league": "HNL",
+   "tier": 1,
+   "masia_from": 2017,
+   "masia_to": 2023,
+   "left_barca": 2025,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Sant Gabriel Youth",
+     "from": 2017,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2017,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic / First Team",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "GNK Dinamo Zagreb",
+     "country": "קרואטיה",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM070",
+   "name_he": "פאו פרים",
+   "name_lat": "Pau Prim",
+   "born": "2006-02-22",
+   "pos": "קשר אחורי",
+   "pos2": "קשר מרכזי",
+   "club_he": "קטאר ספורטס קלאב",
+   "club": "Qatar SC",
+   "country": "קטאר",
+   "league": "Qatar Stars League",
+   "tier": 1,
+   "masia_from": 2012,
+   "masia_to": 2024,
+   "left_barca": 2025,
+   "loan": true,
+   "parent": "Al Sadd SC",
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2024
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2024,
+     "to": 2025
+    },
+    {
+     "club": "Al Sadd SC",
+     "country": "קטאר",
+     "from": 2025,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Qatar SC",
+     "country": "קטאר",
+     "from": 2026,
+     "to": "Present / Unknown",
+     "loan": true
+    }
+   ]
+  },
+  {
+   "id": "LM071",
+   "name_he": "אלייש גארידו",
+   "name_lat": "Aleix Garrido",
+   "born": "2004-02-22",
+   "pos": "קשר מרכזי",
+   "pos2": "קשר התקפי",
+   "club_he": "אייבר",
+   "club": "SD Eibar",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2012,
+   "masia_to": 2023,
+   "left_barca": 2025,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2012,
+     "to": 2023
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "SD Eibar",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM072",
+   "name_he": "אסטניס פדרולה",
+   "name_lat": "Estanis Pedrola",
+   "born": "2003-08-24",
+   "pos": "כנף שמאל",
+   "pos2": "כנף ימין",
+   "club_he": "ריאל אוביידו",
+   "club": "Real Oviedo",
+   "country": "ספרד",
+   "league": "Segunda División",
+   "tier": 2,
+   "masia_from": 2021,
+   "masia_to": 2022,
+   "left_barca": 2024,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Reus Deportiu Youth",
+     "country": "ספרד",
+     "from": 2021,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona U19",
+     "country": "ספרד",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "Barcelona Atlètic",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Sampdoria",
+     "country": "איטליה",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Bologna",
+     "country": "איטליה",
+     "from": 2025,
+     "to": 2025,
+     "loan": true
+    },
+    {
+     "club": "Real Oviedo",
+     "country": "ספרד",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM073",
+   "name_he": "פאביו בלנקו",
+   "name_lat": "Fabio Blanco",
+   "born": "2004-02-18",
+   "pos": "כנף ימין",
+   "pos2": "כנף שמאל",
+   "club_he": "ויטוריה גימארייש",
+   "club": "Vitória de Guimarães",
+   "country": "פורטוגל",
+   "league": "Primeira Liga",
+   "tier": 1,
+   "masia_from": 2022,
+   "masia_to": 2022,
+   "left_barca": 2023,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Valencia Youth",
+     "country": "ספרד",
+     "from": 2021,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Eintracht Frankfurt",
+     "country": "גרמניה",
+     "from": 2021,
+     "to": 2022
+    },
+    {
+     "club": "Barcelona U19 / Atlètic",
+     "country": "ספרד",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "club": "Villarreal B",
+     "country": "ספרד",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "Marítimo / Vitória Guimarães",
+     "country": "פורטוגל",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  },
+  {
+   "id": "LM074",
+   "name_he": "קייק סבריו",
+   "name_lat": "Kike Saverio",
+   "born": "1999-06-19",
+   "pos": "כנף שמאל",
+   "pos2": "כנף ימין",
+   "club_he": "ויטוריה",
+   "club": "EC Vitória",
+   "country": "ברזיל",
+   "league": "Brasileirão Série A",
+   "tier": 1,
+   "masia_from": 2015,
+   "masia_to": 2018,
+   "left_barca": 2020,
+   "loan": false,
+   "free": false,
+   "verified": true,
+   "career": [
+    {
+     "club": "Cornellà Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": "Present / Unknown"
+    },
+    {
+     "club": "Barcelona Youth",
+     "country": "ספרד",
+     "from": 2015,
+     "to": 2018
+    },
+    {
+     "club": "Barcelona B",
+     "country": "ספרד",
+     "from": 2018,
+     "to": 2020
+    },
+    {
+     "club": "Osasuna / Andorra / Ponferradina / Deportivo",
+     "country": "ספרד",
+     "from": 2020,
+     "to": 2023
+    },
+    {
+     "club": "Aris Thessaloniki",
+     "country": "יוון",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "club": "EC Vitória",
+     "country": "פורטוגל",
+     "from": 2025,
+     "to": "Present / Unknown"
+    }
+   ]
+  }
+ ],
+ "pending": [
+  {
+   "id": "LM008",
+   "name": "Marc Casadó",
+   "field": "Barcelona_Departure_Year",
+   "note": "השחקן תחת חוזה בברצלונה ומושאל לדפורטיבו לה קורוניה לעונת 2026/2027 (טרם עזב קבוע)"
+  },
+  {
+   "id": "LM039",
+   "name": "Áron Yaakobishvili",
+   "field": "Barcelona_Departure_Year",
+   "note": "השחקן תחת חוזה בברצלונה ומושאל לאלמריה לעונת 2026/2027 (טרם עזב קבוע)"
+  },
+  {
+   "id": "LM040",
+   "name": "Diego Kochen",
+   "field": "Barcelona_Departure_Year",
+   "note": "השחקן תחת חוזה בברצלונה ומושאל ללינגבי בולקלוב לעונת 2026/2027 (טרם עזב קבוע)"
+  },
+  {
+   "id": "LM034",
+   "name": "Mauro Icardi",
+   "field": "Current_Club / Current_League",
+   "note": "שחקן חופשי נכון לדצמבר 2026 לאחר סיום חוזהו בגלאטסראיי"
+  }
+ ]
+}

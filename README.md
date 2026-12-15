@@ -84,3 +84,13 @@ come from screenshots of a team's squad page on Transfermarkt that the admin sen
 name in the site's squad (null for a player the site's squad of that team does not have). Copy only what the
 screenshot shows: an empty field stays empty. Update `as_of` to the date of the screenshot; the card names the source and date.
 Nationalities are two-letter codes (`TM_NAT` in build.py gives the Hebrew; add a code there when a new one appears).
+
+## בוגרים בעולם: `data/graduates.json`
+
+הבוגרים שמשחקים מחוץ לקבוצה הראשונה (המפה, הכרטיסים והרשימה בעמוד הבוגרים) נטענים מקובץ ה־Excel של הדף:
+
+```
+python tools/import_graduates.py La_Masia_Graduates_Final.xlsx
+```
+
+הסקריפט קורא את הגיליונות `Stage10_Master` ו־`Career_History` כמו שהם, ושומר גם את `Pending_Verification` (שדות שהקובץ עצמו מסמן כפתוחים). מדינה חדשה צריכה גם שורה ב־`GEO` שב־`build.py` (השם שלה במפה), ונקודה ב־`PIN` של סקריפט המפה. המפה (`assets/world.json`) נבנתה מ־Natural Earth (נחלת הכלל) דרך החבילה world-atlas.
