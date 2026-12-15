@@ -5,7 +5,7 @@
 {"id": "pau-cubarsi", "name_he": "פאו קובארסי", "name_lat": "Pau Cubarsí", "team": "first-team", "pos": "הגנה", "number": 5},
 {"id": "xavi-espart", "name_he": "צ'אבי אספאר", "name_lat": "Xavi Espart", "team": "first-team", "pos": "הגנה", "number": 12},
 {"id": "eric-garcia", "name_he": "אריק גרסיה", "name_lat": "Eric García", "team": "first-team", "pos": "הגנה", "number": 24},
-{"id": "brian-farinas", "name_he": "בריאן פרניאס", "name_lat": "Brian Fariñas", "team": "first-team", "pos": "הגנה", "number": 4},
+{"id": "brian-farinas", "name_he": "בריאן פרניאס", "name_lat": "Brian Fariñas", "team": "first-team", "pos": "קשר", "number": 4},
 {"id": "gavi", "name_he": "גאבי", "name_lat": "Gavi", "team": "first-team", "pos": "קשר", "number": 6},
 {"id": "fermin-lopez", "name_he": "פרמין לופס", "name_lat": "Fermín López", "team": "first-team", "pos": "קשר", "number": 7},
 {"id": "dani-olmo", "name_he": "דני אולמו", "name_lat": "Dani Olmo", "team": "first-team", "pos": "קשר", "number": 20},

@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin).",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word.",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -360,7 +360,8 @@
      "GH"
     ],
     "contract_until": "2031-06-30",
-    "market_value_eur": "8.00M"
+    "market_value_eur": "10.00M",
+    "joined": "2026-07-31"
    },
    {
     "name_he": "שיין קלייברט",
@@ -1099,6 +1100,158 @@
     ],
     "contract_until": "2028-06-30",
     "market_value_eur": null
+   }
+  ],
+  "first-team": [
+   {
+    "name_he": "פאו קובארסי",
+    "name_lat": "Pau Cubarsí",
+    "number": 5,
+    "pos": "Centre-Back",
+    "born": "2007-01-22",
+    "height_m": 1.84,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2024-01-01",
+    "contract_until": "2029-06-30",
+    "market_value_eur": "100.00M"
+   },
+   {
+    "name_he": "אריק גרסיה",
+    "name_lat": "Eric García",
+    "number": 24,
+    "pos": "Centre-Back",
+    "born": "2001-01-09",
+    "height_m": 1.8,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2021-07-01",
+    "contract_until": "2031-06-30",
+    "market_value_eur": "45.00M"
+   },
+   {
+    "name_he": "אלחנדרו באלדה",
+    "name_lat": "Alejandro Balde",
+    "number": 3,
+    "pos": "Left-Back",
+    "born": "2003-10-18",
+    "height_m": 1.77,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2022-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": "35.00M"
+   },
+   {
+    "name_he": "צ'אבי אספאר",
+    "name_lat": "Xavi Espart",
+    "number": 12,
+    "pos": "Right-Back",
+    "born": "2007-05-21",
+    "height_m": 1.75,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2030-06-30",
+    "market_value_eur": "45.00M"
+   },
+   {
+    "name_he": "מארק ברנאל",
+    "name_lat": "Marc Bernal",
+    "number": 22,
+    "pos": "Defensive Midfield",
+    "born": "2007-05-26",
+    "height_m": 1.93,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2024-07-01",
+    "contract_until": "2029-06-30",
+    "market_value_eur": "50.00M"
+   },
+   {
+    "name_he": "גאבי",
+    "name_lat": "Gavi",
+    "number": 6,
+    "pos": "Central Midfield",
+    "born": "2004-08-05",
+    "height_m": 1.73,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2021-07-01",
+    "contract_until": "2030-06-30",
+    "market_value_eur": "20.00M"
+   },
+   {
+    "name_he": "בריאן פרניאס",
+    "name_lat": "Brian Fariñas",
+    "number": 4,
+    "pos": "Central Midfield",
+    "born": "2006-02-09",
+    "height_m": 1.8,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": "10.00M"
+   },
+   {
+    "name_he": "פרמין לופס",
+    "name_lat": "Fermín López",
+    "number": 7,
+    "pos": "Attacking Midfield",
+    "born": "2003-05-11",
+    "height_m": 1.76,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2023-07-01",
+    "contract_until": "2031-06-30",
+    "market_value_eur": "120.00M"
+   },
+   {
+    "name_he": "דני אולמו",
+    "name_lat": "Dani Olmo",
+    "number": 20,
+    "pos": "Attacking Midfield",
+    "born": "1998-05-07",
+    "height_m": 1.79,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2024-08-09",
+    "contract_until": "2030-06-30",
+    "market_value_eur": "60.00M"
+   },
+   {
+    "name_he": "לאמין ימאל",
+    "name_lat": "Lamine Yamal",
+    "number": 10,
+    "pos": "Right Winger",
+    "born": "2007-07-13",
+    "height_m": 1.83,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2023-07-01",
+    "contract_until": "2031-06-30",
+    "market_value_eur": "250.00M"
    }
   ]
  }

@@ -1167,6 +1167,8 @@ def player_facts(x, r):
     arr = arrival_of(x)
     if arr:
         rows.append(("הגיע מ", f'{e(arr[0])} <span class="muted">({e(arr[1])})</span>'))
+    if t.get("joined"):
+        rows.append(("בקבוצה מאז", f'<span class="num">{t["joined"]}</span>'))
     if t.get("contract"):
         rows.append(("חוזה עד", f'<span class="num">{t["contract"]}</span>'))
     src = f'<p class="note">{e(t["src"])}</p>' if t else ""
@@ -1621,7 +1623,8 @@ def tm_of(slug, n):
             "height": f'{x["height_m"]:.2f} מ\'' if x.get("height_m") else "", "foot": TM_FOOT.get(x.get("foot") or "", ""),
             "nat": ", ".join(TM_NAT[c] for c in x.get("nat") or [] if c in TM_NAT),
             "contract": date_he(x["contract_until"]) if x.get("contract_until") else "", "value": tm_value(x.get("market_value_eur")),
-            "src": f'נתוני גובה, רגל, לאום, חוזה ושווי: {TM["source"]}, {date_he(TM["as_of"])}'}
+            "joined": date_he(x["joined"]) if x.get("joined") else "",
+            "src": f'נתוני גובה, רגל, לאום{", הצטרפות" if x.get("joined") else ""}, חוזה ושווי: {TM["source"]}, {date_he(TM["as_of"])}'}
 
 
 def locker_player(m, slug, r):
