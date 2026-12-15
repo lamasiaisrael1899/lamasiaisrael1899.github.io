@@ -495,7 +495,7 @@ document.addEventListener('click', ev => {
     drawn = true;
     const w = await (await fetch(box.dataset.src)).json();
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${w.w} ${w.h}`); svg.setAttribute('role', 'img');
+    svg.setAttribute('viewBox', `0 0 ${w.w} ${w.h}`); svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'מפת העולם: מדינות עם בוגרים');
     const byGeo = {};
     for (const el of document.querySelectorAll('.gcard')) if (el.dataset.geo) byGeo[el.dataset.geo] = el.dataset.country;
     for (const c of w.countries) {
@@ -565,3 +565,14 @@ document.querySelectorAll('.fav[data-fav]').forEach(b => {
   });
   show();
 });
+
+// The menu on a phone: a button opens the whole list (every section, plus the extras), instead of a strip to swipe.
+(() => {
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('main-nav');
+  if (!btn || !nav) return;
+  const set = open => { btn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); document.documentElement.classList.toggle('menu-open', open); };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', ev => { if (ev.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  nav.addEventListener('click', ev => { if (ev.target.closest('a')) set(false); });
+  matchMedia('(min-width:861px)').addEventListener('change', () => set(false));
+})();

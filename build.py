@@ -162,7 +162,9 @@ def topbar(r, current=None, home=False):
     return f"""<header class="band blau top-band float" style="padding-block:0">
   <div class="wrap top">
     <a class="brand" href="{brand}"><img src="{r}assets/logo/full.webp" alt="" width="48" height="50">{SITE}</a>
-    <nav aria-label="ניווט ראשי"><ul>{''.join(items)}</ul></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav aria-label="ניווט ראשי" id="main-nav"><ul>{''.join(items)}</ul>
+      <ul class="nav-more" aria-label="עוד באתר"><li><a href="{r}players/index.html">כל השחקנים</a></li><li><a href="{r}seasons.html">ארכיון עונות</a></li><li><a href="{r}compare.html">השוואת שחקנים</a></li><li><a href="{r}quiz.html">חידון</a></li><li><a href="{r}favorites.html">השחקנים שלי</a></li></ul></nav>
     <button class="find" type="button" aria-haspopup="dialog" aria-controls="search" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
     <dialog class="search" id="search" aria-label="חיפוש באתר">
       <form method="dialog" class="search-bar"><input type="search" id="search-q" placeholder="שחקן, קבוצה או כתבה, בעברית או באנגלית" autocomplete="off" aria-label="חיפוש"><button type="submit" class="lbtn">סגירה</button></form>
