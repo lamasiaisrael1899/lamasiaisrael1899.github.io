@@ -77,7 +77,7 @@ from zoneinfo import ZoneInfo
 BUILT = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
 # a version stamp on the stylesheet and script, so a browser fetches them again after every change
 import hashlib
-ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js")
+ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js", "lineup.js", "extras.js")
                                  if (ROOT / f"assets/{f}").exists())).hexdigest()[:8]
 
 
@@ -210,6 +210,10 @@ def footer(r):
 <footer class="band navy about" id="about">
   <div class="wrap">
     <h2 class="knit knit-l">אודות</h2>
+    <nav class="links more-links" aria-label="עוד באתר">
+      <a href="{r}matches.html">משחקים ותוצאות</a><a href="{r}seasons.html">ארכיון עונות</a><a href="{r}players/index.html">כל השחקנים</a>
+      <a href="{r}compare.html">השוואת שחקנים</a><a href="{r}quiz.html">חידון לה מאסיה</a><a href="{r}favorites.html">השחקנים שלי</a>
+    </nav>
     <div class="links">
       <a href="https://t.me/la_masiafcb">טלגרם: לה מאסיה</a>
       <a href="https://www.instagram.com/lamasia_barcamanil/">אינסטגרם: לה מאסיה</a>
@@ -954,6 +958,7 @@ def build_player(p):
     <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
     <p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem">{''.join(f'<span>{c}</span>' for c in cap)}</p>
     <p style="margin-top:14px"><span class="tag" style="background:var(--gold);color:var(--navy)">{e(p['status_tag'])}</span></p>
+    {fav_tools(p['slug'], r)}
   </div>
 </section>
 <div class="rib" aria-hidden="true"></div>
@@ -983,6 +988,13 @@ def build_player(p):
 # ---------------------------------------------------------------- profiles: a page for every player in players.json
 
 NO_BIRTHDATE = {"omri-weiss-sharabi"}   # kept off his page, as before
+
+
+def fav_tools(pid, r):
+    """On a player's page: follow him (a star kept on the device) and compare him with others."""
+    return (f'<p class="ptools"><button type="button" class="fav" data-fav="{pid}" aria-pressed="false">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>מעקב</span></button>'
+            f'<a class="lbtn-s" href="{r}compare.html?a={pid}">להשוואה</a> <a class="lbtn-s" href="{r}favorites.html">השחקנים שלי</a></p>')
 
 
 def pdb_by_name(name):
@@ -1066,6 +1078,7 @@ def build_profile(x):
     <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a></p>
     <h1 class="knit knit-xl">{e(x['name_he'])}</h1>
     {f'<p class="lat" lang="en" dir="ltr" style="text-align:right">{e(lat)}</p>' if lat else ''}
+    {fav_tools(x['id'], r)}
   </div>
 </section>
 <div class="rib" aria-hidden="true"></div>
@@ -1142,28 +1155,7 @@ def build_teams():
 </div></div>
 <div class="band locker-band">{body}</div>
 </section>""")
-    # past seasons: the squads the channel published at the start of each season
-    tabs = "".join(f'<li><a href="#s{s[:4]}">{s}</a></li>' for s in SEASONS)
-    blocks = []
-    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
-    for s, teams in SEASONS.items():
-        items = []
-        for slug in sorted(teams, key=order.index):
-            t = teams[slug]
-            rows = "".join(f"<li><span class='num'>{p.get('number') or ''}</span>{_squad_name(p, r)}"
-                           f"{f'<span class=lat-s lang=en dir=ltr>{e(p[chr(108)+chr(97)+chr(116)])}</span>' if p.get('lat') else ''}<i>{e(p['pos'])}</i></li>" for p in t["players"])
-            coach = f' · מאמן: {e(t["coach_he"])}' if t.get("coach_he") else ""
-            items.append(f"""<li class="past" id="s{s[:4]}-{slug}"><details><summary><b>{e(team_name(slug))}</b> <span class="num">({len(t['players'])})</span>{' <span class="tag">סגל חלקי</span>' if t.get('partial_he') else ''}</summary>
-  <p class="meta">{e(t['partial_he']) + ". " if t.get('partial_he') else ""}כפי שפורסם בערוץ ב-{date_he(t['date'])}{coach} · <a href="{TG}{t['source']}">לפוסט</a></p>
-  <ol class="squadlist">{rows}</ol></details></li>""")
-        blocks.append(f'<div class="season" id="s{s[:4]}"><h3 class="knit knit-m">עונת {s}</h3><ul class="pasts">{"".join(items)}</ul></div>')
-    out.append(f"""<div class="rib" aria-hidden="true"></div>
-<section class="band navy" aria-labelledby="past-title"><div class="wrap">
-  <h2 class="knit knit-l" id="past-title">עונות קודמות</h2>
-  <p class="lede">הסגלים שפורסמו בערוץ בתחילת כל עונה. בעונות שבהן לא פורסם סגל מלא מופיע סגל של משחק או של טורניר, מסומן "סגל חלקי". קבוצות שלא נמצא עליהן פוסט חסרות.</p>
-  <nav aria-label="עונות"><ul class="switch">{tabs}</ul></nav>
-  {"".join(blocks)}
-</div></section>""")
+    out.append(past_seasons(r))
     out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>')
     out.append(footer(r))
     (ROOT / "teams").mkdir(exist_ok=True)
@@ -1240,6 +1232,123 @@ def build_team_page(group, slug, name, lat, age, coach, src):
     out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>')
     out.append(footer(r))
     (ROOT / href).write_text("".join(out), encoding="utf-8")
+
+
+def past_seasons(r):
+    """The squads the channel published at the start of each past season (the teams hub and the seasons archive)."""
+    tabs = "".join(f'<li><a href="#s{s[:4]}">{s}</a></li>' for s in SEASONS)
+    blocks = []
+    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
+    for s, teams in SEASONS.items():
+        items = []
+        for slug in sorted(teams, key=order.index):
+            t = teams[slug]
+            rows = "".join(f"<li><span class='num'>{p.get('number') or ''}</span>{_squad_name(p, r)}"
+                           f"{f'<span class=lat-s lang=en dir=ltr>{e(p[chr(108)+chr(97)+chr(116)])}</span>' if p.get('lat') else ''}<i>{e(p['pos'])}</i></li>" for p in t["players"])
+            coach = f' · מאמן: {e(t["coach_he"])}' if t.get("coach_he") else ""
+            items.append(f"""<li class="past" id="s{s[:4]}-{slug}"><details><summary><b>{e(team_name(slug))}</b> <span class="num">({len(t['players'])})</span>{' <span class="tag">סגל חלקי</span>' if t.get('partial_he') else ''}</summary>
+  <p class="meta">{e(t['partial_he']) + ". " if t.get('partial_he') else ""}כפי שפורסם בערוץ ב-{date_he(t['date'])}{coach} · <a href="{TG}{t['source']}">לפוסט</a></p>
+  <ol class="squadlist">{rows}</ol></details></li>""")
+        blocks.append(f'<div class="season" id="s{s[:4]}"><h3 class="knit knit-m">עונת {s}</h3><ul class="pasts">{"".join(items)}</ul></div>')
+    return (f"""<div class="rib" aria-hidden="true"></div>
+<section class="band navy" aria-labelledby="past-title"><div class="wrap">
+  <h2 class="knit knit-l" id="past-title">עונות קודמות</h2>
+  <p class="lede">הסגלים שפורסמו בערוץ בתחילת כל עונה. בעונות שבהן לא פורסם סגל מלא מופיע סגל של משחק או של טורניר, מסומן "סגל חלקי". קבוצות שלא נמצא עליהן פוסט חסרות.</p>
+  <nav aria-label="עונות"><ul class="switch">{tabs}</ul></nav>
+  {"".join(blocks)}
+</div></section>""")
+
+
+# ---------------------------------------------------------------- extras: seasons archive, comparison, quiz, favourites
+
+def player_record(x, r):
+    """What the comparison, the quiz and the favourites know about a player: only what the site itself holds."""
+    t = tm_of(x["team"], x["name_he"])
+    key = player_photo_key(x)
+    v = review_of_player(x)
+    born = (x.get("born") or t.get("born") or "") if x["id"] not in NO_BIRTHDATE else ""
+    tm_pos = t.get("tm_pos") if TM_GROUP.get(t.get("tm_pos")) == x["pos"] else ""
+    rec = {"id": x["id"], "n": x["name_he"], "l": x.get("name_lat") or "", "t": "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"]),
+           "ts": x["team"], "g": x["pos"], "p": x.get("position_he") or tm_pos or x["pos"], "b": born if len(born) == 10 else "",
+           "h": f"{r}players/{x['id']}.html", "a": initials(x["name_he"])}
+    if x["team"] in NUMBERED and x.get("number") is not None:
+        rec["no"] = x["number"]
+    for k in ("height", "foot", "nat"):
+        if t.get(k):
+            rec[k] = t[k]
+    if key:
+        rec["ph"] = r + PHOTOS[key][0]["src"]
+    if v:
+        rec["rv"] = f"{r}reviews/{v['slug']}.html"
+    path = [[s_, team_name(t_)] for s_, t_, _ in career(x["name_he"])]
+    if len({s_ for s_, _ in path}) > 1:
+        rec["path"] = path
+    return rec
+
+
+def extra_page(name, title, desc, body, data=None, r=""):
+    out = [head(title, desc, r, path=name), topbar(r, None)]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">{e(title)}</h1>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+{body}
+</main>""")
+    if data is not None:
+        out.append(f'<script type="application/json" id="xdata">{json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
+                   f'<script src="{r}assets/extras.js?v={ASSET_V}" defer></script>')
+    out.append(footer(r))
+    (ROOT / name).write_text("".join(out), encoding="utf-8")
+
+
+def build_extras():
+    r = ""
+    players = [player_record(x, r) for x in PDB]
+    # the seasons archive: every past squad the channel published, and the way to this season's teams
+    extra_page("seasons.html", "ארכיון עונות", "הסגלים של קבוצות לה מאסיה בעונות קודמות, כפי שפורסמו בערוץ, ומעבר לסגלים של העונה הנוכחית.",
+               f"""<section class="band yarn"><div class="wrap"><p class="lede">כל הסגלים שהערוץ פרסם בעונות קודמות. הסגלים של העונה הנוכחית ({NOW}) נמצאים ב<a href="teams/index.html">עמוד הקבוצות</a>.</p></div></section>
+{past_seasons(r)}""")
+    # comparing players: two or three side by side, by what the site knows (no statistics)
+    extra_page("compare.html", "השוואת שחקנים", "משווים שניים או שלושה משחקני לה מאסיה זה לצד זה: עמדה, גיל, גובה, רגל, לאום והמסלול באקדמיה.",
+               """<section class="band yarn"><div class="wrap">
+  <p class="lede">בחרו שניים או שלושה שחקנים. ההשוואה מציגה את מה שידוע עליהם באתר. כדאי להשוות שחקנים באותה עמדה ובגילים קרובים: שחקן צעיר יותר בקבוצה גבוהה יותר אומר יותר מאשר שורה בטבלה.</p>
+  <form class="tfilter cmp-pick" id="cmp" aria-label="בחירת שחקנים להשוואה">
+    <label>שחקן א'<input name="a" list="cmp-list" autocomplete="off" placeholder="שם בעברית או באנגלית"></label>
+    <label>שחקן ב'<input name="b" list="cmp-list" autocomplete="off" placeholder="שם בעברית או באנגלית"></label>
+    <label>שחקן ג' (לא חובה)<input name="c" list="cmp-list" autocomplete="off" placeholder="שם בעברית או באנגלית"></label>
+  </form>
+  <datalist id="cmp-list"></datalist>
+  <div class="cmp" id="cmp-out" aria-live="polite"></div>
+</div></section>""", {"players": players})
+    # the quiz: questions made from the site's own data (teams, positions, graduates' clubs, academy years)
+    grads = [{"n": g["name_he"], "club": g.get("club_he"), "country": g.get("country"), "from": g.get("masia_from"), "pos": g.get("pos")}
+             for g in GRAD["graduates"] if g.get("club_he") and not g.get("free")]
+    extra_page("quiz.html", "חידון לה מאסיה", "חידון על לה מאסיה: באיזו קבוצה משחק כל שחקן, איפה משחקים הבוגרים, ועוד. השאלות נבנות מהמידע שבאתר.",
+               f"""<section class="band yarn"><div class="wrap">
+  <div class="quiz" id="quiz" aria-live="polite"><p class="lede">עשר שאלות, כל פעם אחרות. מוכנים?</p><button type="button" class="lbtn" id="quiz-start">להתחיל</button></div>
+</div></section>
+<div class="rib alt" aria-hidden="true"></div>
+<section class="band navy"><div class="wrap">
+  <h2 class="knit knit-l">הצבעות וטורנירים</h2>
+  <p class="lede">את ההצבעות של הקהילה (שחקן החודש, הטורנירים בין השחקנים ועוד) אנחנו עושים בסקרים בערוץ הטלגרם, שם כל אחד מצביע פעם אחת.</p>
+  <p class="all"><a href="https://t.me/la_masiafcb">להצבעות בערוץ הטלגרם {ARROW}</a></p>
+</div></section>""", {"players": [{k: p[k] for k in ("n", "t", "g", "p", "b") if k in p} for p in players if p["ts"] != "first-team"], "grads": grads,
+                       "teams": [n for _, rungs in LADDER for s_, n, *_ in rungs if s_ != "first-team"]})
+    # favourites: the players a reader follows, kept on the device, with the newest texts about each
+    latest = {}
+    for x in PDB:
+        v = review_of_player(x)
+        hrefs = {f"players/{x['id']}.html"} | ({f"reviews/{v['slug']}.html"} if v else set())
+        if pdb_by_name(x["name_he"]) or v:
+            about = texts_about(hrefs)[:3]
+            if about:
+                latest[x["id"]] = [[k, t_, h, date_he(post(i)["date"])] for k, t_, h, i, _ in about]
+    extra_page("favorites.html", "השחקנים שלי", "השחקנים שסימנתם בכוכב, עם הכתבות והעדכונים האחרונים עליהם. הרשימה נשמרת במכשיר שלכם בלבד.",
+               """<section class="band yarn"><div class="wrap">
+  <p class="lede">סמנו שחקנים בכוכב בעמוד שלהם, והם יופיעו כאן עם מה שנכתב עליהם לאחרונה. הרשימה נשמרת במכשיר שלכם בלבד.</p>
+  <ul class="favs" id="favs"></ul>
+  <p class="tnone" id="favs-none" hidden>עוד לא סימנתם שחקנים. אפשר להתחיל מ<a href="players/index.html">טבלת השחקנים</a>.</p>
+</div></section>""", {"players": players, "latest": latest})
 
 
 def build_players_index():
@@ -1936,7 +2045,7 @@ def build_lineup():
 </div></section>
 </main>
 <script type="application/json" id="lineup-data">{data}</script>
-<script src="assets/lineup.js" defer></script>""")
+<script src="assets/lineup.js?v={ASSET_V}" defer></script>""")
     out.append(footer(r))
     (ROOT / "lineup.html").write_text("".join(out), encoding="utf-8")
 
@@ -2013,6 +2122,7 @@ if __name__ == "__main__":
     build_articles_index()
     build_news_index()
     build_matches()
+    build_extras()
     build_teams()
     build_locker_trial()
     build_players_index()
@@ -2027,4 +2137,4 @@ if __name__ == "__main__":
     build_lineup()
     build_search()
     open_outside_links()
-    print("built", 7 + 1 + 3 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 7 + 1 + 3 + 4 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")

@@ -553,3 +553,15 @@ document.addEventListener('click', ev => {
   document.querySelectorAll('.gviews button').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; apply(); }));
   f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
 })();
+
+// Following a player: the star on his page adds him to "השחקנים שלי" (kept on this device only).
+document.querySelectorAll('.fav[data-fav]').forEach(b => {
+  const id = b.dataset.fav, get = () => { try { return JSON.parse(localStorage.getItem('favs')) || []; } catch (e) { return []; } };
+  const show = () => { const on = get().includes(id); b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? 'במעקב' : 'מעקב'; };
+  b.addEventListener('click', () => {
+    const all = get(), on = all.includes(id);
+    try { localStorage.setItem('favs', JSON.stringify(on ? all.filter(x => x !== id) : [...all, id])); } catch (e) {}
+    show();
+  });
+  show();
+});
