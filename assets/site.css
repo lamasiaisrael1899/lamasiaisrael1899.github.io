@@ -917,3 +917,27 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .article-list.compact time { grid-row:auto; grid-column:1; }
 .article-list.compact p { font-size:.95rem; }
 .news-all { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap:40px; }
+
+/* transfers: one row per move: face, name and position, age, the other club, kind, window */
+.tteam .split { grid-template-columns:1fr; gap:28px; }
+.tlist td { vertical-align:middle; }
+.tperson { display:flex; align-items:center; gap:12px; }
+.tface { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; overflow:hidden; background:rgb(var(--cream-rgb) / .1);
+  font-size:.8rem; font-weight:800; }
+.tface img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; }
+.twho { display:grid; gap:1px; min-width:0; }
+.twho small { font-size:.82rem; color:var(--ink-soft); }
+.tkind { display:inline-block; padding:2px 10px; border-radius:3px; font-size:.82rem; font-weight:700; white-space:nowrap; }
+.tkind.in { background:var(--blau); color:var(--cream); }
+.tkind.out { background:var(--grana); color:var(--cream); }
+.tkind.loan { background:transparent; color:var(--gold); box-shadow:inset 0 0 0 1.5px var(--gold); }
+@media (max-width:760px) {
+  .tlist, .tlist tbody { display:block; }
+  .tlist thead { display:none; }
+  .tlist caption { display:block; text-align:start; }
+  .tlist tbody tr { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding:12px 0; border-bottom:1px solid var(--rule); }
+  .tlist tbody tr[hidden] { display:none; }
+  .tlist td { padding:0 !important; border:0 !important; }
+  .tlist td.name { flex-basis:100%; }
+  .tlist td[data-l]:not([data-l="סוג"])::before { content:attr(data-l) ": "; color:var(--ink-soft); font-size:.85rem; }
+}

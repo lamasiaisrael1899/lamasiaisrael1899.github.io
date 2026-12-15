@@ -317,7 +317,7 @@ document.querySelectorAll('.share').forEach(bar => {
     const n = { in:0, out:0, loan:0 };
     for (const tr of rows) {
       const k = tr.dataset.kind, loan = tr.hasAttribute('data-loan');   // a loan counts as an arrival or a departure, and as a loan
-      const ok = tr.dataset.w === w && (!team || tr.dataset.team === team) &&
+      const ok = (!w || tr.dataset.w === w) && (!team || tr.dataset.team === team) &&
                  (!kind || k === kind || (kind === 'loan' && loan)) && (!q || norm(tr.dataset.text).includes(q));
       tr.hidden = !ok;
       if (ok) { n[k]++; if (loan) n.loan++; }
@@ -329,7 +329,7 @@ document.querySelectorAll('.share').forEach(bar => {
     let any = false;
     document.querySelectorAll('.tteam').forEach(s => { const show = !!s.querySelector('tbody tr:not([hidden])'); s.hidden = !show; s.previousElementSibling.hidden = !show; any ||= show; });
     for (const k in n) document.getElementById('n-' + k).textContent = n[k];
-    document.querySelectorAll('.wnote').forEach(p => { p.hidden = p.dataset.w !== w; });
+    document.querySelectorAll('.wnote').forEach(p => { p.hidden = !!w && p.dataset.w !== w; });
     document.getElementById('tnone').hidden = any;
   }
   f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();

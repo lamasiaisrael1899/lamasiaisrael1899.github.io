@@ -1582,17 +1582,40 @@ def build_transfers():
     Filters (window, team, kind, a name or club) work in the page itself (site.js)."""
     r = ""
     W = D["transfer_windows"]
+    last_pos = {}   # a player who left is no longer in players.json: his position from the last squad that had him
+    for season in sorted(SEASONS):
+        for t in SEASONS[season].values():
+            for p in t["players"]:
+                if p.get("pos"):
+                    last_pos[p["name_he"]] = p["pos"]
     def row(m, kind, w):
-        href = _squad_href(m, r)
+        # who he is: for an arrival, the player of that name in that team (two players can share a name)
+        x = (next((y for y in PDB if y["name_he"] == m["name_he"] and y["team"] == m["team"]), None) or pdb_by_name(m["name_he"])) if kind == "in" else None
+        # a player who left has no profile (he is not in players.json): his name leads to the review about him, if any
+        rev = next((v for v in LISTED if v["name"] == m["name_he"] and v not in LEGENDS), None)
+        href = f"{r}players/{x['id']}.html" if x else (_squad_href(m, r) if kind == "in" else f"{r}reviews/{rev['slug']}.html" if rev else None)
         name = f'<a href="{href}">{e(m["name_he"])}</a>' if href else e(m["name_he"])
-        k = kind
+        pos = (x.get("position_he") or x["pos"]) if x else ("" if kind == "in" else last_pos.get(m["name_he"], ""))
+        born = (x or {}).get("born") or ""
+        age = f'<span data-born="{born}">{age_on(born, BUILT)}</span>' if len(born) == 10 else "–"
+        key = player_photo_key(x) if x else next((k for k in (m["name_he"],) if PHOTOS.get(k)), None)
+        if not key:
+            v = next((v for v in LISTED if v["name"] == m["name_he"]), None)
+            key = v["slug"] if v and PHOTOS.get(v["slug"]) else None
+        pic = PHOTOS[key][0] if key else None
+        face = (f'<img src="{r}{pic["src"]}" alt="" width="44" height="44" loading="lazy" decoding="async">' if pic
+                else f'<b>{e(initials(m["name_he"]))}</b>')
         unknown = w.get("unknown_he", "טרם ידוע")
         club = e(m["club_he"]) if m["club_he"] else f'<span class="unknown">{e(unknown)}</span>'
-        note = ' <span class="tag">השאלה</span>' if m.get("loan") else ""
         src = f' <a class="src" href="{TG}{m["source"]}">מקור</a>' if m.get("source") else ""
-        text = f'{m["name_he"]} {m["club_he"] or unknown}'
-        return (f'<tr data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{k}"{" data-loan" if m.get("loan") else ""} data-text="{e(text)}">'
-                f"<td class='name'>{name}</td><td>{club}{note}{src}</td></tr>")
+        kind_he = "השאלה" if m.get("loan") else ("הגעה" if kind == "in" else "עזיבה")
+        text = f'{m["name_he"]} {m["club_he"] or unknown} {pos}'
+        return (f'<tr data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{kind}"{" data-loan" if m.get("loan") else ""} data-text="{e(text)}">'
+                f'<td class="name"><span class="tperson"><span class="tface" aria-hidden="true">{face}</span><span class="twho">{name}<small>{e(pos) or ""}</small></span></span></td>'
+                f'<td class="num" data-l="גיל">{age}</td>'
+                f'<td data-l="{"הגיע מ" if kind == "in" else "עבר ל"}">{club}{src}</td>'
+                f'<td data-l="סוג"><span class="tkind {kind}{" loan" if m.get("loan") else ""}">{kind_he}</span></td>'
+                f'<td data-l="חלון">{e(w["window_he"])}</td></tr>')
     teams = list(dict.fromkeys(m["team"] for w in W for m in w["arrivals"] + w["departures"]))
     order = [slug for _, rungs in LADDER for slug, *_ in rungs]
     teams.sort(key=order.index)
@@ -1604,8 +1627,8 @@ def build_transfers():
 <section class="band {('yarn', 'yarn2')[n % 2]} tteam" data-team="{slug}" aria-labelledby="t-{slug}"><div class="wrap">
   <h2 class="knit knit-l" id="t-{slug}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></h2>
   <div class="split">
-    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>מ־</th></tr></thead><tbody>{came}</tbody></table>
-    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>ל־</th></tr></thead><tbody>{went}</tbody></table>
+    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>גיל</th><th>הגיע מ</th><th>סוג</th><th>חלון</th></tr></thead><tbody>{came}</tbody></table>
+    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>גיל</th><th>עבר ל</th><th>סוג</th><th>חלון</th></tr></thead><tbody>{went}</tbody></table>
   </div>
 </div></section>""")
     windows = "".join(f'<option value="{w["id"]}">{e(w["window_he"])} (עונת {e(w["season"])})</option>' for w in W)
@@ -1613,9 +1636,9 @@ def build_transfers():
     out = [head("הגעות ועזיבות", f"מי הגיע לקבוצות האקדמיה של בארסה ומי עזב, {W[0]['window_he']}.", r, path="transfers.html"), topbar(r, "transfers")]
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">הגעות ועזיבות</h1>
-  <p class="lede">מי הצטרף לכל קבוצה באקדמיה ומי עזב אותה, לפי חלון העברות.</p>
+  <p class="lede">מי הצטרף לכל קבוצה באקדמיה ומי עזב אותה, לפי חלון העברות. כל החלונות הקודמים נשמרים כאן: בחרו "כל החלונות" לארכיון המלא.</p>
   <form class="tfilter" id="tfilter" role="search" aria-label="סינון הגעות ועזיבות">
-    <label>חלון העברות<select name="w">{windows}</select></label>
+    <label>חלון העברות<select name="w">{windows}<option value="">כל החלונות (ארכיון)</option></select></label>
     <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{team_opts}</select></label>
     <label>סוג<select name="kind"><option value="">הכול</option><option value="in">הגעות</option><option value="out">עזיבות</option><option value="loan">השאלות</option></select></label>
     <label class="grow">חיפוש<input type="search" name="q" placeholder="שם שחקן או מועדון" autocomplete="off"></label>
