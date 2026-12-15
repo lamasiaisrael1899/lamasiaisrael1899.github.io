@@ -141,6 +141,7 @@ def head(title, desc, r, extra="", path="", image=None, kind="website", data=())
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="oSKFqDGsfbAiiGM94pzxBBtgwCn4AlKmSepVR349qjE">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 {og_tags(full, desc, path, image, kind)}{ld(*data)}
