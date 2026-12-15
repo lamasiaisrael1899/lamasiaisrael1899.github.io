@@ -57,3 +57,12 @@
 ## איפה האתר חי
 
 האתר עולה דרך GitHub Pages, שמפרסם את התיקייה הזו כמו שהיא. מאחר שהמאגר ציבורי, כל הקבצים כאן גלויים, כולל ההערות לבדיקה שבתוך `content.json` (השדות `verify`). אין בהם שום דבר פרטי.
+
+## Transfermarkt details (data/transfermarkt.json)
+
+Height, strong foot, nationality, contract end, market value and the detailed position in a locker-room player card
+come from screenshots of a team's squad page on Transfermarkt that the admin sends. They are copied by hand into
+`data/transfermarkt.json` under the team's slug, one entry per row of the screenshot, with `name_he` matched to the
+name in the site's squad (null for a player the site's squad of that team does not have). Copy only what the
+screenshot shows: an empty field stays empty. Update `as_of` to the date of the screenshot; the card names the source and date.
+Nationalities are two-letter codes (`TM_NAT` in build.py gives the Hebrew; add a code there when a new one appears).

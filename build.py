@@ -1062,6 +1062,37 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 NUMBERED = {"barca-atletic", "first-team"}
 
 
+# what Transfermarkt shows for a team's players (data/transfermarkt.json, copied from screenshots the admin sends)
+TM = json.loads((ROOT / "data/transfermarkt.json").read_text(encoding="utf-8"))
+TM_POS = {"Goalkeeper": "שוער", "Centre-Back": "בלם", "Left-Back": "מגן שמאלי", "Right-Back": "מגן ימני",
+          "Defensive Midfield": "קשר אחורי", "Central Midfield": "קשר מרכזי", "Attacking Midfield": "קשר התקפי",
+          "Left Midfield": "קשר שמאלי", "Right Midfield": "קשר ימני", "Left Winger": "כנף שמאל", "Right Winger": "כנף ימין",
+          "Second Striker": "חלוץ שני", "Centre-Forward": "חלוץ"}
+TM_FOOT = {"right": "ימין", "left": "שמאל", "both": "שתיהן"}
+TM_NAT = {"ES": "ספרד", "NL": "הולנד", "SR": "סורינאם", "GH": "גאנה", "UY": "אורוגוואי", "IT": "איטליה", "EC": "אקוודור",
+          "EN": "אנגליה", "CI": "חוף השנהב", "DE": "גרמניה", "RS": "סרביה", "IL": "ישראל", "CZ": "צ'כיה", "GM": "גמביה",
+          "BE": "בלגיה", "ML": "מאלי", "FR": "צרפת", "PT": "פורטוגל", "MA": "מרוקו", "SN": "סנגל", "NG": "ניגריה", "CM": "קמרון"}
+
+
+def tm_value(v):
+    """"500K" -> "€500 אלף", "4.00M" -> "€4 מיליון"."""
+    if not v:
+        return ""
+    n = float(v[:-1])
+    return f"€{n:g} מיליון" if v.endswith("M") else f"€{n:g} אלף"
+
+
+def tm_of(slug, n):
+    x = next((p for p in TM["teams"].get(slug, []) if p.get("name_he") == n), None)
+    if not x:
+        return {}
+    return {"tm_pos": TM_POS.get(x["pos"], ""), "born": x.get("born") or "",
+            "height": f'{x["height_m"]:.2f} מ\'' if x.get("height_m") else "", "foot": TM_FOOT.get(x.get("foot") or "", ""),
+            "nat": ", ".join(TM_NAT[c] for c in x.get("nat") or [] if c in TM_NAT),
+            "contract": date_he(x["contract_until"]) if x.get("contract_until") else "", "value": tm_value(x.get("market_value_eur")),
+            "src": f'נתוני גובה, רגל, לאום, חוזה ושווי: {TM["source"]}, {date_he(TM["as_of"])}'}
+
+
 def locker_player(m, slug, r):
     """One shirt's data for the player card: what the site knows, nothing more."""
     born = {x["name_he"]: x for x in ROSTER if x["name_he"]}
@@ -1077,7 +1108,7 @@ def locker_player(m, slug, r):
     return {"n": n, "back": n.split()[-1] if len(n.split()) > 1 else n, "num": m.get("number") if slug in NUMBERED else None,
             "pos": m["pos_short"], "gk": m["pos_short"] == "שוער", "lat": (born.get(n) or {}).get("name_lat") or "",
             "born": b if len(b) == 10 else "", "cap": "(קפטן)" in m["name_he"], "path": path if len({x["s"] for x in path}) > 1 else [],
-            "review": review, "player": player}
+            "review": review, "player": player, **{k: v for k, v in tm_of(slug, n).items() if v}}
 
 
 def locker(slug, r, defs=True):

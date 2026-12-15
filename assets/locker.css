@@ -90,6 +90,8 @@
 .lk-next { inset-inline-end:-8px; }
 .lk-count { position:absolute; bottom:-34px; inset-inline:0; text-align:center; font:700 .95rem/1 var(--body); color:rgb(var(--cream-rgb) / .6); }
 .lk-hint { margin-top:10px; font-size:.85rem; color:rgb(var(--cream-rgb) / .55); }
+.lk-src { margin-top:10px; font-size:.8rem; color:rgb(var(--cream-rgb) / .55); }
+.lk-src:empty { display:none; }
 html.lk-open { overflow:hidden; }
 
 @media (max-width:760px) {

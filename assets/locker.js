@@ -30,6 +30,7 @@
       <div class="lk-head"><span class="num"></span><div><h2 id="lk-title"></h2><p class="lat-n" lang="en" dir="ltr"></p></div></div>
       <dl></dl>
       <div class="lk-links"></div>
+      <p class="lk-src"></p>
       <p class="lk-hint">מעבר בין שחקנים: החצים, המקלדת או החלקה על החולצה.</p>
     </section>
     <button type="button" class="lk-btn lk-close" aria-label="סגירה">✕</button>`;
@@ -56,9 +57,12 @@
     if (p.cap) h.insertAdjacentHTML('beforeend', '<span class="lk-captain">קפטן</span>');
     stage.querySelector('.lat-n').textContent = p.lat;
     const dl = stage.querySelector('dl'), rows = [];
-    if (p.pos) rows.push(['עמדה', p.pos]);
+    if (p.pos) rows.push(['עמדה', p.tm_pos || p.pos]);
     if (p.num) rows.push(['מספר', p.num]);
     if (p.born) rows.push(['נולד', `${MONTHS(p.born)} (בן ${age(p.born)})`]);
+    // from Transfermarkt, where the site has it
+    for (const [label, key] of [['לאום', 'nat'], ['גובה', 'height'], ['רגל חזקה', 'foot'], ['חוזה עד', 'contract'], ['שווי שוק', 'value']])
+      if (p[key]) rows.push([label, p[key]]);
     rows.push(['קבוצה', L.team]);
     dl.replaceChildren(...rows.flatMap(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; return [dt, dd]; }));
     if (p.path.length) {
@@ -67,6 +71,7 @@
       for (const s of p.path) { const li = document.createElement('li'); li.innerHTML = '<span class="num"></span>'; li.firstChild.textContent = s.s; li.append(s.t); ol.append(li); }
       dd.append(ol); dl.append(dt, dd);
     }
+    stage.querySelector('.lk-src').textContent = p.src || '';
     const links = stage.querySelector('.lk-links');
     links.replaceChildren();
     for (const [href, label] of [[p.review, 'לסיקור'], [p.player, 'לעמוד השחקן']]) {

@@ -1,0 +1,481 @@
+{
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team.",
+ "source": "Transfermarkt",
+ "as_of": "2026-12-15",
+ "teams": {
+  "barca-atletic": [
+   {
+    "name_he": "אדר אייר",
+    "name_lat": "Eder Aller",
+    "number": 1,
+    "pos": "Goalkeeper",
+    "born": "2007-04-04",
+    "height_m": 1.94,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "100K"
+   },
+   {
+    "name_he": "איקר רודריגס",
+    "name_lat": "Iker Rodríguez",
+    "number": 25,
+    "pos": "Goalkeeper",
+    "born": "2008-02-22",
+    "height_m": 1.87,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": "100K"
+   },
+   {
+    "name_he": "מקס בונפיל",
+    "name_lat": "Max Bonfill",
+    "number": 13,
+    "pos": "Goalkeeper",
+    "born": "2007-03-02",
+    "height_m": 1.92,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אלכס קאמפוס",
+    "name_lat": "Àlex Campos",
+    "number": 4,
+    "pos": "Centre-Back",
+    "born": "2008-02-02",
+    "height_m": 1.85,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": "500K"
+   },
+   {
+    "name_he": "יואנסלי אונשטיין",
+    "name_lat": "Juwensley Onstein",
+    "number": 22,
+    "pos": "Centre-Back",
+    "born": "2007-10-07",
+    "height_m": 1.88,
+    "foot": "left",
+    "nat": [
+     "NL",
+     "SR"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "200K"
+   },
+   {
+    "name_he": "חאפיז גאריבה",
+    "name_lat": "Hafiz Gariba",
+    "number": 18,
+    "pos": "Centre-Back",
+    "born": "2007-01-09",
+    "height_m": 1.87,
+    "foot": "left",
+    "nat": [
+     "GH"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": "50K"
+   },
+   {
+    "name_he": "חאבי קסטרו",
+    "name_lat": "Javi Castro",
+    "number": 3,
+    "pos": "Centre-Back",
+    "born": "2007-09-21",
+    "height_m": 1.9,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פטריסיו פסיפיקו",
+    "name_lat": "Patricio Pacífico",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2006-04-08",
+    "height_m": 1.87,
+    "foot": "left",
+    "nat": [
+     "UY",
+     "IT"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": "650K"
+   },
+   {
+    "name_he": "ז'וסואה קאיסדו",
+    "name_lat": "Josué Caicedo",
+    "number": 5,
+    "pos": "Left-Back",
+    "born": "2007-09-24",
+    "height_m": 1.83,
+    "foot": "left",
+    "nat": [
+     "EC"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": "300K"
+   },
+   {
+    "name_he": "אלכס וולטון",
+    "name_lat": "Alex Walton",
+    "number": 15,
+    "pos": "Left-Back",
+    "born": "2006-04-12",
+    "height_m": 1.79,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "EN"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": "25K"
+   },
+   {
+    "name_he": "ז'ורדי פסקה",
+    "name_lat": "Jordi Pesquer",
+    "number": 35,
+    "pos": "Left-Back",
+    "born": "2009-01-26",
+    "height_m": 1.82,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "Pol Bernabéu",
+    "number": 42,
+    "pos": "Left-Back",
+    "born": "2008-01-05",
+    "height_m": 1.85,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "גיים ויקטור",
+    "name_lat": "Guillem Víctor",
+    "number": 21,
+    "pos": "Right-Back",
+    "born": "2007-05-03",
+    "height_m": 1.77,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "500K"
+   },
+   {
+    "name_he": "לאנדרי פארה",
+    "name_lat": "Landry Farré",
+    "number": 2,
+    "pos": "Right-Back",
+    "born": "2007-01-07",
+    "height_m": 1.79,
+    "foot": "both",
+    "nat": [
+     "ES",
+     "CI"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "300K"
+   },
+   {
+    "name_he": null,
+    "name_lat": "Nil Teixidor",
+    "number": 33,
+    "pos": "Right-Back",
+    "born": "2008-02-28",
+    "height_m": 1.77,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "מירזה צ'אטוביץ'",
+    "name_lat": "Mirza Catovic",
+    "number": 12,
+    "pos": "Defensive Midfield",
+    "born": "2007-05-01",
+    "height_m": 1.9,
+    "foot": "left",
+    "nat": [
+     "DE",
+     "RS"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": "4.00M"
+   },
+   {
+    "name_he": "פדרו ויאר",
+    "name_lat": "Pedro Villar",
+    "number": 6,
+    "pos": "Defensive Midfield",
+    "born": "2008-01-11",
+    "height_m": 1.78,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2030-06-30",
+    "market_value_eur": "100K"
+   },
+   {
+    "name_he": "דני אבילה",
+    "name_lat": "Dani Ávila",
+    "number": 16,
+    "pos": "Defensive Midfield",
+    "born": "2007-03-22",
+    "height_m": 1.8,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "Adam Argemí",
+    "number": 26,
+    "pos": "Defensive Midfield",
+    "born": "2008-02-05",
+    "height_m": 1.7,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אוריין גורן",
+    "name_lat": "Orian Goren",
+    "number": 28,
+    "pos": "Central Midfield",
+    "born": "2009-03-15",
+    "height_m": 1.78,
+    "foot": "right",
+    "nat": [
+     "IL",
+     "CZ"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "500K"
+   },
+   {
+    "name_he": "פדרו רודריגס",
+    "name_lat": "Pedro Rodríguez",
+    "number": 8,
+    "pos": "Central Midfield",
+    "born": "2008-01-20",
+    "height_m": 1.75,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2030-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אברימה טונקרה",
+    "name_lat": "Ebrima Tunkara",
+    "number": 10,
+    "pos": "Attacking Midfield",
+    "born": "2010-03-10",
+    "height_m": 1.79,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "GM"
+    ],
+    "contract_until": "2029-06-30",
+    "market_value_eur": "5.00M"
+   },
+   {
+    "name_he": "חואן הרננדס",
+    "name_lat": "Juan Hernández",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2007-07-21",
+    "height_m": 1.78,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "2.00M"
+   },
+   {
+    "name_he": "חואן יבארה",
+    "name_lat": "Juan Ybarra",
+    "number": 14,
+    "pos": "Attacking Midfield",
+    "born": "2004-01-19",
+    "height_m": 1.73,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "200K"
+   },
+   {
+    "name_he": "ג'סי ביסוו",
+    "name_lat": "Jesse Bisiwu",
+    "number": 24,
+    "pos": "Left Winger",
+    "born": "2008-01-22",
+    "height_m": 1.85,
+    "foot": "right",
+    "nat": [
+     "BE",
+     "GH"
+    ],
+    "contract_until": "2031-06-30",
+    "market_value_eur": "8.00M"
+   },
+   {
+    "name_he": "שיין קלייברט",
+    "name_lat": "Shane Kluivert",
+    "number": 11,
+    "pos": "Left Winger",
+    "born": "2007-09-24",
+    "height_m": 1.78,
+    "foot": "right",
+    "nat": [
+     "NL"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "500K"
+   },
+   {
+    "name_he": "אלכס גונסאלס",
+    "name_lat": "Àlex González",
+    "number": 17,
+    "pos": "Left Winger",
+    "born": "2007-02-02",
+    "height_m": 1.79,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "50K"
+   },
+   {
+    "name_he": "סאמה נומוקו",
+    "name_lat": "Sama Nomoko",
+    "number": null,
+    "pos": "Right Winger",
+    "born": "2008-03-20",
+    "height_m": 1.77,
+    "foot": "right",
+    "nat": [
+     "ES",
+     "ML"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": "300K"
+   },
+   {
+    "name_he": "עזיז איסה",
+    "name_lat": "Aziz Issah",
+    "number": 7,
+    "pos": "Right Winger",
+    "born": "2005-11-20",
+    "height_m": 1.63,
+    "foot": "left",
+    "nat": [
+     "GH"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "100K"
+   },
+   {
+    "name_he": "ג'וני הרננדס",
+    "name_lat": "Joni Hernández",
+    "number": 27,
+    "pos": "Right Winger",
+    "born": "2008-05-22",
+    "height_m": 1.78,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "EN"
+    ],
+    "contract_until": "2030-06-30",
+    "market_value_eur": "50K"
+   },
+   {
+    "name_he": "איברהים דיארה",
+    "name_lat": "Ibrahim Diarra",
+    "number": 20,
+    "pos": "Right Winger",
+    "born": "2006-12-12",
+    "height_m": 1.8,
+    "foot": "left",
+    "nat": [
+     "ML"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "איגנסי קר",
+    "name_lat": "Ignasi Quer",
+    "number": 23,
+    "pos": "Centre-Forward",
+    "born": "2004-06-05",
+    "height_m": 1.77,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "200K"
+   },
+   {
+    "name_he": "אוסקר ג'יסטאו",
+    "name_lat": "Òscar Gistau",
+    "number": 29,
+    "pos": "Centre-Forward",
+    "born": "2008-03-08",
+    "height_m": 1.85,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": "50K"
+   }
+  ]
+ }
+}
