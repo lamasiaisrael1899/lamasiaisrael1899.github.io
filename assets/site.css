@@ -1109,3 +1109,16 @@ table.grid td a, .about-list a { display:inline-block; padding-block:4px; }
 .more-games[open] summary { margin-bottom:6px; }
 /* a player's facts start below his photo, so the photo never covers them */
 .pfacts { clear:both; padding-top:4px; }
+
+/* a player's page: his facts and his photo side by side (facts at the start, the photo beside them) */
+.pintro { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:24px 40px; align-items:start; margin-bottom:12px; }
+.pintro .pfacts { clear:none; margin-top:0; }
+.pintro .pfacts dl { grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.pintro .pfig { float:none; width:min(280px, 30vw); margin:0; }
+.pintro .pfig img { max-height:400px; object-fit:cover; object-position:50% 15%; }
+.pintro:not(:has(.pfig)) { grid-template-columns:minmax(0, 1fr); }
+@media (max-width:760px) {
+  .pintro { grid-template-columns:minmax(0, 1fr); }
+  .pintro .pfig { order:-1; width:min(100%, 260px); margin:0 auto; }
+  .pintro .pfig img { max-height:340px; }
+}

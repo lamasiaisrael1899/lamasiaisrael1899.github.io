@@ -1073,7 +1073,7 @@ def build_player(p):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap prose">{photo(p['slug'], r, p['name_he'])}{player_facts(PDB_ID[p['slug']], r)}{story}{timeline(p['name_he'], r)}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
+  <div class="wrap prose"><div class="pintro">{player_facts(PDB_ID[p['slug']], r)}{photo(p['slug'], r, p['name_he'])}</div>{story}{timeline(p['name_he'], r)}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
 </section>
 """)
     mine = {f"players/{p['slug']}.html"} | ({f"reviews/{v['slug']}.html"} if v else set())
@@ -1203,7 +1203,7 @@ def build_profile(x):
 </section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn">
-  <div class="wrap prose">{photo(key, r, x['name_he']) if key else ''}{player_facts(x, r)}{story}{timeline(x['name_he'], r)}{share_bar(href, x['name_he'])}</div>
+  <div class="wrap prose"><div class="pintro">{player_facts(x, r)}{photo(key, r, x['name_he']) if key else ''}</div>{story}{timeline(x['name_he'], r)}{share_bar(href, x['name_he'])}</div>
 </section>
 """)
     about = [a for a in texts_about({href} | ({f"reviews/{v['slug']}.html"} if v else set())) if not (v and a[2] == f"reviews/{v['slug']}.html")]
