@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team.",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is left unmatched: the site's squad has ג'ון אובי, which may or may not be him.",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -834,6 +834,270 @@
      "LU"
     ],
     "contract_until": "2029-06-30",
+    "market_value_eur": null
+   }
+  ],
+  "cadete-a": [
+   {
+    "name_he": "ארנאו ריבאס",
+    "name_lat": "Arnau Ribes",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2011-04-20",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אלכסנדר צ'ימוסקוב",
+    "name_lat": "Aleksander Simoskov",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2011-04-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "UA",
+     "RO"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "דרווין זאמורה",
+    "name_lat": "Darwin Zamora",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2011-01-18",
+    "height_m": 1.84,
+    "foot": null,
+    "nat": [
+     "EC",
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "לוקאס ברנאל",
+    "name_lat": "Lucas Bernal",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2011-01-30",
+    "height_m": 1.8,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ויקטור ברבאני",
+    "name_lat": "Víctor Barbany",
+    "number": null,
+    "pos": "Defensive Midfield",
+    "born": "2011-03-07",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פאו סאריה",
+    "name_lat": "Pau Sarrià",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2011-01-22",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "איקר גרסיה",
+    "name_lat": "Iker García",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2011-01-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "הקטור אסומו",
+    "name_lat": "Héctor Asumu",
+    "number": null,
+    "pos": "Left Winger",
+    "born": "2011-02-19",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "GQ"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "קארים מנדיקאנוב",
+    "name_lat": "Karim Mendikanov",
+    "number": null,
+    "pos": "Right Winger",
+    "born": "2011-11-10",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "KZ"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "דיוויין איקנה",
+    "name_lat": "Divine Ikenna",
+    "number": null,
+    "pos": "Centre-Forward",
+    "born": "2011-04-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES",
+     "NG"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   }
+  ],
+  "cadete-b": [
+   {
+    "name_he": "אנדר פרז",
+    "name_lat": "Ander Pérez",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2012-01-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "John Adams",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2012-03-02",
+    "height_m": 1.75,
+    "foot": "right",
+    "nat": [
+     "ES",
+     "NG"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "גאל סייחו",
+    "name_lat": "Gael Seijo",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2012-07-29",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אלן גרה",
+    "name_lat": "Alan Guerra",
+    "number": null,
+    "pos": "Right-Back",
+    "born": "2012-02-12",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES",
+     "DO"
+    ],
+    "contract_until": null,
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אנזו פרז",
+    "name_lat": "Enzo Pérez",
+    "number": null,
+    "pos": "Defensive Midfield",
+    "born": "2012-02-16",
+    "height_m": null,
+    "foot": null,
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "דוד מורנו",
+    "name_lat": "David Moreno",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2012-01-25",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אנטוניו אמאיה",
+    "name_lat": "Antonio Amaya",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2012-01-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES",
+     "MA"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פודה דיאלו",
+    "name_lat": "Fode Diallo",
+    "number": null,
+    "pos": "Centre-Forward",
+    "born": "2012-03-06",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES",
+     "GN"
+    ],
+    "contract_until": "2028-06-30",
     "market_value_eur": null
    }
   ]
