@@ -51,7 +51,8 @@ from zoneinfo import ZoneInfo
 BUILT = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
 # a version stamp on the stylesheet and script, so a browser fetches them again after every change
 import hashlib
-ASSET_V = hashlib.sha1((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
+ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js")
+                                 if (ROOT / f"assets/{f}").exists())).hexdigest()[:8]
 
 
 def team_name(slug):
@@ -1026,6 +1027,88 @@ def timeline(name, r):
     return f'<section class="path" aria-labelledby="path-title"><h2 class="knit knit-m" id="path-title">המסלול באקדמיה</h2><ol class="steps">{steps}</ol></section>'
 
 
+# ---------------------------------------------------------------- the locker room: a team's shirts on a rack
+LOCKER_GROUPS = [("שוער", "שוערים"), ("הגנה", "הגנה"), ("קשר", "קשר"), ("התקפה", "התקפה")]
+
+SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<pattern id="lk-stripes" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#1a4fa0"/><rect x="22" width="22" height="10" fill="#8a0c38"/></pattern>
+<pattern id="lk-gk" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#16696f"/><rect width="5" height="14" fill="#1a7a80"/></pattern>
+<linearGradient id="lk-shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+<linearGradient id="lk-fold" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<path id="lk-body" d="M70 24 L36 36 L4 82 L34 100 L46 80 L46 232 Q100 240 154 232 L154 80 L166 100 L196 82 L164 36 L130 24 C120 42 80 42 70 24 Z"/>
+<symbol id="lk-front" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-stripes)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
+<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#e9b949" stroke-width="5"/></symbol>
+<symbol id="lk-back" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-stripes)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
+<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#e9b949" stroke-width="5"/></symbol>
+<symbol id="lk-front-gk" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-gk)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
+<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#0d3d41" stroke-width="5"/></symbol>
+<symbol id="lk-back-gk" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-gk)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
+<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#e9b949" stroke-width="6"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#0d3d41" stroke-width="5"/></symbol>
+<symbol id="lk-hanger" viewBox="0 0 200 60"><path d="M100 30 V16 a8 8 0 1 0 -8 -8" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linecap="round"/><path d="M100 30 L40 56 H160 Z" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+</defs></svg>"""
+
+
+def locker_player(m, slug, r):
+    """One shirt's data for the player card: what the site knows, nothing more."""
+    born = {x["name_he"]: x for x in ROSTER if x["name_he"]}
+    for p in D["players"]:
+        born.setdefault(p["name_he"], {"born": p.get("born"), "name_lat": p["name_lat"]})
+    n = m["name_he"].replace(" (קפטן)", "")
+    b = (born.get(n) or {}).get("born") or ""
+    page = _squad_href({"name_he": n}, r)
+    rev = REVIEW_OF.get(next((p["slug"] for p in D["players"] if p["name_he"] == n), ""))
+    review = f"{r}reviews/{rev['slug']}.html" if rev else (page if page and "/reviews/" in page else "")
+    player = page if page and "/players/" in page else ""
+    path = [{"s": s, "t": team_name(t)} for s, t, _ in career(n)]
+    return {"n": n, "back": n.split()[-1] if len(n.split()) > 1 else n, "num": m.get("number"),
+            "pos": m["pos_short"], "gk": m["pos_short"] == "שוער", "lat": (born.get(n) or {}).get("name_lat") or "",
+            "born": b if len(b) == 10 else "", "cap": "(קפטן)" in m["name_he"], "path": path if len({x["s"] for x in path}) > 1 else [],
+            "review": review, "player": player}
+
+
+def locker(slug, r):
+    """A team's locker room: its shirts on a rack, grouped by position. A shirt opens to its back and the player's card (assets/locker.js)."""
+    squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])
+    data, groups = [], []
+    for key, label in LOCKER_GROUPS + [("", "שחקנים")]:
+        members = [m for m in squad if m["pos_short"] == key]
+        if not members:
+            continue
+        shirts = []
+        for m in members:
+            k = len(data)
+            d = locker_player(m, slug, r)
+            data.append(d)
+            kit = "-gk" if d["gk"] else ""
+            num = f'<b class="num">{d["num"]}</b>' if d["num"] else ""
+            shirts.append(f'<li><button type="button" class="hang{" gk" if d["gk"] else ""}" data-k="{k}" aria-label="{e(d["n"])}{", מספר " + str(d["num"]) if d["num"] else ""}">'
+                          f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
+                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-front{kit}"/></svg>{num}</span></button></li>')
+        groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return (f'{SHIRT_DEFS}<div class="locker" data-team="{e(team_name(slug))}">'
+            f'<div class="lgroups">{"".join(groups)}</div></div>'
+            f'<script type="application/json" class="locker-data">{blob}</script>')
+
+
+def build_locker_trial():
+    """teams/locker.html: the locker room, first for Barça Atlètic only, to be seen before it replaces the teams page."""
+    r = "../"
+    slug = "barca-atletic"
+    out = [head("חדר ההלבשה: בארסה אתלטיק", "הסגל של בארסה אתלטיק על המתלה: לוחצים על חולצה ורואים את השחקן.", r, path="teams/locker.html",
+                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">'), topbar(r, "teams")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / גרסת ניסיון</p>
+  <h1 class="knit knit-xl">{e(team_name(slug))}</h1>
+  <p class="lede">מאמן: {e(RUNGS[slug][4])}. לוחצים על חולצה כדי לראות את השחקן, ועוברים בין השחקנים עם החצים או בהחלקה.</p>
+</div></section>
+<section class="band locker-band" aria-label="חדר ההלבשה"><div class="wrap">{locker(slug, r)}</div></section>
+</main>
+<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>""")
+    out.append(footer(r))
+    (ROOT / "teams/locker.html").write_text("".join(out), encoding="utf-8")
+
+
 # squad names whose review spells the name differently
 SQUAD_REVIEW = {"גאבי": "gavi"}
 
@@ -1357,6 +1440,7 @@ if __name__ == "__main__":
     for p in D["players"]:
         build_player(p)
     build_teams()
+    build_locker_trial()
     build_players_index()
     for a in PICKS["articles"]:
         build_article(a)

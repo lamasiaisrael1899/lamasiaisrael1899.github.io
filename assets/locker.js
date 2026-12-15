@@ -1,0 +1,154 @@
+// The locker room: a click on a shirt brings it from the rack to the front, turns it to its back
+// (name and number) and opens the player's card beside it. Arrows, the keyboard or a swipe move to the
+// next shirt; Esc, the close button or a click on the room puts it back.
+(() => {
+  const lockers = [...document.querySelectorAll('.locker')];
+  if (!lockers.length) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MONTHS = d => d.split('-').reverse().map(Number).join('.');
+  const age = born => { const [y, m, d] = born.split('-').map(Number), t = new Date();
+    return t.getFullYear() - y - ((t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) ? 1 : 0); };
+
+  // one stage for the page, filled with whichever shirt is open
+  const stage = document.createElement('div');
+  stage.className = 'lk-stage';
+  stage.hidden = true;
+  stage.setAttribute('role', 'dialog');
+  stage.setAttribute('aria-modal', 'true');
+  stage.innerHTML = `
+    <div class="lk-shirtbox">
+      <button type="button" class="lk-btn lk-prev" aria-label="השחקן הקודם">›</button>
+      <div class="lk-move"><div class="lk-shirt">
+        <div class="lk-face front"><svg viewBox="0 0 200 240" aria-hidden="true"><use/></svg><span class="num"></span></div>
+        <div class="lk-face back"><svg viewBox="0 0 200 240" aria-hidden="true"><use/></svg><span class="lk-name"></span><span class="num"></span><span class="lk-pos"></span></div>
+      </div></div>
+      <button type="button" class="lk-btn lk-next" aria-label="השחקן הבא">‹</button>
+      <p class="lk-count" aria-live="polite" dir="ltr"></p>
+    </div>
+    <section class="lk-card" aria-live="polite">
+      <p class="lk-kicker"><span class="lk-team"></span><span class="lk-posk"></span></p>
+      <div class="lk-head"><span class="num"></span><div><h2 id="lk-title"></h2><p class="lat-n" lang="en" dir="ltr"></p></div></div>
+      <dl></dl>
+      <div class="lk-links"></div>
+      <p class="lk-hint">מעבר בין שחקנים: החצים, המקלדת או החלקה על החולצה.</p>
+    </section>
+    <button type="button" class="lk-btn lk-close" aria-label="סגירה">✕</button>`;
+  stage.setAttribute('aria-labelledby', 'lk-title');
+  document.body.append(stage);
+  // two layers: .lk-move slides and fades, .lk-shirt only turns (fading a turning layer would flatten it and show its front mirrored)
+  const shirt = stage.querySelector('.lk-shirt'), move = stage.querySelector('.lk-move'), box = stage.querySelector('.lk-shirtbox');
+  let L = null, k = 0, opener = null;
+
+  function fill() {
+    const p = L.data[k], kit = p.gk ? '-gk' : '';
+    stage.querySelector('.front use').setAttribute('href', '#lk-front' + kit);
+    stage.querySelector('.back use').setAttribute('href', '#lk-back' + kit);
+    stage.querySelector('.front .num').textContent = p.num || '';
+    stage.querySelector('.back .num').textContent = p.num || '';
+    stage.querySelector('.lk-name').textContent = p.back;
+    stage.querySelector('.lk-pos').textContent = p.num ? '' : p.pos;
+    stage.querySelector('.lk-team').textContent = L.team;
+    stage.querySelector('.lk-posk').textContent = p.pos;
+    stage.querySelector('.lk-head .num').textContent = p.num || '';
+    const h = stage.querySelector('#lk-title');
+    h.textContent = p.n;
+    if (p.cap) h.insertAdjacentHTML('beforeend', '<span class="lk-captain">קפטן</span>');
+    stage.querySelector('.lat-n').textContent = p.lat;
+    const dl = stage.querySelector('dl'), rows = [];
+    if (p.pos) rows.push(['עמדה', p.pos]);
+    if (p.num) rows.push(['מספר', p.num]);
+    if (p.born) rows.push(['נולד', `${MONTHS(p.born)} (בן ${age(p.born)})`]);
+    rows.push(['קבוצה', L.team]);
+    dl.replaceChildren(...rows.flatMap(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; return [dt, dd]; }));
+    if (p.path.length) {
+      const dt = document.createElement('dt'), dd = document.createElement('dd'), ol = document.createElement('ol');
+      dt.textContent = 'המסלול'; ol.className = 'lk-path';
+      for (const s of p.path) { const li = document.createElement('li'); li.innerHTML = '<span class="num"></span>'; li.firstChild.textContent = s.s; li.append(s.t); ol.append(li); }
+      dd.append(ol); dl.append(dt, dd);
+    }
+    const links = stage.querySelector('.lk-links');
+    links.replaceChildren();
+    for (const [href, label] of [[p.review, 'לסיקור'], [p.player, 'לעמוד השחקן']]) {
+      if (!href) continue;
+      const a = document.createElement('a'); a.href = href; a.textContent = label; links.append(a);
+    }
+    stage.querySelector('.lk-count').textContent = `${k + 1} / ${L.data.length}`;
+    L.buttons.forEach((b, i) => b.classList.toggle('away', i === k));
+  }
+
+  function open(locker, i, from) {
+    L = locker; k = i; opener = from;
+    fill();
+    stage.hidden = false;
+    document.documentElement.classList.add('lk-open');
+    stage.querySelector('.lk-close').focus({ preventScroll:true });
+    if (still) { shirt.style.transform = 'rotateY(180deg)'; return; }
+    // from the rack to the front: the shirt flies from where it hangs, growing, and turns to its back
+    const a = from.querySelector('.tee').getBoundingClientRect(), b = shirt.getBoundingClientRect();
+    const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2), s = a.width / b.width;
+    shirt.animate([{ transform:`translate(${dx}px, ${dy}px) scale(${s}) rotateY(0deg)` },
+                   { transform:'translate(0, -4%) scale(1.04) rotateY(40deg)', offset:.45 },
+                   { transform:'rotateY(180deg)' }],
+                  { duration:950, easing:'cubic-bezier(.25,.7,.25,1)', fill:'forwards' });
+    stage.animate([{ opacity:0 }, { opacity:1 }], { duration:300 });
+  }
+
+  function close() {
+    if (stage.hidden) return;
+    const done = () => { stage.hidden = true; document.documentElement.classList.remove('lk-open'); L.buttons.forEach(b => b.classList.remove('away'));
+      [shirt, move].forEach(x => x.getAnimations().forEach(a => a.cancel())); shirt.style.transform = ''; L.buttons[k].focus({ preventScroll:true }); };
+    if (still) return done();
+    const a = L.buttons[k].querySelector('.tee').getBoundingClientRect(), b = shirt.getBoundingClientRect();
+    shirt.getAnimations().forEach(x => x.cancel());
+    const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2), s = a.width / b.width;
+    L.buttons[k].classList.remove('away');
+    shirt.animate([{ transform:'rotateY(180deg)' }, { transform:`translate(${dx}px, ${dy}px) scale(${s}) rotateY(360deg)` }],
+                  { duration:600, easing:'cubic-bezier(.5,0,.75,0)', fill:'forwards' });
+    stage.animate([{ opacity:1 }, { opacity:0 }], { duration:600, easing:'ease-in', fill:'forwards' }).finished.then(done, done);
+  }
+
+  // to the next shirt: the one in front swings away to its side, the next swings in from the other side, already turned
+  let busy = false;
+  function go(step) {
+    if (busy || !L) return;
+    const n = (k + step + L.data.length) % L.data.length;
+    if (still) { k = n; fill(); shirt.style.transform = 'rotateY(180deg)'; return; }
+    busy = true;
+    shirt.getAnimations().forEach(a => a.cancel());
+    const side = step > 0 ? -1 : 1;   // right to left: the next shirt waits on the left
+    const out = { duration:260, easing:'ease-in', fill:'forwards' }, back = { duration:420, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards' };
+    shirt.animate([{ transform:'rotateY(180deg)' }, { transform:`rotateY(${180 - side * 60}deg)` }], out);
+    move.animate([{ transform:'none', opacity:1 }, { transform:`translateX(${-side * 70}%)`, opacity:0 }], out).finished.then(() => {
+      k = n; fill();
+      shirt.animate([{ transform:`rotateY(${180 + side * 60}deg)` }, { transform:'rotateY(180deg)' }], back);
+      return move.animate([{ transform:`translateX(${side * 70}%)`, opacity:0 }, { transform:'none', opacity:1 }], back).finished;
+    }).finally(() => { busy = false; });
+  }
+
+  for (const el of lockers) {
+    const data = JSON.parse(el.nextElementSibling.textContent);
+    const buttons = [...el.querySelectorAll('.hang')];
+    const locker = { data, buttons, team: el.dataset.team };
+    buttons.forEach(b => b.addEventListener('click', () => open(locker, +b.dataset.k, b)));
+  }
+  stage.querySelector('.lk-close').addEventListener('click', close);
+  stage.querySelector('.lk-next').addEventListener('click', () => go(1));
+  stage.querySelector('.lk-prev').addEventListener('click', () => go(-1));
+  stage.addEventListener('click', ev => { if (ev.target === stage) close(); });
+  addEventListener('keydown', ev => {
+    if (stage.hidden) return;
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'ArrowLeft') go(1);    // in Hebrew the next one is to the left
+    else if (ev.key === 'ArrowRight') go(-1);
+    else if (ev.key === 'Tab') {   // keep the keyboard inside the open card
+      const f = [...stage.querySelectorAll('button, a[href]')], first = f[0], last = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  });
+  // a swipe on the shirt: to the left for the next one, to the right for the one before
+  let x0 = null;
+  box.addEventListener('pointerdown', ev => { x0 = ev.clientX; });
+  box.addEventListener('pointerup', ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+  box.addEventListener('pointercancel', () => { x0 = null; });
+})();
