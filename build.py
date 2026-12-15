@@ -169,6 +169,15 @@ def topbar(r, current=None, home=False):
 """
 
 
+def content_date():
+    """The day of the newest content on the site (not the day the pages were built): the newest post, news item,
+    result, article or data screenshot, never later than today."""
+    days = [D.get("updated") or ""]
+    days += [p["date"] for p in POSTS.values()] + [x["date"] for x in D.get("latest", [])] + [x["date"] for x in D.get("results", [])]
+    days += [a.get("date") or "" for a in D.get("articles", [])] + [TM.get("as_of") or ""]
+    return max(d for d in days if d and d <= BUILT)
+
+
 def footer(r):
     """The bottom of every page: links to the channels, and the unofficial-site note."""
     return f"""<div class="rib" aria-hidden="true"></div>
@@ -181,7 +190,7 @@ def footer(r):
       <a href="https://t.me/barcamaniail">טלגרם: בארסה מאניה</a>
       <a href="https://www.instagram.com/barcamanil/">אינסטגרם: בארסה מאניה</a>
     </div>
-    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-{date_he(BUILT)}.</p>
+    <p class="disclaimer">אתר אוהדים לא רשמי, ללא קשר למועדון ברצלונה. המידע מבוסס על הפוסטים בערוץ, ומעודכן ל-{date_he(content_date())}.</p>
   </div>
 </footer>
 <div class="fringe" aria-hidden="true"></div>
