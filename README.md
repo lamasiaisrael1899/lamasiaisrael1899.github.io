@@ -94,3 +94,8 @@ python tools/import_graduates.py La_Masia_Graduates_Final.xlsx
 ```
 
 הסקריפט קורא את הגיליונות `Stage10_Master` ו־`Career_History` כמו שהם, ושומר גם את `Pending_Verification` (שדות שהקובץ עצמו מסמן כפתוחים). מדינה חדשה צריכה גם שורה ב־`GEO` שב־`build.py` (השם שלה במפה), ונקודה ב־`PIN` של סקריפט המפה. המפה (`assets/world.json`) נבנתה מ־Natural Earth (נחלת הכלל) דרך החבילה world-atlas.
+
+## תמונות, מפת אתר וקידום
+
+- תמונה חדשה (JPEG) ב־`assets/players`, `assets/news`, `assets/articles` או `assets/landing`: מריצים `python tools/make_webp.py` לפני הבנייה. הוא יוצר עותק WebP (קל בכ־30%) ולתמונות שחקנים גם עותק קטן (`-s.webp`) לרשימות ולכרטיסים. האתר מציג את ה־WebP, ותצוגות הקישור ברשתות (og:image) ממשיכות להשתמש ב־JPEG.
+- הבנייה כותבת גם `sitemap.xml` ו־`robots.txt`, ונתונים מובנים (JSON-LD) לכל עמוד: אתר, כתבות, סיקורים, שחקנים (בלי תאריך לידה), קבוצות ושבילי ניווט.

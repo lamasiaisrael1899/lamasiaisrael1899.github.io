@@ -117,7 +117,22 @@ def og_tags(title, desc, path, image, kind):
             f'<meta name="twitter:card" content="summary_large_image">')
 
 
-def head(title, desc, r, extra="", path="", image=None, kind="website"):
+def ld(*objs):
+    """Structured data for search engines (schema.org, JSON-LD)."""
+    return "".join(f'\n<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", **o}, ensure_ascii=False).replace("</", "<\\/")}</script>' for o in objs if o)
+
+
+def crumbs_ld(*steps):
+    """A breadcrumb trail: (name, path) from the site's root."""
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": n, "item": SITE_URL + h}
+                                                           for k, (n, h) in enumerate((("לה מאסיה", ""),) + steps)]}
+
+
+PUBLISHER = {"@type": "Organization", "name": "בארסה מאניה: לה מאסיה", "url": SITE_URL, "logo": SITE_URL + "assets/logo/full.webp",
+             "sameAs": ["https://t.me/la_masiafcb", "https://www.instagram.com/lamasia_barcamanil/"]}
+
+
+def head(title, desc, r, extra="", path="", image=None, kind="website", data=()):
     """The top of every page: title, description, fonts, styles, and the script that applies the saved colours.
     r is the way back to the site folder from the page ("" or "../"), so links work from any depth."""
     full = f"{title} · {SITE}" if title != SITE else f"{SITE} · האקדמיה של ברצלונה בעברית"
@@ -128,7 +143,7 @@ def head(title, desc, r, extra="", path="", image=None, kind="website"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
-{og_tags(full, desc, path, image, kind)}
+{og_tags(full, desc, path, image, kind)}{ld(*data)}
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#12397a">
 <link rel="icon" href="{r}assets/logo/medallion.webp">
@@ -303,6 +318,12 @@ LANDING = [("xavi", 20157, "Xavier Rondón Medina", "CC BY-SA 2.0", "https://com
            ("iniesta", 19989, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Andres_Iniesta.jpg"),
            ("gerard-pique", 20723, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Echauffement_-_Gerard_Piqu%C3%A9_(edited).jpg"),
            ("sergio-busquets", 20304, "Ronen Simantov (הגמל התימני)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg")]
+
+
+def thumb(src):
+    """The small copy of a player photo (tools/make_webp.py) for faces in lists and cards, if there is one."""
+    m = re.match(r"(.*?)(assets/players/.+)\.jpg$", src or "")
+    return f"{m.group(1)}{m.group(2)}-s.webp" if m and (ROOT / f"{m.group(2)}-s.webp").exists() else src
 
 
 def first_src(slug):
@@ -676,7 +697,8 @@ def legend_pair(slug, boy_post, artist, lic, page):
 def build_home():
     """index.html: the opening, the motto, reviews, articles and news, player of the day."""
     r = ""
-    out = [head(SITE, "כל מה שקורה באקדמיה של ברצלונה, בעברית: סיקורים, כתבות ואקטואליה מלה מאסיה.", r, path="", extra=
+    out = [head(SITE, "כל מה שקורה באקדמיה של ברצלונה, בעברית: סיקורים, כתבות ואקטואליה מלה מאסיה.", r, path="",
+                data=({"@type": "WebSite", "name": SITE, "alternateName": "בארסה מאניה: לה מאסיה", "url": SITE_URL, "inLanguage": "he"}, PUBLISHER), extra=
                 # the opening's four logo layers are fetched first, so the big logo is ready the moment the page shows
                 '\n<link rel="preload" href="assets/logo/shield.webp" as="image" fetchpriority="high">'
                 '\n<link rel="preload" href="assets/logo/captain.webp" as="image" fetchpriority="high">'
@@ -905,7 +927,11 @@ def build_review(v):
         w = OLDER[v["slug"]]
         cap += f'<p class="note">סיקור קודם על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
     more = [m for m in (group[(k + j) % len(group)] for j in range(1, len(group))) if m["slug"] in PHOTOS][:3]
-    out = [head(v["name"], f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, path=f"reviews/{v['slug']}.html", image=first_src(v["slug"]), kind="article"),
+    rtitle = f"סיקור: {v['name']}" + (f" ({d['date'][:4]})" if sum(1 for w in REVIEWS if w["name"] == v["name"]) > 1 else "")
+    out = [head(rtitle, f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, path=f"reviews/{v['slug']}.html", image=first_src(v["slug"]), kind="article",
+                data=({"@type": "Article", "headline": f"סיקור: {v['name']}", "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER,
+                       **({"image": SITE_URL + first_src(v["slug"])} if first_src(v["slug"]) else {})},
+                      crumbs_ld(("סיקורים", "reviews/"), (v["name"], f"reviews/{v['slug']}.html")))),
            topbar(r, "reviews")]
     out.append(f"""<main id="main">
 <article>
@@ -950,7 +976,8 @@ def build_player(p):
         i = PICKS["player_posts"][p["slug"]]
         story = f'<h2 class="knit knit-m">מהערוץ</h2>{paras(i)}{tg_link(i)}'
     mates = [m for m in D["players"] if m["team"] == p["team"] and m["slug"] != p["slug"]][:4]
-    out = [head(p["name_he"], f"{p['name_he']} ({p['name_lat']}), {p['position_he']} ב{team_name(p['team'])}.", r, path=f"players/{p['slug']}.html", image=first_src(p["slug"]), kind="profile"),
+    out = [head(p["name_he"], f"{p['name_he']} ({p['name_lat']}), {p['position_he']} ב{team_name(p['team'])}.", r, path=f"players/{p['slug']}.html", image=first_src(p["slug"]), kind="profile",
+                data=person_ld(PDB_ID[p["slug"]])),
            topbar(r)]
     out.append(f"""<main id="main">
 <section class="band {band} page-head">
@@ -990,6 +1017,15 @@ def build_player(p):
 # ---------------------------------------------------------------- profiles: a page for every player in players.json
 
 NO_BIRTHDATE = {"omri-weiss-sharabi"}   # kept off his page, as before
+
+
+def person_ld(x):
+    """A player for search engines: name, the team, the position. No birth date or other personal details (most are minors)."""
+    team = "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])
+    person = {"@type": "Person", "name": x["name_he"], **({"alternateName": x["name_lat"]} if x.get("name_lat") else {}),
+              "jobTitle": f'שחקן כדורגל, {x.get("position_he") or x["pos"]}'.rstrip(", "), "memberOf": {"@type": "SportsTeam", "name": f"FC Barcelona · {team}"},
+              "url": SITE_URL + f"players/{x['id']}.html"}
+    return ({"@type": "ProfilePage", "mainEntity": person}, crumbs_ld(("קבוצות", "teams/"), (team, f"teams/{x['team']}.html"), (x["name_he"], f"players/{x['id']}.html")))
 
 
 def fav_tools(pid, r):
@@ -1073,7 +1109,8 @@ def build_profile(x):
     else:
         story = ""
     href = f"players/{x['id']}.html"
-    out = [head(x["name_he"], desc, r, path=href, image=first_src(key) if key else None, kind="profile"), topbar(r, "teams")]
+    title = f"{x['name_he']} ({team})" if not pdb_by_name(x["name_he"]) else x["name_he"]   # two players of one name: the team tells them apart
+    out = [head(title, desc, r, path=href, image=first_src(key) if key else None, kind="profile", data=person_ld(x)), topbar(r, "teams")]
     out.append(f"""<main id="main">
 <section class="band blau page-head">
   <div class="wrap">
@@ -1190,7 +1227,10 @@ def build_team_page(group, slug, name, lat, age, coach, src):
     href = f"teams/{slug}.html"
     desc = f"{title} ({lat}): הסגל בחדר ההלבשה, המאמן, תוצאות ומשחקים קרובים, ומה שנכתב על הקבוצה." if slug != "first-team" else \
            "בוגרי לה מאסיה בסגל הקבוצה הראשונה של ברצלונה, עם תוצאות ומשחקים קרובים."
-    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">'), topbar(r, "teams")]
+    team_ld = {"@type": "SportsTeam", "name": f"FC Barcelona {lat.title()}" if slug != "first-team" else "FC Barcelona", "alternateName": title, "sport": "Soccer",
+               "coach": {"@type": "Person", "name": coach}, "athlete": [{"@type": "Person", "name": m["name_he"].replace(" (קפטן)", ""), "url": SITE_URL + f"players/{m['id']}.html"} for m in squad]}
+    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">',
+                data=(team_ld, crumbs_ld(("קבוצות", "teams/"), (title, href)))), topbar(r, "teams")]
     about = ""
     if t.get("summary_he") or t.get("standing_he"):
         about = (f'<p class="lede" style="margin-top:16px;max-width:70ch">{e(t.get("summary_he") or "")}</p>'
@@ -1279,7 +1319,7 @@ def player_record(x, r):
         if t.get(k):
             rec[k] = t[k]
     if key:
-        rec["ph"] = r + PHOTOS[key][0]["src"]
+        rec["ph"] = thumb(r + PHOTOS[key][0]["src"])
     if v:
         rec["rv"] = f"{r}reviews/{v['slug']}.html"
     path = [[s_, team_name(t_)] for s_, t_, _ in career(x["name_he"])]
@@ -1607,7 +1647,10 @@ def build_article(a):
     # related: the articles that name the most of the same players and teams, then the newest
     others = sorted((o for o in PICKS["articles"] if o["slug"] != a["slug"]),
                     key=lambda o: (-len(mine & mentions([o["id"], *o.get("parts", [])])), -o["id"]))[:4]
-    out = [head(a["title"], excerpt(opening(a["id"]), 150), r, path=f"articles/{a['slug']}.html", image=(article_pic(a, "") or {}).get("s"), kind="article"), topbar(r, "articles")]
+    pic = (article_pic(a, "") or {}).get("s")
+    out = [head(a["title"], excerpt(opening(a["id"]), 150), r, path=f"articles/{a['slug']}.html", image=pic, kind="article",
+                data=({"@type": "NewsArticle", "headline": a["title"], "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER,
+                       **({"image": SITE_URL + pic} if pic else {})}, crumbs_ld(("כתבות", "articles/"), (a["title"], f"articles/{a['slug']}.html")))), topbar(r, "articles")]
     out.append(f"""<main id="main">
 <article>
 <header class="band grana page-head">
@@ -1665,7 +1708,7 @@ def build_news(it):
   <p class="meta"><span class="{'tag grana' if o['tag'] in ('קבוצה בוגרת', 'נבחרות') else 'tag'}">{e(o['tag'])}</span><time>{date_he(post(o['id'])['date'])}</time></p>
   <h4>{e(o['title'])}</h4>
 </a></li>""" for o in [o for o in PICKS["news"] if o["id"] != it["id"]][:10])
-    out = [head(it["title"], excerpt(opening(it["id"]), 150), r, path=f"news/{it['id']}.html", image=next((f"assets/news/{f.name}" for f in sorted((ROOT / "assets/news").glob(f"{it['id']}-*.jpg"))), None), kind="article"), topbar(r, "articles")]
+    out = [head(it["title"], excerpt(opening(it["id"]), 150), r, path=f"news/{it['id']}.html", image=next((f"assets/news/{f.name}" for f in sorted((ROOT / "assets/news").glob(f"{it['id']}-*.jpg"))), None), kind="article", data=({"@type": "NewsArticle", "headline": it["title"], "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER}, crumbs_ld(("אקטואליה", "news/"), (it["title"], f"news/{it['id']}.html")))), topbar(r, "articles")]
     out.append(f"""<main id="main">
 <article>
 <header class="band grana page-head">
@@ -1824,7 +1867,7 @@ def build_transfers():
             v = next((v for v in LISTED if v["name"] == m["name_he"]), None)
             key = v["slug"] if v and PHOTOS.get(v["slug"]) else None
         pic = PHOTOS[key][0] if key else None
-        face = (f'<img src="{r}{pic["src"]}" alt="" width="44" height="44" loading="lazy" decoding="async">' if pic
+        face = (f'<img src="{thumb(r + pic["src"])}" alt="" width="44" height="44" loading="lazy" decoding="async">' if pic
                 else f'<b>{e(initials(m["name_he"]))}</b>')
         unknown = w.get("unknown_he", "טרם ידוע")
         club = e(m["club_he"]) if m["club_he"] else f'<span class="unknown">{e(unknown)}</span>'
@@ -1902,7 +1945,7 @@ def graduates_world(r):
         v = next((v for v in LISTED if v["name"] == g["name_he"]), None)
         key = next((k for k in (g["name_he"], v and v["slug"]) if k and PHOTOS.get(k)), None)
         if key:
-            return f'<img src="{r}{PHOTOS[key][0]["src"]}" alt="" loading="lazy" decoding="async" width="72" height="72">'
+            return f'<img src="{thumb(r + PHOTOS[key][0]["src"])}" alt="" loading="lazy" decoding="async" width="72" height="72">'
         return f'<b>{e(initials(g["name_he"]))}</b>'
     cards, rows = [], []
     for g in gs:
@@ -2001,7 +2044,7 @@ def build_lineup():
         t = team_name(p["team"])
         if t not in teams:
             teams.append(t)
-        players.append({"id": p["id"], "n": name, "a": initials(name), "t": t, "ph": pics[0] if pics else None,
+        players.append({"id": p["id"], "n": name, "a": initials(name), "t": t, "ph": {**pics[0], "s": thumb(pics[0]["s"])} if pics else None,
                         "g": {"שוער": "G", "הגנה": "D", "קשר": "M", "התקפה": "A"}.get(p["pos_short"], "")})
     data = json.dumps(players, ensure_ascii=False).replace("</", "<\\/")
     forms = "".join(f'<label><input type="radio" name="formation" value="{f}"{" checked" if f == "4-3-3" else ""}><bdi class="ltr">{f}</bdi></label>'
@@ -2095,6 +2138,34 @@ def build_search():
     return len(items)
 
 
+def build_sitemap():
+    """sitemap.xml and robots.txt: every page a search engine should know (not the redirect page), dated by the content."""
+    day = content_date()
+    pages = sorted(f.relative_to(ROOT).as_posix() for f in ROOT.rglob("*.html")
+                   if ".git" not in f.parts and "node_modules" not in f.parts and 'name="robots" content="noindex"' not in f.read_text(encoding="utf-8"))
+    def loc(pth):
+        return SITE_URL + (pth[:-len("index.html")] if pth.endswith("index.html") else pth)
+    urls = "".join(f"<url><loc>{e(loc(pth))}</loc><lastmod>{day}</lastmod></url>\n" for pth in pages)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /data/\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    return len(pages)
+
+
+def serve_webp():
+    """On every page, a photo that has a WebP copy (tools/make_webp.py) is served as WebP. Link previews
+    (the <meta> tags) keep the JPEG, which every network reads."""
+    jpg = re.compile(r'(assets/(?:players|news|articles|landing)/[\w./-]+?)\.jpg')
+    sub = lambda m: m.group(1) + ".webp" if (ROOT / (m.group(1) + ".webp")).exists() else m.group(0)
+    for f in ROOT.rglob("*.html"):
+        if ".git" in f.parts:
+            continue
+        s = f.read_text(encoding="utf-8")
+        parts = re.split(r"(<meta [^>]*>)", s)
+        out = "".join(p if p.startswith("<meta ") else jpg.sub(sub, p) for p in parts)
+        if out != s:
+            f.write_text(out, encoding="utf-8")
+
+
 def open_outside_links():
     """Every link that leaves the site (the channel, Instagram, photo credits, sharing) opens in a new tab,
     so the reader's place on the site stays open. Done over the finished pages, so every page and every link is covered."""
@@ -2139,4 +2210,6 @@ if __name__ == "__main__":
     build_lineup()
     build_search()
     open_outside_links()
+    serve_webp()
+    build_sitemap()
     print("built", 7 + 1 + 3 + 4 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")
