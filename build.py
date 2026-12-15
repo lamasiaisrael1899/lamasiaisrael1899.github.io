@@ -480,6 +480,21 @@ def linkify(body, r, self_href=""):
     return "".join(parts), found
 
 
+def related_block(ids, r, self_href=""):
+    """The players and teams a text names, as links (players first, in the order of the squads)."""
+    found = mentions(ids) - {self_href}
+    names = {h: n for n, h in name_links()}
+    players = [h for h in found if h.startswith("players/")]
+    teams = [h for h in found if h.startswith("teams/")]
+    order = {f"players/{x['id']}.html": k for k, x in enumerate(PDB)}
+    players.sort(key=lambda h: order.get(h, 9999))
+    teams.sort(key=lambda h: [s for _, rungs in LADDER for s, *_ in rungs].index(h[6:-5]) if h[6:-5] in RUNGS else 99)
+    if not players and not teams:
+        return ""
+    chips = "".join(f'<li><a href="{r}{h}">{e(names[h])}</a></li>' for h in players + teams if h in names)
+    return f'<nav class="related" aria-label="שחקנים וקבוצות בטקסט"><h2 class="knit knit-s">שחקנים וקבוצות בטקסט</h2><ul class="chips">{chips}</ul></nav>'
+
+
 def mentions(ids):
     """The pages a text names (for related articles)."""
     return linkify("".join(paras(i) for i in ids), "")[1]
@@ -843,7 +858,7 @@ def build_review(v):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{"" if v.get("legend") or v in FAILED else timeline(v["name"], r) or timeline(next((k for k, x in ROSTER_REVIEW.items() if x == v["slug"]), ""), r)}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
+  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{"" if v.get("legend") or v in FAILED else related_block([v['id'], *v.get('parts', [])], r, f"reviews/{v['slug']}.html")}{"" if v.get("legend") or v in FAILED else timeline(v["name"], r) or timeline(next((k for k, x in ROSTER_REVIEW.items() if x == v["slug"]), ""), r)}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
@@ -1439,7 +1454,7 @@ def build_article(a):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{linkify(''.join(paras(i) for i in ids), r)[0]}{tg_link(a['id'])}{share_bar(f"articles/{a['slug']}.html", a['title'])}</div>
+  <div class="wrap prose">{photo(a['slug'], r, a['title'], ARTICLE_PHOTOS.get(a['slug'], ''))}{linkify(''.join(paras(i) for i in ids), r)[0]}{tg_link(a['id'])}{related_block(ids, r)}{share_bar(f"articles/{a['slug']}.html", a['title'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
@@ -1497,7 +1512,7 @@ def build_news(it):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{news_photos(it['id'], r, it['title'])}{linkify(paras(it['id']), r)[0]}{tg_link(it['id'])}{share_bar(f"news/{it['id']}.html", it['title'])}</div>
+  <div class="wrap prose">{news_photos(it['id'], r, it['title'])}{linkify(paras(it['id']), r)[0]}{tg_link(it['id'])}{related_block([it['id']], r)}{share_bar(f"news/{it['id']}.html", it['title'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>
