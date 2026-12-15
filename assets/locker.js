@@ -79,6 +79,8 @@
 
   function open(locker, i, from) {
     L = locker; k = i; opener = from;
+    // nothing left over from the last time (the fade-out kept the stage at no opacity, so it opened unseen and blocked the page)
+    [shirt, move, stage].forEach(x => x.getAnimations().forEach(a => a.cancel()));
     fill();
     stage.hidden = false;
     document.documentElement.classList.add('lk-open');
@@ -97,7 +99,7 @@
   function close() {
     if (stage.hidden) return;
     const done = () => { stage.hidden = true; document.documentElement.classList.remove('lk-open'); L.buttons.forEach(b => b.classList.remove('away'));
-      [shirt, move].forEach(x => x.getAnimations().forEach(a => a.cancel())); shirt.style.transform = ''; L.buttons[k].focus({ preventScroll:true }); };
+      [shirt, move, stage].forEach(x => x.getAnimations().forEach(a => a.cancel())); shirt.style.transform = ''; L.buttons[k].focus({ preventScroll:true }); };
     if (still) return done();
     const a = L.buttons[k].querySelector('.tee').getBoundingClientRect(), b = shirt.getBoundingClientRect();
     shirt.getAnimations().forEach(x => x.cancel());
