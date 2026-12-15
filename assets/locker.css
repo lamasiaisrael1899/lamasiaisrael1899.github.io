@@ -8,8 +8,11 @@
 .locker .defs { position:absolute; width:0; height:0; }
 
 /* the rail runs the length of the room; groups sit on it side by side and scroll sideways on narrow screens */
-.lgroups { display:flex; flex-wrap:wrap; gap:40px clamp(28px, 4vw, 56px); align-items:flex-start; padding:4px 6px 20px; }
-.lgroup { flex:none; max-width:100%; }
+.lgroups { display:flex; flex-direction:column; gap:40px; padding:4px 6px 20px; }
+/* two racks a row, always the same pairs (goalkeepers + defence, midfield + attack); a rack too long for its share scrolls sideways */
+.lrow { display:flex; gap:clamp(28px, 4vw, 56px); align-items:flex-start; }
+.lgroup { flex:0 1 auto; min-width:0; max-width:100%; }
+@media (max-width:640px) { .lrow { flex-direction:column; gap:40px; } }
 .lgroup-name { font:700 1.1rem/1 var(--ui); letter-spacing:.06em; color:rgb(var(--cream-rgb) / .7); margin:0 6px 12px; }
 .lgroup-name .num { color:var(--gold); margin-inline-start:6px; }
 

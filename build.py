@@ -1034,6 +1034,7 @@ def timeline(name, r):
 
 
 # ---------------------------------------------------------------- the locker room: a team's shirts on a rack
+# racks go in pairs, one pair a row: goalkeepers beside defence, midfield beside attack
 LOCKER_GROUPS = [("שוער", "שוערים"), ("הגנה", "הגנה"), ("קשר", "קשר"), ("התקפה", "התקפה")]
 
 SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -1101,7 +1102,7 @@ def locker(slug, r, defs=True):
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}">'
-            f'<div class="lgroups">{"".join(groups)}</div></div>'
+            f'<div class="lgroups">{"".join(f"<div class=lrow>{chr(10).join(groups[i:i + 2])}</div>" for i in range(0, len(groups), 2))}</div></div>'
             f'<script type="application/json" class="locker-data">{blob}</script>')
 
 

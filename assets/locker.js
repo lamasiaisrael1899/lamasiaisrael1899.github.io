@@ -176,3 +176,20 @@
   const first = location.hash.slice(1);
   show(first, ids.has(first));
 })();
+
+// Each row holds two racks side by side. When they would not fit, the shirts of that row are made a little
+// smaller (down to 72%) so every shirt stays in view; on screens narrower still, the racks scroll sideways.
+(() => {
+  const fit = (row) => {
+    const racks = [...row.querySelectorAll('.rack')];
+    if (!row.clientWidth) return;
+    racks.forEach(r => { r.style.zoom = ''; });
+    if (getComputedStyle(row).flexDirection === 'column') return;
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const need = racks.reduce((s, r) => s + r.scrollWidth, 0) + gap * (racks.length - 1);
+    const s = Math.max(0.72, Math.min(1, (row.clientWidth - 2) / need));
+    if (s < 1) racks.forEach(r => { r.style.zoom = s.toFixed(3); });
+  };
+  const ro = new ResizeObserver(es => es.forEach(x => fit(x.target)));
+  document.querySelectorAll('.lrow').forEach(r => ro.observe(r));
+})();
