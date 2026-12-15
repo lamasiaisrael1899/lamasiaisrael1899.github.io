@@ -241,6 +241,7 @@
   async function picture(ratio) {
     const [W, H] = SIZES[ratio], c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'), css = getComputedStyle(document.documentElement);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     const col = n => css.getPropertyValue(n).trim();
     const navy = col('--navy') || '#0a1430', grana = col('--grana') || '#8a0c38', blau = col('--blau') || '#1a4fa0', gold = col('--gold') || '#e9b949', cream = '#f3ecdf';
     await document.fonts.ready;
@@ -248,7 +249,7 @@
     g.fillStyle = navy; g.fillRect(0, 0, W, H);
     // scarf stripes at top and bottom, like the site's ribs
     [[0, grana], [10, gold], [14, blau], [24, gold]].forEach(([y, f]) => { g.fillStyle = f; g.fillRect(0, y, W, y < 20 ? 10 : 4); g.fillRect(0, H - y - (y < 20 ? 10 : 4), W, y < 20 ? 10 : 4); });
-    const logo = await loadImg(document.querySelector('.brand img').src);
+    const logo = await loadImg(document.querySelector('.brand img').src.replace('full.webp', 'full-hd.webp'));   // the sharp copy, made from the logo's layers
     const top = 44, head = ratio === '9:16' ? 120 : 96;
     if (logo) g.drawImage(logo, W - 50 - head * .96, top, head * .96, head);
     g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = cream;
@@ -292,7 +293,7 @@
     const R = Math.max(30, Math.min(pw * .078, ph * .062, (ph / lines - lab - 16) / 2));
     async function token(p, x, y, r) {
       g.save(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = blau; g.fill(); g.clip();
-      const img = p.ph ? await loadImg(p.ph.s) : null;
+      const img = p.ph ? await loadImg(p.ph.s.replace(/-s\.webp$/, '.webp')) : null;   // the full photo, not the small copy the page uses
       if (img) { const s = Math.max(2 * r / img.width, 2 * r / img.height); g.drawImage(img, x - img.width * s / 2, y - r * 1.1, img.width * s, img.height * s); }
       else { g.fillStyle = gold; g.font = font(800, r * .8); g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(p.a, x, y + r * .28); }
       g.restore();
