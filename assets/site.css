@@ -249,7 +249,9 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .facts li { break-inside:avoid; padding:14px 0; border-top:1px solid rgb(var(--cream-rgb) / .25); }
 
 /* ---------- page heads for templates ---------- */
-.page-head { padding-block:clamp(48px, 8vw, 110px) clamp(36px, 5vw, 64px); }
+.page-head { padding-block:clamp(32px, 4.5vw, 64px) clamp(24px, 3vw, 40px); }
+/* the band right under a page's heading starts closer to it */
+.page-head + .band, .page-head + * + .band { padding-top:clamp(28px, 3.5vw, 48px); }
 .crumbs { font-size:.95rem; margin-bottom:18px; color:rgb(var(--cream-rgb) / .85); }
 .crumbs a { text-decoration:none; } .crumbs a:hover { text-decoration:underline; }
 .facts-list { list-style:none; }
