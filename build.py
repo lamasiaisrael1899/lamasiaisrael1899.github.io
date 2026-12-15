@@ -142,7 +142,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 
 # the menu links: (address, label, section)
-NAV = [("index.html#reviews", "סיקורים", "reviews"), ("index.html#articles", "כתבות", "articles"),
+NAV = [("reviews/index.html", "סיקורים", "reviews"), ("articles/index.html", "כתבות", "articles"),
        ("teams/index.html", "קבוצות", "teams"), ("transfers.html", "הגעות ועזיבות", "transfers"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("lineup.html", "בניית הרכב", "lineup"),
@@ -694,13 +694,13 @@ try{{localStorage.setItem('legend',i)}}catch(e){{}}
 document.currentScript.insertAdjacentHTML('beforebegin',P[i])}})()</script>
         <noscript>{legend_pair(*LANDING[0])}</noscript>
       </div>
-      <section class="card win win-reviews" aria-labelledby="win-reviews">
-        <h2 id="win-reviews"><a href="reviews/index.html">סיקורים {ARROW}</a></h2>
+      <section class="card win win-reviews" id="reviews" aria-labelledby="win-reviews">
+        <h2 id="win-reviews"><a href="reviews/index.html">סיקורים אחרונים <span class="all-link">לכל הסיקורים {ARROW}</span></a></h2>
         <ul>{"".join(win_review(v) for v in CURRENT[:4])}</ul>
       </section>
       <section class="card win win-news" aria-labelledby="win-news">
-        <h2 id="win-news"><a href="#articles">אקטואליה {ARROW}</a></h2>
-        <ul>{"".join(win_news(n) for n in PICKS["news"][:4])}</ul>
+        <h2 id="win-news"><a href="news/index.html">אקטואליה <span class="all-link">לכל העדכונים {ARROW}</span></a></h2>
+        <ul>{"".join(win_news(n) for n in all_news()[:6])}</ul>
       </section>
       <aside class="card bday" id="bday" aria-labelledby="bday-title" hidden>
         <h2 id="bday-title">יום הולדת היום</h2>
@@ -715,6 +715,20 @@ if(p.ph.length)c.querySelector('.medal').dataset.photos=JSON.stringify(p.ph);li.
 box.hidden=false}})()</script>
   </section>
 </div>
+<div class="rib alt" aria-hidden="true"></div>
+""")
+
+    # articles: the main one big, the next three beside it, and the way to all of them
+    out.append(f"""<section class="band grana" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <h2 class="knit knit-l" id="articles-title">כתבות</h2>
+    <div class="press">
+      <div>{lead_article(PICKS['articles'][0], r)}</div>
+      <div><ul class="article-list compact">{alist(PICKS['articles'][1:4], r)}</ul></div>
+    </div>
+    <p class="all"><a href="articles/index.html">לכל הכתבות {ARROW}</a></p>
+  </div>
+</section>
 <div class="rib alt" aria-hidden="true"></div>
 """)
 
@@ -733,42 +747,9 @@ box.hidden=false}})()</script>
 <div class="rib" aria-hidden="true"></div>
 """)
 
-    # reviews: the player profiles
-    out.append(f"""<section class="band yarn" id="reviews" aria-labelledby="reviews-title">
-  <div class="wrap">
-    <h2 class="knit knit-l" id="reviews-title">סיקורים</h2>
-    <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(CURRENT[4:12]))}</ul>
-    <p class="all"><a href="reviews/index.html">לכל הסיקורים {ARROW}</a></p>
-  </div>
-</section>
-<div class="rib" aria-hidden="true"></div>
-""")
-
-    # articles and news
-    news = []
-    for n, it in enumerate(PICKS["news"][4:]):   # the newest four are in the landing window
-        d = post(it["id"])
-        tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
-        news.append(f"""<li style="--i:{n}"><a href="{r}news/{it['id']}.html">
-  <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
-  <h4>{e(it['title'])}</h4>
-  <p>{e(excerpt(opening(it['id']), 200))}</p>
-</a></li>""")
-    out.append(f"""<section class="band grana" id="articles" aria-labelledby="articles-title">
-  <div class="wrap">
-    <h2 class="knit knit-l" id="articles-title">כתבות ואקטואליה</h2>
-    <div class="press">
-      <div><h3 class="knit knit-m">כתבות</h3>{lead_article(PICKS['articles'][0], r)}<ul class="article-list">{alist(PICKS['articles'][1:], r)}</ul></div>
-      <div class="newsbox"><h3 class="knit knit-m">אקטואליה</h3><ul class="news">{''.join(news)}</ul></div>
-    </div>
-  </div>
-</section>
-<div class="rib alt" aria-hidden="true"></div>
-""")
-
     # player of the day: one review a day, the same for everyone that day
     pool = []
-    for v in CURRENT:
+    for v in CURRENT[4:]:
         p = PLAYERS.get(v.get("player"))
         meta = f"{team_name(p['team'])} · {p['position_he']}" if p else date_he(post(v["id"])["date"])
         pool.append({"n": v["name"], "a": initials(v["name"]), "m": meta,
@@ -797,6 +778,53 @@ c.href=p.h;c.querySelector('.medal b').textContent=p.a;c.querySelector('strong')
 
 
 # ---------------------------------------------------------------- reviews
+
+def news_li(it, n, r):
+    d = post(it["id"])
+    tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
+    return f"""<li style="--i:{n}"><a href="{r}news/{it['id']}.html">
+  <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
+  <h4>{e(it['title'])}</h4>
+  <p>{e(excerpt(opening(it['id']), 200))}</p>
+</a></li>"""
+
+
+def build_articles_index():
+    """articles/index.html: every long article, newest first (the short news items have their own page)."""
+    r = "../"
+    arts = PICKS["articles"]
+    out = [head("כתבות", "הכתבות הארוכות על לה מאסיה: ניתוחים, סיכומים ורקע על השחקנים והקבוצות של האקדמיה.", r, path="articles/"), topbar(r, "articles")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">כתבות</h1>
+  <p class="lede">{len(arts)} כתבות ארוכות. העדכונים הקצרים נמצאים ב<a href="{r}news/index.html">אקטואליה</a>.</p>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band grana"><div class="wrap">
+  {lead_article(arts[0], r)}
+  <ul class="article-list">{alist(arts[1:], r)}</ul>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "articles/index.html").write_text("".join(out), encoding="utf-8")
+
+
+def build_news_index():
+    """news/index.html: every short news item, newest first."""
+    r = "../"
+    items = all_news()
+    out = [head("אקטואליה", "העדכונים הקצרים מלה מאסיה: תוצאות, זימונים, פציעות והעברות, מהחדש לישן.", r, path="news/"), topbar(r, "articles")]
+    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+  <h1 class="knit knit-xl">אקטואליה</h1>
+  <p class="lede">{len(items)} עדכונים קצרים. הכתבות הארוכות נמצאות ב<a href="{r}articles/index.html">כתבות</a>.</p>
+</div></section>
+<div class="rib" aria-hidden="true"></div>
+<section class="band yarn"><div class="wrap">
+  <ul class="news news-all">{"".join(news_li(it, n, r) for n, it in enumerate(items))}</ul>
+</div></section>
+</main>""")
+    out.append(footer(r))
+    (ROOT / "news/index.html").write_text("".join(out), encoding="utf-8")
+
 
 def build_reviews_index():
     """reviews/index.html: every review, then the legends."""
@@ -1448,7 +1476,7 @@ def build_article(a):
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}index.html#articles">כתבות</a> / <time>{date_he(d['date'])}</time> · {reading_time(ids)}</p>
+    <p class="crumbs"><a href="{r}articles/index.html">כתבות</a> / <time>{date_he(d['date'])}</time> · {reading_time(ids)}</p>
     <h1 class="knit knit-xl" style="max-width:18ch">{e(a['title'])}</h1>
   </div>
 </header>
@@ -1506,7 +1534,7 @@ def build_news(it):
 <article>
 <header class="band grana page-head">
   <div class="wrap">
-    <p class="crumbs"><a href="{r}index.html#articles">אקטואליה</a> / <span class="{tag_cls}">{e(it['tag'])}</span> <time>{date_he(d['date'])}</time> · {reading_time([it['id']])}</p>
+    <p class="crumbs"><a href="{r}news/index.html">אקטואליה</a> / <span class="{tag_cls}">{e(it['tag'])}</span> <time>{date_he(d['date'])}</time> · {reading_time([it['id']])}</p>
     <h1 class="knit knit-xl" style="max-width:18ch">{e(it['title'])}</h1>
   </div>
 </header>
@@ -1748,6 +1776,8 @@ if __name__ == "__main__":
     for g, rungs in LADDER:
         for t in rungs:
             build_team_page(g, *t)
+    build_articles_index()
+    build_news_index()
     build_teams()
     build_locker_trial()
     build_players_index()
@@ -1762,4 +1792,4 @@ if __name__ == "__main__":
     build_lineup()
     build_search()
     open_outside_links()
-    print("built", 7 + 1 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 7 + 1 + 2 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")

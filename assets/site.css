@@ -527,7 +527,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 @media (hover:hover) { .win li a:hover, .win h2 a:hover, .land .bday a:hover { background:var(--lift); } .win h2 a:hover .arrow, .duo .who:hover .arrow { transform:translateX(-5px); } }
 @media (max-height:800px) and (min-width:901px) {
   .land { padding-block:14px; gap:12px; min-height:560px; }
-  .win li:nth-child(4) { display:none; }
+  .win-reviews li:nth-child(4), .win-news li:nth-child(n+5) { display:none; }
   .win .thumb { width:46px; height:46px; }
   .land .bday:not([hidden]) { display:flex; align-items:center; gap:24px; padding-block:10px; }
   .bday ul { flex:1; margin:0; }
@@ -909,3 +909,11 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .mates li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--rule); }
 .mates li span { font-size:.85rem; opacity:.7; }
 .related { margin:28px 0 6px; } .related h2 { margin-bottom:12px; }
+
+/* home: the landing windows say where their button leads; the three articles beside the main one are smaller */
+.win h2 .all-link { display:inline-flex; align-items:center; gap:6px; font-size:.85rem; font-weight:600; opacity:.85; }
+.article-list.compact a { grid-template-columns:1fr; gap:6px; padding:18px 0; }
+.article-list.compact h3 { font-size:clamp(1.5rem, 2.4vw, 2rem); line-height:1; }
+.article-list.compact time { grid-row:auto; grid-column:1; }
+.article-list.compact p { font-size:.95rem; }
+.news-all { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap:40px; }
