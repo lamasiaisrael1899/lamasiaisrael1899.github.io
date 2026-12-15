@@ -92,13 +92,13 @@
 .lk-hint { margin-top:10px; font-size:.85rem; color:rgb(var(--cream-rgb) / .55); }
 .lk-src { margin-top:10px; font-size:.8rem; color:rgb(var(--cream-rgb) / .55); }
 .lk-src:empty { display:none; }
-/* the player's face at the top of his card */
-.lk-photo { position:relative; width:112px; aspect-ratio:1; margin:6px 0 0; border-radius:50%; overflow:hidden; background:#2a2620;
-  box-shadow:0 0 0 3px var(--gold), 0 10px 24px rgb(0 0 0 / .5); }
-.lk-photo img { position:absolute; max-width:none; height:auto; }
+/* the player's photo, whole, at the top of his card */
+.lk-photo { margin:8px 0 4px; text-align:center; }
+.lk-photo img { display:inline-block; max-width:100%; max-height:min(340px, 40vh); width:auto; height:auto; border-radius:10px;
+  box-shadow:0 0 0 2px var(--gold), 0 12px 26px rgb(0 0 0 / .5); vertical-align:top; }
 .lk-credit { margin-top:6px; font-size:.75rem; color:rgb(var(--cream-rgb) / .5); }
 .lk-credit a { color:inherit; }
-@media (max-width:760px) { .lk-photo { width:84px; } }
+@media (max-width:760px) { .lk-photo img { max-height:min(260px, 32vh); } }
 html.lk-open { overflow:hidden; }
 
 @media (max-width:760px) {

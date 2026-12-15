@@ -74,13 +74,11 @@
       dd.append(ol); dl.append(dt, dd);
     }
     stage.querySelector('.lk-src').textContent = p.src || '';
-    // his photo, cropped to the face, pops in when the site has one
+    // his photo, whole, pops in when the site has one
     const fig = stage.querySelector('.lk-photo'), img = fig.querySelector('img'), cr = stage.querySelector('.lk-credit');
     fig.hidden = cr.hidden = !p.ph;
     if (p.ph) {
-      const { s, x, y, w, r } = p.ph;
-      img.src = s; img.alt = p.n;
-      Object.assign(img.style, { width:`${100 / w}%`, left:`${50 - 100 * x / w}%`, top:`${50 - 100 * y * r / w}%` });
+      img.src = p.ph.s; img.alt = p.n; img.style.aspectRatio = `1 / ${p.ph.r}`;
       cr.querySelector('a').href = p.ph.p; cr.querySelector('a').textContent = p.ph.c;
       if (!still) fig.animate([{ transform:'scale(.4)', opacity:0 }, { transform:'scale(1.08)', opacity:1, offset:.7 }, { transform:'scale(1)' }],
                               { duration:520, delay:220, easing:'cubic-bezier(.3,.7,.3,1)', fill:'backwards' });

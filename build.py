@@ -1117,14 +1117,13 @@ def locker_player(m, slug, r):
 
 
 def locker_photo(n, player, review, r):
-    """The player's first photo on the site (his page, his review, or a face crop kept under his Hebrew name), cropped to his face, with its credit."""
+    """The player's first photo on the site (his page, his review, or a photo kept under his Hebrew name), shown whole, with its credit."""
     keys = [x.rsplit("/", 1)[-1].removesuffix(".html") for x in (player, review) if x] + [n]
     p = next((PHOTOS[k][0] for k in keys if PHOTOS.get(k)), None)
     if not p:
         return None
-    x, y, w = p.get("head") or p.get("face", [.5, .18, .42])   # "head": the face found in the photo (centre x, centre y, width), for this round crop
     credit = SOCIAL if p["license"] == "טלגרם" else f'{p["artist"]}, {p["license"]}'
-    return {"s": r + p["src"], "x": x, "y": y, "w": w, "r": p["h"] / p["w"], "c": credit, "p": p["page"]}
+    return {"s": r + p["src"], "r": round(p["h"] / p["w"], 3), "c": credit, "p": p["page"]}
 
 
 def locker(slug, r, defs=True):
