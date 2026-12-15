@@ -1010,7 +1010,7 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .lnote { margin-bottom:18px; font-size:.95rem; color:rgb(var(--cream-rgb) / .8); min-height:1.5em; }
 .pitchcol { display:grid; gap:12px; align-content:start; }
 .bench-title { margin-top:10px; }
-.bench { container-type:inline-size; display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; width:100%; max-width:540px; margin-inline:auto; }
+.bench { container-type:inline-size; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; width:100%; max-width:540px; margin-inline:auto; }
 .bench .slot { position:relative; translate:none; width:auto; left:auto !important; top:auto !important; }
 .bench .pempty { font-size:max(.8rem, 2.4cqw); aspect-ratio:3/4; }
 .bench .pcard strong { font-size:max(.85rem, 2.6cqw); }
