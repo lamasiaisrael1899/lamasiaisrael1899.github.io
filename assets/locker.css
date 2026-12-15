@@ -54,10 +54,10 @@
   color:#f0b93a; letter-spacing:.02em; text-shadow:0 2px 0 rgb(0 0 0 / .3); white-space:nowrap; }
 /* the name is as big as the shirt's back allows: short names large, long ones scaled down to fit (--len is set by locker.js) */
 .lk-face.back { container-type:inline-size; }
-.lk-face.back .num { top:34%; font:800 clamp(6rem, 22vw, 11rem)/1 var(--display); }
+.lk-face.back .num { top:50%; transform:translateY(-50%); font:800 clamp(6rem, 22vw, 11rem)/1 var(--display); }
 .lk-face.back .num:empty + .lk-pos { display:block; }
-.lk-pos { display:none; position:absolute; top:36%; inset-inline:0; text-align:center; font:800 calc(min(15cqw, 118cqw / var(--len, 6)) * .75)/1 var(--display); color:#f0b93a;
-  white-space:nowrap; text-shadow:0 2px 0 rgb(0 0 0 / .3); }   /* where no number is known, the position stands in its place, a size below the name */
+.lk-pos { display:none; position:absolute; top:50%; transform:translateY(-50%); inset-inline:0; text-align:center; font:800 calc(min(15cqw, 118cqw / var(--len, 6)) * .75)/1 var(--display); color:#f0b93a;
+  white-space:nowrap; text-shadow:0 2px 0 rgb(0 0 0 / .3); }   /* where no number is known, the position stands in its place, a size below the name; both sit in the middle of the shirt */
 .lk-stage.gk .lk-pos { color:#fff; }
 
 .lk-card { align-self:center; max-height:100%; overflow:auto; padding:22px 22px 18px; border-radius:14px;
