@@ -1240,8 +1240,6 @@ def build_teams():
                      for g, rungs in LADDER)
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">קבוצות</h1>
-  <blockquote class="reform">{"".join(f"<p>{e(x)}</p>" for x in REFORM[1])}</blockquote>
-  <p class="sources"><a href="{TG}{REFORM[0]}">לפוסט בערוץ</a> · גילאים: <a href="{TG}21448">#21448</a>, <a href="{TG}21489">#21489</a> · מאמנים: <a href="{TG}22062">#22062</a></p>
   <nav class="team-picker" aria-label="בחירת קבוצה">{picker}</nav>
   <p class="all" style="margin-top:20px"><a href="{r}players/index.html">כל השחקנים בטבלה {ARROW}</a></p>
 </div></section>
