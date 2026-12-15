@@ -13,6 +13,29 @@ ROOT = Path(__file__).parent   # the site folder (this file sits in it)
 # every piece of content (players, teams, articles, results) comes from this one file
 D = json.loads((ROOT / "data/content.json").read_text(encoding="utf-8"))
 TG = "https://t.me/la_masiafcb/"   # a source number N links to this channel's post N
+# data/players.json is the one list of players: name, team, position, number and birth date live only there, and the
+# squads, the roster and the player pages' details below are made from it (a player moving team is one edit there)
+PDB = json.loads((ROOT / "data/players.json").read_text(encoding="utf-8"))["players"]
+PDB_ID = {x["id"]: x for x in PDB}
+
+
+def _squad_entry(x):
+    m = {"id": x["id"], "name_he": x["name_he"] + (" (קפטן)" if x.get("captain") else ""), "pos_short": x["pos"]}
+    if x.get("number") is not None:
+        m["number"] = x["number"]
+    return m
+
+
+for _t in D["teams"]:
+    _t["squad"] = [_squad_entry(x) for x in PDB if x["team"] == _t["slug"]]
+D["squads"] = {}
+for _x in PDB:
+    if not any(t["slug"] == _x["team"] for t in D["teams"]):
+        D["squads"].setdefault(_x["team"], []).append(_squad_entry(_x))
+for _p in D["players"]:   # the full player pages: their identity comes from players.json too
+    _x = next(x for x in PDB if x.get("page") == _p["slug"])
+    _p.update({"name_he": _x["name_he"], "name_lat": _x["name_lat"], "team": _x["team"], "pos_short": _x["pos"],
+               "position_he": _x.get("position_he") or _p.get("position_he"), "born": _x.get("born")})
 TEAMS = {t["slug"]: t for t in D["teams"]}
 PLAYERS = {p["slug"]: p for p in D["players"]}
 # the academy's ladder for 2026/27, top to bottom: (slug, name, Latin name, age, coach, the post that says so).
@@ -372,7 +395,9 @@ def lead_article(a, r):
 
 # ---------------------------------------------------------------- birthdays
 # roster players with a review but no player page: matched by hand (same birth date or Latin name as the review).
-ROSTER = json.loads((ROOT / "data/roster.json").read_text(encoding="utf-8"))
+# the academy's players (all but the first team), in the shape the pages below were written for
+ROSTER = [{"id": x["id"], "name_he": x["name_he"], "name_lat": x.get("name_lat"), "team": x["team"], "pos_short": x["pos"],
+           "born": x.get("born"), "born_sources": x.get("born_sources", []), "slug": x.get("page")} for x in PDB if x["team"] != "first-team"]
 ROSTER_REVIEW = {"איקר רודריגס": "iker-rodriguez", "חאפיז גאריבה": "hafiz-gariba", "פדרו ויאר": "pedro-villar",
                  "סאמה נומוקו": "sama-nomoko", "ראול אקספוסיטו": "raul-exposito", "לוקאס ברנאל": "lucas-bernal",
                  "דוד מורנו": "david-moreno", "אוסקר ג'יסטאו": "oscar-gistau", "הוגו גראסס": "hugo-grasas",
