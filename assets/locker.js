@@ -49,7 +49,10 @@
     stage.querySelector('.back use').setAttribute('href', '#lk-back' + kit);
     stage.querySelector('.front .num').textContent = p.num || '';
     stage.querySelector('.back .num').textContent = p.num || '';
-    const nm = stage.querySelector('.lk-name'); nm.textContent = p.back; nm.parentNode.style.setProperty('--len', Math.max(p.back.length, 4));   // on the back, for the name and the position under it
+    // the full name on the back: first name(s) above, the surname below, sized by the longer line (--len also sizes the position)
+    const nm = stage.querySelector('.lk-name'), words = p.n.split(' '), lines = words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [p.n];
+    nm.replaceChildren(...lines.map(t => Object.assign(document.createElement('span'), { textContent:t })));
+    nm.parentNode.style.setProperty('--len', Math.max(...lines.map(t => t.length), 4));
     stage.querySelector('.lk-pos').textContent = p.num ? '' : p.pos;
     stage.querySelector('.lk-team').textContent = L.team;
     stage.querySelector('.lk-posk').textContent = p.pos;

@@ -160,7 +160,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 # the menu links: (address, label, section)
 NAV = [("reviews/index.html", "סיקורים", "reviews"), ("articles/index.html", "כתבות", "articles"),
-       ("teams/index.html", "קבוצות", "teams"), ("matches.html", "משחקים", "matches"), ("transfers.html", "הגעות ועזיבות", "transfers"),
+       ("teams/index.html", "קבוצות", "teams"), ("transfers.html", "הגעות ועזיבות", "transfers"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("lineup.html", "בניית הרכב", "lineup"),
        ("index.html#about", "אודות", "about")]
@@ -229,7 +229,7 @@ def footer(r):
   <div class="wrap">
     <h2 class="knit knit-l">אודות</h2>
     <nav class="links more-links" aria-label="עוד באתר">
-      <a href="{r}matches.html">משחקים ותוצאות</a><a href="{r}seasons.html">ארכיון עונות</a><a href="{r}players/index.html">כל השחקנים</a>
+      <a href="{r}index.html#results">משחקים ותוצאות</a><a href="{r}seasons.html">ארכיון עונות</a><a href="{r}players/index.html">כל השחקנים</a>
       <a href="{r}compare.html">השוואת שחקנים</a><a href="{r}quiz.html">חידון לה מאסיה</a><a href="{r}favorites.html">השחקנים שלי</a>
     </nav>
     <div class="links">
@@ -694,6 +694,21 @@ def scorers_line(x):
     return f'<span class="g-meta">{" · ".join(parts)}</span>' if parts else ""
 
 
+HOME_TEAMS = ("barca-atletic", "juvenil-a")   # always open on the home page; the rest open with the arrow
+
+
+def games_list(games, li, r, more):
+    """Barça Atlètic's and Juvenil A's games, then every other team's behind an arrow that opens them."""
+    top = [x for x in games if x["team"] in HOME_TEAMS]
+    rest = [x for x in games if x["team"] not in HOME_TEAMS]
+    out = f'<ul class="results">{"".join(li(x, r) for x in top)}</ul>'
+    if rest:
+        out += (f'<details class="more-games"><summary><span>{more} <span class="num">({len(rest)})</span></span>'
+                f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>'
+                f'<ul class="results">{"".join(li(x, r) for x in rest)}</ul></details>')
+    return out
+
+
 def result_li(x, r):
     a, b = (int(n) for n in x["score"].split("-"))
     res, label = ("w", "נ") if a > b else ("l", "ה") if a < b else ("d", "ת")
@@ -825,8 +840,8 @@ box.hidden=false}})()</script>
   <div class="wrap">
     <h2 class="knit knit-l" id="results-title">תוצאות ומשחקים</h2>
     <div class="games">
-      <div><h3 class="knit knit-m">תוצאות אחרונות</h3><ul class="results">{"".join(result_li(x, r) for x in latest_results())}</ul></div>
-      <div><h3 class="knit knit-m">משחקים קרובים</h3><ul class="results">{"".join(upcoming_li(x, r) for x in upcoming())}</ul></div>
+      <div><h3 class="knit knit-m">תוצאות אחרונות</h3>{games_list(latest_results(), result_li, r, "לכל התוצאות")}</div>
+      <div><h3 class="knit knit-m">משחקים קרובים</h3>{games_list(upcoming(), upcoming_li, r, "לכל המשחקים הקרובים")}</div>
     </div>
     <h3 class="knit knit-m teams-title">לקבוצות האקדמיה</h3>
     <nav aria-label="מעבר מהיר לקבוצות"><ul class="chips">{"".join(f'<li><a href="{r}teams/{slug}.html">{e(name)}</a></li>' for _, rungs in LADDER for slug, name, *_ in rungs)}</ul></nav>
@@ -1658,7 +1673,7 @@ def locker(slug, r, defs=True):
             shirts.append(f'<li><button type="button" class="hang{" gk" if d["gk"] else ""}" data-k="{k}" aria-label="{e(d["n"])}{", מספר " + str(d["num"]) if d["num"] else ""}">'
                           f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
                           f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-front{kit}"/></svg>{num}</span>'
-                          f'<span class="hname" aria-hidden="true"><span class="short">{e(d["back"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
+                          f'<span class="hname" aria-hidden="true"><span class="short">{e(d["n"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}">'
@@ -1866,46 +1881,10 @@ def all_results():
 
 
 def build_matches():
-    """matches.html: the academy's games: every upcoming game and every result the site has, filtered by team,
-    competition and month in the page (site.js). Nothing here is live: it is what the admin's sources gave."""
-    r = ""
-    order = [slug for _, rungs in LADDER for slug, *_ in rungs]
-    nxt = sorted((x for x in D.get("upcoming", []) if x["date"] >= BUILT), key=lambda x: (x["date"], x.get("time") or "99", order.index(x["team"])))
-    res = all_results()
-    games = nxt + res
-    comps = sorted({comp_parts(x["comp"])[0] for x in games if x.get("comp")})
-    months = sorted({x["date"][:7] for x in games}, reverse=True)
-    MONTHS_HE = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
-    teams = [t for t in order if any(x["team"] == t for x in games)]
-    def li(x, html):
-        return html.replace("<li>", f'<li data-team="{x["team"]}" data-comp="{e(comp_parts(x.get("comp"))[0])}" data-month="{x["date"][:7]}">', 1)
-    out = [head("משחקים ותוצאות", "כל המשחקים הקרובים והתוצאות האחרונות של קבוצות לה מאסיה, עם סינון לפי קבוצה, תחרות וחודש. השעות לפי שעון ישראל.", r, path="matches.html"),
-           topbar(r, "matches")]
-    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
-  <h1 class="knit knit-xl">משחקים ותוצאות</h1>
-  <p class="lede">כל המשחקים של קבוצות האקדמיה שיש באתר. השעות לפי שעון ישראל. התוצאות והמשחקים מתעדכנים ידנית מהמקורות שמצוינים ליד כל משחק, ואינם בזמן אמת.</p>
-  <form class="tfilter" id="mfilter" aria-label="סינון משחקים">
-    <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{"".join(f'<option value="{t}">{e(team_name(t))}</option>' for t in teams)}</select></label>
-    <label>תחרות<select name="comp"><option value="">כל התחרויות</option>{"".join(f'<option>{e(c)}</option>' for c in comps)}</select></label>
-    <label>חודש<select name="month"><option value="">כל החודשים</option>{"".join(f'<option value="{m}">{MONTHS_HE[int(m[5:]) - 1]} {m[:4]}</option>' for m in months)}</select></label>
-  </form>
-</div></section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band navy mgames" aria-labelledby="next-title"><div class="wrap">
-  <h2 class="knit knit-l" id="next-title">משחקים קרובים <span class="num mcount"></span></h2>
-  <ul class="results">{"".join(li(x, upcoming_li(x, r)) for x in nxt)}</ul>
-  <p class="mnone" hidden>אין משחקים קרובים שמתאימים לסינון.</p>
-</div></section>
-<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn mgames" aria-labelledby="res-title"><div class="wrap">
-  <h2 class="knit knit-l" id="res-title">תוצאות <span class="num mcount"></span></h2>
-  <ul class="results">{"".join(li(x, result_li(x, r)) for x in res)}</ul>
-  <p class="mnone" hidden>אין תוצאות שמתאימות לסינון.</p>
-</div></section>
-</main>""")
-    out.append(footer(r))
-    (ROOT / "matches.html").write_text("".join(out), encoding="utf-8")
-
+    """matches.html is gone (the games are on the home page and each team's page): the old address leads to the home page's games."""
+    (ROOT / "matches.html").write_text(f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>משחקים · {SITE}</title>
+<meta http-equiv="refresh" content="0; url=index.html#results"><link rel="canonical" href="{SITE_URL}#results"><meta name="robots" content="noindex">
+</head><body><p><a href="index.html#results">המשחקים והתוצאות נמצאים בעמוד הבית</a></p></body></html>""", encoding="utf-8")
 
 def build_transfers():
     """transfers.html: who joined the academy's teams and who left, window by window and team by team, from the club's graphics.
@@ -2193,7 +2172,7 @@ def build_search():
         if x in D.get("upcoming", []) and x["date"] < BUILT:
             continue
         what = f'{team_name(x["team"])} מול {x["opponent_he"]}' + (f' {x["score"]}' if x.get("score") else "")
-        add(what, "משחק", f"matches.html?team={x['team']}", f'{date_he(x["date"])} · {x.get("comp", "")}'.strip(" ·"), RUNGS[x["team"]][2])
+        add(what, "משחק", f"teams/{x['team']}.html#games-title", f'{date_he(x["date"])} · {x.get("comp", "")}'.strip(" ·"), RUNGS[x["team"]][2])
     for g in GRAD["graduates"]:
         add(g["name_he"], "בוגר", f"graduates.html?view=cards&q={urllib.parse.quote(g['name_lat'])}#world",
             " · ".join(x for x in (g.get("club_he"), g.get("country")) if x), " · ".join(x for x in (g["name_lat"], g.get("club")) if x))
@@ -2278,4 +2257,4 @@ if __name__ == "__main__":
     open_outside_links()
     serve_webp()
     build_sitemap()
-    print("built", 7 + 1 + 3 + 4 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")
+    print("built", 7 + 1 + 2 + 4 + len(REVIEWS) + len(PDB) + len(RUNGS) + 1 + len(PICKS["articles"]) + len(news), "pages")

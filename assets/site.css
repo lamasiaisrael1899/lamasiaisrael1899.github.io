@@ -1097,3 +1097,15 @@ table.grid td a, .about-list a { display:inline-block; padding-block:4px; }
 .rcard[hidden], .rblock[hidden], .article-list li[hidden], .news li[hidden] { display:none; }
 .lfilter { margin:8px 0 20px; }
 .band.grana .sources, .band.blau .sources, .band.navy .sources { color:rgb(var(--cream-rgb) / .88); }
+
+/* home: the other teams' games open under an arrow */
+.more-games { margin-top:6px; }
+.more-games summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:8px 12px; cursor:pointer; list-style:none;
+  border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:4px; font-weight:700; }
+.more-games summary::-webkit-details-marker { display:none; }
+.more-games summary:hover { border-color:var(--cream); }
+.more-games summary svg { width:22px; height:22px; flex:none; transition:transform .3s var(--ease); }
+.more-games[open] summary svg { transform:rotate(180deg); }
+.more-games[open] summary { margin-bottom:6px; }
+/* a player's facts start below his photo, so the photo never covers them */
+.pfacts { clear:both; padding-top:4px; }

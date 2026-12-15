@@ -136,3 +136,7 @@ html.lk-open { overflow:hidden; }
 .hang:hover .hname .short, .hang:focus-visible .hname .short { display:none; }
 .hang:hover .hname .full, .hang:focus-visible .hname .full { display:inline-block; padding:3px 8px; border-radius:4px; background:rgb(14 13 11 / .92); }
 @media (max-width:760px) { .rack li { margin-inline-start:-50px; } }
+
+/* the full name on the back, in two lines (first name, surname), above the number */
+.lk-name { top:13%; white-space:normal; font-size:min(12.5cqw, calc(112cqw / var(--len, 6))); line-height:.82; }
+.lk-name span { display:block; white-space:nowrap; }
