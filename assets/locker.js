@@ -35,7 +35,7 @@
       <p class="lk-credit" hidden></p>
       <p class="lk-hint">מעבר בין שחקנים: החצים, המקלדת או החלקה על החולצה.</p>
     </section>
-    <button type="button" class="lk-btn lk-close" aria-label="סגירה">✕</button>`;
+    <button type="button" class="lk-btn lk-close" aria-label="סגירה"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>`;
   stage.setAttribute('aria-labelledby', 'lk-title');
   document.body.append(stage);
   // two layers: .lk-move slides and fades, .lk-shirt only turns (fading a turning layer would flatten it and show its front mirrored)
