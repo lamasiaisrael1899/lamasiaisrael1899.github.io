@@ -98,9 +98,12 @@
     title.textContent = current.bench ? 'שחקנים לספסל' : `שחקנים: ${GROUPS[current.g]}`;
   }
 
+  let listAt = 0;
+  list.addEventListener('scroll', () => { if (list.isConnected && list.offsetParent) listAt = list.scrollTop; }, { passive: true });
+
   function fill() {
-    const first = current.bench ? 'G' : current.g;
-    const order = [first, ...Object.keys(GROUPS).filter(g => g !== first), ''];
+    if (list.offsetParent) listAt = list.scrollTop;
+    const order = [...Object.keys(GROUPS), ''];   // always the same order, so the list does not jump
     const taken = new Set([...slots, ...benchSlots].filter(s => s.p).map(s => s.p.id));
     list.replaceChildren(...order.flatMap(g => {
       const of = P.filter(p => p.g === g && (!team.value || p.t === team.value));
@@ -116,7 +119,7 @@
       }));
       return [h, ul];
     }));
-    list.scrollTop = 0;
+    list.scrollTop = listAt;   // stay where the list was scrolled to
     mark();
   }
 
