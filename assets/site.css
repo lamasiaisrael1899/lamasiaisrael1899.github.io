@@ -66,7 +66,7 @@ bdi.ltr { direction:ltr; unicode-bidi:isolate; }
 .skip:focus { top:12px; }
 
 /* ---------- the yarn: bands, stitch texture, rib stripes ---------- */
-.band { position:relative; padding:clamp(40px, 7vw, 96px) var(--pad); isolation:isolate; }
+.band { position:relative; padding:clamp(30px, 4.5vw, 60px) var(--pad); isolation:isolate; }
 .band::before { /* an empty layer behind each band: plain by default, the lace kit draws its fabric on it */
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
 }
@@ -120,7 +120,7 @@ bdi.ltr { direction:ltr; unicode-bidi:isolate; }
 .knit-m  { font-size:clamp(2rem, 3.6vw, 2.8rem); line-height:.95; }
 .knit-s  { font-size:1.6rem; line-height:1; }
 .lat { font-family:var(--ui); font-weight:400; font-size:1.25em; letter-spacing:.04em; opacity:.8; }
-h2.knit { margin-bottom:.4em; }
+h2.knit { margin-bottom:.3em; }
 .dek { font-size:clamp(1.15rem, 1.8vw, 1.35rem); line-height:1.55; max-width:62ch; }
 .meta { font-size:.92rem; color:var(--ink-soft); }
 .band.blau .meta, .band.grana .meta, .band.navy .meta { color:rgb(var(--cream-rgb) / .8); }
@@ -544,7 +544,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 
 /* ---------- reviews: a card per player profile ---------- */
 .reviews { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:22px; margin-top:28px; }
-.rgroup { margin-top:56px; }
+.rgroup { margin-top:36px; }
 .rgroup + .reviews { margin-top:18px; }
 
 /* ---------- teams: the academy as a ladder, one rung per team, the age on a knitted rail ---------- */
@@ -988,8 +988,8 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 /* ---------- the Israeli corner: the site's own look, with a light touch of Israel's blue and white ---------- */
 .il-rib { height:12px; background:linear-gradient(#fff 0 3px, #0038b8 3px 6px, #fff 6px 9px, #0038b8 9px); }
 .il-top h1::after { content:""; display:block; width:84px; height:4px; margin-top:14px; background:linear-gradient(90deg, #0038b8 0 33%, #fff 33% 67%, #0038b8 67%); }
-.il-wrap { display:grid; gap:56px; }
-.il-player { display:grid; gap:8px; padding-bottom:40px; border-bottom:1.5px solid var(--rule); }
+.il-wrap { display:grid; gap:36px; }
+.il-player { display:grid; gap:8px; padding-bottom:28px; border-bottom:1.5px solid var(--rule); }
 .il-player:last-child { border-bottom:0; }
 .il-head { display:grid; grid-template-columns:minmax(0, 260px) 1fr; gap:28px; align-items:start; }
 .il-head .pfig { margin:0; }
@@ -1124,3 +1124,5 @@ table.grid td a, .about-list a { display:inline-block; padding-block:4px; }
   .pintro .pfig { order:-1; width:min(100%, 260px); margin:0 auto; }
   .pintro .pfig img { max-height:340px; }
 }
+.share:first-child { margin-top:0; }
+svg.defs { position:absolute; width:0; height:0; overflow:hidden; }
