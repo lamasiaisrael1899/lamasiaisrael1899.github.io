@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is left unmatched: the site's squad has ג'ון אובי, which may or may not be him.",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin).",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -999,7 +999,7 @@
     "market_value_eur": null
    },
    {
-    "name_he": null,
+    "name_he": "ג'ון אובי",
     "name_lat": "John Adams",
     "number": null,
     "pos": "Centre-Back",
