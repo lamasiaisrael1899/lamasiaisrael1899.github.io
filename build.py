@@ -193,7 +193,7 @@ def topbar(r, current=None, home=False):
           <label class="shirt"><input type="radio" name="kit" value="home"><svg viewBox="0 0 100 124" aria-hidden="true"><g class="cloth"><defs><pattern id="kit-home" width="22" height="10" patternUnits="userSpaceOnUse"><rect width="11" height="10" fill="#1a4fa0"/><rect x="11" width="11" height="10" fill="#8a0c38"/></pattern></defs><path d="M50 15v-4.5a5 5 0 1 0-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 15 17 30h66z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M35 27 18 33 5 54l15 8 6-11v63h48V51l6 11 15-8-13-21-17-6c-4 8-26 8-30 0z" fill="url(#kit-home)"/><path d="M35 27c4 8 26 8 30 0" fill="none" stroke="#e9b949" stroke-width="2.5"/></g></svg><span>בית</span></label>
           <label class="shirt"><input type="radio" name="kit" value="third"><svg viewBox="0 0 100 124" aria-hidden="true"><g class="cloth"><defs><linearGradient id="kit-third" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#0e0b14"/><stop offset="1" stop-color="#5b33c4"/></linearGradient></defs><path d="M50 15v-4.5a5 5 0 1 0-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 15 17 30h66z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M35 27 18 33 5 54l15 8 6-11v63h48V51l6 11 15-8-13-21-17-6c-4 8-26 8-30 0z" fill="url(#kit-third)"/><path d="M35 27c4 8 26 8 30 0M20 33l-6 11M80 33l6 11" fill="none" stroke="#6b45d6" stroke-width="2.5"/><circle cx="50" cy="66" r="9" fill="#e8b779"/></g></svg><span>סגולה</span></label>
           <label class="shirt"><input type="radio" name="kit" value="black"><svg viewBox="0 0 100 124" aria-hidden="true"><g class="cloth"><path d="M50 15v-4.5a5 5 0 1 0-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 15 17 30h66z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M35 27 18 33 5 54l15 8 6-11v63h48V51l6 11 15-8-13-21-17-6c-4 8-26 8-30 0z" fill="#111110"/><path d="M35 27c4 8 26 8 30 0M18 33l-7 13M82 33l7 13M27 52v61M73 52v61" fill="none" stroke="#d9b45a" stroke-width="1.6"/><circle cx="50" cy="66" r="9" fill="#d9b45a"/></g></svg><span>שחורה</span></label>
-          <label class="shirt"><input type="radio" name="kit" value="lace"><svg viewBox="0 0 100 124" aria-hidden="true"><g class="cloth"><defs><clipPath id="kit-lace-body"><path d="M35 27 18 33 5 54l15 8 6-11v63h48V51l6 11 15-8-13-21-17-6c-4 8-26 8-30 0z"/></clipPath><linearGradient id="kit-lace-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><path d="M50 15v-4.5a5 5 0 1 0-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 15 17 30h66z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g clip-path="url(#kit-lace-body)"><image href="{r}assets/lace-art.webp" x="-6" y="20" width="112" height="112" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="124" fill="url(#kit-lace-shade)"/></g><path d="M35 27c4 8 26 8 30 0" fill="none" stroke="#111" stroke-width="4"/><path d="M35 27c4 8 26 8 30 0M7 51l13 7M93 51l-13 7M74 56v56" fill="none" stroke="#e3b07a" stroke-width="2"/></g></svg><span>תחרה</span></label>
+          <label class="shirt"><input type="radio" name="kit" value="lace"><svg viewBox="0 0 100 124" aria-hidden="true"><g class="cloth"><defs><clipPath id="kit-lace-body"><path d="M35 27 18 33 5 54l15 8 6-11v63h48V51l6 11 15-8-13-21-17-6c-4 8-26 8-30 0z"/></clipPath><linearGradient id="kit-lace-shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><path d="M50 15v-4.5a5 5 0 1 0-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M50 15 17 30h66z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g clip-path="url(#kit-lace-body)"><image data-href="{r}assets/lace-art.webp" x="-6" y="20" width="112" height="112" preserveAspectRatio="xMidYMid slice"/><rect width="100" height="124" fill="url(#kit-lace-shade)"/></g><path d="M35 27c4 8 26 8 30 0" fill="none" stroke="#111" stroke-width="4"/><path d="M35 27c4 8 26 8 30 0M7 51l13 7M93 51l-13 7M74 56v56" fill="none" stroke="#e3b07a" stroke-width="2"/></g></svg><span>תחרה</span></label>
         </div>
         <a class="kit-ok" href="{r}index.html" hidden>אישור</a>
       </fieldset>
@@ -266,7 +266,11 @@ def monogram(p):
 def plate(p, r):
     """A player's card in a grid: photo (or initials and position), name, team, birth year, status."""
     ps = photo_set(p["slug"], r)
-    face = (f'<div class="face" aria-hidden="true" data-photos="{e(json.dumps(ps, ensure_ascii=False))}"><img alt="" loading="lazy"></div>' if ps else
+    # the picture is there before any script (a player with one photo gets it as src; with several, site.js picks one,
+    # and without scripts a <noscript> copy of the first shows), so no card is ever an empty frame
+    one = f' src="{ps[0]["s"]}" width="{ps[0]["w"]}" height="{ps[0]["h"]}"' if len(ps) == 1 else ""
+    alt_img = f'<noscript><img alt="" src="{ps[0]["s"]}" loading="lazy"></noscript>' if len(ps) > 1 else ""
+    face = (f'<div class="face" aria-hidden="true" data-photos="{e(json.dumps(ps, ensure_ascii=False))}"><img alt="" loading="lazy"{one}>{alt_img}</div>' if ps else
             f'<div class="face" aria-hidden="true"><b>{monogram(p)}</b><i>{e(p["pos_short"])}</i></div>')
     born = year(p.get("born"))
     caption = [f"<span>{e(team_name(p['team']))}</span>", f"<span>{e(p['position_he'])}</span>"]
@@ -887,7 +891,7 @@ def news_li(it, n, r):
     tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
     return f"""<li style="--i:{n}"{text_tags([it['id']], it['tag'])}><a href="{r}news/{it['id']}.html">
   <p class="meta"><span class="{tag_cls}">{e(it['tag'])}</span><time>{date_he(d['date'])}</time></p>
-  <h4>{e(it['title'])}</h4>
+  <h3>{e(it['title'])}</h3>
   <p>{e(excerpt(opening(it['id']), 200))}</p>
 </a></li>"""
 
@@ -903,6 +907,7 @@ def build_articles_index():
 <div class="rib" aria-hidden="true"></div>
 <section class="band grana"><div class="wrap">
   {text_filter(".article-list.all-arts li", [([a["id"], *a.get("parts", [])], "") for a in arts])}
+  <h2 class="sr-only">כל הכתבות</h2>
   <ul class="article-list all-arts">{alist(arts, r)}</ul>
 </div></section>
 </main>""")
@@ -921,6 +926,7 @@ def build_news_index():
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn"><div class="wrap">
   {text_filter(".news-all li", [([it["id"]], it["tag"]) for it in items])}
+  <h2 class="sr-only">כל העדכונים</h2>
   <ul class="news news-all">{"".join(news_li(it, n, r) for n, it in enumerate(items))}</ul>
 </div></section>
 </main>""")
@@ -1249,8 +1255,8 @@ def build_teams():
             ours = (f'<ul class="ours" aria-label="שחקנים עם עמוד או סיקור">'
                     + "".join(f'<li><a href="{h}">{e(n)}</a></li>' for n, h in ours) + "</ul>") if ours else ""
             age_txt = f'עד גיל <b class="num">{age}</b> · ' if age else ""
-            if squad:
-                body = f'<div class="wrap">{locker(slug, r, defs=False)}</div>'
+            if squad:   # each team's locker waits in a template until that team is chosen: one locker in the page, not seventeen
+                body = f'<div class="wrap"><template class="lk-later">{locker(slug, r, defs=False)}</template></div>'
             else:
                 body = '<div class="wrap"><p class="lede">הסגל של הקבוצה עוד לא באתר.</p></div>'
             out.append(f"""<section class="team-panel" id="{slug}" aria-labelledby="h-{slug}">
@@ -1789,7 +1795,7 @@ def build_news(it):
     tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
     more = "".join(f"""<li><a href="{o['id']}.html">
   <p class="meta"><span class="{'tag grana' if o['tag'] in ('קבוצה בוגרת', 'נבחרות') else 'tag'}">{e(o['tag'])}</span><time>{date_he(post(o['id'])['date'])}</time></p>
-  <h4>{e(o['title'])}</h4>
+  <h3>{e(o['title'])}</h3>
 </a></li>""" for o in [o for o in PICKS["news"] if o["id"] != it["id"]][:10])
     out = [head(it["title"], excerpt(opening(it["id"]), 150), r, path=f"news/{it['id']}.html", image=next((f"assets/news/{f.name}" for f in sorted((ROOT / "assets/news").glob(f"{it['id']}-*.jpg"))), None), kind="article", data=({"@type": "NewsArticle", "headline": it["title"], "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER}, crumbs_ld(("אקטואליה", "news/"), (it["title"], f"news/{it['id']}.html")))), topbar(r, "news")]
     out.append(f"""<main id="main">

@@ -42,7 +42,7 @@
 .lk-stage[hidden] { display:none; }
 .lk-shirtbox { position:relative; justify-self:center; width:min(440px, 100%); perspective:1600px; touch-action:pan-y; }
 .lk-move { transform-style:preserve-3d; }
-.lk-shirt { position:relative; aspect-ratio:200 / 240; transform-style:preserve-3d; will-change:transform; }
+.lk-shirt { position:relative; aspect-ratio:200 / 240; transform-style:preserve-3d; }
 .lk-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; filter:drop-shadow(0 26px 30px rgb(0 0 0 / .6)); }
 .lk-face svg { display:block; width:100%; height:100%; }
 .lk-face.back { transform:rotateY(180deg); }

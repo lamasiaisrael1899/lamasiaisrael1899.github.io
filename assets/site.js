@@ -61,7 +61,11 @@
 (() => {
   const btn = document.querySelector('.gear'), panel = document.getElementById('settings');
   if (!btn || !panel) return;
-  const show = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (!open) undo(); };
+  const show = open => {
+    // the lace kit's picture is heavy: the panel fetches it the first time it opens, not with every page
+    if (open) panel.querySelectorAll('image[data-href]').forEach(i => { i.setAttribute('href', i.dataset.href); i.removeAttribute('data-href'); });
+    panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (!open) undo();
+  };
   btn.addEventListener('click', () => show(panel.hidden));
   document.addEventListener('click', e => {   // a click outside only closes the panel: it does not also open what was under it
     if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { e.preventDefault(); e.stopPropagation(); show(false); }
@@ -175,7 +179,7 @@
 
 // The menu logo leads home with a flourish: the logo grows from its corner to the middle of the screen,
 // over the opening's background, and the home page's opening then starts exactly where it ends.
-// The grown logo is built from the opening's own four layers (sharp at full size), so they are fetched quietly ahead of time.
+// The grown logo is built from the opening's own four layers (sharp at full size), fetched once the logo is pointed at, touched or focused.
 (() => {
   const brand = document.querySelector('.float .brand');
   const mark = brand && brand.querySelector('img');
@@ -187,7 +191,8 @@
     if (!imgs) imgs = Promise.all(LAYERS.map(n => { const i = new Image(); i.className = n; i.alt = ''; i.src = dir + n + '.webp'; return i.decode().then(() => i); }));
     return imgs;
   }
-  (window.requestIdleCallback || setTimeout)(() => load().catch(() => {}));
+  const warm = () => load().catch(() => {});
+  for (const ev of ['pointerenter', 'touchstart', 'focus']) brand.addEventListener(ev, warm, { once:true, passive:true });
 
   brand.addEventListener('click', async e => {
     if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // new tab or window: leave it to the browser
@@ -507,7 +512,8 @@ document.addEventListener('click', ev => {
       if (!byGeo[n]) continue;
       const g = document.createElementNS(NS, 'g'); g.classList.add('pin'); g.dataset.geo = n;
       g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-      g.innerHTML = `<circle cx="${x}" cy="${y}" r="11"></circle><text x="${x}" y="${y + 4}" text-anchor="middle"></text>`;
+      // an invisible ring around the pin keeps it at least 24 px to tap on a phone, where the map is drawn small
+      g.innerHTML = `<circle class="hit" cx="${x}" cy="${y}" r="11"></circle><circle class="dot" cx="${x}" cy="${y}" r="11"></circle><text x="${x}" y="${y + 4}" text-anchor="middle"></text>`;
       g.addEventListener('click', () => pick(byGeo[n]));
       g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(byGeo[n]); } });
       svg.append(g);
@@ -526,12 +532,15 @@ document.addEventListener('click', ev => {
     if (!drawn || !box.firstChild) return;
     const n = counts(), byGeo = {};
     for (const el of document.querySelectorAll('.gcard')) if (el.dataset.geo) byGeo[el.dataset.geo] = el.dataset.country;
+    const svgEl = box.querySelector('svg'), vb = svgEl.viewBox.baseVal, unit = vb && svgEl.getBoundingClientRect().width ? vb.width / svgEl.getBoundingClientRect().width : 1;   // map units per screen pixel
     box.querySelectorAll('.pin').forEach(g => {
       const k = n[g.dataset.geo] || 0, name = byGeo[g.dataset.geo];
       g.querySelector('text').textContent = k; g.classList.toggle('empty', !k);
       g.classList.toggle('on', f.country.value === name);
       g.setAttribute('aria-label', `${name}: ${k} בוגרים`);
-      g.querySelector('circle').setAttribute('r', 9 + Math.min(10, Math.sqrt(k) * 3));
+      const r = 9 + Math.min(10, Math.sqrt(k) * 3);
+      g.querySelector('.dot').setAttribute('r', r);
+      g.querySelector('.hit').setAttribute('r', Math.max(r, 12 * unit));
     });
     box.querySelectorAll('path.has').forEach(p => p.classList.toggle('on', f.country.value === byGeo[p.dataset.geo]));
     [...box.querySelectorAll('.gchips button')].sort((x, y) => (n[y.dataset.geo] || 0) - (n[x.dataset.geo] || 0)).forEach(btn => {

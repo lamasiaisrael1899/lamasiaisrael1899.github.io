@@ -627,7 +627,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .news a { position:relative; display:block; padding:16px 0 18px; text-decoration:none; border-top:1.5px solid rgb(var(--cream-rgb) / .35); }
 .news a::before { content:""; position:absolute; inset-block:16px 18px; inset-inline-start:-14px; width:4px; background:var(--gold);
   transform:scaleY(0); transform-origin:top; transition:transform .45s var(--ease); }
-.news h4 { font-size:1.15rem; font-weight:800; line-height:1.3; margin:6px 0 4px; transition:transform .45s var(--ease); }
+.news h3 { font-size:1.15rem; font-weight:800; line-height:1.3; margin:6px 0 4px; transition:transform .45s var(--ease); }
 .news p:last-child { color:rgb(var(--cream-rgb) / .85); font-size:.96rem; }
 .news .tag { background:var(--blau-deep); }
 
@@ -668,7 +668,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .rcard a:hover .rfoot .arrow { transform:translateX(-6px); }
   .article-list a:hover h3 { transform:translateX(-10px); }
   .news a:hover::before { transform:scaleY(1); }
-  .news a:hover h4 { transform:translateX(-8px); }
+  .news a:hover h3 { transform:translateX(-8px); }
   .today:hover .medal, .bday a:hover .medal { transform:scale(1.04) rotate(-3deg); }
   .today:hover .medal::after, .bday a:hover .medal::after { transform:rotate(60deg); }
   .today:hover .more .arrow, .all a:hover .arrow { transform:translateX(-6px); }
@@ -684,7 +684,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   @keyframes rise { from { opacity:0; transform:translateY(22px); } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rcard a, .rcard a::before, .rcard .rnum, .news a::before, .news h4, .article-list h3, .medal, .medal::after { transition:none; }
+  .rcard a, .rcard a::before, .rcard .rnum, .news a::before, .news h3, .article-list h3, .medal, .medal::after { transition:none; }
 }
 @media (max-width: 760px) {
   .press { grid-template-columns:1fr; }
@@ -963,11 +963,12 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .gmap path.has { fill:color-mix(in oklab, var(--blau), var(--cream) 18%); cursor:pointer; transition:fill .2s; }
 .gmap path.has:hover, .gmap path.on { fill:var(--grana); }
 .gmap .pin { cursor:pointer; }
-.gmap .pin circle { fill:var(--gold); stroke:var(--navy); stroke-width:2; transition:r .25s; }
+.gmap .pin circle.dot { fill:var(--gold); stroke:var(--navy); stroke-width:2; transition:r .25s; }
+.gmap .pin circle.hit { fill:transparent; stroke:none; }
 .gmap .pin text { font:800 11px var(--body); fill:var(--navy); pointer-events:none; }
-.gmap .pin.on circle { fill:var(--cream); }
+.gmap .pin.on circle.dot { fill:var(--cream); }
 .gmap .pin.empty { opacity:.35; }
-.gmap .pin:focus-visible circle { stroke:var(--cream); stroke-width:3; }
+.gmap .pin:focus-visible circle.dot { stroke:var(--cream); stroke-width:3; }
 .gmap[hidden], .gcards[hidden], .glist[hidden], .gcard[hidden], .glist tr[hidden] { display:none; }
 .gcards { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:16px; }
 .gcard { display:flex; gap:14px; padding:16px; border:1.5px solid rgb(var(--cream-rgb) / .22); border-radius:8px; }
@@ -1170,3 +1171,8 @@ h1.knit .lat { font-size:.56em; }   /* a team page heading: the Latin name about
 .menu-btn, .find, .gear { border:0 !important; border-radius:6px; background:none !important; }
 .menu-btn:hover, .find:hover, .gear:hover, .gear[aria-expanded="true"], .menu-btn[aria-expanded="true"] { color:var(--gold); }
 .menu-btn:focus-visible, .find:focus-visible, .gear:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+
+/* text for screen readers only (a heading that keeps the outline in order where the page shows none) */
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+/* links that stand alone in a cell or a fact (not inside a sentence): tall enough to tap on a phone */
+td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-block:4px; }

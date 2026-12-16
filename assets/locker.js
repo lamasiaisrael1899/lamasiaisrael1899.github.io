@@ -2,8 +2,8 @@
 // (name and number) and opens the player's card beside it. Arrows, the keyboard or a swipe move to the
 // next shirt; Esc, the close button or a click on the room puts it back.
 (() => {
-  const lockers = [...document.querySelectorAll('.locker')];
-  if (!lockers.length) return;
+  const lockers = [...document.querySelectorAll('.locker')], later = [...document.querySelectorAll('template.lk-later')];
+  if (!lockers.length && !later.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const me = document.querySelector('script[src*="locker.js"]');
   const DIGITS = new URL('kit/n/', me ? me.src : location.href).href, DIGITS_GK = new URL('kit/n-gk/', me ? me.src : location.href).href, KIT_V = (document.querySelector('.locker')?.dataset.kitv) || '';
@@ -11,7 +11,7 @@
   // an opened shirt shows copies of these, which the browser draws straight from memory
   const FIG = new Map(), figSrc = (gk, d) => `${gk ? DIGITS_GK : DIGITS}${d}.webp?v=${KIT_V}`;
   const need = new Set();
-  document.querySelectorAll('.locker-data').forEach(el => { try { JSON.parse(el.textContent).forEach(p => { if (p.num) String(p.num).split('').forEach(d => need.add(figSrc(p.gk, d))); }); } catch (e) {} });
+  [...document.querySelectorAll('.locker-data'), ...later.flatMap(t => [...t.content.querySelectorAll('.locker-data')])].forEach(el => { try { JSON.parse(el.textContent).forEach(p => { if (p.num) String(p.num).split('').forEach(d => need.add(figSrc(p.gk, d))); }); } catch (e) {} });
   need.forEach(src => { const i = new Image(); i.fetchPriority = 'high'; i.decoding = 'async'; i.src = src; i.decode?.().catch(() => {}); FIG.set(src, i); });
   const MONTHS = d => d.split('-').reverse().map(Number).join('.');
   const age = born => { const [y, m, d] = born.split('-').map(Number), t = new Date();
@@ -162,12 +162,15 @@
     }).finally(() => { busy = false; });
   }
 
-  for (const el of lockers) {
+  function add(el) {
     const data = JSON.parse(el.nextElementSibling.textContent);
     const buttons = [...el.querySelectorAll('.hang')];
     const locker = { data, buttons, team: el.dataset.team };
     buttons.forEach(b => b.addEventListener('click', () => open(locker, +b.dataset.k, b)));
   }
+  lockers.forEach(add);
+  // the teams page puts a team's locker in the page only when that team is chosen (see below)
+  document.addEventListener('locker:add', ev => add(ev.target));
   stage.querySelector('.lk-close').addEventListener('click', close);
   stage.querySelector('.lk-next').addEventListener('click', () => go(1));
   stage.querySelector('.lk-prev').addEventListener('click', () => go(-1));
@@ -203,6 +206,10 @@
     chips.forEach(c => c.toggleAttribute('aria-current', c.dataset.team === id) || c.removeAttribute('aria-current'));
     chips.forEach(c => { if (c.dataset.team === id) c.setAttribute('aria-current', 'true'); });
     const panel = document.getElementById(id);
+    panel.querySelectorAll('template.lk-later').forEach(t => {   // this team's locker, put in the page the first time it is shown
+      t.replaceWith(t.content.cloneNode(true));
+      panel.querySelectorAll('.locker').forEach(el => el.dispatchEvent(new Event('locker:add', { bubbles:true })));
+    });
     panel.querySelectorAll('.band').forEach(b => b.classList.add('is-open'));
     if (scroll) panel.scrollIntoView({ block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
