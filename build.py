@@ -2109,7 +2109,7 @@ def build_lineup():
         t = team_name(p["team"])
         if t not in teams:
             teams.append(t)
-        players.append({"id": p["id"], "n": name, "a": initials(name), "t": t, "ph": {**pics[0], "s": thumb(pics[0]["s"])} if pics else None,
+        players.append({"id": p["id"], "n": name, "l": (PDB_ID.get(p["id"]) or {}).get("name_lat") or "", "a": initials(name), "t": t, "ph": {**pics[0], "s": thumb(pics[0]["s"])} if pics else None,
                         "g": {"שוער": "G", "הגנה": "D", "קשר": "M", "התקפה": "A"}.get(p["pos_short"], "")})
     data = json.dumps(players, ensure_ascii=False).replace("</", "<\\/")
     forms = "".join(f'<label><input type="radio" name="formation" value="{f}"{" checked" if f == "4-3-3" else ""}><bdi class="ltr">{f}</bdi></label>'
@@ -2125,7 +2125,7 @@ def build_lineup():
     <button type="button" class="lbtn" id="store" disabled>שמירה במכשיר</button>
     <select id="saved" class="lsel" aria-label="הרכבים שמורים"></select>
     <button type="button" class="lbtn" id="unsave" hidden>מחיקה מהרשימה</button>
-    <button type="button" class="lbtn" id="export" disabled>ייצוא לתמונה</button>
+    <button type="button" class="lbtn" id="export">ייצוא לתמונה</button>
     <button type="button" class="lbtn" id="share" disabled>שיתוף קישור</button>
   </div>
   <p class="lnote" id="lnote" aria-live="polite">בחרו מקום על המגרש או על הספסל ואז שחקן. המערך קובע איפה כל שחקן עומד. כדי להחליף בין שני שחקנים, גוררים אחד מהם אל השני.</p>
@@ -2140,6 +2140,7 @@ def build_lineup():
         <select id="picker-team" aria-label="קבוצה"><option value="">כל הקבוצות</option>{''.join(f"<option>{e(t)}</option>" for t in teams)}</select>
         <button type="button" class="lbtn" id="picker-close">סגירה</button>
       </div>
+      <input type="search" class="pq" id="picker-q" placeholder="חיפוש שחקן לפי שם" aria-label="חיפוש שחקן לפי שם" autocomplete="off" enterkeyhint="search">
       <div class="plist" id="picker-list"></div>
     </dialog>
     <dialog class="exporter" id="exporter" aria-labelledby="ex-title">

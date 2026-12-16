@@ -14,7 +14,7 @@
   const BENCH = 11;
   const $ = id => document.getElementById(id);
   const pitch = $('pitch'), bench = $('bench'), picker = $('picker'), list = $('picker-list'), title = $('picker-title'),
-        team = $('picker-team'), drop = $('picker-drop'), capBtn = $('picker-cap'), note = $('lnote');
+        team = $('picker-team'), q = $('picker-q'), drop = $('picker-drop'), capBtn = $('picker-cap'), note = $('lnote');
   const wide = matchMedia('(min-width:1000px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const formation = () => document.querySelector('[name=formation]:checked').value;
   const radio = f => document.querySelector(`[name=formation][value="${f}"]`);
@@ -78,7 +78,7 @@
   function save() {
     try { localStorage.setItem('lineup2', JSON.stringify(snapshot())); } catch (e) {}
     const used = [...slots, ...benchSlots].some(s => s.p);
-    $('clear').disabled = !used; $('export').disabled = !used; $('share').disabled = !used; $('store').disabled = !used;
+    $('clear').disabled = !used; $('share').disabled = !used; $('store').disabled = !used;
   }
 
   function draw(s) {
@@ -98,6 +98,8 @@
     title.textContent = current.bench ? 'שחקנים לספסל' : `שחקנים: ${GROUPS[current.g]}`;
   }
 
+  // the name search: Hebrew without geresh, quotes or niqqud, Latin without accents, any case
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7'"׳״`’.\-]/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
   let listAt = 0;
   list.addEventListener('scroll', () => { if (list.isConnected && list.offsetParent) listAt = list.scrollTop; }, { passive: true });
 
@@ -105,8 +107,9 @@
     if (list.offsetParent) listAt = list.scrollTop;
     const order = [...Object.keys(GROUPS), ''];   // always the same order, so the list does not jump
     const taken = new Set([...slots, ...benchSlots].filter(s => s.p).map(s => s.p.id));
+    const want = norm(q.value);
     list.replaceChildren(...order.flatMap(g => {
-      const of = P.filter(p => p.g === g && (!team.value || p.t === team.value));
+      const of = P.filter(p => p.g === g && (!team.value || p.t === team.value) && (!want || norm(p.n + ' ' + (p.l || '')).includes(want)));
       if (!of.length) return [];
       const h = document.createElement('h3'), ul = document.createElement('ul');
       h.textContent = GROUPS[g] || 'שחקנים נוספים';
@@ -119,6 +122,7 @@
       }));
       return [h, ul];
     }));
+    if (!list.children.length) { const none = document.createElement('p'); none.className = 'pnone'; none.textContent = 'לא נמצא שחקן בשם הזה.'; list.append(none); }
     list.scrollTop = listAt;   // stay where the list was scrolled to
     mark();
   }
@@ -138,6 +142,7 @@
     if (!still.matches) s.el.firstChild.animate([{ translate: '0 -18px', clipPath: 'inset(0 0 100% 0)' }, { translate: '0 0', clipPath: 'inset(0 0 0 0)' }],
       { duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)' });
     save();
+    if (q.value) { q.value = ''; }   // a search finds one player; the next pick starts from the whole list
     if (wide.matches) choose([...slots, ...benchSlots].find(x => !x.p) || s);
     else picker.close();
   }
@@ -315,7 +320,15 @@
     // the lines spread over the whole pitch: the forwards' faces at the top edge, the goalkeeper's name above the bottom edge
     const ys = slots.map(s => s.y), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const a = (R + 10) / ph, b = 1 - (R + lab + 10) / ph;
-    for (const s of slots) if (s.p) await token(s.p, px + s.x / 100 * pw, py + (a + (s.y - y0) / (y1 - y0) * (b - a)) * ph, R);
+    for (const s of slots) {
+      const x = px + s.x / 100 * pw, y = py + (a + (s.y - y0) / (y1 - y0) * (b - a)) * ph;
+      if (s.p) { await token(s.p, x, y, R); continue; }
+      // a place nobody was picked for: an open circle with its line's name
+      g.save(); g.setLineDash([12, 9]); g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.fillStyle = 'rgba(10,20,48,.35)'; g.fill();
+      g.lineWidth = 3; g.strokeStyle = 'rgba(243,236,223,.6)'; g.stroke(); g.restore();
+      g.font = font(600, NFS * .8); g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = 'rgba(243,236,223,.75)';
+      g.fillText(GROUPS[s.g], x, y + NFS * .28);
+    }
     // the bench: names in a row (in a square picture, a single line of names)
     g.direction = 'rtl'; g.textAlign = 'right';
     if (on.length && benchFace) {
@@ -358,6 +371,7 @@
   // ---- the rest of the controls
   document.querySelectorAll('[name=formation]').forEach(i => { i.onchange = () => arrange(i.value); });
   team.onchange = fill;
+  q.addEventListener('input', () => { listAt = 0; fill(); });
   drop.onclick = () => { if (current.p && current.p.id === cap) cap = null; current.p = null; draw(current); save(); if (wide.matches) choose(current); else picker.close(); };
   capBtn.onclick = () => { if (!current.p) return; cap = cap === current.p.id ? null : current.p.id; redraw(); save(); mark(); };
   $('clear').onclick = () => {
