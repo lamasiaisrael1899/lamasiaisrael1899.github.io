@@ -62,8 +62,6 @@
   const btn = document.querySelector('.gear'), panel = document.getElementById('settings');
   if (!btn || !panel) return;
   const show = open => {
-    // the lace kit's picture is heavy: the panel fetches it the first time it opens, not with every page
-    if (open) panel.querySelectorAll('image[data-href]').forEach(i => { i.setAttribute('href', i.dataset.href); i.removeAttribute('data-href'); });
     panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (!open) undo();
   };
   btn.addEventListener('click', () => show(panel.hidden));
@@ -91,7 +89,7 @@
   let kit = null;
   try { kit = localStorage.getItem('kit'); } catch (e) {}
   const kits = panel.querySelectorAll('input[name=kit]'), ok = panel.querySelector('.kit-ok');
-  const wornKit = () => { for (const r of kits) r.checked = r.value === (['third', 'black', 'lace'].includes(kit) ? kit : 'home'); };
+  const wornKit = () => { for (const r of kits) r.checked = r.value === (['third', 'black'].includes(kit) ? kit : 'home'); };
   wornKit();
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   for (const r of kits) r.addEventListener('change', () => {

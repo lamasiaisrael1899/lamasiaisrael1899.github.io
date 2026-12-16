@@ -67,7 +67,7 @@ bdi.ltr { direction:ltr; unicode-bidi:isolate; }
 
 /* ---------- the yarn: bands, stitch texture, rib stripes ---------- */
 .band { position:relative; padding:clamp(30px, 4.5vw, 60px) var(--pad); isolation:isolate; }
-.band::before { /* an empty layer behind each band: plain by default, the lace kit draws its fabric on it */
+.band::before { /* an empty layer behind each band (plain) */
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
 }
 .band.blau  { background:var(--blau);  color:var(--cream); }
@@ -97,8 +97,6 @@ bdi.ltr { direction:ltr; unicode-bidi:isolate; }
   --g-top:transparent; --g-bot:#663893; --g-bot-at:50% 100%; }
 :root[data-tone="blend"][data-kit="black"] { --k0:#080a09; --k1:#111111; --k2:#302f2a; --k3:#6e5e3c;
   --g-top:transparent; --g-bot:#8a7550; --g-bot-at:100% 100%; }
-:root[data-tone="blend"][data-kit="lace"] { --k0:#264d5b; --k1:#233c4c; --k2:#3a2136; --k3:#651928;
-  --g-top:#2f5a69; --g-top-at:50% 0%; --g-bot:#833c3a; --g-bot-at:50% 100%; }
 :root[data-tone="blend"][data-theme="dark"] { --dim:35%; }
 :root[data-tone="blend"] .band.blau  { background:var(--sky-blau); }
 :root[data-tone="blend"] .band.grana { background:var(--sky-grana); }
@@ -393,38 +391,6 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   --step-4:#1d1b16; --step-5:#26231c; --glow:#17130a;
   --ladder-1:#100f0c; --ladder-2:#1a1814; --ladder-3:#0e0d0a; --ladder-4:#261d0a;
 }
-/* lace kit: wide crimson and teal stripes, gold trim, and lace tracery instead of the knit */
-:root[data-kit="lace"] {
-  --blau:#1f3d40; --blau-deep:#152c2f; --navy:#0b1618;
-  --grana:#8e2c34; --grana-deep:#5a1820;
-  --cream:#f4e3cf; --cream-rgb:244 227 207; --gold:#e3b07a;
-  --step-4:#2d525a; --step-5:#3a6069; --glow:#1d3236;
-  --ground:#0e1a1c; --ground-2:#142427; --ink:#f2e4d4; --ink-soft:#c4b3a8;
-  --ladder-1:#18302f; --ladder-2:#23434a; --ladder-3:#172f34; --ladder-4:#5a1822;
-}
-:root[data-kit="lace"][data-theme="dark"] {
-  --blau:#142a2e; --blau-deep:#0d1d20; --navy:#020303;
-  --grana:#551821; --grana-deep:#380f16;
-  --cream:#c7aea0; --cream-rgb:199 174 160; --gold:#b98c58;
-  --ground:#000; --ground-2:#060909; --ink:#c7aea0; --ink-soft:#8a7a70; --rule:rgba(199,174,160,.16);
-  --step-4:#193438; --step-5:#1f3e43; --glow:#0c1a1c;
-  --ladder-1:#0d1b1c; --ladder-2:#142a2e; --ladder-3:#0d1d20; --ladder-4:#380f16;
-}
-:root[data-kit="lace"] .band::before { /* plain bands: the same cathedral fabric, sunk into the dark */
-  background:url(lace-art.webp) center top / max(100%, 900px) auto; opacity:.13; }
-:root[data-kit="lace"][data-theme="dark"] .band::before { opacity:.08; }
-/* coloured bands: the cathedral fabric itself, with a scrim on the side the words sit */
-:root[data-kit="lace"] .band:is(.grana, .blau, .navy):not(.top-band) { background:#071416; }
-:root[data-kit="lace"] .band:is(.grana, .blau, .navy):not(.top-band)::before { opacity:1;
-  background:linear-gradient(90deg, rgb(4 10 11 / .15), rgb(4 10 11 / .6) 70%), url(lace-art.webp) center top / max(100%, 900px) auto; }
-:root[data-kit="lace"][data-theme="dark"] .band:is(.grana, .blau, .navy):not(.top-band) { background:#000; }
-:root[data-kit="lace"][data-theme="dark"] .band:is(.grana, .blau, .navy):not(.top-band)::before { opacity:1;
-  background:linear-gradient(90deg, rgb(0 0 0 / .45), rgb(0 0 0 / .75) 70%), url(lace-art.webp) center top / max(100%, 900px) auto; }
-:root[data-tone="blend"][data-kit="lace"] .band.blau:not(.top-band)  { background:var(--sky-blau); }
-:root[data-tone="blend"][data-kit="lace"] .band.grana:not(.top-band) { background:var(--sky-grana); }
-:root[data-tone="blend"][data-kit="lace"] .band.navy:not(.top-band)  { background:var(--sky-navy); }
-:root[data-tone="blend"][data-kit="lace"] .band:is(.grana, .blau, .navy):not(.top-band)::before { opacity:.16;
-  background:url(lace-art.webp) center top / max(100%, 900px) auto; }
 /* the shirt rack: kits hang from a rail; the one the site wears steps forward */
 .rack { margin-bottom:14px; }
 .kit-ok { display:block; margin-top:10px; padding:8px 18px; text-align:center; font-weight:700; text-decoration:none;
