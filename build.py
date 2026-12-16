@@ -2066,23 +2066,149 @@ def graduates_world(r):
 </div></section>"""
 
 
-def build_graduates():
-    """graduates.html: the academy's players in the first team today, the legends, and Messi on La Masia."""
-    r = ""
-    # each graduate's name leads to his profile (which opens the review about him), or else to the review
-    def grad_name(g):
-        x = pdb_by_name(g["name_he"])
-        rev = REVIEW_OF.get(next((p["slug"] for p in D["players"] if p["name_he"] == g["name_he"]), ""))
-        href = f"{r}players/{x['id']}.html" if x else f"{r}reviews/{rev['slug']}.html" if rev else _squad_href(g, r)
-        return f'<a href="{href}">{e(g["name_he"])}</a>' if href else e(g["name_he"])
-    grads = "".join(f"<tr><td class='name'>{grad_name(g)}</td><td>{e(g['position_he'])}</td><td class='num'>{g['debut_year'] or ''}</td></tr>"
-                    for g in D["graduates_first_team"])
+# ---------------------------------------------------------------- graduates: the hall of fame and the first team's pitch
+
+def _pic(src, w, h, credit, page):
+    return {"s": src, "w": w, "h": h, "c": credit, "p": page}
+
+
+def hall_of_fame(r):
+    """The legends as a museum gallery: one exhibit each, the one in the middle lit. Only what the site holds is shown:
+    the years in the first team, the note, and where data/content.json (legends) or graduates.json give them, the position,
+    the years at La Masia, the shirt number and honours (fields pos_he, masia, number, honours). A missing fact is left out."""
     leg_review = {v["name"]: v for v in LEGENDS}
-    def leg_name(l):
+    land = {l[0]: l for l in LANDING}
+    items = []
+    for l in D["legends"]:
         v = next((x for n, x in leg_review.items() if l["name_he"].split()[-1] in n or n.split()[0] in l["name_he"]), None)
-        return f'<a href="reviews/{v["slug"]}.html">{e(l["name_he"])}</a>' if v else e(l["name_he"])
-    legends = "".join(f"<tr><td class='name'>{leg_name(l)}</td><td class='num'><bdi class='ltr'>{e(l['years'])}</bdi></td></tr>"
-                      for l in D["legends"])
+        g = next((x for x in GRAD["graduates"] if x["name_lat"] == l["name_lat"]), None)
+        pic = None
+        if v and v["slug"] in land:   # the landing screen's portrait of the man, cropped for a tall frame
+            _, _, artist, lic, page = land[v["slug"]]
+            pic = _pic(f"{r}assets/landing/{v['slug']}-man.jpg", 900, 1250, f"{artist}, {lic}", page)
+        elif v and PHOTOS.get(v["slug"]):
+            ph = PHOTOS[v["slug"]][0]
+            pic = _pic(r + ph["src"], ph["w"], ph["h"], SOCIAL if ph["license"] == "טלגרם" else f'{ph["artist"]}, {ph["license"]}', ph["page"])
+        masia = l.get("masia") or (f'{g["masia_from"]}-{g["masia_to"]}' if g and g.get("masia_from") and g.get("masia_to") else "")
+        items.append({"n": l["name_he"], "l": l["name_lat"], "y": l["years"], "m": masia, "pos": l.get("pos_he") or (g or {}).get("pos", ""),
+                      "num": l.get("number"), "h": l.get("honours", []), "note": l.get("note_he", ""), "ph": pic,
+                      "rev": f"{r}reviews/{v['slug']}.html" if v else ""})
+    def exhibit(k, it):
+        img = (f'<img src="{it["ph"]["s"]}" width="{it["ph"]["w"]}" height="{it["ph"]["h"]}" alt="{e(it["n"])}" loading="{"eager" if k < 2 else "lazy"}" decoding="async">'
+               if it["ph"] else f'<span class="hof-mono" aria-hidden="true">{e(initials(it["n"]))}</span>')
+        num = f'<span class="hof-num" aria-hidden="true">{it["num"]}</span>' if it["num"] else ""
+        facts = " · ".join(x for x in (e(it["pos"]), f'בקבוצה הראשונה <bdi class="num">{e(it["y"])}</bdi>') if x)
+        return (f'<li class="hof-item" data-k="{k}"><button type="button" class="hof-exhibit" aria-haspopup="dialog" aria-label="{e(it["n"])}, {e(it["y"])}">'
+                f'{num}<span class="hof-light" aria-hidden="true"></span><span class="hof-frame">{img}</span>'
+                f'<span class="hof-plaque"><strong>{e(it["n"])}</strong><span class="hof-lat" lang="en" dir="ltr">{e(it["l"])}</span>'
+                f'<span class="hof-facts">{facts}</span></span></button></li>')
+    blob = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    return f"""<section class="band hof" id="hall" aria-labelledby="hof-title">
+  <div class="hof-room" aria-hidden="true"></div>
+  <div class="wrap hof-head">
+    <h2 class="knit hof-title" id="hof-title">היכל התהילה</h2>
+    <p class="hof-lede">הגדולים שצמחו בלה מאסיה. גררו, החליקו או השתמשו בחצים, ולחצו על מוצג לפרטים.</p>
+  </div>
+  <div class="hof-stage">
+    <button type="button" class="hof-arrow hof-prev" aria-label="האגדה הקודמת">{arrow("M9 6l6 6-6 6")}</button>
+    <ol class="hof-track" tabindex="0" aria-label="היכל התהילה: {len(items)} אגדות">{"".join(exhibit(k, it) for k, it in enumerate(items))}</ol>
+    <button type="button" class="hof-arrow hof-next" aria-label="האגדה הבאה">{arrow("M15 6l-6 6 6 6")}</button>
+  </div>
+  <div class="wrap hof-foot"><div class="hof-progress" aria-hidden="true"><span></span></div><p class="hof-count num" aria-live="polite"><span>1</span> / {len(items)}</p></div>
+  <dialog class="hof-dialog" aria-labelledby="hofd-name"><div class="hofd">
+    <button type="button" class="hofd-close" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <figure class="hofd-pic"><img alt=""><figcaption></figcaption></figure>
+    <div class="hofd-text"><h3 id="hofd-name"></h3><p class="hofd-lat" lang="en" dir="ltr"></p><dl></dl><p class="hofd-note"></p><ul class="hofd-honours"></ul><p class="hofd-more"></p></div>
+  </div></dialog>
+  <script type="application/json" class="hof-data">{blob}</script>
+</section>"""
+
+
+# where each detailed position stands on the pitch (x: 0 left to 100 right as the team attacks up the page, y: 0 their goal-line ahead, 100 own)
+PITCH_SPOT = {"שוער": (50, 95), "בלם": (50, 85), "מגן שמאלי": (15, 74), "מגן ימני": (85, 74), "קשר אחורי": (50, 63),
+              "קשר מרכזי": (50, 46.5), "קשר התקפי": (50, 30), "קשר שמאלי": (16, 42), "קשר ימני": (84, 42),
+              "כנף שמאל": (16, 17), "כנף ימין": (84, 17), "חלוץ שני": (50, 22), "חלוץ": (50, 13)}
+PITCH_ZONE = {"שוער": "gk", "הגנה": "def", "קשר": "mid", "התקפה": "att"}
+
+
+def first_team_pitch(r):
+    """The academy's graduates in this season's first team, on a pitch at night: each where his position stands,
+    with his photo (or this season's shirt), name, number and position; a click opens his details beside the pitch."""
+    gft = {g["name_he"]: g for g in D["graduates_first_team"]}
+    men = []
+    for x in [x for x in PDB if x["team"] == "first-team"]:
+        t = tm_of("first-team", x["name_he"])
+        pos = t.get("tm_pos") or gft.get(x["name_he"], {}).get("position_he") or x["pos"]
+        if pos not in PITCH_SPOT:
+            pos = {"הגנה": "בלם", "קשר": "קשר מרכזי", "התקפה": "חלוץ", "שוער": "שוער"}.get(x["pos"], "קשר מרכזי")
+        key = player_photo_key(x)
+        ph = PHOTOS[key][0] if key else None
+        born = x.get("born") or t.get("born") or ""
+        g = gft.get(x["name_he"], {})
+        men.append({"id": x["id"], "n": x["name_he"], "l": x.get("name_lat") or "", "num": x.get("number"), "pos": pos,
+                    "zone": PITCH_ZONE.get(TM_GROUP.get(pos, x["pos"]), "mid"), "spot": PITCH_SPOT[pos],
+                    "b": born if len(born) == 10 and x["id"] not in NO_BIRTHDATE else "", "debut": g.get("debut_year"), "note": g.get("note_he", ""),
+                    "nat": t.get("nat", ""), "height": t.get("height", ""), "foot": t.get("foot", ""), "contract": t.get("contract", ""),
+                    "joined": t.get("joined", ""), "href": f"{r}players/{x['id']}.html",
+                    "ph": ({"s": r + ph["src"], "t": thumb(r + ph["src"]), "w": ph["w"], "h": ph["h"],
+                            "c": SOCIAL if ph["license"] == "טלגרם" else f'{ph["artist"]}, {ph["license"]}', "p": ph["page"]} if ph else None)})
+    # players who share a spot stand side by side on that line, spread so that no two overlap
+    by = {}
+    for m in men:
+        by.setdefault(m["spot"], []).append(m)
+    for (x0, y0), group in by.items():
+        k = len(group)
+        for i, m in enumerate(sorted(group, key=lambda m: m["num"] or 99)):
+            off = (i - (k - 1) / 2) * (28 if k <= 3 else 76 / k)
+            m["x"], m["y"] = max(9, min(91, x0 + off)), y0
+    # a gentle perspective: the far end of the pitch is a little narrower than the near one
+    def proj(x, y):
+        w = 0.84 + 0.16 * y / 100
+        return round(50 + (x - 50) * w, 2), y
+    def fig(m):
+        px, py = proj(m["x"], m["y"])
+        pic = (f'<img src="{m["ph"]["t"]}" width="240" height="300" alt="" loading="lazy" decoding="async">' if m["ph"]
+               else f'<img class="ft-kit" src="{r}assets/kit/front-s.webp?v={KIT_V}" width="260" height="382" alt="" loading="lazy" decoding="async">')
+        num = f'<b class="num">{m["num"]}</b>' if m["num"] else ""
+        return (f'<li class="ft-man" style="--x:{px}%;--y:{py}%"><button type="button" class="ft-player" data-id="{m["id"]}" data-zone="{m["zone"]}"'
+                f' aria-label="{e(m["n"])}, {e(m["pos"])}{", מספר " + str(m["num"]) if m["num"] else ""}">'
+                f'<span class="ft-fig">{pic}</span><span class="ft-plate">{num}<strong>{e(m["n"])}</strong><small>{e(m["pos"])}</small></span></button></li>')
+    # the pitch's lines, drawn in the same perspective (viewBox 100 x 140)
+    def P(x, y):
+        a, b = proj(x, y / 1.4)
+        return f"{a:.2f} {b * 1.4:.2f}"
+    def path(pts, close=False):
+        return "M" + " L".join(P(x, y) for x, y in pts) + (" Z" if close else "")
+    lines = [path([(4, 4), (96, 4), (96, 136), (4, 136)], True), path([(4, 70), (96, 70)]),
+             path([(24, 4), (24, 24), (76, 24), (76, 4)]), path([(38, 4), (38, 11), (62, 11), (62, 4)]),
+             path([(24, 136), (24, 116), (76, 116), (76, 136)]), path([(38, 136), (38, 129), (62, 129), (62, 136)])]
+    circle = path([(50 + 13 * __import__("math").cos(t / 24 * 6.2832), 70 + 13 * 1.4 * __import__("math").sin(t / 24 * 6.2832) / 1.4) for t in range(25)])
+    zones = {"att": (0, 22), "mid": (22, 68), "def": (68, 90), "gk": (90, 100)}
+    zone_paths = "".join(f'<path class="zone zone-{z}" d="{path([(0, a * 1.4), (100, a * 1.4), (100, b * 1.4), (0, b * 1.4)], True)}"/>' for z, (a, b) in zones.items())
+    blob = json.dumps({m["id"]: {k: v for k, v in m.items() if k not in ("spot", "x", "y")} for m in men}, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<section class="band ftp" id="first-team" aria-labelledby="ft-title">
+  <div class="wrap">
+    <h2 class="knit ftp-title" id="ft-title">בוגרי לה מאסיה בקבוצה הראשונה</h2>
+    <p class="ftp-lede"><span class="num">{len(men)}</span> בוגרי האקדמיה בסגל של העונה, כל אחד בעמדה שלו. לחצו על שחקן לפרטים.</p>
+    <div class="ftp-layout">
+      <div class="ft-pitch" data-zone="">
+        <div class="ft-grass" aria-hidden="true"></div>
+        <svg class="ft-lines" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">{zone_paths}<g class="lines">{"".join(f'<path d="{d}"/>' for d in lines)}<path d="{circle}"/></g></svg>
+        <ul class="ft-men" aria-label="הבוגרים בקבוצה הראשונה">{"".join(fig(m) for m in sorted(men, key=lambda m: m["y"]))}</ul>
+      </div>
+      <aside class="ft-panel" aria-live="polite" aria-label="פרטי השחקן">
+        <p class="ft-hint">בחרו שחקן על המגרש כדי לראות את הפרטים שלו.</p>
+      </aside>
+    </div>
+  </div>
+  <script type="application/json" class="ft-data">{blob}</script>
+</section>"""
+
+
+def build_graduates():
+    """graduates.html: the hall of fame, the academy's players in the first team today on a pitch, the world map, and Messi on La Masia."""
+    r = ""
     q = PICKS["messi_quote"]
     world = graduates_world(r)
     out = [head("בוגרים", "בוגרי לה מאסיה בעולם: מפה, כרטיסים ורשימה של הבוגרים שמשחקים מחוץ לברצלונה, הבוגרים בסגל הבוגרת והאגדות.", r, path="graduates.html"), topbar(r, "graduates")]
@@ -2090,12 +2216,10 @@ def build_graduates():
   <h1 class="knit knit-xl">בוגרים ואגדות</h1>
 </div></section>
 <div class="rib" aria-hidden="true"></div>
-<section class="band yarn"><div class="wrap split">
-  <table class="grid"><caption>בסגל הבוגרת היום</caption>
-    <thead><tr><th>שחקן</th><th>עמדה</th><th>בכורה</th></tr></thead><tbody>{grads}</tbody></table>
-  <table class="grid"><caption>אגדות</caption>
-    <thead><tr><th>שחקן</th><th>שנים</th></tr></thead><tbody>{legends}</tbody></table>
-</div></section>
+{hall_of_fame(r)}
+<div class="rib alt" aria-hidden="true"></div>
+{first_team_pitch(r)}
+<div class="rib" aria-hidden="true"></div>
 {world}
 <div class="rib alt" aria-hidden="true"></div>
 <section class="band grana"><div class="wrap">

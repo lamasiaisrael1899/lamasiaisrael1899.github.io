@@ -647,3 +647,116 @@ document.querySelectorAll('.lfilter').forEach(f => {
   addEventListener('hashchange', () => show(location.hash.slice(1), false));
   show(location.hash.slice(1), false);
 })();
+
+// The hall of fame (graduates page): a horizontal gallery; the exhibit nearest the middle is lit.
+// Arrows, the keyboard, a drag with the mouse or a swipe move through it; a click opens the exhibit.
+(() => {
+  const hall = document.querySelector('.hof');
+  if (!hall) return;
+  const track = hall.querySelector('.hof-track'), items = [...track.children], data = JSON.parse(hall.querySelector('.hof-data').textContent);
+  const prev = hall.querySelector('.hof-prev'), next = hall.querySelector('.hof-next'), bar = hall.querySelector('.hof-progress'), count = hall.querySelector('.hof-count span');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = -1;
+  function centre() {   // the exhibit whose middle is nearest the middle of the track
+    const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let best = 0, d = Infinity;
+    items.forEach((li, i) => { const r = li.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - mid); if (x < d) { d = x; best = i; } });
+    if (best === cur) return;
+    cur = best;
+    items.forEach((li, i) => li.classList.toggle('is-center', i === cur));
+    bar.style.setProperty('--p', `${(cur + 1) / items.length * 100}%`);
+    count.textContent = cur + 1;
+    prev.disabled = cur === 0; next.disabled = cur === items.length - 1;
+  }
+  const go = i => { i = Math.max(0, Math.min(items.length - 1, i)); items[i].scrollIntoView({ inline:'center', block:'nearest', behavior:still.matches ? 'auto' : 'smooth' }); };
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(centre); }, { passive:true });
+  addEventListener('resize', () => { cur = -1; centre(); });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  track.addEventListener('keydown', ev => {   // right to left: the next exhibit is to the left
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + 1); }
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); go(cur - 1); }
+    else if (ev.key === 'Home') { ev.preventDefault(); go(0); }
+    else if (ev.key === 'End') { ev.preventDefault(); go(items.length - 1); }
+  });
+  // drag with a mouse (fingers already scroll the track natively)
+  let drag = null, moved = false;
+  track.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse' || ev.button) return; drag = { x:ev.clientX, s:track.scrollLeft }; moved = false; });
+  addEventListener('pointermove', ev => {
+    if (!drag) return;
+    const dx = ev.clientX - drag.x;
+    if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('dragging'); }
+    if (moved) track.scrollLeft = drag.s - dx;
+  });
+  addEventListener('pointerup', () => { if (!drag) return; drag = null; if (moved) { track.classList.remove('dragging'); go(cur); } });
+  // the exhibit opened: its details in a dialog
+  const dlg = hall.querySelector('.hof-dialog'), fig = dlg.querySelector('.hofd-pic'), img = fig.querySelector('img');
+  function open(i) {
+    const p = data[i];
+    dlg.querySelector('h3').textContent = p.n;
+    dlg.querySelector('.hofd-lat').textContent = p.l;
+    if (p.ph) {
+      fig.classList.remove('mono'); img.hidden = false; img.src = p.ph.s; img.width = p.ph.w; img.height = p.ph.h; img.alt = p.n;
+      const a = Object.assign(document.createElement('a'), { href:p.ph.p, textContent:p.ph.c });
+      fig.querySelector('figcaption').replaceChildren('צילום: ', a);
+    } else {   // no photo on the site: his initials, in gold, where the picture would hang
+      fig.classList.add('mono'); img.hidden = true; img.removeAttribute('src'); fig.querySelector('figcaption').replaceChildren();
+      fig.dataset.mono = p.n.split(' ').map(w => w[0]).join('').slice(0, 2);
+    }
+    const rows = [['עמדה', p.pos], ['בלה מאסיה', p.m], ['בקבוצה הראשונה', p.y], ['מספר', p.num]].filter(r => r[1]);
+    dlg.querySelector('dl').replaceChildren(...rows.flatMap(([a, b]) => [Object.assign(document.createElement('dt'), { textContent:a }), Object.assign(document.createElement('dd'), { textContent:b })]));
+    dlg.querySelector('.hofd-note').textContent = p.note || '';
+    dlg.querySelector('.hofd-honours').replaceChildren(...(p.h || []).map(t => Object.assign(document.createElement('li'), { textContent:t })));
+    const more = dlg.querySelector('.hofd-more');
+    more.replaceChildren(...(p.rev ? [Object.assign(document.createElement('a'), { href:p.rev, textContent:'לסיקור המלא' })] : []));
+    dlg.showModal();
+  }
+  items.forEach((li, i) => li.querySelector('.hof-exhibit').addEventListener('click', ev => {
+    if (moved) { ev.preventDefault(); moved = false; return; }   // the end of a drag is not a click
+    if (i !== cur) { go(i); return; }   // an exhibit at the side first comes to the middle
+    open(i);
+  }));
+  dlg.querySelector('.hofd-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => items[cur]?.querySelector('.hof-exhibit').focus({ preventScroll:true }));
+  // the gallery opens on the first legend the site has a photo of, so the first thing lit is a face
+  const first = Math.max(0, data.findIndex(p => p.ph));
+  requestAnimationFrame(() => { items[first].scrollIntoView({ inline:'center', block:'nearest', behavior:'instant' }); centre(); });
+})();
+
+// The first team on a pitch (graduates page): pointing at a player lights his zone; a click shows his details beside the pitch.
+(() => {
+  const sec = document.querySelector('.ftp');
+  if (!sec) return;
+  const pitch = sec.querySelector('.ft-pitch'), panel = sec.querySelector('.ft-panel'), data = JSON.parse(sec.querySelector('.ft-data').textContent);
+  const btns = [...sec.querySelectorAll('.ft-player')], wide = matchMedia('(min-width:900.02px)');
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+  const age = b => { const [y, m, d] = b.split('-').map(Number), t = new Date(); return t.getFullYear() - y - ((t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) ? 1 : 0); };
+  const date = b => b.split('-').reverse().map(Number).join('.');
+  btns.forEach(b => {
+    b.setAttribute('aria-pressed', 'false');
+    const on = () => { pitch.dataset.zone = b.dataset.zone; }, off = () => { pitch.dataset.zone = sec.querySelector('.ft-player[aria-pressed="true"]')?.dataset.zone || ''; };
+    b.addEventListener('pointerenter', on); b.addEventListener('pointerleave', off); b.addEventListener('focus', on); b.addEventListener('blur', off);
+    b.addEventListener('click', () => show(b));
+  });
+  function show(b) {
+    const p = data[b.dataset.id];
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    pitch.dataset.zone = b.dataset.zone;
+    const box = el('div', 'ftd'), top = el('div', 'ftd-top'), fig = el('figure', 'ftd-pic'), img = new Image();
+    if (p.ph) { img.src = p.ph.s; img.width = p.ph.w; img.height = p.ph.h; img.alt = p.n; }
+    else { img.src = b.querySelector('img').src; img.className = 'ft-kit'; img.alt = ''; }
+    fig.append(img); if (p.num) fig.append(el('span', 'ftd-num', p.num));
+    const head = el('div'); head.append(el('h3', '', p.n), el('p', 'ftd-lat', p.l), el('p', 'ftd-pos', p.pos));
+    top.append(fig, head); box.append(top);
+    const rows = [['גיל', p.b ? `${age(p.b)} (נולד ${date(p.b)})` : ''], ['מספר חולצה', p.num], ['בכורה בקבוצה הראשונה', p.debut],
+                  ['בסגל הבוגר מאז', p.joined], ['לאום', p.nat], ['גובה', p.height], ['רגל חזקה', p.foot], ['חוזה עד', p.contract]].filter(r => r[1]);
+    const dl = el('dl'); rows.forEach(([a, v]) => dl.append(el('dt', '', a), el('dd', '', v))); box.append(dl);
+    if (p.note) box.append(el('p', 'ftd-note', p.note));
+    if (p.ph) { const c = el('p', 'ftd-credit', 'צילום: '), a = el('a', '', p.ph.c); a.href = p.ph.p; c.append(a); box.append(c); }
+    const more = el('p', 'ftd-more'), a = el('a', '', `לעמוד של ${p.n}`); a.href = p.href; more.append(a); box.append(more);
+    panel.replaceChildren(box);
+    if (!wide.matches) panel.scrollIntoView({ block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+})();
