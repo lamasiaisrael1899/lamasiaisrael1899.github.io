@@ -111,6 +111,19 @@
  ],
  "gavi": [
   {
+   "src": "assets/players/gavi/admin-2612.jpg",
+   "w": 642,
+   "h": 736,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.501,
+    0.298,
+    0.6
+   ]
+  },
+  {
    "src": "assets/players/gavi/1.jpg",
    "w": 800,
    "h": 1200,
@@ -348,6 +361,19 @@
   }
  ],
  "xavi-espart": [
+  {
+   "src": "assets/players/xavi-espart/admin-2612.jpg",
+   "w": 425,
+   "h": 488,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.501,
+    0.27,
+    0.5
+   ]
+  },
   {
    "src": "assets/players/xavi-espart/tg-22507.jpg",
    "w": 800,
@@ -913,6 +939,19 @@
  ],
  "lamine-yamal": [
   {
+   "src": "assets/players/lamine-yamal/admin-2612.jpg",
+   "w": 736,
+   "h": 843,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.481,
+    0.305,
+    0.6
+   ]
+  },
+  {
    "src": "assets/players/lamine-yamal/tg-600.jpg",
    "w": 800,
    "h": 789,
@@ -1118,6 +1157,19 @@
   }
  ],
  "alejandro-balde": [
+  {
+   "src": "assets/players/alejandro-balde/admin-2612.jpg",
+   "w": 493,
+   "h": 566,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.25,
+    0.6
+   ]
+  },
   {
    "src": "assets/players/alejandro-balde/tg-8362.jpg",
    "w": 800,
@@ -1931,6 +1983,51 @@
     0.423,
     0.274,
     0.641
+   ]
+  }
+ ],
+ "fermin-lopez": [
+  {
+   "src": "assets/players/fermin-lopez/admin-2612.jpg",
+   "w": 609,
+   "h": 699,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.493,
+    0.298,
+    0.6
+   ]
+  }
+ ],
+ "eric-garcia": [
+  {
+   "src": "assets/players/eric-garcia/admin-2612.jpg",
+   "w": 532,
+   "h": 610,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.501,
+    0.298,
+    0.6
+   ]
+  }
+ ],
+ "dani-olmo": [
+  {
+   "src": "assets/players/dani-olmo/admin-2612.jpg",
+   "w": 522,
+   "h": 599,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.299,
+    0.6
    ]
   }
  ]
