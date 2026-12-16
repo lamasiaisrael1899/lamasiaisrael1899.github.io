@@ -7,6 +7,9 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const me = document.querySelector('script[src*="locker.js"]');
   const DIGITS = new URL('kit/n/', me ? me.src : location.href).href, KIT_V = (document.querySelector('.locker')?.dataset.kitv) || '';
+  // the ten digits are fetched while the page is idle, so a shirt opens with its number already there
+  const warm = () => { for (let d = 0; d < 10; d++) { const i = new Image(); i.decoding = 'async'; i.src = `${DIGITS}${d}.webp?v=${KIT_V}`; i.decode?.().catch(() => {}); } };
+  if (document.readyState === 'complete') (window.requestIdleCallback || setTimeout)(warm); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(warm));
   const MONTHS = d => d.split('-').reverse().map(Number).join('.');
   const age = born => { const [y, m, d] = born.split('-').map(Number), t = new Date();
     return t.getFullYear() - y - ((t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) ? 1 : 0); };
