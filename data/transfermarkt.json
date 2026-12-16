@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word.",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16.",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -476,6 +476,21 @@
     ],
     "contract_until": "2028-06-30",
     "market_value_eur": "50K"
+   },
+   {
+    "name_he": "חמזה עבדלקארים",
+    "name_lat": "Hamza Abdelkarim",
+    "number": 19,
+    "pos": "Centre-Forward",
+    "born": "2008-01-01",
+    "height_m": 1.82,
+    "foot": "both",
+    "nat": [
+     "EG"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2030-06-30",
+    "market_value_eur": "10.00M"
    }
   ],
   "juvenil-b": [
