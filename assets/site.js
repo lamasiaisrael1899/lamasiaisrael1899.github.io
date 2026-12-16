@@ -570,11 +570,17 @@ document.querySelectorAll('.fav[data-fav]').forEach(b => {
 (() => {
   const btn = document.querySelector('.menu-btn'), nav = document.getElementById('main-nav');
   if (!btn || !nav) return;
-  const set = open => { btn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); document.documentElement.classList.toggle('menu-open', open); };
+  // each row's place in the line, so they come in one after another
+  nav.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', i));
+  const set = open => {
+    if (open) nav.style.setProperty('--menu-top', `${Math.round(btn.closest('header').getBoundingClientRect().bottom)}px`);
+    btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'סגירת התפריט' : 'תפריט');
+    nav.classList.toggle('open', open); document.documentElement.classList.toggle('menu-open', open);
+  };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', ev => { if (ev.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
   nav.addEventListener('click', ev => { if (ev.target.closest('a')) set(false); });
-  matchMedia('(min-width:861px)').addEventListener('change', () => set(false));
+  matchMedia('(min-width:1000px)').addEventListener('change', () => set(false));
 })();
 
 // List filters (reviews, articles, news): each select filters by the item's data attribute of its name; an attribute

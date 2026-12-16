@@ -178,7 +178,7 @@ def topbar(r, current=None, home=False):
     return f"""<header class="band blau top-band float" style="padding-block:0">
   <div class="wrap top">
     <a class="brand" href="{brand}"><img src="{r}assets/logo/full.webp" alt="" width="48" height="50">{SITE}</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></svg></button>
     <nav aria-label="ניווט ראשי" id="main-nav"><ul>{''.join(items)}</ul>
       <ul class="nav-more" aria-label="עוד באתר"><li><a href="{r}players/index.html">כל השחקנים</a></li><li><a href="{r}seasons.html">ארכיון עונות</a></li><li><a href="{r}compare.html">השוואת שחקנים</a></li><li><a href="{r}quiz.html">חידון</a></li><li><a href="{r}favorites.html">השחקנים שלי</a></li></ul></nav>
     <button class="find" type="button" aria-haspopup="dialog" aria-controls="search" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>

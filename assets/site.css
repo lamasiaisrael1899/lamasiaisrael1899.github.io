@@ -1079,18 +1079,45 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .menu-btn { display:none; flex:none; width:44px; height:44px; place-items:center; background:none; color:inherit; cursor:pointer;
   border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; }
 .menu-btn svg { width:24px; height:24px; }
-.menu-btn[aria-expanded="true"] { background:var(--cream); color:var(--blau-deep); }
 .nav-more { display:none !important; }
 @media (max-width:999.98px) {   /* the menu folds behind its button while its row would not fit in one line */
   .js .menu-btn { display:grid; order:3; }
-  .js .float nav { display:none; position:absolute; inset-inline:0; top:100%; z-index:60; max-height:calc(100dvh - 70px); overflow-y:auto;
-    padding:12px var(--pad) 20px; background:var(--blau-deep); border-bottom:2px solid var(--gold); box-shadow:0 18px 30px rgb(0 0 0 / .45); }
-  .js .float nav.open { display:block; }
-  .js .float nav ul { display:grid; grid-template-columns:1fr 1fr; gap:8px; overflow:visible; flex-wrap:wrap; }
-  .js .float nav a { display:flex; align-items:center; min-height:48px; padding:8px 12px; font-size:1.3rem; white-space:normal; }
-  .js .float nav .nav-more { display:grid !important; margin-top:14px; padding-top:14px; border-top:1px solid rgb(var(--cream-rgb) / .25); }
-  .js .float nav .nav-more a { font-size:1.1rem; min-height:44px; }
+  /* the open menu: a sheet from under the header to the bottom of the screen, its rows coming in one after another */
+  .js .float nav { display:block; position:fixed; inset-inline:0; top:var(--menu-top, 72px); bottom:0; z-index:60; overflow-y:auto; overscroll-behavior:contain;
+    padding:6px var(--pad) calc(28px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, var(--blau-deep) 0%, var(--navy) 85%);
+    border-top:2px solid var(--gold); visibility:hidden; opacity:0; transform:translateY(-14px);
+    transition:opacity .22s ease, transform .3s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .3s; }
+  .js .float nav.open { visibility:visible; opacity:1; transform:none; transition:opacity .25s ease, transform .45s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+  .js .float nav ul { display:block; overflow:visible; }
+  .js .float nav li { opacity:0; transform:translateY(10px); transition:opacity .2s ease, transform .2s ease; }
+  .js .float nav.open li { opacity:1; transform:none; transition:opacity .35s ease calc(60ms + var(--i, 0) * 32ms), transform .45s cubic-bezier(.16, 1, .3, 1) calc(60ms + var(--i, 0) * 32ms); }
+  .js .float nav > ul:first-child li + li { border-top:1px solid rgb(var(--cream-rgb) / .12); }
+  .js .float nav > ul:first-child a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:6px 4px;
+    font:700 1.5rem/1.1 var(--ui); white-space:normal; color:var(--cream); background:none !important; border:0; border-radius:0; }
+  .js .float nav > ul:first-child a::after { content:""; flex:none; width:9px; height:9px; border-left:2px solid currentColor; border-bottom:2px solid currentColor;
+    transform:rotate(45deg); opacity:.45; transition:transform .25s, opacity .25s; }
+  .js .float nav > ul:first-child a:hover::after, .js .float nav > ul:first-child a:focus-visible::after { transform:translateX(-4px) rotate(45deg); opacity:.9; }
+  .js .float nav > ul:first-child a[aria-current="page"] { color:var(--gold); }
+  .js .float nav > ul:first-child a[aria-current="page"]::before { content:""; position:absolute; inset-inline-start:calc(-1 * var(--pad)); width:4px; height:28px; background:var(--gold); }
+  .js .float nav > ul:first-child li { position:relative; }
+  /* the extras: small pills under their own label */
+  .js .float nav .nav-more { display:flex !important; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:16px; border-top:1px solid rgb(var(--cream-rgb) / .22); }
+  .js .float nav .nav-more::before { content:"עוד באתר"; flex-basis:100%; margin-bottom:2px; font:700 .8rem/1 var(--body); letter-spacing:.08em; color:rgb(var(--cream-rgb) / .6); }
+  .js .float nav .nav-more a { display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; font:600 1rem/1 var(--body); color:var(--cream);
+    background:none; border:1.5px solid rgb(var(--cream-rgb) / .3); border-radius:999px; }
+  .js .float nav .nav-more a:hover { border-color:var(--gold); color:var(--gold); background:none; }
+  html.menu-open { overflow:hidden; }
   .find, .gear { width:44px; height:44px; }
+}
+/* the button's three lines turn into a cross while the menu is open */
+.menu-btn line { transform-box:fill-box; transform-origin:center; transition:transform .3s cubic-bezier(.16, 1, .3, 1), opacity .2s; }
+.menu-btn[aria-expanded="true"] { background:none; color:var(--gold); border-color:var(--gold); }
+.menu-btn[aria-expanded="true"] .l1 { transform:translateY(5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .l2 { opacity:0; transform:scaleX(.2); }
+.menu-btn[aria-expanded="true"] .l3 { transform:translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .js .float nav, .js .float nav.open, .js .float nav li, .js .float nav.open li, .menu-btn line { transition:none !important; }
+  .js .float nav, .js .float nav li { transform:none; }
 }
 .duo figcaption { font-size:.75rem; }
 @media (max-width:900px) { .duo figcaption { font-size:.78rem; } }
