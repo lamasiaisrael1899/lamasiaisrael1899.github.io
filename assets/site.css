@@ -1133,3 +1133,8 @@ table.grid td a, .about-list a { display:inline-block; padding-block:4px; }
 .share:first-child { margin-top:0; }
 svg.defs { position:absolute; width:0; height:0; overflow:hidden; }
 h1.knit .lat { font-size:.56em; }   /* a team page heading: the Latin name about a fifth smaller than the Hebrew one */
+/* a player's page: the heading block close together (crumbs, name, Latin name, tools) */
+.player-head .crumbs { margin-bottom:8px; }
+.player-head .lat { line-height:1.2; margin-top:8px; }
+.player-head .ptools { margin-top:14px; }
+.player-head h1 { margin-block:-.18em -.12em; }   /* the name's line box is taller than its letters */

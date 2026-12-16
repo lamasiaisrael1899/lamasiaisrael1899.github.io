@@ -1043,12 +1043,6 @@ def build_player(p):
     """players/<slug>.html: one player's page: the data, then the channel's words about them."""
     r = "../"
     band = "grana" if p["slug"] in ("orian-goren", "omri-weiss-sharabi") else "blau"
-    team_link = f'<a href="{r}teams/{p["team"]}.html">{e(team_name(p["team"]))}</a>'
-    cap = [team_link, e(p["position_he"])]
-    if p.get("born") and p["slug"] != "omri-weiss-sharabi":
-        cap.append(f'<span class="num">נולד {date_he(p["born"])}{age_span(p["born"])}</span>')
-    if p.get("nationality_he"):
-        cap.append(e(p["nationality_he"]))
     v = REVIEW_OF.get(p["slug"])
     if v:   # the opening of their review, and the way to the rest
         story = (f'<h2 class="knit knit-m">מתוך הסיקור</h2>{paras(v["id"], 2)}'
@@ -1061,13 +1055,11 @@ def build_player(p):
                 data=person_ld(PDB_ID[p["slug"]])),
            topbar(r)]
     out.append(f"""<main id="main">
-<section class="band {band} page-head">
+<section class="band {band} page-head player-head">
   <div class="wrap">
     <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{p['team']}.html">{e(team_name(p['team']))}</a></p>
     <h1 class="knit knit-xl">{e(p['name_he'])}</h1>
     <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
-    <p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem">{''.join(f'<span>{c}</span>' for c in cap)}</p>
-    <p style="margin-top:14px"><span class="tag" style="background:var(--gold);color:var(--navy)">{e(p['status_tag'])}</span></p>
     {fav_tools(p['slug'], r)}
   </div>
 </section>
@@ -1195,7 +1187,7 @@ def build_profile(x):
     title = f"{x['name_he']} ({team})" if not pdb_by_name(x["name_he"]) else x["name_he"]   # two players of one name: the team tells them apart
     out = [head(title, desc, r, path=href, image=first_src(key) if key else None, kind="profile", data=person_ld(x)), topbar(r, "teams")]
     out.append(f"""<main id="main">
-<section class="band blau page-head">
+<section class="band blau page-head player-head">
   <div class="wrap">
     <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a></p>
     <h1 class="knit knit-xl">{e(x['name_he'])}</h1>
