@@ -626,3 +626,24 @@ document.querySelectorAll('.lfilter').forEach(f => {
     history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
   });
 });
+
+// Tabs (the reviews page): one panel at a time, picked by the address's #id so a link can open any of them.
+// Without JS every panel is simply shown one after another.
+(() => {
+  const nav = document.querySelector('.tabs');
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a[data-tab]')], panels = links.map(a => document.getElementById(a.dataset.tab)).filter(Boolean);
+  if (!panels.length) return;
+  const ids = new Set(panels.map(p => p.id));
+  function show(id, scroll) {
+    if (!ids.has(id)) id = panels[0].id;
+    panels.forEach(p => { p.hidden = p.id !== id; });
+    links.forEach(a => a.dataset.tab === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const panel = document.getElementById(id);
+    panel.querySelectorAll('.band, .rib').forEach(b => b.classList.add('is-open'));
+    if (scroll) nav.scrollIntoView({ block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  links.forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); history.replaceState(history.state, '', location.pathname + location.search + '#' + a.dataset.tab); show(a.dataset.tab, false); }));
+  addEventListener('hashchange', () => show(location.hash.slice(1), false));
+  show(location.hash.slice(1), false);
+})();

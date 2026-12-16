@@ -961,10 +961,16 @@ def build_reviews_index():
     out = [head("סיקורים", "סיקורי שחקנים של לה מאסיה: מאיפה הגיעו ואיך צמחו באקדמיה.", r, path="reviews/"), topbar(r, "reviews")]
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">סיקורים</h1>
+  <nav class="tabs" aria-label="סוג הסיקורים"><ul class="chips">
+    <li><a href="#current" data-tab="current">שחקני האקדמיה</a></li>
+    <li><a href="#failed" data-tab="failed" title="{e(PICKS["review_failed"])}">הכשרונות שנכשלו</a></li>
+    <li><a href="#legends" data-tab="legends">אגדות</a></li>
+  </ul></nav>
 </div></section>
+<div class="tab-panel" id="current">
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
-  <h2 class="knit knit-m" id="cur-title">שחקני האקדמיה</h2>
+  <h2 class="knit knit-m" id="cur-title">שחקני האקדמיה בהווה ובעבר</h2>
   <form class="tfilter lfilter" data-items="#cur-list .rcard" data-groups="#cur-list .rblock" aria-label="סינון סיקורים">
     <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{"".join(f'<option value="{sl}">{e("הקבוצה הבוגרת" if sl == "first-team" else team_name(sl))}</option>' for _, rungs in LADDER for sl, *_ in rungs if any((REVIEW_PLAYER.get(v["slug"]) or {}).get("team") == sl for v in CURRENT))}</select></label>
     <label>שנתון<select name="year"><option value="">כל השנתונים</option>{"".join(f"<option>{y}</option>" for y in sorted({(REVIEW_PLAYER.get(v["slug"]) or {}).get("born", "")[:4] for v in CURRENT} - {""}, reverse=True))}</select></label>
@@ -975,16 +981,21 @@ def build_reviews_index():
   {''.join(f'<div class="rblock"><h3 class="knit knit-s rgroup">{e(g)}</h3><ul class="reviews">' + ''.join(rcard(v, r, i) for i, v in enumerate(x for x in CURRENT if x["group"] == g)) + '</ul></div>' for g in GROUPS)}
   </div>
 </div></section>
+</div>
+<div class="tab-panel" id="failed">
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn" aria-labelledby="fail-title"><div class="wrap">
   <h2 class="knit knit-m" id="fail-title">{e(PICKS["review_failed"])}</h2>
   <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(FAILED))}</ul>
 </div></section>
+</div>
+<div class="tab-panel" id="legends">
 <div class="rib alt" aria-hidden="true"></div>
 <section class="band yarn2" aria-labelledby="leg-title"><div class="wrap">
   <h2 class="knit knit-m" id="leg-title">אגדות</h2>
   <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(LEGENDS))}</ul>
 </div></section>
+</div>
 </main>""")
     out.append(footer(r))
     (ROOT / "reviews").mkdir(exist_ok=True)

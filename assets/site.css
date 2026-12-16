@@ -1142,3 +1142,9 @@ h1.knit .lat { font-size:.56em; }   /* a team page heading: the Latin name about
 .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 /* links that stand alone in a cell or a fact (not inside a sentence): tall enough to tap on a phone */
 td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-block:4px; }
+/* tabs under a page heading (the reviews page): one group of texts at a time */
+.tabs { margin-top:18px; }
+.tabs .chips a { min-height:42px; display:inline-flex; align-items:center; padding:6px 14px; font:700 1rem/1.2 var(--body); white-space:nowrap; }
+.tabs .chips a[aria-current] { background:var(--cream); color:var(--navy); border-color:var(--cream); }
+.tab-panel[hidden] { display:none; }
+@media (max-width:480px) { .tabs .chips { gap:6px; } .tabs .chips a { padding:6px 10px; font-size:.92rem; } }
