@@ -7,10 +7,12 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const me = document.querySelector('script[src*="locker.js"]');
   const DIGITS = new URL('kit/n/', me ? me.src : location.href).href, DIGITS_GK = new URL('kit/n-gk/', me ? me.src : location.href).href, KIT_V = (document.querySelector('.locker')?.dataset.kitv) || '';
-  // the ten digits are fetched while the page is idle, so a shirt opens with its number already there
-  const warm = () => { for (let d = 0; d < 10; d++) { const i = new Image(); i.decoding = 'async'; i.src = `${DIGITS}${d}.webp?v=${KIT_V}`; i.decode?.().catch(() => {});
-    if (document.querySelector('.hang.gk')) { const j = new Image(); j.src = `${DIGITS_GK}${d}.webp?v=${KIT_V}`; } } };
-  if (document.readyState === 'complete') (window.requestIdleCallback || setTimeout)(warm); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(warm));
+  // the digits this page's shirts need are fetched at once (not when a shirt opens), decoded, and kept:
+  // an opened shirt shows copies of these, which the browser draws straight from memory
+  const FIG = new Map(), figSrc = (gk, d) => `${gk ? DIGITS_GK : DIGITS}${d}.webp?v=${KIT_V}`;
+  const need = new Set();
+  document.querySelectorAll('.locker-data').forEach(el => { try { JSON.parse(el.textContent).forEach(p => { if (p.num) String(p.num).split('').forEach(d => need.add(figSrc(p.gk, d))); }); } catch (e) {} });
+  need.forEach(src => { const i = new Image(); i.fetchPriority = 'high'; i.decoding = 'async'; i.src = src; i.decode?.().catch(() => {}); FIG.set(src, i); });
   const MONTHS = d => d.split('-').reverse().map(Number).join('.');
   const age = born => { const [y, m, d] = born.split('-').map(Number), t = new Date();
     return t.getFullYear() - y - ((t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) ? 1 : 0); };
@@ -58,7 +60,7 @@
     const back = stage.querySelector('.back .num');
     back.classList.toggle('digits', !!p.num);
     if (p.num) {   // gold figures on the outfield shirt, white ones on the goalkeeper's
-      back.replaceChildren(...String(p.num).split('').map(d => Object.assign(new Image(), { src:`${p.gk ? DIGITS_GK : DIGITS}${d}.webp?v=${KIT_V}`, alt:'', decoding:'async' })));
+      back.replaceChildren(...String(p.num).split('').map(d => { const src = figSrc(p.gk, d), i = FIG.get(src)?.cloneNode() || Object.assign(new Image(), { src }); i.alt = ''; i.decoding = 'sync'; return i; }));
       back.setAttribute('aria-label', p.num);
     } else { back.textContent = p.num || ''; back.removeAttribute('aria-label'); }
     // the full name on the back: first name(s) above, the surname below, sized by the longer line (--len also sizes the position)
