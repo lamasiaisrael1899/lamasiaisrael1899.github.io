@@ -159,7 +159,7 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 
 # the menu links: (address, label, section)
-NAV = [("reviews/index.html", "סיקורים", "reviews"), ("articles/index.html", "כתבות", "articles"),
+NAV = [("reviews/index.html", "סיקורים", "reviews"), ("articles/index.html", "כתבות", "articles"), ("news/index.html", "אקטואליה", "news"),
        ("teams/index.html", "קבוצות", "teams"), ("transfers.html", "הגעות ועזיבות", "transfers"),
        ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
        ("lineup.html", "בניית הרכב", "lineup"),
@@ -899,7 +899,6 @@ def build_articles_index():
     out = [head("כתבות", "הכתבות הארוכות על לה מאסיה: ניתוחים, סיכומים ורקע על השחקנים והקבוצות של האקדמיה.", r, path="articles/"), topbar(r, "articles")]
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">כתבות</h1>
-  <p class="lede">{len(arts)} כתבות ארוכות. העדכונים הקצרים נמצאים ב<a href="{r}news/index.html">אקטואליה</a>.</p>
 </div></section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band grana"><div class="wrap">
@@ -915,10 +914,9 @@ def build_news_index():
     """news/index.html: every short news item, newest first."""
     r = "../"
     items = all_news()
-    out = [head("אקטואליה", "העדכונים הקצרים מלה מאסיה: תוצאות, זימונים, פציעות והעברות, מהחדש לישן.", r, path="news/"), topbar(r, "articles")]
+    out = [head("אקטואליה", "העדכונים הקצרים מלה מאסיה: תוצאות, זימונים, פציעות והעברות, מהחדש לישן.", r, path="news/"), topbar(r, "news")]
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">אקטואליה</h1>
-  <p class="lede">{len(items)} עדכונים קצרים. הכתבות הארוכות נמצאות ב<a href="{r}articles/index.html">כתבות</a>.</p>
 </div></section>
 <div class="rib" aria-hidden="true"></div>
 <section class="band yarn"><div class="wrap">
@@ -1790,7 +1788,7 @@ def build_news(it):
   <p class="meta"><span class="{'tag grana' if o['tag'] in ('קבוצה בוגרת', 'נבחרות') else 'tag'}">{e(o['tag'])}</span><time>{date_he(post(o['id'])['date'])}</time></p>
   <h4>{e(o['title'])}</h4>
 </a></li>""" for o in [o for o in PICKS["news"] if o["id"] != it["id"]][:10])
-    out = [head(it["title"], excerpt(opening(it["id"]), 150), r, path=f"news/{it['id']}.html", image=next((f"assets/news/{f.name}" for f in sorted((ROOT / "assets/news").glob(f"{it['id']}-*.jpg"))), None), kind="article", data=({"@type": "NewsArticle", "headline": it["title"], "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER}, crumbs_ld(("אקטואליה", "news/"), (it["title"], f"news/{it['id']}.html")))), topbar(r, "articles")]
+    out = [head(it["title"], excerpt(opening(it["id"]), 150), r, path=f"news/{it['id']}.html", image=next((f"assets/news/{f.name}" for f in sorted((ROOT / "assets/news").glob(f"{it['id']}-*.jpg"))), None), kind="article", data=({"@type": "NewsArticle", "headline": it["title"], "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER}, crumbs_ld(("אקטואליה", "news/"), (it["title"], f"news/{it['id']}.html")))), topbar(r, "news")]
     out.append(f"""<main id="main">
 <article>
 <header class="band grana page-head">
