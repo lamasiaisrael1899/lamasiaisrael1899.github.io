@@ -1560,10 +1560,9 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 <symbol id="lk-front" viewBox="0 0 200 240"><image href="../assets/kit/front.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
 <symbol id="lk-back" viewBox="0 0 200 240"><image href="../assets/kit/back.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
 <symbol id="lk-rack" viewBox="0 0 200 240"><image href="../assets/kit/front-s.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
-<symbol id="lk-front-gk" viewBox="0 0 200 240"><use href="#lk-body-gk" fill="url(#lk-gk)"/><use href="#lk-body-gk" fill="url(#lk-gkfade)"/><use href="#lk-body-gk" fill="url(#lk-shade)"/><use href="#lk-body-gk" fill="url(#lk-fold)"/>
-<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#0e6b30" stroke-width="7"/></symbol>
-<symbol id="lk-back-gk" viewBox="0 0 200 240"><use href="#lk-body-gk" fill="url(#lk-gk)"/><use href="#lk-body-gk" fill="url(#lk-gkfade)"/><use href="#lk-body-gk" fill="url(#lk-shade)"/><use href="#lk-body-gk" fill="url(#lk-fold)"/>
-<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#0e6b30" stroke-width="7"/></symbol>
+<symbol id="lk-front-gk" viewBox="0 0 200 240"><image href="../assets/kit/gk-front.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
+<symbol id="lk-back-gk" viewBox="0 0 200 240"><image href="../assets/kit/gk-back.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
+<symbol id="lk-rack-gk" viewBox="0 0 200 240"><image href="../assets/kit/gk-front-s.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
 <symbol id="lk-hanger" viewBox="0 0 200 60"><path d="M100 30 V16 a8 8 0 1 0 -8 -8" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linecap="round"/><path d="M100 30 L40 56 H160 Z" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linejoin="round"/></symbol>
 </defs></svg>"""
 # the kit's pictures carry a short hash of their bytes, so a new picture is fetched at once and not served from a cache
@@ -1672,10 +1671,10 @@ def locker(slug, r, defs=True):
             d = locker_player(m, slug, r)
             data.append(d)
             kit = "-gk" if d["gk"] else ""
-            num = f'<b class="num">{d["num"]}</b>' if d["num"] and d["gk"] else ""   # the kit's real front has no number; the drawn goalkeeper shirts keep theirs
+            num = ""   # the kits' real fronts carry no number (it is on the back, when a shirt opens)
             shirts.append(f'<li><button type="button" class="hang{" gk" if d["gk"] else ""}" data-k="{k}" aria-label="{e(d["n"])}{", מספר " + str(d["num"]) if d["num"] else ""}">'
                           f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
-                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="{'#lk-front-gk' if kit else '#lk-rack'}"/></svg>{num}</span>'
+                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-rack{kit}"/></svg>{num}</span>'
                           f'<span class="hname" aria-hidden="true"><span class="short">{e(d["n"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
