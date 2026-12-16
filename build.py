@@ -1582,6 +1582,19 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 NUMBERED = {"barca-atletic", "first-team"}
 
 
+# Hebrew names for the clubs and leagues of the graduates (data/clubs_he.json); a name it lacks stays as it is
+CLUBS_HE = json.loads((ROOT / "data/clubs_he.json").read_text(encoding="utf-8"))
+
+
+def club_he(name):
+    """"Getafe / Las Palmas" -> "חטאפה / לאס פאלמאס"."""
+    return " / ".join(CLUBS_HE["clubs"].get(x.strip(), x.strip()) for x in name.split("/")) if name else ""
+
+
+def league_he(name):
+    return CLUBS_HE["leagues"].get(name, name) if name else ""
+
+
 # what Transfermarkt shows for a team's players (data/transfermarkt.json, copied from screenshots the admin sends)
 TM = json.loads((ROOT / "data/transfermarkt.json").read_text(encoding="utf-8"))
 TM_POS = {"Goalkeeper": "שוער", "Centre-Back": "בלם", "Left-Back": "מגן שמאלי", "Right-Back": "מגן ימני",
@@ -1975,10 +1988,17 @@ def graduates_world(r):
     def yrs(g):
         a, b = g.get("masia_from"), g.get("masia_to")
         return f"{a}–{b}" if a and b else str(a or b or "")
-    def step(c):
+    def step(c, league=""):
         to = c.get("to") if isinstance(c.get("to"), int) else ""
-        return (f'<li><bdi class="num" dir="ltr">{c.get("from", "")}{"–" + str(to) if to else "–" if c.get("from") else ""}</bdi> <bdi>{e(c["club"])}</bdi>'
-                f'{" <small>(השאלה)</small>" if c.get("loan") else ""}</li>')
+        where = ", ".join(e(x) for x in (c.get("country"), league) if x)
+        return (f'<li><bdi class="num" dir="ltr">{c.get("from", "")}{"–" + str(to) if to else "–" if c.get("from") else ""}</bdi> <bdi>{e(club_he(c["club"]))}</bdi>'
+                f'{" <small>(השאלה)</small>" if c.get("loan") else ""}{f" <small class=\"where\">· {where}</small>" if where else ""}</li>')
+    def path(g):
+        """The career from Barcelona on; the current club (the last step, when it is the club the graduate plays for) gets its league."""
+        steps = from_barca(g["career"])
+        last = steps[-1] if steps else None
+        cur = last and not isinstance(last.get("to"), int) and club_he(last["club"]) == club_he(g.get("club") or "")
+        return "".join(step(c, league_he(g.get("league")) if cur and c is last else "") for c in steps)
     def from_barca(career):
         """The career as the page shows it: from Barcelona on (the clubs before it stay in graduates.json)."""
         k = next((i for i, c in enumerate(career) if re.search(r"barcelona|barça|barca", c["club"], re.I)), 0)
@@ -1999,7 +2019,7 @@ def graduates_world(r):
             club += f' <small class="loan">בהשאלה מ־<bdi>{e(g["parent"])}</bdi></small>'
         attrs = (f'data-country="{e(g.get("country", ""))}" data-geo="{GEO.get(g.get("country"), "")}" data-league="{e(g.get("league", ""))}" '
                  f'data-pos="{e(g.get("pos", ""))}" data-b="{g.get("born", "")}" data-text="{e(" ".join(str(g.get(k, "")) for k in ("name_he", "name_lat", "club_he", "club")))}"')
-        where = " · ".join(e(x) for x in (g.get("country"), g.get("league")) if x)
+        where = " · ".join(e(x) for x in (g.get("country"), league_he(g.get("league"))) if x)
         age = f'<span data-born="{g["born"]}">{age_on(g["born"], BUILT)}</span>' if g.get("born") else "–"
         cards.append(f"""<li class="gcard" {attrs}>
   <span class="gface" aria-hidden="true">{face(g)}</span>
@@ -2007,11 +2027,11 @@ def graduates_world(r):
   <p class="gmeta">{e(g.get('pos', ''))}{' · ' + e(g['pos2']) if g.get('pos2') else ''} · בן {age}</p>
   <p class="gclub">{club or 'ללא קבוצה'}</p><p class="gmeta">{where or 'שחקן חופשי'}</p>
   <p class="gmeta">בלה מאסיה: <bdi class="num" dir="ltr">{yrs(g)}</bdi></p>
-  {f'<details class="gcareer"><summary>מסלול הקריירה</summary><ol>{"".join(step(c) for c in from_barca(g["career"]))}</ol></details>' if g.get('career') else ''}
+  {f'<details class="gcareer"><summary>מסלול הקריירה</summary><ol>{path(g)}</ol></details>' if g.get('career') else ''}
   {review(g)}</div>
 </li>""")
         rows.append(f'<tr {attrs}><td class="name">{e(g["name_he"])}</td><td class="num" data-l="גיל">{age}</td><td data-l="עמדה">{e(g.get("pos", ""))}</td>'
-                    f'<td data-l="מועדון">{club or "ללא קבוצה"}</td><td data-l="מדינה">{e(g.get("country", "")) or "–"}</td><td data-l="ליגה">{e(g.get("league", "")) or "–"}</td>'
+                    f'<td data-l="מועדון">{club or "ללא קבוצה"}</td><td data-l="מדינה">{e(g.get("country", "")) or "–"}</td><td data-l="ליגה">{e(league_he(g.get("league"))) or "–"}</td>'
                     f'<td class="num" data-l="בלה מאסיה"><bdi dir="ltr">{yrs(g)}</bdi></td></tr>')
     opts = lambda key: "".join(f"<option>{e(v)}</option>" for v in sorted({g.get(key) for g in gs if g.get(key)}))
     return f"""<div class="rib alt" aria-hidden="true"></div>
@@ -2023,7 +2043,7 @@ def graduates_world(r):
   </div>
   <form class="tfilter" id="gfilter" aria-label="סינון בוגרים">
     <label>מדינה<select name="country"><option value="">כל המדינות</option>{opts('country')}</select></label>
-    <label>ליגה<select name="league"><option value="">כל הליגות</option>{opts('league')}</select></label>
+    <label>ליגה<select name="league"><option value="">כל הליגות</option>{"".join(f'<option value="{e(v)}">{e(league_he(v))}</option>' for v in sorted({g["league"] for g in gs if g.get("league")}, key=league_he))}</select></label>
     <label>עמדה<select name="pos"><option value="">כל העמדות</option>{opts('pos')}</select></label>
     <label>גיל<select name="age"><option value="">כל הגילים</option><option value="0-21">עד 21</option><option value="22-25">22–25</option><option value="26-29">26–29</option><option value="30-99">30 ומעלה</option></select></label>
     <label class="grow">מועדון או שם<input type="search" name="q" placeholder="למשל ג'ירונה או Kubo" autocomplete="off"></label>
