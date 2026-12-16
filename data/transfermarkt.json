@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16. juvenil-a comes from a screenshot of Juvenil A's squad page the admin sent on 2026-12-16 (no numbers or market values there); Madou Murcia, Pau Bergés and Ibrahim Babayev are listed there but stand in juvenil-b on this site.",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16. juvenil-a comes from a screenshot of Juvenil A's squad page the admin sent on 2026-12-16 (no numbers or market values there); Madou Murcia, Pau Bergés and Ibrahim Babayev are listed there, but the admin keeps them in juvenil-b, so their rows stand under juvenil-b.",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -851,6 +851,50 @@
     ],
     "contract_until": "2029-06-30",
     "market_value_eur": null
+   },
+   {
+    "name_he": "מאדו מורסיה",
+    "name_lat": "Madou Murcia",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2008-01-26",
+    "height_m": 1.85,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "ML"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פאו ברגס",
+    "name_lat": "Pau Bergés",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2009-01-21",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "איברהים באבייב",
+    "name_lat": "Ibrahim Babayev",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2008-08-10",
+    "height_m": 1.72,
+    "foot": null,
+    "nat": [
+     "AZ",
+     "CH"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
    }
   ],
   "cadete-a": [
@@ -1301,22 +1345,6 @@
     "market_value_eur": null
    },
    {
-    "name_he": null,
-    "name_lat": "Madou Murcia",
-    "number": null,
-    "pos": "Centre-Back",
-    "born": "2008-01-26",
-    "height_m": 1.85,
-    "foot": "left",
-    "nat": [
-     "ES",
-     "ML"
-    ],
-    "joined": "2026-07-01",
-    "contract_until": "2027-06-30",
-    "market_value_eur": null
-   },
-   {
     "name_he": "ניקו מרסיפר",
     "name_lat": "Nico Marcipar",
     "number": null,
@@ -1395,21 +1423,6 @@
     "market_value_eur": null
    },
    {
-    "name_he": null,
-    "name_lat": "Pau Bergés",
-    "number": null,
-    "pos": "Left-Back",
-    "born": "2009-01-21",
-    "height_m": null,
-    "foot": "left",
-    "nat": [
-     "ES"
-    ],
-    "joined": "2026-07-01",
-    "contract_until": "2028-06-30",
-    "market_value_eur": null
-   },
-   {
     "name_he": "ראול אקספוסיטו",
     "name_lat": "Raúl Expósito",
     "number": null,
@@ -1468,22 +1481,6 @@
     ],
     "joined": "2026-07-01",
     "contract_until": "2028-06-30",
-    "market_value_eur": null
-   },
-   {
-    "name_he": null,
-    "name_lat": "Ibrahim Babayev",
-    "number": null,
-    "pos": "Central Midfield",
-    "born": "2008-08-10",
-    "height_m": 1.72,
-    "foot": null,
-    "nat": [
-     "AZ",
-     "CH"
-    ],
-    "joined": "2026-07-01",
-    "contract_until": "2027-06-30",
     "market_value_eur": null
    },
    {
