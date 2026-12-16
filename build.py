@@ -4,6 +4,7 @@ Run:  python build.py   (writes index.html, israeli.html, graduates.html, review
 """
 import datetime
 import json
+import unicodedata
 import re
 import urllib.parse
 from html import escape as e
@@ -2083,7 +2084,13 @@ def hall_of_fame(r):
         v = next((x for n, x in leg_review.items() if l["name_he"].split()[-1] in n or n.split()[0] in l["name_he"]), None)
         g = next((x for x in GRAD["graduates"] if x["name_lat"] == l["name_lat"]), None)
         pic = None
-        if v and v["slug"] in land:   # the landing screen's portrait of the man, cropped for a tall frame
+        own = ROOT / f"assets/legends/{re.sub(r'[^a-z]+', '-', unicodedata.normalize('NFD', l['name_lat']).encode('ascii', 'ignore').decode().lower()).strip('-')}.webp"
+        if own.exists():   # the hall's own portrait, sent by the page's admin
+            from PIL import Image
+            with Image.open(own) as im:
+                w, h = im.size
+            pic = _pic(f"{r}assets/legends/{own.name}", w, h, SOCIAL, TG.rstrip("/"))
+        elif v and v["slug"] in land:   # the landing screen's portrait of the man, cropped for a tall frame
             _, _, artist, lic, page = land[v["slug"]]
             pic = _pic(f"{r}assets/landing/{v['slug']}-man.jpg", 900, 1250, f"{artist}, {lic}", page)
         elif v and PHOTOS.get(v["slug"]):
