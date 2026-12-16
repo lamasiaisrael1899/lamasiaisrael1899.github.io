@@ -21,7 +21,7 @@
   background:linear-gradient(#f1ece2, #a19a8c 60%, #6d685e); box-shadow:0 3px 6px rgb(0 0 0 / .55); }
 .rack li { position:relative; flex:none; margin-inline-start:-62px; }
 .rack li:first-child { margin-inline-start:0; }
-.rack li:hover, .rack li:focus-within { z-index:3; }
+.rack li:hover, .rack li:has(.hang:focus-visible) { z-index:3; }   /* in front while pointed at or reached by keyboard; not after a closed card hands the focus back */
 
 .hang { position:relative; display:block; width:124px; padding:0; border:0; background:none; color:inherit; cursor:pointer;
   transform-origin:50% 9px; transition:transform .35s cubic-bezier(.2,.7,.3,1), opacity .3s; }
@@ -152,3 +152,7 @@ html.lk-open { overflow:hidden; }
 /* the number on the back: the club's figures, one picture per digit, side by side */
 .lk-face.back .num.digits { display:flex; justify-content:center; align-items:flex-end; gap:1.2cqw; direction:ltr; text-shadow:none; font-size:0; }
 .lk-face.back .num.digits img { display:block; height:31cqw; width:auto; filter:drop-shadow(0 2px 1px rgb(0 0 0 / .35)); }
+/* a shirt whose card was just closed keeps the focus but hangs back in line, as before it was opened */
+.rack li:has(.hang.quiet:not(:hover)) { z-index:auto; }
+.hang.quiet:not(:hover) { transform:none; }
+.hang.quiet:not(:hover) .hname .short { display:inline; } .hang.quiet:not(:hover) .hname .full { display:none; }

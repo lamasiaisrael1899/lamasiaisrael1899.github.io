@@ -133,7 +133,10 @@
   function close() {
     if (stage.hidden) return;
     const done = () => { stage.hidden = true; document.documentElement.classList.remove('lk-open'); L.buttons.forEach(b => b.classList.remove('away'));
-      [shirt, move, stage].forEach(x => x.getAnimations().forEach(a => a.cancel())); shirt.style.transform = ''; L.buttons[k].focus({ preventScroll:true }); };
+      [shirt, move, stage].forEach(x => x.getAnimations().forEach(a => a.cancel())); shirt.style.transform = '';
+      // the focus goes back to the shirt (for the keyboard), but the shirt goes back to its place in the row: it is not lifted in front of the others
+      const btn = L.buttons[k]; btn.classList.add('quiet'); btn.focus({ preventScroll:true });
+      btn.addEventListener('blur', () => btn.classList.remove('quiet'), { once:true }); };
     if (still) return done();
     const a = L.buttons[k].querySelector('.tee').getBoundingClientRect(), b = shirt.getBoundingClientRect();
     shirt.getAnimations().forEach(x => x.cancel());
