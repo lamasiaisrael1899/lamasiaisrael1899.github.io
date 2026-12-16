@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16.",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16. juvenil-a comes from a screenshot of Juvenil A's squad page the admin sent on 2026-12-16 (no numbers or market values there); Madou Murcia, Pau Bergés and Ibrahim Babayev are listed there but stand in juvenil-b on this site.",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -1267,6 +1267,331 @@
     "joined": "2023-07-01",
     "contract_until": "2031-06-30",
     "market_value_eur": "250.00M"
+   }
+  ],
+  "juvenil-a": [
+   {
+    "name_he": "ג'רארד סאלה",
+    "name_lat": "Gerard Sala",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2008-01-25",
+    "height_m": 1.87,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ג'רארד ואלס",
+    "name_lat": "Gerard Valls",
+    "number": null,
+    "pos": "Goalkeeper",
+    "born": "2009-01-20",
+    "height_m": 1.88,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "Madou Murcia",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2008-01-26",
+    "height_m": 1.85,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "ML"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ניקו מרסיפר",
+    "name_lat": "Nico Marcipar",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2008-02-13",
+    "height_m": 1.83,
+    "foot": "left",
+    "nat": [
+     "AR",
+     "ES"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ז'ואן אינגלס",
+    "name_lat": "Joan Inglés",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2009-04-09",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "סרג'י מאייאנס",
+    "name_lat": "Sergi Mayans",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2009-01-30",
+    "height_m": 1.86,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "באבא קורומה",
+    "name_lat": "Baba Kourouma",
+    "number": null,
+    "pos": "Centre-Back",
+    "born": "2009-02-23",
+    "height_m": 1.78,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "GN"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "לורנצו אורטלי",
+    "name_lat": "Lorenzo Oertli",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2008-03-26",
+    "height_m": 1.75,
+    "foot": "left",
+    "nat": [
+     "ES",
+     "PR"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "Pau Bergés",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2009-01-21",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ראול אקספוסיטו",
+    "name_lat": "Raúl Expósito",
+    "number": null,
+    "pos": "Right-Back",
+    "born": "2009-04-26",
+    "height_m": 1.79,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "סאמו בורניקל",
+    "name_lat": "Samu Borniquel",
+    "number": null,
+    "pos": "Defensive Midfield",
+    "born": "2010-01-01",
+    "height_m": null,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "מיכל זוק",
+    "name_lat": "Michal Zuk",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2009-01-02",
+    "height_m": 1.8,
+    "foot": "both",
+    "nat": [
+     "ES",
+     "PL"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "צ'אבי מירנגלס",
+    "name_lat": "Xavi Miràngels",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2009-07-20",
+    "height_m": 1.77,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": null,
+    "name_lat": "Ibrahim Babayev",
+    "number": null,
+    "pos": "Central Midfield",
+    "born": "2008-08-10",
+    "height_m": 1.72,
+    "foot": null,
+    "nat": [
+     "AZ",
+     "CH"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "רוברטו תומאס",
+    "name_lat": "Roberto Tomás",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2009-02-20",
+    "height_m": 1.82,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "גורקה בויל",
+    "name_lat": "Gorka Buil",
+    "number": null,
+    "pos": "Attacking Midfield",
+    "born": "2010-03-19",
+    "height_m": null,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2029-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אייג'יי טבארס",
+    "name_lat": "Ajay Tavares",
+    "number": null,
+    "pos": "Left Winger",
+    "born": "2009-12-28",
+    "height_m": 1.7,
+    "foot": "right",
+    "nat": [
+     "EN",
+     "PT"
+    ],
+    "joined": "2026-02-23",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "איו מרטינס",
+    "name_lat": "Iu Martínez",
+    "number": null,
+    "pos": "Left Winger",
+    "born": "2009-04-27",
+    "height_m": 1.68,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2026-07-01",
+    "contract_until": "2028-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ניל ויסנס",
+    "name_lat": "Nil Vicens",
+    "number": null,
+    "pos": "Right Winger",
+    "born": "2008-07-29",
+    "height_m": 1.76,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אדריאן גררו",
+    "name_lat": "Adrián Guerrero",
+    "number": null,
+    "pos": "Centre-Forward",
+    "born": "2008-05-13",
+    "height_m": 1.81,
+    "foot": "both",
+    "nat": [
+     "ES"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "נוהו פופאנה",
+    "name_lat": "Nuhu Fofana",
+    "number": null,
+    "pos": "Centre-Forward",
+    "born": "2008-07-28",
+    "height_m": 1.84,
+    "foot": "both",
+    "nat": [
+     "ES",
+     "ML"
+    ],
+    "joined": "2025-07-01",
+    "contract_until": "2030-06-30",
+    "market_value_eur": null
    }
   ]
  }
