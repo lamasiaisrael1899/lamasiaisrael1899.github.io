@@ -1556,10 +1556,10 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 <linearGradient id="lk-fold" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
 <path id="lk-body" d="M70 24 L36 36 L4 82 L34 100 L46 80 L46 232 Q100 240 154 232 L154 80 L166 100 L196 82 L164 36 L130 24 C120 42 80 42 70 24 Z"/>
 <path id="lk-body-gk" d="M70 24 L38 36 L18 76 L6 196 L30 200 L42 104 L48 90 L48 232 Q100 240 152 232 L152 90 L158 104 L170 200 L194 196 L182 76 L162 36 L130 24 C120 42 80 42 70 24 Z"/>
-<symbol id="lk-front" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-stripes)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
-<path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#151b45" stroke-width="7"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#151b45" stroke-width="6"/></symbol>
-<symbol id="lk-back" viewBox="0 0 200 240"><use href="#lk-body" fill="url(#lk-stripes)"/><use href="#lk-body" fill="url(#lk-shade)"/><use href="#lk-body" fill="url(#lk-fold)"/>
-<path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#151b45" stroke-width="7"/><path d="M6 80 L34 98 M194 80 L166 98" stroke="#151b45" stroke-width="6"/></symbol>
+<!-- this season's kit, from the layers the page's admin put together: the front (Nike's product shot) and the back; the rack shows backs, in the small copy -->
+<symbol id="lk-front" viewBox="0 0 200 240"><image href="../assets/kit/front.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
+<symbol id="lk-back" viewBox="0 0 200 240"><image href="../assets/kit/back.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
+<symbol id="lk-rack" viewBox="0 0 200 240"><image href="../assets/kit/back-s.webp" width="200" height="240" preserveAspectRatio="xMidYMax meet"/></symbol>
 <symbol id="lk-front-gk" viewBox="0 0 200 240"><use href="#lk-body-gk" fill="url(#lk-gk)"/><use href="#lk-body-gk" fill="url(#lk-gkfade)"/><use href="#lk-body-gk" fill="url(#lk-shade)"/><use href="#lk-body-gk" fill="url(#lk-fold)"/>
 <path d="M70 24 C80 42 120 42 130 24" fill="none" stroke="#0e6b30" stroke-width="7"/></symbol>
 <symbol id="lk-back-gk" viewBox="0 0 200 240"><use href="#lk-body-gk" fill="url(#lk-gk)"/><use href="#lk-body-gk" fill="url(#lk-gkfade)"/><use href="#lk-body-gk" fill="url(#lk-shade)"/><use href="#lk-body-gk" fill="url(#lk-fold)"/>
@@ -1671,7 +1671,7 @@ def locker(slug, r, defs=True):
             num = f'<b class="num">{d["num"]}</b>' if d["num"] else ""
             shirts.append(f'<li><button type="button" class="hang{" gk" if d["gk"] else ""}" data-k="{k}" aria-label="{e(d["n"])}{", מספר " + str(d["num"]) if d["num"] else ""}">'
                           f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
-                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-front{kit}"/></svg>{num}</span>'
+                          f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="{'#lk-front-gk' if kit else '#lk-rack'}"/></svg>{num}</span>'
                           f'<span class="hname" aria-hidden="true"><span class="short">{e(d["n"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
