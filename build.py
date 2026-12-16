@@ -1567,7 +1567,7 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 <symbol id="lk-hanger" viewBox="0 0 200 60"><path d="M100 30 V16 a8 8 0 1 0 -8 -8" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linecap="round"/><path d="M100 30 L40 56 H160 Z" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linejoin="round"/></symbol>
 </defs></svg>"""
 # the kit's pictures carry a short hash of their bytes, so a new picture is fetched at once and not served from a cache
-KIT_V = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/kit").glob("*.webp")))).hexdigest()[:8]
+KIT_V = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/kit").rglob("*.webp")))).hexdigest()[:8]
 SHIRT_DEFS = re.sub(r'(assets/kit/[\w-]+\.webp)"', rf'\1?v={KIT_V}"', SHIRT_DEFS)
 
 
@@ -1679,7 +1679,7 @@ def locker(slug, r, defs=True):
                           f'<span class="hname" aria-hidden="true"><span class="short">{e(d["n"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
         groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}">'
+    return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}" data-kitv="{KIT_V}">'
             f'<div class="lgroups">{"".join(f"<div class=lrow>{chr(10).join(groups[i:i + 2])}</div>" for i in range(0, len(groups), 2))}</div></div>'
             f'<script type="application/json" class="locker-data">{blob}</script>')
 

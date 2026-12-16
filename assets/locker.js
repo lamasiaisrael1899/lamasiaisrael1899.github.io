@@ -5,6 +5,8 @@
   const lockers = [...document.querySelectorAll('.locker')];
   if (!lockers.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const me = document.querySelector('script[src*="locker.js"]');
+  const DIGITS = new URL('kit/n/', me ? me.src : location.href).href, KIT_V = (document.querySelector('.locker')?.dataset.kitv) || '';
   const MONTHS = d => d.split('-').reverse().map(Number).join('.');
   const age = born => { const [y, m, d] = born.split('-').map(Number), t = new Date();
     return t.getFullYear() - y - ((t.getMonth() + 1 < m || (t.getMonth() + 1 === m && t.getDate() < d)) ? 1 : 0); };
@@ -47,8 +49,14 @@
     stage.classList.toggle('gk', p.gk);
     stage.querySelector('.front use').setAttribute('href', '#lk-front' + kit);
     stage.querySelector('.back use').setAttribute('href', '#lk-back' + kit);
-    stage.querySelector('.front .num').textContent = p.num || '';
-    stage.querySelector('.back .num').textContent = p.num || '';
+    // the kit's front carries no number; its back has the club's own figures (assets/kit/n), the goalkeepers' drawn shirt plain ones
+    stage.querySelector('.front .num').textContent = p.gk ? (p.num || '') : '';
+    const back = stage.querySelector('.back .num');
+    back.classList.toggle('digits', !!p.num && !p.gk);
+    if (p.num && !p.gk) {
+      back.replaceChildren(...String(p.num).split('').map(d => Object.assign(new Image(), { src:`${DIGITS}${d}.webp?v=${KIT_V}`, alt:'', decoding:'async' })));
+      back.setAttribute('aria-label', p.num);
+    } else { back.textContent = p.num || ''; back.removeAttribute('aria-label'); }
     // the full name on the back: first name(s) above, the surname below, sized by the longer line (--len also sizes the position)
     const nm = stage.querySelector('.lk-name'), words = p.n.split(' '), lines = words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [p.n];
     nm.replaceChildren(...lines.map(t => Object.assign(document.createElement('span'), { textContent:t })));

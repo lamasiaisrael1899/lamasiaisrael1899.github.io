@@ -148,3 +148,7 @@ html.lk-open { overflow:hidden; }
 /* the full name on the back, in two lines (first name, surname), above the number */
 .lk-name { top:20%; white-space:normal; font-size:min(12.5cqw, calc(112cqw / var(--len, 6))); line-height:.56; }
 .lk-name span { display:block; white-space:nowrap; }
+
+/* the number on the back: the club's figures, one picture per digit, side by side */
+.lk-face.back .num.digits { display:flex; justify-content:center; align-items:flex-end; gap:1.2cqw; direction:ltr; text-shadow:none; font-size:0; }
+.lk-face.back .num.digits img { display:block; height:31cqw; width:auto; filter:drop-shadow(0 2px 1px rgb(0 0 0 / .35)); }
