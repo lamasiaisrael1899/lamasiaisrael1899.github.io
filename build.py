@@ -1566,6 +1566,10 @@ SHIRT_DEFS = """<svg class="defs" width="0" height="0" aria-hidden="true" focusa
 <path d="M72 24 C86 31 114 31 128 24" fill="none" stroke="#0e6b30" stroke-width="7"/></symbol>
 <symbol id="lk-hanger" viewBox="0 0 200 60"><path d="M100 30 V16 a8 8 0 1 0 -8 -8" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linecap="round"/><path d="M100 30 L40 56 H160 Z" fill="none" stroke="#c9c3b6" stroke-width="3.5" stroke-linejoin="round"/></symbol>
 </defs></svg>"""
+# the kit's pictures carry a short hash of their bytes, so a new picture is fetched at once and not served from a cache
+KIT_V = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/kit").glob("*.webp")))).hexdigest()[:8]
+SHIRT_DEFS = re.sub(r'(assets/kit/[\w-]+\.webp)"', rf'\1?v={KIT_V}"', SHIRT_DEFS)
+
 
 
 # only these teams wear personal numbers; the academy teams below them have none, so none is shown there
