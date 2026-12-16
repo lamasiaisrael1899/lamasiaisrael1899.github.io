@@ -77,7 +77,7 @@ from zoneinfo import ZoneInfo
 BUILT = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
 # a version stamp on the stylesheet and script, so a browser fetches them again after every change
 import hashlib
-ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js", "lineup.js", "extras.js")
+ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js", "lineup.js", "extras.js", "intro.js")
                                  if (ROOT / f"assets/{f}").exists())).hexdigest()[:8]
 
 
@@ -756,7 +756,7 @@ def build_home():
                 '\n<link rel="preload" href="assets/logo/medallion.webp" as="image" fetchpriority="high">'
                 # arriving from the menu logo's grow animation: known before the first paint, so the big logo shows in that very frame
                 '\n<script>try{if(sessionStorage.getItem(\'logo-back\'))document.documentElement.dataset.arrive=\'logo\'}catch(e){}</script>'
-                '\n<script src="assets/intro.js" defer></script>')]
+                f'\n<script src="assets/intro.js?v={ASSET_V}" defer></script>')]
 
     out.append("""<section class="intro" id="intro" aria-label="פתיחה">
   <div class="sticky">

@@ -37,7 +37,9 @@
   // the whole logo flies from the middle of the screen into its place in the menu
   function fly() {
     const to = mark.getBoundingClientRect();
-    const big = Math.min(innerHeight * 0.62, innerWidth * 0.8 * 2000 / 1938);
+    // it rises from where the dive ended, already smaller than the opening's logo, and leaves at once:
+    // it never stands over the landing card, so the motto under it is never covered
+    const big = Math.min(innerHeight * 0.36, innerWidth * 0.5 * 2000 / 1938);
     const s = big / to.height;
     const dx = innerWidth / 2 - to.width * s / 2 - to.left;
     const dy = innerHeight / 2 - big / 2 - to.top;
@@ -48,11 +50,10 @@
     mark.style.opacity = 0;
     const from = `translate(${dx}px, ${dy}px) scale(${s})`;
     f.animate([
-      { transform: from + ' scale(.9)', opacity: 0 },
-      { transform: from, opacity: 1, offset: .22 },
-      { transform: from, opacity: 1, offset: .32 },
+      { transform: from + ' scale(.92)', opacity: 0 },
+      { transform: from, opacity: 1, offset: .12 },
       { transform: 'none', opacity: 1 }
-    ], { duration: 1300, easing: 'cubic-bezier(.6,0,.2,1)' }).finished.then(() => { mark.style.opacity = ''; f.remove(); });
+    ], { duration: 760, easing: 'cubic-bezier(.16, 1, .3, 1)' }).finished.then(() => { mark.style.opacity = ''; f.remove(); });
   }
 
   if (reduce) return;
