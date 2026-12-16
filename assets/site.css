@@ -1166,3 +1166,7 @@ h1.knit .lat { font-size:.56em; }   /* a team page heading: the Latin name about
 .player-head .lat { line-height:1.2; margin-top:8px; }
 .player-head .ptools { margin-top:14px; }
 .player-head h1 { margin-block:-.18em -.12em; }   /* the name's line box is taller than its letters */
+/* the header's buttons (menu, search, settings): icons only, no frame; pointed at or open, they turn gold */
+.menu-btn, .find, .gear { border:0 !important; border-radius:6px; background:none !important; }
+.menu-btn:hover, .find:hover, .gear:hover, .gear[aria-expanded="true"], .menu-btn[aria-expanded="true"] { color:var(--gold); }
+.menu-btn:focus-visible, .find:focus-visible, .gear:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
