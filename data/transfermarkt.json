@@ -1,5 +1,5 @@
 {
- "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16. juvenil-a comes from a screenshot of Juvenil A's squad page the admin sent on 2026-12-16 (no numbers or market values there); Madou Murcia, Pau Bergés and Ibrahim Babayev are listed there, but the admin keeps them in juvenil-b, so their rows stand under juvenil-b.",
+ "_about": "Copied by hand from a screenshot of the club's squad page on Transfermarkt that the page's admin sent. Only what the screenshot shows; an empty field was empty there. name_he is null for players who are not in this site's squad of the team. John Adams (cadete-b) is ג'ון אובי in the site's squad (confirmed by the admin). The first team's rows (and Jesse Bisiwu's value and joining date) come from a later screenshot of the first-team squad page; Bisiwu, listed there with number 27, stays in barca-atletic at the admin's word. Hamza Abdelkarim's row comes from a separate screenshot the admin sent on 2026-12-16. juvenil-a comes from a screenshot of Juvenil A's squad page the admin sent on 2026-12-16 (no numbers or market values there); Madou Murcia, Pau Bergés and Ibrahim Babayev are listed there, but the admin keeps them in juvenil-b, so their rows stand under juvenil-b. Pol Bernabéu, Nil Teixidor and Adam Argemí, in juvenil-a on this site, have their rows copied from the barca-atletic screenshot (without Atlètic's numbers).",
  "source": "Transfermarkt",
  "as_of": "2026-12-15",
  "teams": {
@@ -1588,6 +1588,48 @@
     ],
     "joined": "2025-07-01",
     "contract_until": "2030-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "פול ברנבאו",
+    "name_lat": "Pol Bernabéu",
+    "number": null,
+    "pos": "Left-Back",
+    "born": "2008-01-05",
+    "height_m": 1.85,
+    "foot": "left",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "ניל טקסידור",
+    "name_lat": "Nil Teixidor",
+    "number": null,
+    "pos": "Right-Back",
+    "born": "2008-02-28",
+    "height_m": 1.77,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
+    "market_value_eur": null
+   },
+   {
+    "name_he": "אדם ארגמי",
+    "name_lat": "Adam Argemí",
+    "number": null,
+    "pos": "Defensive Midfield",
+    "born": "2008-02-05",
+    "height_m": 1.7,
+    "foot": "right",
+    "nat": [
+     "ES"
+    ],
+    "contract_until": "2027-06-30",
     "market_value_eur": null
    }
   ]
