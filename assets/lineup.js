@@ -247,104 +247,141 @@
   const SIZES = { '4:5': [1080, 1350], '9:16': [1080, 1920], '1:1': [1080, 1080] };
   const loadImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
   async function picture(ratio) {
-    const [W, H] = SIZES[ratio], c = document.createElement('canvas'); c.width = W; c.height = H;
+    // drawn at twice the size of the post (2160 px wide), so it stays sharp when a phone zooms in or a site scales it
+    const [W, H] = SIZES[ratio], S = 2, c = document.createElement('canvas'); c.width = W * S; c.height = H * S;
     const g = c.getContext('2d'), css = getComputedStyle(document.documentElement);
-    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.scale(S, S); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     const col = n => css.getPropertyValue(n).trim();
     const navy = col('--navy') || '#0a1430', grana = col('--grana') || '#8a0c38', blau = col('--blau') || '#1a4fa0', gold = col('--gold') || '#e9b949', cream = '#f3ecdf';
     await document.fonts.ready;
     const font = (w, s) => `${w} ${s}px "Rubik UI", "Rubik Text", Rubik, sans-serif`;
+    const rrect = (x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
     g.fillStyle = navy; g.fillRect(0, 0, W, H);
     // scarf stripes at top and bottom, like the site's ribs
     [[0, grana], [10, gold], [14, blau], [24, gold]].forEach(([y, f]) => { g.fillStyle = f; g.fillRect(0, y, W, y < 20 ? 10 : 4); g.fillRect(0, H - y - (y < 20 ? 10 : 4), W, y < 20 ? 10 : 4); });
     const logo = await loadImg(document.querySelector('.brand img').src.replace('full.webp', 'full-hd.webp'));   // the sharp copy, made from the logo's layers
-    const top = 44, head = ratio === '9:16' ? 120 : 96;
+    const top = 44, head = ratio === '9:16' ? 120 : ratio === '1:1' ? 84 : 96;
     if (logo) g.drawImage(logo, W - 50 - head * .96, top, head * .96, head);
     g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = cream;
     g.font = font(800, head * .52); g.fillText('ההרכב שלי', W - 74 - head, top + head * .5);
     g.font = font(600, head * .32); g.fillStyle = gold; g.fillText(`לה מאסיה · ${formation()}`, W - 74 - head, top + head * .95);
-    // the pitch
+    const foot = 64, y0 = top + head + 24, room = H - y0 - foot, PR = 100 / 142;   // the pitch keeps the builder's shape
     const on = benchSlots.filter(s => s.p).map(s => s.p);
-    // the bench: in a story, faces in two rows; in a post or a square, the names as lines of text
-    const benchFace = ratio === '9:16', br = 48, bfs = 28, rowH = 2 * br + 2 * bfs * 1.18 + 34;
-    g.font = font(600, 32); g.direction = 'rtl';
-    const benchText = [];
-    const label = 'ספסל: ', labW = (g.measureText(label).width);
-    if (on.length && !benchFace) {
-      let line = '';
-      for (const [k, p] of on.entries()) {
-        const add = p.n + (k < on.length - 1 ? ', ' : '');
-        if (g.measureText(line + add).width > W - 80 - (benchText.length ? 0 : labW) && line.trim()) { benchText.push(line); line = ''; }
-        line += add;
+
+    // a card as the builder draws it: the photo (or initials) over the name, framed in gold; the captain's C in its corner
+    async function card(p, x, y, w, nameFs) {
+      const ph = w * .92, nh = nameFs * 2.05 + w * .05, h = ph + nh, r = Math.max(4, w * .04), lw = Math.max(2, w * .016);
+      g.save(); rrect(x, y, w, h, r); g.fillStyle = navy; g.fill(); g.clip();
+      g.fillStyle = blau; g.fillRect(x, y, w, ph);
+      const img = p.ph ? await loadImg(p.ph.s.replace(/-s\.webp$/, '.webp')) : null;   // the full photo, not the small copy the list uses
+      if (img) {   // cover, as the builder's object-position 50% 20%, kept inside the photo's part of the card
+        const k = Math.max(w / img.width, ph / img.height), iw = img.width * k, ih = img.height * k;
+        g.save(); g.beginPath(); g.rect(x, y, w, ph); g.clip(); g.drawImage(img, x + (w - iw) / 2, y + (ph - ih) * .2, iw, ih); g.restore();
+      } else { g.fillStyle = gold; g.font = font(700, w * .32); g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(p.a, x + w / 2, y + ph / 2 + w * .11); }
+      // the name: on one line where it fits, else in two (the words split where the builder's card would wrap them)
+      g.font = font(700, nameFs); g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = cream;
+      const words = p.n.split(' '), maxW = w * .94; let lines = [p.n];
+      if (g.measureText(p.n).width > maxW && words.length > 1) {
+        let best = null;
+        for (let i = 1; i < words.length; i++) {
+          const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), m = Math.max(g.measureText(a).width, g.measureText(b).width);
+          if (!best || m < best[0]) best = [m, [a, b]];
+        }
+        lines = best[1];
       }
-      benchText.push(line);
-    }
-    const benchH = !on.length ? 0 : benchFace ? 50 + Math.ceil(on.length / 6) * rowH : benchText.length * 44 + 16, foot = 70;
-    const py = top + head + 22, ph = H - py - benchH - foot, pw = Math.min(W - 70, ph / (ratio === '1:1' ? .95 : 1.15)), px = (W - pw) / 2;
-    g.fillStyle = grana; g.fillRect(px, py, pw, ph);   // the site's pitch: grana, with a darker stripe every other tenth
-    for (let i = 0; i < 10; i += 2) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(px, py + i * ph / 10, pw, ph / 10); }
-    g.strokeStyle = 'rgba(243,236,223,.45)'; g.lineWidth = 3;
-    const L = (x, y) => [px + x / 100 * pw, py + y / 140 * ph];
-    g.strokeRect(...L(4, 4), pw * .92, ph * 132 / 140);
-    g.beginPath(); g.moveTo(...L(4, 70)); g.lineTo(...L(96, 70)); g.stroke();
-    g.beginPath(); g.arc(...L(50, 70), pw * .13, 0, Math.PI * 2); g.stroke();
-    g.strokeRect(...L(24, 4), pw * .52, ph * 20 / 140); g.strokeRect(...L(24, 116), pw * .52, ph * 20 / 140);
-    // as big as the pitch allows, with room for every line's faces and two-line names (more lines, smaller faces)
-    // names: on one line where the line of players leaves room, else in two (first name, surname); faces as big as the
-    // pitch allows with room for every line's faces and names
-    const rowsF = FORMATIONS[formation()], lines = rowsF.length + 1, slotW = pw / Math.max(...rowsF.map(x => x.length)) * .92, NFS = ratio === '9:16' ? 34 : ratio === '4:5' ? 30 : 28;
-    g.font = font(700, NFS);
-    const nameLines = p => { const w = p.n.split(' ');
-      return g.measureText(p.n).width + 18 <= slotW || w.length < 2 ? [p.n] : [w.slice(0, -1).join(' '), w[w.length - 1]]; };
-    const maxL = Math.max(1, ...slots.filter(s => s.p).map(s => nameLines(s.p).length));
-    const lab = maxL * NFS * 1.18 + 14;
-    const R = Math.max(30, Math.min(pw * .078, ph * .062, (ph / lines - lab - 16) / 2));
-    async function token(p, x, y, r) {
-      g.save(); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = blau; g.fill(); g.clip();
-      const img = p.ph ? await loadImg(p.ph.s.replace(/-s\.webp$/, '.webp')) : null;   // the full photo, not the small copy the page uses
-      if (img) { const s = Math.max(2 * r / img.width, 2 * r / img.height); g.drawImage(img, x - img.width * s / 2, y - r * 1.1, img.width * s, img.height * s); }
-      else { g.fillStyle = gold; g.font = font(800, r * .8); g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(p.a, x, y + r * .28); }
+      const widest = Math.max(...lines.map(t => g.measureText(t).width));
+      if (widest > maxW) g.font = font(700, nameFs * maxW / widest);   // a long single word shrinks to fit
+      const lh = nameFs * 1.02, ny = y + ph + nh / 2 - (lines.length - 1) * lh / 2 + nameFs * .36;
+      lines.forEach((t, k) => g.fillText(t, x + w / 2, ny + k * lh));
       g.restore();
-      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.lineWidth = 4; g.strokeStyle = gold; g.stroke();
-      if (p.id === cap) { g.beginPath(); g.arc(x + r * .75, y - r * .75, r * .32, 0, Math.PI * 2); g.fillStyle = gold; g.fill();
-        g.fillStyle = navy; g.font = font(800, r * .4); g.textAlign = 'center'; g.fillText('C', x + r * .75, y - r * .6); }
-      // the full name under the face: first name(s), then the surname, each on its own line
-      const fs = r === br ? bfs : NFS, lh = fs * 1.18;
-      g.font = font(700, fs);
-      const words = p.n.split(' '), lines = r === br ? (words.length > 1 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : [p.n]) : nameLines(p);
-      g.font = font(700, fs); g.textAlign = 'center'; g.direction = 'rtl';
-      const tw = Math.max(...lines.map(t => g.measureText(t).width)) + 18;
-      g.fillStyle = 'rgba(10,20,48,.85)'; g.fillRect(x - tw / 2, y + r + 6, tw, lh * lines.length + 8);
-      g.fillStyle = cream; lines.forEach((t, k) => g.fillText(t, x, y + r + 6 + lh * (k + 1) - fs * .2));
-    }
-    // the lines spread over the whole pitch: the forwards' faces at the top edge, the goalkeeper's name above the bottom edge
-    const ys = slots.map(s => s.y), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const a = (R + 10) / ph, b = 1 - (R + lab + 10) / ph;
-    for (const s of slots) {
-      const x = px + s.x / 100 * pw, y = py + (a + (s.y - y0) / (y1 - y0) * (b - a)) * ph;
-      if (s.p) { await token(s.p, x, y, R); continue; }
-      // a place nobody was picked for: an open circle with its line's name
-      g.save(); g.setLineDash([12, 9]); g.beginPath(); g.arc(x, y, R, 0, Math.PI * 2); g.fillStyle = 'rgba(10,20,48,.35)'; g.fill();
-      g.lineWidth = 3; g.strokeStyle = 'rgba(243,236,223,.6)'; g.stroke(); g.restore();
-      g.font = font(600, NFS * .8); g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = 'rgba(243,236,223,.75)';
-      g.fillText(GROUPS[s.g], x, y + NFS * .28);
-    }
-    // the bench: names in a row (in a square picture, a single line of names)
-    g.direction = 'rtl'; g.textAlign = 'right';
-    if (on.length && benchFace) {
-      const by = py + ph + 14, gap = (W - 80) / 6;
-      g.fillStyle = gold; g.font = font(700, 36); g.fillText('ספסל', W - 40, by + 36);
-      for (const [i, p] of on.entries()) {
-        const row = Math.floor(i / 6), inRow = Math.min(6, on.length - row * 6), x0 = (W - gap * inRow) / 2;
-        await token(p, W - x0 - gap * (i % 6) - gap / 2, by + 50 + br + row * rowH, br);
+      rrect(x + lw / 2, y + lw / 2, w - lw, h - lw, r); g.lineWidth = lw; g.strokeStyle = gold; g.stroke();
+      if (p.id === cap) {
+        const cr = w * .1, cx = x + w - w * .04 - cr, cy = y + w * .04 + cr;
+        g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fillStyle = gold; g.fill();
+        g.fillStyle = navy; g.font = font(800, cr * 1.1); g.textAlign = 'center'; g.fillText('C', cx, cy + cr * .38);
       }
-    } else if (on.length) {
-      g.font = font(600, 32);
-      g.fillStyle = gold; g.fillText(label, W - 40, py + ph + 44);
-      benchText.forEach((t, k) => { g.fillStyle = cream; g.fillText(t, W - 40 - (k ? 0 : labW), py + ph + 44 + k * 44); });
+      return h;
     }
-    g.fillStyle = 'rgba(243,236,223,.8)'; g.font = font(600, 32); g.textAlign = 'center';
-    g.fillText('בארסה מאניה: לה מאסיה', W / 2, H - 34);
+    // a place nobody was picked for: a dashed frame with a plus and its line's name, as in the builder
+    function empty(x, y, w, h, label) {
+      const r = Math.max(4, w * .04);
+      g.save(); rrect(x, y, w, h, r); g.fillStyle = 'rgba(0,0,0,.35)'; g.fill();
+      g.setLineDash([w * .06, w * .045]); g.lineWidth = Math.max(2, w * .014); g.strokeStyle = 'rgba(243,236,223,.6)'; g.stroke(); g.restore();
+      const pl = w * .19, cx = x + w / 2, cy = y + h * .42;
+      g.strokeStyle = cream; g.lineWidth = Math.max(3, w * .035);
+      g.beginPath(); g.moveTo(cx - pl, cy); g.lineTo(cx + pl, cy); g.moveTo(cx, cy - pl); g.lineTo(cx, cy + pl); g.stroke();
+      g.fillStyle = cream; g.font = font(700, w * .16); g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(label, cx, y + h * .78);
+    }
+
+    // a bench player beside the pitch: the face, and the name in one or two lines next to it, framed like a card
+    async function row(p, x, y, w, h) {
+      const r = Math.max(4, h * .08), lw = 2, fw = h;
+      g.save(); rrect(x, y, w, h, r); g.fillStyle = navy; g.fill(); g.clip();
+      g.fillStyle = blau; g.fillRect(x + w - fw, y, fw, h);
+      const img = p.ph ? await loadImg(p.ph.s.replace(/-s\.webp$/, '.webp')) : null;
+      if (img) { const k = Math.max(fw / img.width, h / img.height), iw = img.width * k, ih = img.height * k; g.drawImage(img, x + w - fw + (fw - iw) / 2, y + (h - ih) * .2, iw, ih); }
+      else { g.fillStyle = gold; g.font = font(700, h * .36); g.textAlign = 'center'; g.direction = 'rtl'; g.fillText(p.a, x + w - fw / 2, y + h * .62); }
+      g.restore();
+      const tw = w - fw - 16; let fs = Math.min(32, h * .42);
+      g.font = font(700, fs); g.textAlign = 'right'; g.direction = 'rtl'; g.fillStyle = cream;
+      const words = p.n.split(' ');
+      let lines = g.measureText(p.n).width <= tw || words.length < 2 ? [p.n] : [words.slice(0, -1).join(' '), words[words.length - 1]];
+      const widest = Math.max(...lines.map(t => g.measureText(t).width));
+      if (widest > tw) { fs *= tw / widest; g.font = font(700, fs); }
+      const lh = fs * 1.08, ty = y + h / 2 - (lines.length - 1) * lh / 2 + fs * .36;
+      lines.forEach((t, k) => g.fillText(t, x + w - fw - 8, ty + k * lh));
+      rrect(x + lw / 2, y + lw / 2, w - lw, h - lw, r); g.lineWidth = lw; g.strokeStyle = gold; g.stroke();
+      if (p.id === cap) { const cr = h * .16; g.beginPath(); g.arc(x + w - fw + cr + 4, y + cr + 4, cr, 0, Math.PI * 2); g.fillStyle = gold; g.fill(); }
+    }
+
+    // where things go: in a story the bench is under the pitch; in a post or a square it is a column beside it
+    const gap = 12, side = ratio !== '9:16' && on.length;
+    let pw, ph, px, py, bench = null;
+    if (!on.length) { ph = Math.min(room, (W - 80) / PR); pw = ph * PR; px = (W - pw) / 2; py = y0 + (room - ph) / 2; }
+    else if (side) {
+      // the bench takes a column of rows; the pitch the rest, as tall as the picture allows
+      const bw = ratio === '1:1' ? 300 : 250;
+      pw = Math.min(W - 80 - bw - 28, room * PR); ph = pw / PR; px = W - 40 - pw; py = y0 + (room - ph) / 2;
+      const rh = Math.min(84, (ph - 44 - gap * (on.length - 1)) / on.length);
+      bench = { side: true, x: 40, y: py + 44, w: bw, rh };
+    } else {
+      const cols = Math.min(6, on.length), cw = Math.min(170, (W - 80 - gap * (cols - 1)) / cols), rows = Math.ceil(on.length / cols);
+      const bh = 44 + rows * (cw * .97 + Math.max(22, cw * .2) * 2.05 + gap);
+      ph = Math.min(room - bh - 16, (W - 80) / PR); pw = ph * PR; px = (W - pw) / 2; py = y0;
+      bench = { x: (W - (cols * cw + (cols - 1) * gap)) / 2, y: py + ph + 16 + 44, cols, cw, w: cols * cw + (cols - 1) * gap };
+    }
+    // the pitch: grana, a darker stripe every other tenth, and its lines (the builder's own drawing)
+    g.save(); rrect(px, py, pw, ph, 10); g.clip();
+    g.fillStyle = grana; g.fillRect(px, py, pw, ph);
+    for (let i = 0; i < 10; i += 2) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(px, py + i * ph / 10, pw, ph / 10); }
+    g.translate(px, py); g.scale(pw / 100, ph / 140);
+    g.strokeStyle = 'rgba(243,236,223,.4)'; g.lineWidth = .5;
+    g.stroke(new Path2D('M4 4h92v132H4zM4 70h92M24 4v20h52V4M38 4v7h24V4M24 136v-20h52v20M38 136v-7h24v7M41 24a11 11 0 0 0 18 0M41 116a11 11 0 0 1 18 0'));
+    g.beginPath(); g.arc(50, 70, 13, 0, Math.PI * 2); g.stroke();
+    g.restore();
+    // the eleven where they stand in the builder, each card centred on its place
+    const cw = pw * .175, nameFs = pw * .05, chFull = cw * .92 + nameFs * 2.05 + cw * .05;
+    for (const s of slots) {
+      const cx = px + s.x / 100 * pw, cy = py + s.y / 100 * ph;
+      if (s.p) await card(s.p, cx - cw / 2, cy - chFull / 2, cw, nameFs);
+      else { const eh = cw / .75; empty(cx - cw / 2, cy - eh / 2, cw, eh, GROUPS[s.g]); }
+    }
+    // the bench: the same cards, in rows (RTL: the first one on the right)
+    if (bench && bench.side) {
+      g.fillStyle = gold; g.font = font(700, 34); g.textAlign = 'right'; g.direction = 'rtl';
+      g.fillText('ספסל', bench.x + bench.w, bench.y - 12);
+      for (const [i, p] of on.entries()) await row(p, bench.x, bench.y + i * (bench.rh + gap), bench.w, bench.rh);
+    } else if (bench) {
+      g.fillStyle = gold; g.font = font(700, 34); g.textAlign = 'right'; g.direction = 'rtl';
+      g.fillText('ספסל', bench.x + bench.w, bench.y - 12);
+      const bf = Math.max(22, bench.cw * .2), rowH = bench.cw * .92 + bf * 2.05 + bench.cw * .05 + gap;
+      for (const [i, p] of on.entries()) {
+        const col_ = i % bench.cols, row = Math.floor(i / bench.cols);
+        await card(p, bench.x + bench.w - (col_ + 1) * bench.cw - col_ * gap, bench.y + row * rowH, bench.cw, bf);
+      }
+    }
+    g.fillStyle = 'rgba(243,236,223,.8)'; g.font = font(600, 32); g.textAlign = 'center'; g.direction = 'rtl';
+    g.fillText('בארסה מאניה: לה מאסיה', W / 2, H - 30);
     return new Promise(ok => c.toBlob(ok, 'image/png'));
   }
   const dlg = $('exporter');
