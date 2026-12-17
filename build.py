@@ -2103,10 +2103,9 @@ def hall_of_fame(r):
     def exhibit(k, it):
         img = (f'<img src="{it["ph"]["s"]}" width="{it["ph"]["w"]}" height="{it["ph"]["h"]}" alt="{e(it["n"])}" loading="{"eager" if k < 2 else "lazy"}" decoding="async">'
                if it["ph"] else f'<span class="hof-mono" aria-hidden="true">{e(initials(it["n"]))}</span>')
-        num = f'<span class="hof-num" aria-hidden="true">{it["num"]}</span>' if it["num"] else ""
         facts = " · ".join(x for x in (e(it["pos"]), f'בקבוצה הראשונה <bdi class="num">{e(it["y"])}</bdi>') if x)
         return (f'<li class="hof-item" data-k="{k}"><button type="button" class="hof-exhibit" aria-haspopup="dialog" aria-label="{e(it["n"])}, {e(it["y"])}">'
-                f'{num}<span class="hof-light" aria-hidden="true"></span><span class="hof-frame">{img}</span>'
+                f'<span class="hof-light" aria-hidden="true"></span><span class="hof-frame">{img}</span>'
                 f'<span class="hof-plaque"><strong>{e(it["n"])}</strong><span class="hof-lat" lang="en" dir="ltr">{e(it["l"])}</span>'
                 f'<span class="hof-facts">{facts}</span></span></button></li>')
     blob = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
