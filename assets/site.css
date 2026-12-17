@@ -1177,7 +1177,8 @@ td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-bloc
 .hof-exhibit:focus-visible { outline:2px solid var(--gold); outline-offset:8px; border-radius:4px; }
 /* the spotlight: a soft cone from above, brighter on the exhibit in the middle and a touch more when pointed at */
 .hof-light { position:absolute; z-index:-1; inset:-34% -30% 20%; pointer-events:none; opacity:.25; transition:opacity .6s ease-out;
-  background:radial-gradient(42% 60% at 50% 0%, rgb(255 238 200 / .34), rgb(255 238 200 / .08) 55%, transparent 75%); }
+  background:radial-gradient(42% 60% at 50% 0%, rgb(255 238 200 / .34), rgb(255 238 200 / .08) 55%, transparent 75%);
+  -webkit-mask-image:linear-gradient(transparent 30%, #000 62%); mask-image:linear-gradient(transparent 30%, #000 62%); }
 .hof-item.is-center .hof-light { opacity:.9; }
 @media (hover:hover) { .hof-exhibit:hover .hof-light { opacity:1; } .hof-item:not(.is-center) .hof-exhibit:hover { filter:brightness(.7) saturate(.85); } }
 .hof-frame { position:relative; display:block; width:100%; aspect-ratio:3 / 4; padding:7px; background:#0c0a07;
