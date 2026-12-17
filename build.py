@@ -322,7 +322,9 @@ SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לח
 LANDING = [("xavi", 20157, "Xavier Rondón Medina", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Final_SuperCopa_ESP_2011_(6055786975).jpg"),
            ("iniesta", 19989, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Andres_Iniesta.jpg"),
            ("gerard-pique", 20723, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Echauffement_-_Gerard_Piqu%C3%A9_(edited).jpg"),
-           ("sergio-busquets", 20304, "Ronen Simantov (הגמל התימני)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg")]
+           ("sergio-busquets", 20304, "Ronen Simantov (הגמל התימני)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg"),
+           # Puyol as a boy: a photo the page's admin sent (no post of its own, so its credit leads to the channel)
+           ("puyol", None, "Christopher Johnson (globalite)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Puyol2011.jpg")]
 
 
 def thumb(src):
@@ -744,7 +746,7 @@ def legend_pair(slug, boy_post, artist, lic, page):
     def half(who, alt, href, credit):
         return (f'<figure class="{who}"><img src="assets/landing/{slug}-{who}.jpg" width="900" height="1250" alt="{alt}">'
                 f'<figcaption>צילום: <a href="{href}">{e(credit)}</a></figcaption></figure>')
-    return (half("boy", name + " בילדותו", f"{TG}{boy_post}", SOCIAL) + half("man", name, page, f"{artist}, {lic}")
+    return (half("boy", name + " בילדותו", f"{TG}{boy_post}" if boy_post else TG.rstrip("/"), SOCIAL) + half("man", name, page, f"{artist}, {lic}")
             + f'<a class="who" href="reviews/{slug}.html">{name} {ARROW}</a>')
 
 
