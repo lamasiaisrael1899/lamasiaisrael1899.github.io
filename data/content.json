@@ -1483,42 +1483,6 @@
           "loan": true
         },
         {
-          "team": "barca-atletic",
-          "name_he": "אנדר אסטרלאגה",
-          "club_he": "גרנדה",
-          "type": "loan_return",
-          "league_he": "הליגה השנייה בספרד",
-          "pos_he": "שוער",
-          "date": "2026-06-30"
-        },
-        {
-          "team": "barca-atletic",
-          "name_he": "אנדרס קואנקה",
-          "club_he": "ספורטינג חיחון",
-          "type": "loan_return",
-          "league_he": "הליגה השנייה בספרד",
-          "pos_he": "בלם",
-          "date": "2026-06-30"
-        },
-        {
-          "team": "barca-atletic",
-          "name_he": "אלן גודוי",
-          "club_he": "סבאדל",
-          "type": "loan_return",
-          "league_he": "הליגה השלישית בספרד",
-          "pos_he": "חלוץ",
-          "date": "2026-06-30"
-        },
-        {
-          "team": "barca-atletic",
-          "name_he": "אלדר טאגיזאדה",
-          "club_he": "קטיי ביסטריצה",
-          "type": "loan_return",
-          "league_he": "הליגה השנייה בסלובניה",
-          "pos_he": "שוער",
-          "date": "2026-06-30"
-        },
-        {
           "team": "juvenil-b",
           "name_he": "מיקאל באזה",
           "club_he": "המבורג"
@@ -1697,15 +1661,6 @@
           "type": "loan_end",
           "league_he": "הליגה השנייה בספרד",
           "pos_he": "חלוץ",
-          "date": "2026-06-30"
-        },
-        {
-          "team": "barca-atletic",
-          "name_he": "עזיז איסה",
-          "club_he": "דרימס",
-          "type": "loan_end",
-          "league_he": "הליגה הראשונה בגאנה",
-          "pos_he": "כנף ימין",
           "date": "2026-06-30"
         },
         {
