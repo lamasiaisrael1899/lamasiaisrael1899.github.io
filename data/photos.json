@@ -112,82 +112,31 @@
  "gavi": [
   {
    "src": "assets/players/gavi/admin-2612.jpg",
-   "w": 642,
-   "h": 736,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
-    0.501,
-    0.298,
-    0.6
+    0.5,
+    0.26,
+    0.808
    ]
-  },
-  {
-   "src": "assets/players/gavi/1.jpg",
-   "w": 800,
-   "h": 1200,
-   "artist": "Bryan Berlin",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Gavi_Argentina_v_Spain_19_July_2026-013.jpg"
-  },
-  {
-   "src": "assets/players/gavi/2.jpg",
-   "w": 800,
-   "h": 1200,
-   "artist": "Bryan Berlin / WikiPortraits",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Gavi_France_v_Spain_7.24.26-275.jpg"
-  },
-  {
-   "src": "assets/players/gavi/3.jpg",
-   "w": 800,
-   "h": 1200,
-   "artist": "Bryan Berlin / WikiPortraits",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Gavi_France_v_Spain_7.24.26-276.jpg"
   }
  ],
  "cubarsi": [
   {
-   "src": "assets/players/cubarsi/1.jpg",
-   "w": 800,
-   "h": 1200,
-   "artist": "Bryan Berlin",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-118.jpg"
-  },
-  {
-   "src": "assets/players/cubarsi/2.jpg",
-   "w": 800,
-   "h": 1200,
-   "artist": "Bryan Berlin",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-130.jpg"
-  },
-  {
-   "src": "assets/players/cubarsi/3.jpg",
-   "w": 800,
-   "h": 1218,
-   "artist": "Bryan Berlin",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_(cropped).jpg"
-  },
-  {
-   "src": "assets/players/cubarsi/4.jpg",
-   "w": 800,
-   "h": 533,
-   "artist": "Bryan Berlin / WikiPortraits",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_France_v_Spain_7.24.26-042.jpg"
-  },
-  {
-   "src": "assets/players/cubarsi/tg-198.jpg",
-   "w": 800,
-   "h": 559,
+   "src": "assets/players/cubarsi/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/198"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.26,
+    0.808
+   ]
   }
  ],
  "hamza-abdelkarim": [
@@ -281,12 +230,17 @@
  ],
  "brian-farinas": [
   {
-   "src": "assets/players/brian-farinas/tg-22580.jpg",
-   "w": 800,
-   "h": 1000,
+   "src": "assets/players/brian-farinas/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22580"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.26,
+    0.807
+   ]
   }
  ],
  "lucas-bernal": [
@@ -363,24 +317,16 @@
  "xavi-espart": [
   {
    "src": "assets/players/xavi-espart/admin-2612.jpg",
-   "w": 425,
-   "h": 488,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
-    0.501,
-    0.27,
-    0.5
+    0.5,
+    0.26,
+    0.807
    ]
-  },
-  {
-   "src": "assets/players/xavi-espart/tg-22507.jpg",
-   "w": 800,
-   "h": 1000,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/22507"
   }
  ],
  "pedro-villar": [
@@ -821,12 +767,17 @@
  ],
  "marc-bernal": [
   {
-   "src": "assets/players/marc-bernal/tg-10028.jpg",
-   "w": 800,
-   "h": 729,
+   "src": "assets/players/marc-bernal/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/10028"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.499,
+    0.26,
+    0.808
+   ]
   }
  ],
  "txus-alba": [
@@ -940,24 +891,16 @@
  "lamine-yamal": [
   {
    "src": "assets/players/lamine-yamal/admin-2612.jpg",
-   "w": 736,
-   "h": 843,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
-    0.481,
-    0.305,
-    0.6
+    0.488,
+    0.238,
+    1
    ]
-  },
-  {
-   "src": "assets/players/lamine-yamal/tg-600.jpg",
-   "w": 800,
-   "h": 789,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/600"
   }
  ],
  "iker-bravo": [
@@ -1159,24 +1102,16 @@
  "alejandro-balde": [
   {
    "src": "assets/players/alejandro-balde/admin-2612.jpg",
-   "w": 493,
-   "h": 566,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
     0.5,
-    0.25,
-    0.6
+    0.165,
+    0.807
    ]
-  },
-  {
-   "src": "assets/players/alejandro-balde/tg-8362.jpg",
-   "w": 800,
-   "h": 1120,
-   "artist": "לה מאסיה",
-   "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/8362"
   }
  ],
  "aleix-garrido": [
@@ -1989,45 +1924,45 @@
  "fermin-lopez": [
   {
    "src": "assets/players/fermin-lopez/admin-2612.jpg",
-   "w": 609,
-   "h": 699,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
-    0.493,
-    0.298,
-    0.6
+    0.43,
+    0.219,
+    0.807
    ]
   }
  ],
  "eric-garcia": [
   {
    "src": "assets/players/eric-garcia/admin-2612.jpg",
-   "w": 532,
-   "h": 610,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
-    0.501,
-    0.298,
-    0.6
+    0.46,
+    0.248,
+    0.807
    ]
   }
  ],
  "dani-olmo": [
   {
    "src": "assets/players/dani-olmo/admin-2612.jpg",
-   "w": 522,
-   "h": 599,
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb",
    "face": [
     0.5,
-    0.299,
-    0.6
+    0.218,
+    0.807
    ]
   }
  ]
