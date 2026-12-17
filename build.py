@@ -1155,6 +1155,14 @@ def player_photo_key(x):
 
 def player_facts(x, r):
     """The facts the site holds about a player, as a list; a fact it does not hold is left out, never guessed."""
+    rows, t = fact_rows(x, r)
+    src = f'<p class="note">{e(t["src"])}</p>' if t else ""
+    return (f'<section class="pfacts" aria-labelledby="facts-{x["id"]}"><h2 class="knit knit-m" id="facts-{x["id"]}">פרטים</h2>'
+            f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)}</dl>{src}</section>')
+
+
+def fact_rows(x, r):
+    """(label, html) pairs for what the site holds about a player, and his Transfermarkt record ({} when it has none)."""
     t = tm_of(x["team"], x["name_he"])
     tm_pos = t.get("tm_pos") if TM_GROUP.get(t.get("tm_pos")) == x["pos"] else ""
     rows = []
@@ -1178,9 +1186,7 @@ def player_facts(x, r):
         rows.append(("בקבוצה מאז", f'<span class="num">{t["joined"]}</span>'))
     if t.get("contract"):
         rows.append(("חוזה עד", f'<span class="num">{t["contract"]}</span>'))
-    src = f'<p class="note">{e(t["src"])}</p>' if t else ""
-    return (f'<section class="pfacts" aria-labelledby="facts-{x["id"]}"><h2 class="knit knit-m" id="facts-{x["id"]}">פרטים</h2>'
-            f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)}</dl>{src}</section>')
+    return rows, t
 
 
 def build_profile(x):
@@ -1835,52 +1841,148 @@ def build_news(it):
 
 # ---------------------------------------------------------------- Israeli corner, graduates
 
+IL_FLAG = ('<svg class="il-flag" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" fill="#fff"/>'
+           '<rect y="1.6" width="22" height="2.2" fill="#0038b8"/><rect y="12.2" width="22" height="2.2" fill="#0038b8"/>'
+           '<path d="M11 4.6 14 9.8H8Z M11 11.4 8 6.2H14Z" fill="none" stroke="#0038b8" stroke-width=".9"/></svg>')
+
+
+HE_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+
+
+def season_of(iso):
+    """2026-10-25 -> 2026/27 (a season runs from July to June)."""
+    y, m = int(iso[:4]), int(iso[5:7])
+    y0 = y if m >= 7 else y - 1
+    return f"{y0}/{(y0 + 1) % 100:02d}"
+
+
 def build_israeli():
-    """israeli.html: the Israeli players of La Masia: for each, his card, his way through the academy, a timeline of the
-    moments the channel covered, his achievements, and the texts about him; then Guy Assulin, the Israeli who came before."""
+    """israeli.html, "from Israel to La Masia": a short opening, then a magazine feature for each Israeli in the academy
+    (a large photo; his story; four tabs: overview, his way through the academy, achievements, texts about him),
+    a shared timeline of Israeli football and La Masia, and Guy Assulin, the Israeli who came before them all.
+    More players need only their slug in content.json israeli_corner.players."""
     r = ""
     ic = D["israeli_corner"]
     first = {"orian-goren": "אוריין", "omri-weiss-sharabi": "עומרי"}
-    blocks = []
-    for slug in ic["players"]:
+    def fact_dates(p):   # the dates his stated facts carry ("...ב-29.9.2026"): a moment on such a date is that fact
+        out = {}
+        for f in p.get("facts", []):
+            mm = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", f)
+            if mm:
+                out[f"{mm[3]}-{int(mm[2]):02d}-{int(mm[1]):02d}"] = f
+        return out
+    def about_him(i, slug, p):
+        return (first.get(slug, p["name_he"].split()[0]) in i["title"] + i["summary"] or p["name_he"] in i["title"] + i["summary"]
+                or i["date"] in fact_dates(p))
+    def src_links(i):
+        return "".join(f' <a class="src" href="{TG}{n}">מקור</a>' for n in i["source_post_ids"][:1])
+    blocks, index = [], []
+    for n, slug in enumerate(ic["players"], 1):
         p, x = PLAYERS[slug], PDB_ID[slug]
-        name = first.get(slug, p["name_he"].split()[0])
-        events = [i for i in ic["items"] if name in i["title"] + i["summary"] or p["name_he"] in i["title"] + i["summary"]]
-        tl = "".join(f'<li><time>{date_he(i["date"])}</time><strong>{e(i["title"])}</strong><span>{e(i["summary"])}</span>'
-                     f'{"".join(f" <a class=src href={TG}{n}>מקור</a>" for n in i["source_post_ids"][:1])}</li>' for i in sorted(events, key=lambda i: i["date"]))
-        about = texts_about({f"players/{slug}.html"} | ({f"reviews/{REVIEW_OF[slug]['slug']}.html"} if slug in REVIEW_OF else set()))
-        blocks.append(f"""<article class="il-player" aria-labelledby="il-{slug}">
-  <div class="il-head">{photo(slug, r, p['name_he'])}
-    <div><h2 class="knit knit-l" id="il-{slug}"><a href="{r}players/{slug}.html">{e(p['name_he'])}</a></h2>
-    <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
-    <p class="lede">{e(p['bio_he'])}</p>
-    <p class="all"><a href="{r}players/{slug}.html">לעמוד השחקן {ARROW}</a></p></div>
+        name1 = first.get(slug, p["name_he"].split()[0])
+        items = sorted((i for i in ic["items"] if about_him(i, slug, p)), key=lambda i: i["date"])
+        rows, _ = fact_rows(x, r)
+        team = "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])
+        keys = [("קבוצה", f'<a href="{r}teams/{x["team"]}.html">{e(team)}</a>')] + [(k, v) for k, v in rows if k in ("עמדה", "מספר חולצה")]
+        rest = [(k, v) for k, v in rows if k not in ("קבוצה", "עמדה", "מספר חולצה")]
+        # overview: everything the site holds about him, and the latest moment the channel covered
+        last = items[-1] if items else None
+        overview = ((f'<dl class="il-facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rest)}</dl>' if rest else "")
+                    + (f'<p class="il-latest"><span>לאחרונה</span><time>{date_he(last["date"])}</time> <strong>{e(last["title"])}</strong> {e(last["summary"])}{src_links(last)}</p>' if last else ""))
+        # his way: the club he came from (when the transfers page has it), then each season's team; the moments of each season under it
+        steps = []
+        arr = arrival_of(x)
+        if arr:
+            steps.append(f'<li class="il-step origin"><span class="il-season">לפני לה מאסיה</span><strong>{IL_FLAG}{e(arr[0])}</strong></li>')
+        for season, tslug, src in career(p["name_he"]):
+            ms = [i for i in items if season_of(i["date"]) == season and (i["date"] in fact_dates(p) or "בכורה" in i["title"])]   # only the milestones
+            now = season == NOW
+            marks = "".join(f'<li><time>{date_he(i["date"])}</time> {e(i["title"])}</li>' for i in ms)
+            href = f'{r}teams/{tslug}.html' if now else f'{r}teams/index.html#s{season[:4]}-{tslug}'
+            steps.append(f'<li class="il-step{" now" if now else ""}"{" aria-current=\"step\"" if now else ""}><span class="il-season num">{season}</span>'
+                         f'<strong><a href="{href}">{e(team_name(tslug))}</a></strong>{" <span class=il-nowtag>העונה</span>" if now else ""}'
+                         + (f'<ul class="il-marks">{marks}</ul>' if ms else "")
+                         + "</li>")
+        path = f'<ol class="il-path">{"".join(steps)}</ol>'
+        # achievements: the facts the channel stated (gold) and the dated moments; a moment on a fact's date is that fact
+        # a debut is always a milestone; so is every fact the channel stated
+        facts, fact_date = p.get("facts", []), fact_dates(p)
+        ach = [(i["date"], date_he(i["date"]), i["title"], i["summary"], i["date"] in fact_date or "בכורה" in i["title"], src_links(i)) for i in items]
+        for f in facts:
+            if f in fact_date.values() and any(fact_date.get(i["date"]) == f for i in items):
+                continue
+            mm = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", f)
+            mo = re.search(r"ב(" + "|".join(HE_MONTHS) + r") (\d{4})", f)
+            if mm:
+                key, label = f"{mm[3]}-{int(mm[2]):02d}-{int(mm[1]):02d}", date_he(f"{mm[3]}-{int(mm[2]):02d}-{int(mm[1]):02d}")
+            elif mo:
+                key, label = f"{mo[2]}-{HE_MONTHS.index(mo[1]) + 1:02d}-00", f"{mo[1]} {mo[2]}"
+            else:
+                key, label = "0", ""
+            ach.append((key, label, f, "", True, ""))
+        ach.sort(key=lambda a: a[0], reverse=True)
+        achievements = "".join(f'<li class="{"gold" if g else ""}"><time>{d}</time><div><strong>{e(t)}</strong>{f"<span>{e(sm)}</span>" if sm else ""}{sl}</div></li>'
+                               for _, d, t, sm, g, sl in ach)
+        # the texts about him: those that name him in the title or open with him, and his own review; newest first
+        own = {f"players/{slug}.html"} | ({f"reviews/{REVIEW_OF[slug]['slug']}.html"} if slug in REVIEW_OF else set())
+        texts = [t for t in texts_about(own) if t[2] in own or name1 in t[1] or p["name_he"] in t[1]
+                 or (t[0] != "סיקור" and (name1 in post(t[3])["paras"][0] or p["name_he"] in post(t[3])["paras"][0]))]
+        news = "".join(f'<li><a href="{r}{h}"><time>{date_he(post(i)["date"])}</time><span class="il-kind">{k}</span><strong>{e(t)}</strong></a></li>' for k, t, h, i, _ in texts)
+        tabs = [("overview", "סקירה", overview, None), ("path", "מסלול באקדמיה", path, None),
+                ("ach", "הישגים", f'<ol class="il-ach">{achievements}</ol>' if ach else '<p class="il-none">עוד אין הישגים מתועדים.</p>', len(ach)),
+                ("news", "כתבות ועדכונים", f'<ul class="il-news">{news}</ul>' if news else '<p class="il-none">עוד אין כתבות עליו.</p>', len(texts))]
+        tablist = "".join(f'<button type="button" role="tab" id="t-{slug}-{k}" aria-controls="tp-{slug}-{k}" aria-selected="{"true" if j == 0 else "false"}"{" tabindex=-1" if j else ""}>'
+                          f'{lbl}{f" <span class=num>{c}</span>" if c else ""}</button>' for j, (k, lbl, _, c) in enumerate(tabs))
+        panels = "".join(f'<section class="il-panel" role="tabpanel" id="tp-{slug}-{k}" aria-labelledby="t-{slug}-{k}">'
+                         f'<h3 class="il-panel-title">{lbl}</h3>{body}</section>' for k, lbl, body, _ in tabs)
+        index.append(f'<a href="#p-{slug}"><span class="num">{n:02d}</span>{e(p["name_he"])}</a>')
+        blocks.append(f"""<article class="il-feature" id="p-{slug}" aria-labelledby="il-{slug}">
+  <div class="il-photo">{photo(slug, r, p['name_he'])}</div>
+  <div class="il-body">
+    <p class="il-kicker"><span class="num">{n:02d}</span>{e(p.get('status_tag', ''))}</p>
+    <h2 class="il-name" id="il-{slug}"><a href="{r}players/{slug}.html">{e(p['name_he'])}</a></h2>
+    <p class="il-lat" lang="en" dir="ltr">{e(p['name_lat'])}</p>
+    <p class="il-bio">{e(p['bio_he'])}</p>
+    <dl class="il-keys">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in keys)}</dl>
+    <div class="il-tabs" data-tabs>
+      <div class="il-tablist" role="tablist" aria-label="על {e(p['name_he'])}">{tablist}</div>
+      {panels}
+    </div>
+    <p class="il-more"><a href="{r}players/{slug}.html">לעמוד של {e(name1)} {ARROW}</a></p>
   </div>
-  {player_facts(x, r)}
-  {timeline(p['name_he'], r)}
-  {f'<section><h3 class="knit knit-m">הישגים</h3><ul class="il-facts">{"".join(f"<li>{e(f)}</li>" for f in p["facts"])}</ul></section>' if p.get("facts") else ""}
-  {f'<section><h3 class="knit knit-m">ציר זמן</h3><ol class="il-time">{tl}</ol></section>' if tl else ""}
-  {f'<section><h3 class="knit knit-m">כתבות ועדכונים <span class="num">({len(about)})</span></h3><ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(t)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, t, h, i, _ in about[:10])}</ul></section>' if about else ""}
 </article>""")
-    general = [i for i in ic["items"] if not any((first.get(sl) or PLAYERS[sl]["name_he"]) in i["title"] + i["summary"] for sl in ic["players"])]
-    gen = "".join(f'<li><time>{date_he(i["date"])}</time><strong>{e(i["title"])}</strong><span>{e(i["summary"])}</span>'
-                  f'{"".join(f" <a class=src href={TG}{n}>מקור</a>" for n in i["source_post_ids"][:1])}</li>' for i in sorted(general, key=lambda i: i["date"], reverse=True))
+    # Israel and La Masia: every moment the channel covered, one line of time, oldest first
+    def who(i):
+        names = [first.get(sl, PLAYERS[sl]["name_he"].split()[0]) for sl in ic["players"] if about_him(i, sl, PLAYERS[sl])]
+        return names[0] if names else "ישראל"
+    together = "".join(f'<li><time>{date_he(i["date"])}</time><div><span class="il-who">{e(who(i))}</span><strong>{e(i["title"])}</strong>'
+                       f'<span>{e(i["summary"])}</span>{src_links(i)}</div></li>' for i in sorted(ic["items"], key=lambda i: i["date"]))
     v = next(v for v in REVIEWS if v["slug"] == "gai-assulin")
+    index += ['<a href="#il-together">ישראל ולה מאסיה</a>', '<a href="#il-past">לפני כולם</a>']
     out = [head("הפינה הישראלית", "הישראלים של לה מאסיה: אוריין גורן ועומרי וייס שרעבי, המסלול שלהם, ציר זמן והישגים, וגיא אסולין שקדם להם.", r, path="israeli.html"), topbar(r, "israeli")]
-    out.append(f"""<main id="main"><section class="band blau page-head il-top"><div class="wrap">
-  <h1 class="knit knit-xl">הפינה הישראלית</h1>
-  <p class="lede">{e(ic['intro_he'])}</p>
+    out.append(f"""<main id="main" class="il">
+<section class="band il-hero" aria-labelledby="il-title"><div class="il-hero-bg" aria-hidden="true"></div><div class="wrap">
+  <p class="il-eyebrow">מישראל ללה מאסיה</p>
+  <h1 class="il-title" id="il-title">הפינה הישראלית</h1>
+  <p class="il-intro">{e(ic['intro_he'])}</p>
+  <div class="il-route" aria-hidden="true"><span>{IL_FLAG}ישראל</span><svg class="il-line" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M2 20 C 90 -6, 210 -6, 298 20"/></svg><span><i class="il-blaugrana"></i>ברצלונה</span></div>
+  <nav class="il-index" aria-label="בעמוד הזה">{"".join(index)}</nav>
 </div></section>
-<div class="rib il-rib" aria-hidden="true"></div>
-<section class="band yarn"><div class="wrap il-wrap">{"".join(blocks)}</div></section>
-{f'<div class="rib il-rib" aria-hidden="true"></div><section class="band yarn2"><div class="wrap"><h2 class="knit knit-l">ישראל ולה מאסיה</h2><ol class="il-time">{gen}</ol></div></section>' if gen else ""}
-<div class="rib il-rib" aria-hidden="true"></div>
-<section class="band navy il-past" aria-labelledby="past-il"><div class="wrap">
-  <h2 class="knit knit-l" id="past-il">מהעבר: גיא אסולין</h2>
-  <div class="il-head">{photo(v['slug'], r, v['name'])}
-    <div><p class="lede">הישראלי שעבר באקדמיה לפניהם. מתוך הסיקור בערוץ:</p>
-    {paras(v['id'], 2)}
-    <p class="all"><a href="{r}reviews/{v['slug']}.html">לסיקור המלא על גיא אסולין {ARROW}</a></p></div>
+<section class="band yarn il-players" aria-label="הישראלים באקדמיה"><div class="wrap">{"".join(blocks)}</div></section>
+<section class="band yarn2 il-together" id="il-together" aria-labelledby="il-together-t"><div class="wrap">
+  <p class="il-eyebrow">ציר זמן</p>
+  <h2 class="il-h2" id="il-together-t">ישראל ולה מאסיה</h2>
+  <ol class="il-line-list">{together}</ol>
+</div></section>
+<section class="band il-past" id="il-past" aria-labelledby="il-past-t"><div class="wrap">
+  <div class="il-past-grid">
+    <div class="il-past-photo">{photo(v['slug'], r, v['name'])}</div>
+    <div class="il-past-text">
+      <p class="il-eyebrow">מהעבר · גיא אסולין</p>
+      <h2 class="il-past-title" id="il-past-t">לפני כולם</h2>
+      <div class="il-past-story">{paras(v['id'], 2)}</div>
+      <p class="il-more"><a href="{r}reviews/{v['slug']}.html">לסיקור המלא על גיא אסולין {ARROW}</a></p>
+    </div>
   </div>
 </div></section>
 </main>""")

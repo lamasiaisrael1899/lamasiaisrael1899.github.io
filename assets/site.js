@@ -800,3 +800,21 @@ document.querySelectorAll('.lfilter').forEach(f => {
     if (!wide.matches) panel.scrollIntoView({ block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 })();
+
+// The Israeli corner: four tabs for each player (overview, his way, achievements, texts). Without the script all four show.
+document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
+  const tabs = [...box.querySelectorAll('[role="tab"]')], panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  function pick(i, focus) {
+    tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', ev => {   // right to left: the next tab is to the left
+      const k = { ArrowLeft:i + 1, ArrowRight:i - 1, Home:0, End:tabs.length - 1 }[ev.key];
+      if (k === undefined) return;
+      ev.preventDefault(); pick((k + tabs.length) % tabs.length, true);
+    });
+  });
+  box.classList.add('on'); pick(0);
+});

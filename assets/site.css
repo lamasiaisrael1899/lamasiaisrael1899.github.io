@@ -932,22 +932,6 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .gchips button[aria-pressed="true"], .gchips button:hover { background:var(--cream); color:var(--navy); border-color:var(--cream); }
 
 /* ---------- the Israeli corner: the site's own look, with a light touch of Israel's blue and white ---------- */
-.il-rib { height:12px; background:linear-gradient(#fff 0 3px, #0038b8 3px 6px, #fff 6px 9px, #0038b8 9px); }
-.il-top h1::after { content:""; display:block; width:84px; height:4px; margin-top:14px; background:linear-gradient(90deg, #0038b8 0 33%, #fff 33% 67%, #0038b8 67%); }
-.il-wrap { display:grid; gap:36px; }
-.il-player { display:grid; gap:8px; padding-bottom:28px; border-bottom:1.5px solid var(--rule); }
-.il-player:last-child { border-bottom:0; }
-.il-head { display:grid; grid-template-columns:minmax(0, 260px) 1fr; gap:28px; align-items:start; }
-.il-head .pfig { margin:0; }
-.il-player section { margin-top:18px; }
-.il-facts { list-style:none; display:grid; gap:8px; margin-top:10px; }
-.il-facts li { padding-inline-start:18px; position:relative; }
-.il-facts li::before { content:""; position:absolute; inset-inline-start:0; top:.55em; width:8px; height:8px; background:#0038b8; outline:2px solid #fff; }
-.il-time { list-style:none; margin-top:12px; border-inline-start:2px solid rgb(var(--cream-rgb) / .3); padding-inline-start:20px; display:grid; gap:16px; }
-.il-time li { position:relative; display:grid; gap:2px; }
-.il-time li::before { content:""; position:absolute; inset-inline-start:-27px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--gold); }
-.il-time time { font-size:.85rem; color:var(--ink-soft); }
-.il-time span { color:rgb(var(--cream-rgb) / .85); }
 @media (max-width:760px) { .il-head { grid-template-columns:1fr; } }
 
 /* lineup: actions, bench, captain, dragging, the export dialog */
@@ -1366,3 +1350,167 @@ main[data-one-window] .tx-win { display:none; }
   .tx-stats dd { font-size:3.5rem; }
 }
 @media (prefers-reduced-motion:reduce) { .tx-row, .tx-chips span { transition:none; } }
+
+/* ---------- the Israeli corner, "from Israel to La Masia": a magazine feature for each Israeli in the academy ----------
+   type and space carry it; Israel's blue and white and the club's colours in small touches; gold for what matters */
+.il { --il-blue:#0038b8; --il-blue-ink:#7da2ff; }
+.il-eyebrow { display:flex; align-items:center; gap:10px; font:700 .82rem/1.2 var(--body); letter-spacing:.06em; color:var(--gold); }
+.il-eyebrow::before { content:""; width:26px; height:2px; background:currentColor; }
+/* the opening: short; the old house of La Masia faint behind the words */
+.band.il-hero { position:relative; overflow:hidden; isolation:isolate; padding-block:clamp(26px, 3.6vw, 46px) clamp(22px, 3vw, 36px);
+  background:var(--navy); color:var(--cream); }
+.il-hero-bg { position:absolute; inset:0 0 0 auto; width:min(62%, 760px); z-index:-1; pointer-events:none;
+  background:url(il-masia.webp) center 30% / cover no-repeat; opacity:.13; filter:grayscale(1);
+  -webkit-mask-image:linear-gradient(to left, #000 35%, transparent); mask-image:linear-gradient(to left, #000 35%, transparent); }
+.il-title { margin-top:10px; font:800 clamp(4.6rem, 8vw, 6.8rem)/.95 var(--display); letter-spacing:-.01em; }
+.il-intro { margin-top:12px; font-size:1.08rem; color:rgb(var(--cream-rgb) / .86); }
+.il-route { display:flex; align-items:center; gap:12px; max-width:440px; margin-top:20px; font:600 .86rem/1 var(--body); color:rgb(var(--cream-rgb) / .8); }
+.il-route > span { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+.il-flag { width:22px; height:16px; border-radius:2px; box-shadow:0 0 0 1px rgb(0 0 0 / .25); flex:none; }
+.il-blaugrana { display:inline-block; width:16px; height:16px; border-radius:3px; background:repeating-linear-gradient(90deg, #004d98 0 4px, #a50044 4px 8px); }
+.il-line { flex:1 1 0; min-width:40px; width:auto; height:24px; overflow:visible; }
+.il-line path { fill:none; stroke:rgb(var(--cream-rgb) / .55); stroke-width:1.5; stroke-dasharray:4 5; vector-effect:non-scaling-stroke; }
+.il-index { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:22px; padding-top:14px; border-top:1px solid rgb(var(--cream-rgb) / .18); }
+.il-index a { display:inline-flex; align-items:baseline; gap:7px; min-height:32px; padding-block:4px; font:600 .95rem/1.3 var(--body); text-decoration:none; color:var(--cream); }
+.il-index a:hover { text-decoration:underline; text-underline-offset:4px; }
+.il-index .num { font-size:.78rem; color:var(--gold); }
+/* a player: the photo large on one side, his story on the other; the next player turns the page the other way */
+.band.il-players { padding-block:0; }
+.il-feature { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:clamp(24px, 4.5vw, 64px); align-items:start;
+  padding-block:clamp(32px, 5vw, 64px); border-top:1px solid var(--rule); }
+.il-feature:first-child { border-top:0; }
+.il-feature:nth-child(even) { grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); }
+.il-feature:nth-child(even) .il-photo { order:2; }
+.il-photo { position:sticky; top:calc(var(--menu-top, 72px) + 18px); }
+.il-photo .pfig { margin:0; }
+.il-photo .pfig img { width:100%; height:auto; border-radius:4px; }
+.il-photo .pfig::before { content:""; display:block; height:4px; margin-bottom:10px;
+  background:linear-gradient(90deg, var(--il-blue) 0 22%, #fff 22% 30%, var(--il-blue) 30% 52%, transparent 52%); }
+.il-kicker { display:flex; align-items:center; gap:12px; font:600 .88rem/1 var(--body); color:var(--ink-soft); }
+.il-kicker .num { font:800 2.6rem/1 var(--display); color:var(--gold); }
+.il-name { margin-top:12px; font:800 clamp(5rem, 8.6vw, 7.6rem)/.95 var(--display); letter-spacing:-.015em; }
+.il-name a { text-decoration:none; }
+.il-name a:hover { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:8px; }
+.il-lat { margin-top:8px; font:600 .82rem/1 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); text-align:start; }
+.il-bio { margin-top:18px; max-width:62ch; font-size:1.1rem; line-height:1.75; }
+.il-keys { display:flex; flex-wrap:wrap; margin-top:20px; }
+.il-keys > div { display:grid; gap:3px; padding-inline:18px; border-inline-start:1px solid var(--rule); }
+.il-keys > div:first-child { padding-inline-start:0; border:0; }
+.il-keys dt { font-size:.78rem; color:var(--ink-soft); }
+.il-keys dd { margin:0; font-weight:700; }
+/* four tabs; without the script every panel shows, one under the other, each under its own title */
+.il-tabs { margin-top:28px; }
+.il-tablist { display:none; }
+.il-tabs.on .il-tablist { display:flex; gap:2px; overflow-x:auto; border-bottom:1px solid var(--rule); scrollbar-width:none; }
+.il-tablist::-webkit-scrollbar { display:none; }
+.il-tablist button { flex:none; min-height:44px; padding:10px 14px; margin-bottom:-1px; border:0; border-bottom:2px solid transparent; background:none;
+  font:700 .98rem/1 var(--body); color:var(--ink-soft); cursor:pointer; transition:color .2s, border-color .2s; }
+.il-tablist button:hover { color:var(--ink); }
+.il-tablist button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--gold); }
+.il-tablist button:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+.il-tablist .num { margin-inline-start:4px; font-size:.8rem; font-weight:600; color:var(--ink-soft); }
+.il-panel { padding-top:20px; }
+.il-panel + .il-panel { margin-top:18px; }
+.il-tabs.on .il-panel + .il-panel { margin-top:0; }
+.il-tabs.on .il-panel[hidden] { display:none; }
+.il-tabs.on .il-panel { animation:il-in .3s ease-out; }
+@keyframes il-in { from { opacity:0; transform:translateY(4px); } }
+.il-panel-title { margin-bottom:10px; font:800 1.15rem/1.2 var(--body); }
+.il-tabs.on .il-panel-title { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.il-facts { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:0 28px; }
+.il-facts > div { display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-top:1px solid var(--rule); }
+.il-facts dt { font-size:.9rem; color:var(--ink-soft); }
+.il-facts dd { margin:0; font-weight:600; text-align:end; }
+.il-latest { margin-top:20px; padding:12px 16px; border-inline-start:3px solid var(--gold); background:rgb(var(--cream-rgb) / .045); line-height:1.6; }
+.il-latest > span { display:block; margin-bottom:2px; font:700 .74rem/1.4 var(--body); letter-spacing:.06em; color:var(--gold); }
+.il-latest time { font-size:.86rem; color:var(--ink-soft); }
+.il-none { color:var(--ink-soft); }
+/* his way: a line across the seasons, the club he came from first; this season in gold */
+.il-path { display:flex; list-style:none; margin:0; padding:6px 0 6px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; }
+.il-step { position:relative; flex:1 0 170px; padding-top:28px; padding-inline-end:18px; scroll-snap-align:start; }
+.il-step::before { content:""; position:absolute; top:9px; inset-inline:0; height:2px; background:rgb(var(--cream-rgb) / .22); }
+.il-step:last-child::before { inset-inline-end:auto; width:14px; }
+.il-step::after { content:""; position:absolute; top:3px; inset-inline-start:0; width:14px; height:14px; border-radius:50%;
+  background:var(--ground); box-shadow:inset 0 0 0 2px rgb(var(--cream-rgb) / .6); }
+.il-step.origin::after { box-shadow:inset 0 0 0 2px var(--il-blue-ink); }
+.il-step.now::after { background:var(--gold); box-shadow:0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent); }
+.il-season { display:block; font-size:.82rem; color:var(--ink-soft); }
+.il-step strong { display:inline-flex; align-items:center; gap:8px; margin-top:3px; font-weight:700; font-size:1.02rem; }
+.il-step strong a { text-decoration:none; }
+.il-step strong a:hover { text-decoration:underline; }
+.il-step.now strong { padding:3px 10px; border:1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius:4px; color:var(--gold); }
+.il-nowtag { margin-inline-start:6px; font-size:.74rem; font-weight:700; color:var(--gold); }
+.il-marks { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:7px; }
+.il-marks li { font-size:.84rem; line-height:1.4; padding-inline-start:10px; border-inline-start:1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+.il-marks time { display:block; font-size:.76rem; color:var(--ink-soft); }
+/* achievements and milestones: one line each; gold for those that matter most */
+.il-ach { list-style:none; margin:0; padding:0; }
+.il-ach li { display:grid; grid-template-columns:110px minmax(0, 1fr); gap:4px 18px; padding:12px 0; border-top:1px solid var(--rule); }
+.il-ach li:first-child { border-top:0; }
+.il-ach time { font-size:.86rem; color:var(--ink-soft); padding-top:2px; }
+.il-ach strong { display:block; font-weight:700; }
+.il-ach span { display:block; margin-top:2px; font-size:.92rem; color:var(--ink-soft); }
+.il-ach .gold time, .il-ach .gold strong { color:var(--gold); }
+.il-ach .gold strong::before { content:""; display:inline-block; width:7px; height:7px; margin-inline-end:8px; vertical-align:.18em; background:var(--gold); transform:rotate(45deg); }
+.il-ach .src, .il-latest .src, .il-line-list .src { font-size:.8rem; color:var(--ink-soft); }
+/* the texts about him, newest first */
+.il-news { list-style:none; margin:0; padding:0; }
+.il-news a { display:grid; grid-template-columns:92px auto minmax(0, 1fr); align-items:baseline; gap:4px 14px; padding:11px 0; border-top:1px solid var(--rule); text-decoration:none; }
+.il-news li:first-child a { border-top:0; }
+.il-news a:hover strong { text-decoration:underline; text-underline-offset:3px; }
+.il-news time { font-size:.86rem; color:var(--ink-soft); }
+.il-kind { padding:1px 7px; border:1px solid var(--rule); border-radius:3px; font:700 .74rem/1.5 var(--body); color:var(--ink-soft); white-space:nowrap; }
+.il-news strong { font-weight:600; }
+.il-more { margin-top:22px; }
+.il-more a { display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:none; color:var(--gold); }
+.il-more a:hover { text-decoration:underline; text-underline-offset:4px; }
+.il-more .arrow { width:18px; height:18px; }
+/* Israel and La Masia: one line of time, oldest first */
+.il-h2 { margin-top:10px; font:800 clamp(4.2rem, 6.6vw, 5.8rem)/1 var(--display); }
+.il-line-list { --d:112px; list-style:none; margin:clamp(20px, 3vw, 32px) 0 0; padding:0; }
+.il-line-list li { position:relative; display:grid; grid-template-columns:var(--d) minmax(0, 1fr); gap:0 38px; padding-bottom:22px; }
+.il-line-list li::before { content:""; position:absolute; top:8px; bottom:-8px; inset-inline-start:calc(var(--d) + 18px); width:2px; background:rgb(var(--cream-rgb) / .2); }
+.il-line-list li:last-child::before { display:none; }
+.il-line-list li::after { content:""; position:absolute; top:4px; inset-inline-start:calc(var(--d) + 13px); width:12px; height:12px; border-radius:50%;
+  background:var(--ground-2); box-shadow:inset 0 0 0 2px var(--il-blue-ink); }
+.il-line-list time { text-align:end; font-size:.88rem; font-weight:600; color:var(--ink-soft); padding-top:1px; }
+.il-line-list strong { display:block; font-weight:700; font-size:1.05rem; }
+.il-line-list div > span:not(.il-who) { display:block; margin-top:2px; color:rgb(var(--cream-rgb) / .82); }
+.il-who { display:inline-block; margin-bottom:5px; padding:1px 8px; border-radius:3px; font:700 .72rem/1.5 var(--body);
+  color:var(--il-blue-ink); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--il-blue-ink) 50%, transparent); }
+/* before them all: Guy Assulin, an older chapter in warmer, darker paper and gold */
+.band.il-past { color:#f1e8d8; background:color-mix(in srgb, var(--ground) 70%, #3b2a12); border-top:1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+.il-past-grid { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 7fr); gap:clamp(24px, 4.5vw, 64px); align-items:center; }
+.il-past-photo .pfig { margin:0; }
+.il-past-photo .pfig img { width:100%; height:auto; }
+.il-past-photo figcaption { color:rgb(241 232 216 / .7); }
+.il-past-title { margin-top:12px; font:800 clamp(5.6rem, 10vw, 9rem)/.92 var(--display); color:#f6e7c4; }
+.il-past-story { margin-top:20px; max-width:64ch; line-height:1.8; }
+.il-past-story p + p { margin-top:12px; }
+.il-past-story p:first-child::first-letter { float:right; margin:6px 0 0 10px; font:800 3.3em/.8 var(--body); color:var(--gold); }
+@media (max-width:900px) {
+  .il-feature, .il-feature:nth-child(even) { grid-template-columns:minmax(0, 1fr); }
+  .il-feature:nth-child(even) .il-photo { order:0; }
+  .il-photo { position:static; max-width:520px; }
+  .il-past-grid { grid-template-columns:minmax(0, 1fr); }
+  .il-past-photo { max-width:420px; }
+}
+@media (max-width:560px) {
+  .il-route { max-width:none; }
+  /* a phone: his way runs down the page, the season beside its dot */
+  .il-path { flex-direction:column; overflow:visible; padding:0; }
+  .il-step { flex:none; padding:0 30px 20px 0; }
+  .il-step::before { top:16px; bottom:0; inset-inline:6px auto; width:2px; height:auto; }
+  .il-step:last-child::before { display:none; }
+  .il-step::after { top:2px; }
+  .il-keys > div { padding-inline:12px; }
+  .il-ach li { grid-template-columns:minmax(0, 1fr); }
+  .il-news a { grid-template-columns:auto minmax(0, 1fr); }
+  .il-news strong { grid-column:1 / -1; }
+  .il-line-list { --d:0px; }
+  .il-line-list li { grid-template-columns:minmax(0, 1fr); gap:2px; padding-inline-start:30px; }
+  .il-line-list li::before { inset-inline-start:5px; }
+  .il-line-list li::after { inset-inline-start:0; }
+  .il-line-list time { text-align:start; }
+}
+@media (prefers-reduced-motion:reduce) { .il-tabs.on .il-panel { animation:none; } .il-tablist button { transition:none; } }
