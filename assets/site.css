@@ -1610,3 +1610,19 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
   .rv-tools > label { flex:1 1 140px; }
 }
 @media (prefers-reduced-motion:reduce) { .rv-pic img { transition:none; } a:hover .rv-pic img { transform:none; } }
+/* the large frame turns through all the reviews; its controls under it; beside it, the four latest */
+.rv-deck { display:grid; gap:12px; align-content:start; }
+.rv-lead { transition:opacity .26s ease; }
+.rv-lead.out { opacity:0; }
+.rv-deck-ctl { display:flex; align-items:center; gap:10px; }
+.rv-deck-ctl[hidden] { display:none; }
+.rv-deck-ctl button { display:inline-grid; place-items:center; min-width:40px; height:40px; padding:0 12px; border:1px solid rgb(var(--cream-rgb) / .35); border-radius:999px;
+  background:none; color:var(--cream); font:600 .86rem/1 var(--body); cursor:pointer; }
+.rv-deck-ctl button:hover { border-color:var(--cream); }
+.rv-deck-ctl button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.rv-deck-ctl svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.rv-prev, .rv-next { padding:0 !important; }
+.rv-count { min-width:58px; text-align:center; font-size:.86rem; color:rgb(var(--cream-rgb) / .75); }
+.rv-pause { margin-inline-start:auto; }
+.rv-side-title { margin-bottom:12px; font:700 .82rem/1.2 var(--body); letter-spacing:.06em; color:var(--gold); }
+@media (prefers-reduced-motion:reduce) { .rv-lead { transition:none; } }

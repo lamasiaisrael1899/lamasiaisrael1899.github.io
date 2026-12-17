@@ -857,3 +857,50 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
   document.querySelectorAll('.rv-tabs a').forEach(a => a.addEventListener('click', () => setTimeout(apply)));
   apply();
 })();
+
+// Reviews: the large frame turns through every review in a new random order on each visit, one every few seconds;
+// pointing at it or focusing it holds it, and it can be stopped. Without the script it shows the newest review.
+(() => {
+  const deck = document.querySelector('.rv-deck');
+  if (!deck) return;
+  const all = JSON.parse(deck.querySelector('.rv-deck-data').textContent);
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  const card = deck.querySelector('.rv-lead'), a = card.querySelector('a'), ctl = deck.querySelector('.rv-deck-ctl');
+  const count = ctl.querySelector('.rv-count'), pauseBtn = ctl.querySelector('.rv-pause');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = 0, stopped = still, held = false;
+  function fill(k) {
+    const s = all[k];
+    a.href = s.h;
+    card.className = 'rv-lead ' + s.k;
+    const pic = a.querySelector('.rv-pic'), img = pic.querySelector('img');
+    if (s.s) { pic.className = 'rv-pic ' + s.f; img.src = s.s; img.width = s.w; img.height = s.hh; }
+    a.querySelector('.rv-kind').textContent = s.kh;
+    a.querySelector('.rv-name').textContent = s.n;
+    let meta = a.querySelector('.rv-meta');
+    if (!meta) { meta = document.createElement('span'); meta.className = 'rv-meta'; a.querySelector('.rv-name').after(meta); }
+    meta.textContent = s.m; meta.hidden = !s.m;
+    const t = a.querySelector('time'); t.textContent = s.d; t.dateTime = s.dt;
+    count.textContent = `${k + 1} / ${all.length}`;
+    const nx = all[(k + 1) % all.length]; if (nx.s) new Image().src = nx.s;   // the next picture ready before it is needed
+  }
+  function go(k) {
+    i = (k + all.length) % all.length;
+    if (still) { fill(i); return; }
+    card.classList.add('out');
+    setTimeout(() => { fill(i); card.classList.remove('out'); }, 260);
+  }
+  function plan() { clearTimeout(timer); if (!stopped && !held && !document.hidden) timer = setTimeout(() => { go(i + 1); plan(); }, 6500); }
+  ctl.querySelector('.rv-prev').addEventListener('click', () => { go(i - 1); plan(); });
+  ctl.querySelector('.rv-next').addEventListener('click', () => { go(i + 1); plan(); });
+  pauseBtn.addEventListener('click', () => {
+    stopped = !stopped; pauseBtn.setAttribute('aria-pressed', String(stopped)); pauseBtn.textContent = stopped ? 'הפעלה' : 'עצירה'; plan();
+  });
+  deck.addEventListener('pointerenter', () => { held = true; plan(); });
+  deck.addEventListener('pointerleave', () => { held = false; plan(); });
+  deck.addEventListener('focusin', () => { held = true; plan(); });
+  deck.addEventListener('focusout', () => { held = false; plan(); });
+  document.addEventListener('visibilitychange', plan);
+  if (still) { pauseBtn.hidden = true; }
+  ctl.hidden = false; fill(0); plan();
+})();

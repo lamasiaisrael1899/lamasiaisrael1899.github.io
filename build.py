@@ -1019,7 +1019,15 @@ def build_reviews_index():
     for the academy's players, filters by team, year and position and a view by position."""
     r = "../"
     latest = sorted(LISTED, key=lambda v: post(v["id"])["date"], reverse=True)[:4]
-    lead, rest = latest[0], latest[1:]
+    lead, rest = latest[0], latest   # the large frame turns through every review (site.js); beside it, the four latest
+    def slide(v):   # one review for the large frame, as the script builds it
+        ps = PHOTOS.get(v["slug"], [])
+        q = min(ps, key=lambda q: abs(q["w"] / q["h"] - .8)) if ps else None
+        dt = post(v["id"])["date"]
+        return {"h": f'{v["slug"]}.html', "n": v["name"], "k": rv_kind(v), "kh": RV_KIND_HE[rv_kind(v)],
+                "m": " · ".join(val for _, val in rv_facts(v)), "d": date_he(dt), "dt": dt,
+                **({"s": r + webp_of(q["src"]), "w": q["w"], "hh": q["h"], "f": "fill" if .7 <= q["w"] / q["h"] <= .9 else "whole"} if q else {})}
+    deck = json.dumps([slide(v) for v in LISTED], ensure_ascii=False).replace("</", "<\\/")
     ld = post(lead["id"])
     lead_facts = rv_facts(lead)
     def mini(v):
@@ -1038,13 +1046,23 @@ def build_reviews_index():
 <section class="band navy page-head rv-top"><div class="wrap">
   <h1 class="knit knit-xl">סיקורים</h1>
   <section class="rv-latest" aria-labelledby="rv-latest-t">
-    <h2 class="rv-label" id="rv-latest-t">הסיקורים האחרונים</h2>
+    <h2 class="rv-label" id="rv-latest-t">מבחר סיקורים</h2>
     <div class="rv-latest-grid">
-      <article class="rv-lead {rv_kind(lead)}"><a href="{r}reviews/{lead['slug']}.html">{rv_pic(lead['slug'], r, eager=True)}
+      <div class="rv-deck" aria-roledescription="קרוסלה" aria-label="כל הסיקורים, בסדר אקראי">
+      <article class="rv-lead {rv_kind(lead)}" aria-live="off"><a href="{r}reviews/{lead['slug']}.html">{rv_pic(lead['slug'], r, eager=True)}
         <span class="rv-text"><span class="rv-kind">{RV_KIND_HE[rv_kind(lead)]}</span><strong class="rv-name">{e(lead['name'])}</strong>
         {f'<span class="rv-meta">{" · ".join(e(val) for _, val in lead_facts)}</span>' if lead_facts else ''}
         <time datetime="{ld['date']}">{date_he(ld['date'])}</time></span></a></article>
-      <ol class="rv-side">{side}</ol>
+      <div class="rv-deck-ctl" hidden>
+        <button type="button" class="rv-prev" aria-label="הסיקור הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <span class="rv-count num" dir="ltr" aria-live="polite"></span>
+        <button type="button" class="rv-next" aria-label="הסיקור הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="rv-pause" aria-pressed="false">עצירה</button>
+      </div>
+      <script type="application/json" class="rv-deck-data">{deck}</script>
+      </div>
+      <section class="rv-side-wrap" aria-labelledby="rv-side-t"><h3 class="rv-side-title" id="rv-side-t">הסיקורים האחרונים</h3>
+      <ol class="rv-side">{side}</ol></section>
     </div>
   </section>
   <nav class="tabs rv-tabs" aria-label="סוג הסיקורים"><ul class="chips">
