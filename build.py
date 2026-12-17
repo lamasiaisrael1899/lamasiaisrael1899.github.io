@@ -2098,7 +2098,7 @@ def hall_of_fame(r):
             pic = _pic(r + ph["src"], ph["w"], ph["h"], SOCIAL if ph["license"] == "טלגרם" else f'{ph["artist"]}, {ph["license"]}', ph["page"])
         masia = l.get("masia") or (f'{g["masia_from"]}-{g["masia_to"]}' if g and g.get("masia_from") and g.get("masia_to") else "")
         items.append({"n": l["name_he"], "l": l["name_lat"], "y": l["years"], "m": masia, "pos": l.get("pos_he") or (g or {}).get("pos", ""),
-                      "num": l.get("number"), "h": l.get("honours", []), "note": l.get("note_he", ""), "ph": pic,
+                      "num": l.get("number"), "h": l.get("honours", []), "ph": pic,
                       "rev": f"{r}reviews/{v['slug']}.html" if v else ""})
     def exhibit(k, it):
         img = (f'<img src="{it["ph"]["s"]}" width="{it["ph"]["w"]}" height="{it["ph"]["h"]}" alt="{e(it["n"])}" loading="{"eager" if k < 2 else "lazy"}" decoding="async">'
@@ -2155,7 +2155,7 @@ def first_team_pitch(r):
         g = gft.get(x["name_he"], {})
         men.append({"id": x["id"], "n": x["name_he"], "l": x.get("name_lat") or "", "num": x.get("number"), "pos": pos,
                     "zone": PITCH_ZONE.get(TM_GROUP.get(pos, x["pos"]), "mid"), "spot": PITCH_SPOT[pos],
-                    "b": born if len(born) == 10 and x["id"] not in NO_BIRTHDATE else "", "debut": g.get("debut_year"), "note": g.get("note_he", ""),
+                    "b": born if len(born) == 10 and x["id"] not in NO_BIRTHDATE else "", "debut": g.get("debut_year"),
                     "nat": t.get("nat", ""), "height": t.get("height", ""), "foot": t.get("foot", ""), "contract": t.get("contract", ""),
                     "joined": t.get("joined", ""), "href": f"{r}players/{x['id']}.html",
                     "ph": ({"s": r + ph["src"], "t": thumb(r + ph["src"]), "w": ph["w"], "h": ph["h"],
