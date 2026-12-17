@@ -319,12 +319,10 @@ SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לח
 
 # the landing screen's legends: the boy and the man, cropped for that screen only (assets/landing/<slug>-boy.jpg, -man.jpg);
 # kept apart from PHOTOS so these crops never turn up on the review pages. The boys come from the channel's review posts
-LANDING = [("xavi", 20157, "Xavier Rondón Medina", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Final_SuperCopa_ESP_2011_(6055786975).jpg"),
-           ("iniesta", 19989, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Andres_Iniesta.jpg"),
-           ("gerard-pique", 20723, "Clément Bucco-Lechat", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bar%C3%A7a_-_Napoli_-_20140806_-_Echauffement_-_Gerard_Piqu%C3%A9_(edited).jpg"),
-           ("sergio-busquets", 20304, "Ronen Simantov (הגמל התימני)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sergio_Busquest_2019_03_17_2.jpg"),
-           # Puyol as a boy: a photo the page's admin sent (no post of its own, so its credit leads to the channel)
-           ("puyol", None, "Christopher Johnson (globalite)", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Puyol2011.jpg")]
+LANDING = [("xavi", 20157, None, None, None), ("iniesta", 19989, None, None, None), ("gerard-pique", 20723, None, None, None),
+           ("sergio-busquets", 20304, None, None, None),
+           ("puyol", None, None, None, None)]   # Puyol as a boy: a photo the page's admin sent (no post of its own: its credit leads to the channel)
+# the men are the hall of fame's portraits (assets/legends/), which the page's admin sent; so their credit is the social one too
 
 
 def thumb(src):
@@ -746,7 +744,8 @@ def legend_pair(slug, boy_post, artist, lic, page):
     def half(who, alt, href, credit):
         return (f'<figure class="{who}"><img src="assets/landing/{slug}-{who}.jpg" width="900" height="1250" alt="{alt}">'
                 f'<figcaption>צילום: <a href="{href}">{e(credit)}</a></figcaption></figure>')
-    return (half("boy", name + " בילדותו", f"{TG}{boy_post}" if boy_post else TG.rstrip("/"), SOCIAL) + half("man", name, page, f"{artist}, {lic}")
+    return (half("boy", name + " בילדותו", f"{TG}{boy_post}" if boy_post else TG.rstrip("/"), SOCIAL)
+            + half("man", name, page or TG.rstrip("/"), f"{artist}, {lic}" if artist else SOCIAL)
             + f'<a class="who" href="reviews/{slug}.html">{name} {ARROW}</a>')
 
 
@@ -2321,7 +2320,7 @@ def hall_of_fame(r):
             pic = _pic(f"{r}assets/legends/{own.name}", w, h, SOCIAL, TG.rstrip("/"))
         elif v and v["slug"] in land:   # the landing screen's portrait of the man, cropped for a tall frame
             _, _, artist, lic, page = land[v["slug"]]
-            pic = _pic(f"{r}assets/landing/{v['slug']}-man.jpg", 900, 1250, f"{artist}, {lic}", page)
+            pic = _pic(f"{r}assets/landing/{v['slug']}-man.jpg", 900, 1250, f"{artist}, {lic}" if artist else SOCIAL, page or TG.rstrip("/"))
         elif v and PHOTOS.get(v["slug"]):
             ph = PHOTOS[v["slug"]][0]
             pic = _pic(r + ph["src"], ph["w"], ph["h"], SOCIAL if ph["license"] == "טלגרם" else f'{ph["artist"]}, {ph["license"]}', ph["page"])
