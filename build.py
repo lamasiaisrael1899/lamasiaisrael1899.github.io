@@ -826,20 +826,6 @@ box.hidden=false}})()</script>
 <div class="rib alt" aria-hidden="true"></div>
 """)
 
-    # articles: the main one big, the next three beside it, and the way to all of them
-    out.append(f"""<section class="band grana" id="articles" aria-labelledby="articles-title">
-  <div class="wrap">
-    <h2 class="knit knit-l" id="articles-title">כתבות</h2>
-    <div class="press">
-      <div>{lead_article(PICKS['articles'][0], r)}</div>
-      <div><ul class="article-list compact">{alist(PICKS['articles'][1:4], r)}</ul></div>
-    </div>
-    <p class="all"><a href="articles/index.html">לכל הכתבות {ARROW}</a></p>
-  </div>
-</section>
-<div class="rib alt" aria-hidden="true"></div>
-""")
-
     # results and upcoming games, and a way straight to each team
     out.append(f"""<section class="band navy" id="results" aria-labelledby="results-title">
   <div class="wrap">
@@ -853,6 +839,20 @@ box.hidden=false}})()</script>
   </div>
 </section>
 <div class="rib" aria-hidden="true"></div>
+""")
+
+    # articles: the main one big, the next three beside it, and the way to all of them
+    out.append(f"""<section class="band grana" id="articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <h2 class="knit knit-l" id="articles-title">כתבות</h2>
+    <div class="press">
+      <div>{lead_article(PICKS['articles'][0], r)}</div>
+      <div><ul class="article-list compact">{alist(PICKS['articles'][1:4], r)}</ul></div>
+    </div>
+    <p class="all"><a href="articles/index.html">לכל הכתבות {ARROW}</a></p>
+  </div>
+</section>
+<div class="rib alt" aria-hidden="true"></div>
 """)
 
     # player of the day: one review a day, the same for everyone that day
