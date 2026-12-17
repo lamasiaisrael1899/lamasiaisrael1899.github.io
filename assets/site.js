@@ -890,7 +890,7 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
     card.classList.add('out');
     setTimeout(() => { fill(i); card.classList.remove('out'); }, 260);
   }
-  function plan() { clearTimeout(timer); if (!stopped && !held && !document.hidden) timer = setTimeout(() => { go(i + 1); plan(); }, 6500); }
+  function plan() { clearTimeout(timer); if (!stopped && !held && !document.hidden) timer = setTimeout(() => { go(i + 1); plan(); }, 4000); }
   ctl.querySelector('.rv-prev').addEventListener('click', () => { go(i - 1); plan(); });
   ctl.querySelector('.rv-next').addEventListener('click', () => { go(i + 1); plan(); });
   pauseBtn.addEventListener('click', () => {

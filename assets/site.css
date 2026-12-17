@@ -1558,8 +1558,6 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 /* each shelf its own touch, one card for all */
 .rv-card.current .rv-pic::after, .rv-lead.current .rv-pic::after { content:""; position:absolute; inset:auto 0 0; height:3px;
   background:repeating-linear-gradient(90deg, var(--rv-blau) 0 18px, var(--rv-grana) 18px 36px); }
-.rv-card.failed .rv-pic img, .rv-mini.failed .rv-pic img, .rv-lead.failed .rv-pic img { filter:grayscale(.6) sepia(.18) contrast(.95); }
-.rv-card.failed a:hover .rv-pic img { filter:grayscale(.25) sepia(.1); }
 .rv-card.failed .rv-pic::after { content:"ארכיון"; position:absolute; top:8px; inset-inline-start:8px; padding:1px 6px; font:700 .64rem/1.5 var(--body); letter-spacing:.08em;
   color:#efe6d4; background:rgb(20 16 10 / .55); border:1px solid rgb(239 230 212 / .45); }
 .rv-card.failed .rv-name { color:color-mix(in srgb, var(--ink) 82%, #b9a888); }
@@ -1586,7 +1584,6 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 .rv-head .note { margin-top:14px; font-size:.92rem; }
 .rv-article.current .rv-head { box-shadow:inset 0 -4px 0 0 var(--rv-grana); }
 .rv-article.failed .rv-head { background:color-mix(in srgb, var(--navy) 80%, #5e4e33); }
-.rv-article.failed .rv-head-pic img { filter:grayscale(.4) sepia(.12); }
 .rv-article.legends .rv-title { color:var(--gold); }
 .rv-article.legends .rv-head { box-shadow:inset 0 -2px 0 0 color-mix(in srgb, var(--gold) 70%, transparent); }
 .rv-prose { max-width:68ch; }
