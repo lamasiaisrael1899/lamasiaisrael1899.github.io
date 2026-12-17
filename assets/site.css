@@ -1219,8 +1219,9 @@ td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-bloc
   color:#fff; background:rgb(5 7 13 / .7); border:1px solid rgb(246 239 226 / .35); cursor:pointer; }
 .hofd-close svg { width:22px; height:22px; }
 .hofd-close:hover { background:var(--gold); color:#05070d; }
-.hofd-pic { margin:0; background:#05060a; }
-.hofd-pic img { display:block; width:100%; height:100%; max-height:70vh; object-fit:cover; object-position:50% 18%; }
+.hofd-pic { margin:0; background:#05060a; display:flex; flex-direction:column; }
+/* the picture fills its column to the bottom, however long the text beside it is */
+.hofd-pic img { display:block; flex:1 1 0; width:100%; min-height:min(420px, 60vh); object-fit:cover; object-position:50% 18%; }
 .hofd-pic figcaption { padding:6px 10px; font-size:.72rem; color:rgb(246 239 226 / .6); }
 .hofd-pic figcaption a { color:inherit; }
 .hofd-pic.mono { display:grid; place-items:center; min-height:260px; }
@@ -1234,7 +1235,7 @@ td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-bloc
 .hofd-honours { margin-top:12px; padding-inline-start:18px; } .hofd-honours:empty { display:none; }
 .hofd-more { margin-top:20px; } .hofd-more:empty { display:none; }
 .hofd-more a { display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:4px; font-weight:700; text-decoration:none; background:var(--gold); color:#05070d; }
-@media (max-width:700px) { .hofd { grid-template-columns:1fr; } .hofd-pic img { max-height:46vh; } }
+@media (max-width:700px) { .hofd { grid-template-columns:1fr; } .hofd-pic img { flex:none; height:46vh; min-height:0; } }
 
 /* ===================== the graduates page: the first team on a pitch at night ===================== */
 .ftp { position:relative; overflow:hidden; isolation:isolate; color:#f6efe2;
