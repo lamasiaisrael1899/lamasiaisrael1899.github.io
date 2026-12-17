@@ -704,7 +704,7 @@ document.querySelectorAll('.lfilter').forEach(f => {
       fig.classList.add('mono'); img.hidden = true; img.removeAttribute('src'); fig.querySelector('figcaption').replaceChildren();
       fig.dataset.mono = p.n.split(' ').map(w => w[0]).join('').slice(0, 2);
     }
-    const rows = [['עמדה', p.pos], ['בלה מאסיה', p.m], ['בקבוצה הראשונה', p.y], ['מספר', p.num]].filter(r => r[1]);
+    const rows = [['עמדה', p.pos], ['בלה מאסיה', p.m], ['בקבוצה הראשונה', p.y], ['מספר', p.num], ['תארים בבוגרת', p.t]].filter(r => r[1]);
     dlg.querySelector('dl').replaceChildren(...rows.flatMap(([a, b]) => [Object.assign(document.createElement('dt'), { textContent:a }), Object.assign(document.createElement('dd'), { textContent:b })]));
     const nt = dlg.querySelector('.hofd-note'); nt.textContent = p.note || ''; nt.hidden = !p.note;
     dlg.querySelector('.hofd-honours').replaceChildren(...(p.h || []).map(t => Object.assign(document.createElement('li'), { textContent:t })));

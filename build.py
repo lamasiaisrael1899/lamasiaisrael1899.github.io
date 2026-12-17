@@ -2098,7 +2098,7 @@ def hall_of_fame(r):
             pic = _pic(r + ph["src"], ph["w"], ph["h"], SOCIAL if ph["license"] == "טלגרם" else f'{ph["artist"]}, {ph["license"]}', ph["page"])
         masia = l.get("masia") or (f'{g["masia_from"]}-{g["masia_to"]}' if g and g.get("masia_from") and g.get("masia_to") else "")
         items.append({"n": l["name_he"], "l": l["name_lat"], "y": l["years"], "m": masia, "pos": l.get("pos_he") or (g or {}).get("pos", ""),
-                      "num": l.get("number"), "h": l.get("honours", []), "ph": pic,
+                      "num": l.get("number"), "h": [f'{t["comp_he"]}: {t["n"]}' for t in l.get("titles", [])], "t": l.get("titles_total"), "ph": pic,
                       "rev": f"{r}reviews/{v['slug']}.html" if v else ""})
     def exhibit(k, it):
         img = (f'<img src="{it["ph"]["s"]}" width="{it["ph"]["w"]}" height="{it["ph"]["h"]}" alt="{e(it["n"])}" loading="{"eager" if k < 2 else "lazy"}" decoding="async">'
