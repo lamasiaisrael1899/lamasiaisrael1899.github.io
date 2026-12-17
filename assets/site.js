@@ -675,7 +675,7 @@ document.querySelectorAll('.lfilter').forEach(f => {
   }
   function rest() {   // back into the real row, without a visible move
     aim = -1;
-    if (drag || cur < 0 || (cur >= n && cur < 2 * n)) return;
+    if (drag || touching || cur < 0 || (cur >= n && cur < 2 * n)) return;
     const to = all[real(cur) + n], from = all[cur];
     track.classList.add('jump');
     track.scrollLeft += to.getBoundingClientRect().left - from.getBoundingClientRect().left;
@@ -683,10 +683,22 @@ document.querySelectorAll('.lfilter').forEach(f => {
     requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('jump')));
   }
   let aim = -1;   // where the arrows are taking it, so quick presses add up
-  const go = k => (aim = Math.max(0, Math.min(all.length - 1, k)), all[aim]).scrollIntoView({ inline:'center', block:'nearest', behavior:still.matches ? 'auto' : 'smooth' });
+  // brings exhibit k to the middle by moving the gallery alone: scrollIntoView would also scroll the page up or down to it
+  function slide(k, behavior) {
+    const t = track.getBoundingClientRect(), r = all[k].getBoundingClientRect();
+    track.scrollTo({ left:track.scrollLeft + (r.left + r.width / 2) - (t.left + t.width / 2), behavior });
+  }
+  const go = k => slide(aim = Math.max(0, Math.min(all.length - 1, k)), still.matches ? 'auto' : 'smooth');
   let raf = 0, idle = 0;
   track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(centre); clearTimeout(idle); idle = setTimeout(rest, 160); }, { passive:true });
-  addEventListener('resize', () => { const k = real(cur) + n; cur = -1; all[k].scrollIntoView({ inline:'center', block:'nearest', behavior:'instant' }); centre(); });
+  // a phone's address bar showing or hiding also resizes the window: only a change of width moves the gallery
+  let wide0 = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === wide0) return; wide0 = innerWidth; const k = real(cur) + n; cur = -1; slide(k, 'instant'); centre(); });
+  // a finger resting on the gallery: no move back into the real row until it lifts
+  let touching = false;
+  track.addEventListener('touchstart', () => { touching = true; clearTimeout(idle); }, { passive:true });
+  const lift = () => { touching = false; clearTimeout(idle); idle = setTimeout(rest, 160); };
+  track.addEventListener('touchend', lift, { passive:true }); track.addEventListener('touchcancel', lift, { passive:true });
   prev.addEventListener('click', () => go((aim < 0 ? cur : aim) - 1));
   next.addEventListener('click', () => go((aim < 0 ? cur : aim) + 1));
   track.addEventListener('keydown', ev => {   // right to left: the next exhibit is to the left
@@ -737,7 +749,7 @@ document.querySelectorAll('.lfilter').forEach(f => {
   dlg.addEventListener('close', () => all[cur]?.querySelector('.hof-exhibit').focus({ preventScroll:true }));
   // the gallery opens on the first legend the site has a photo of, so the first thing lit is a face
   const first = Math.max(0, data.findIndex(p => p.ph));
-  requestAnimationFrame(() => { all[first + n].scrollIntoView({ inline:'center', block:'nearest', behavior:'instant' }); centre(); });
+  requestAnimationFrame(() => { slide(first + n, 'instant'); centre(); });
 })();
 
 // The first team on a pitch (graduates page): pointing at a player lights his zone; a click shows his details beside the pitch.
