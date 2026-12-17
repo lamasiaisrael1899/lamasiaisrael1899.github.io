@@ -1859,7 +1859,7 @@ def season_of(iso):
 def build_israeli():
     """israeli.html, "from Israel to La Masia": a short opening, then a magazine feature for each Israeli in the academy
     (a large photo; his story; four tabs: overview, his way through the academy, achievements, texts about him),
-    a shared timeline of Israeli football and La Masia, and Guy Assulin, the Israeli who came before them all.
+    and Guy Assulin, the Israeli who came before them all.
     More players need only their slug in content.json israeli_corner.players."""
     r = ""
     ic = D["israeli_corner"]
@@ -1951,14 +1951,8 @@ def build_israeli():
     <p class="il-more"><a href="{r}players/{slug}.html">לעמוד של {e(name1)} {ARROW}</a></p>
   </div>
 </article>""")
-    # Israel and La Masia: every moment the channel covered, one line of time, oldest first
-    def who(i):
-        names = [first.get(sl, PLAYERS[sl]["name_he"].split()[0]) for sl in ic["players"] if about_him(i, sl, PLAYERS[sl])]
-        return names[0] if names else "ישראל"
-    together = "".join(f'<li><time>{date_he(i["date"])}</time><div><span class="il-who">{e(who(i))}</span><strong>{e(i["title"])}</strong>'
-                       f'<span>{e(i["summary"])}</span>{src_links(i)}</div></li>' for i in sorted(ic["items"], key=lambda i: i["date"]))
     v = next(v for v in REVIEWS if v["slug"] == "gai-assulin")
-    index += ['<a href="#il-together">ישראל ולה מאסיה</a>', '<a href="#il-past">לפני כולם</a>']
+    index += ['<a href="#il-past">לפני כולם</a>']
     out = [head("הפינה הישראלית", "הישראלים של לה מאסיה: אוריין גורן ועומרי וייס שרעבי, המסלול שלהם, ציר זמן והישגים, וגיא אסולין שקדם להם.", r, path="israeli.html"), topbar(r, "israeli")]
     out.append(f"""<main id="main" class="il">
 <section class="band il-hero" aria-labelledby="il-title"><div class="il-hero-bg" aria-hidden="true"></div><div class="wrap">
@@ -1969,11 +1963,6 @@ def build_israeli():
   <nav class="il-index" aria-label="בעמוד הזה">{"".join(index)}</nav>
 </div></section>
 <section class="band yarn il-players" aria-label="הישראלים באקדמיה"><div class="wrap">{"".join(blocks)}</div></section>
-<section class="band yarn2 il-together" id="il-together" aria-labelledby="il-together-t"><div class="wrap">
-  <p class="il-eyebrow">ציר זמן</p>
-  <h2 class="il-h2" id="il-together-t">ישראל ולה מאסיה</h2>
-  <ol class="il-line-list">{together}</ol>
-</div></section>
 <section class="band il-past" id="il-past" aria-labelledby="il-past-t"><div class="wrap">
   <div class="il-past-grid">
     <div class="il-past-photo">{photo(v['slug'], r, v['name'])}</div>
