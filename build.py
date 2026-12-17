@@ -2047,7 +2047,6 @@ def graduates_world(r):
     return f"""<div class="rib alt" aria-hidden="true"></div>
 <section class="band navy gworld" id="world" aria-labelledby="world-title"><div class="wrap">
   <h2 class="knit knit-l" id="world-title">בוגרי לה מאסיה בעולם</h2>
-  <p class="lede">{len(gs)} בוגרים שמשחקים מחוץ לקבוצה הראשונה של ברצלונה, ב־{len({g['country'] for g in gs if g.get('country')})} מדינות. הנתונים מהמאגר של הדף, נכון ל־{date_he(GRAD['as_of'])}. לחיצה על מדינה במפה מציגה את השחקנים שמשחקים בה.</p>
   <div class="gviews" role="group" aria-label="תצוגה">
     <button type="button" data-view="map" aria-pressed="true">מפה</button><button type="button" data-view="cards" aria-pressed="false">כרטיסים</button><button type="button" data-view="list" aria-pressed="false">רשימה</button>
   </div>
@@ -2114,7 +2113,6 @@ def hall_of_fame(r):
   <div class="hof-room" aria-hidden="true"></div>
   <div class="wrap hof-head">
     <h2 class="knit hof-title" id="hof-title">היכל התהילה</h2>
-    <p class="hof-lede">הגדולים שצמחו בלה מאסיה. גררו, החליקו או השתמשו בחצים, ולחצו על מוצג לפרטים.</p>
   </div>
   <div class="hof-stage">
     <button type="button" class="hof-arrow hof-prev" aria-label="האגדה הקודמת">{arrow("M9 6l6 6-6 6")}</button>
@@ -2196,7 +2194,6 @@ def first_team_pitch(r):
     return f"""<section class="band ftp" id="first-team" aria-labelledby="ft-title">
   <div class="wrap">
     <h2 class="knit ftp-title" id="ft-title">בוגרי לה מאסיה בקבוצה הראשונה</h2>
-    <p class="ftp-lede"><span class="num">{len(men)}</span> בוגרי האקדמיה בסגל של העונה, כל אחד בעמדה שלו. לחצו על שחקן לפרטים.</p>
     <div class="ftp-layout">
       <div class="ft-pitch" data-zone="">
         <div class="ft-grass" aria-hidden="true"></div>

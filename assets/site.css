@@ -1164,9 +1164,9 @@ td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-bloc
 .hof-title { font-size:clamp(3rem, 9vw, 6rem); line-height:.9; color:#fff; letter-spacing:.01em; }
 .hof-title::after { content:""; display:block; width:min(220px, 40%); height:1px; margin:18px auto 0; background:var(--gold); opacity:.8; }
 .hof-lede { margin:14px auto 0; max-width:52ch; font-size:1rem; color:rgb(246 239 226 / .78); }
-.hof-stage { position:relative; margin-top:clamp(18px, 3vw, 36px); }
+.hof-stage { position:relative; margin-top:clamp(6px, 1vw, 12px); }
 .hof-track { --w:clamp(210px, 26vw, 300px); display:flex; gap:clamp(8px, 2vw, 28px); list-style:none; margin:0; overflow-x:auto; overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory; scrollbar-width:none; padding:clamp(40px, 6vw, 70px) calc(50% - var(--w) / 2) 30px; outline:none; cursor:grab; }
+  scroll-snap-type:x mandatory; scrollbar-width:none; padding:clamp(14px, 2vw, 26px) calc(50% - var(--w) / 2) 30px; outline:none; cursor:grab; }
 .hof-track::-webkit-scrollbar { display:none; }
 .hof-track.dragging { cursor:grabbing; scroll-snap-type:none; }
 .hof-track:focus-visible { outline:2px solid var(--gold); outline-offset:-6px; }
