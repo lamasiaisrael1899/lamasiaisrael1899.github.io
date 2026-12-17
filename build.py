@@ -1905,6 +1905,11 @@ def build_matches():
 <meta http-equiv="refresh" content="0; url=index.html#results"><link rel="canonical" href="{SITE_URL}#results"><meta name="robots" content="noindex">
 </head><body><p><a href="index.html#results">המשחקים והתוצאות נמצאים בעמוד הבית</a></p></body></html>""", encoding="utf-8")
 
+# the direction of a move on the transfers board: in, an arrow coming down into the line; out, one going up and away
+TX_ARROW = {"in": '<svg viewBox="0 0 16 16"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M3 14.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+            "out": '<svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5M3 14.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+
+
 def build_transfers():
     """transfers.html: who joined the academy's teams and who left, window by window and team by team, from the club's graphics.
     Filters (window, team, kind, a name or club) work in the page itself (site.js)."""
@@ -1926,59 +1931,64 @@ def build_transfers():
         pos = (x.get("position_he") or x["pos"]) if x else ("" if kind == "in" else last_pos.get(m["name_he"], ""))
         born = (x or {}).get("born") or ""
         age = f'<span data-born="{born}">{age_on(born, BUILT)}</span>' if len(born) == 10 else "–"
-        key = player_photo_key(x) if x else next((k for k in (m["name_he"],) if PHOTOS.get(k)), None)
-        if not key:
-            v = next((v for v in LISTED if v["name"] == m["name_he"]), None)
-            key = v["slug"] if v and PHOTOS.get(v["slug"]) else None
-        pic = PHOTOS[key][0] if key else None
-        face = (f'<img src="{thumb(r + pic["src"])}" alt="" width="44" height="44" loading="lazy" decoding="async">' if pic
-                else f'<b>{e(initials(m["name_he"]))}</b>')
         unknown = w.get("unknown_he", "טרם ידוע")
         club = e(m["club_he"]) if m["club_he"] else f'<span class="unknown">{e(unknown)}</span>'
-        src = f' <a class="src" href="{TG}{m["source"]}">מקור</a>' if m.get("source") else ""
+        src = f'<a class="src" href="{TG}{m["source"]}">מקור</a>' if m.get("source") else ""
         kind_he = "השאלה" if m.get("loan") else ("הגעה" if kind == "in" else "עזיבה")
         text = f'{m["name_he"]} {m["club_he"] or unknown} {pos}'
-        return (f'<tr data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{kind}"{" data-loan" if m.get("loan") else ""} data-text="{e(text)}">'
-                f'<td class="name"><span class="tperson"><span class="tface" aria-hidden="true">{face}</span><span class="twho">{name}<small>{e(pos) or ""}</small></span></span></td>'
-                f'<td class="num" data-l="גיל">{age}</td>'
-                f'<td data-l="{"הגיע מ" if kind == "in" else "עבר ל"}">{club}{src}</td>'
-                f'<td data-l="סוג"><span class="tkind {kind}{" loan" if m.get("loan") else ""}">{kind_he}</span></td>'
-                f'<td data-l="חלון">{e(w["window_he"])}</td></tr>')
+        # the contract, where Transfermarkt's squad list has it (only a player who is in the squad now)
+        tm = tm_of(m["team"], m["name_he"]) if kind == "in" else {}
+        contract = f'<span class="tx-fact">חוזה עד <bdi class="num">{e(tm["contract"])}</bdi></span>' if tm.get("contract") else ""
+        who = " · ".join(x for x in (e(pos), f'בן {age}' if age != "–" else "") if x)
+        return (f'<li class="tx-row" data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{kind}"{" data-loan" if m.get("loan") else ""} data-text="{e(text)}">'
+                f'<span class="tx-arrow" aria-hidden="true">{TX_ARROW[kind]}</span>'
+                f'<strong class="tx-name">{name}</strong>'
+                f'<span class="tx-club"><small>{"הגיע מ־" if kind == "in" else "עבר ל־"}</small>{club}</span>'
+                f'<small class="tx-sub">{who}</small>'
+                f'<span class="tx-meta"><span class="tx-tag {kind}{" loan" if m.get("loan") else ""}">{kind_he}</span>'
+                f'<span class="tx-tag tx-win">{e(w["window_he"])}</span>{contract}{src}</span></li>')
     teams = list(dict.fromkeys(m["team"] for w in W for m in w["arrivals"] + w["departures"]))
     order = [slug for _, rungs in LADDER for slug, *_ in rungs]
     teams.sort(key=order.index)
+    def col(kind, rows_html):
+        label, none = ("הגיעו", "אין הגעות") if kind == "in" else ("עזבו", "אין עזיבות")
+        return (f'<div class="tx-col" data-col="{kind}"><h3 class="tx-col-head"><span class="tx-arrow" aria-hidden="true">{TX_ARROW[kind]}</span>{label} <span class="num count"></span></h3>'
+                f'<ol class="tx-list">{rows_html}</ol><p class="tx-empty" hidden>{none}</p></div>')
     sections = []
-    for n, slug in enumerate(teams):
+    for slug in teams:
         came = "".join(row(m, "in", w) for w in W for m in w["arrivals"] if m["team"] == slug)
         went = "".join(row(m, "out", w) for w in W for m in w["departures"] if m["team"] == slug)
-        sections.append(f"""<div class="rib{' alt' if n % 2 else ''}" aria-hidden="true"></div>
-<section class="band {('yarn', 'yarn2')[n % 2]} tteam" data-team="{slug}" aria-labelledby="t-{slug}"><div class="wrap">
-  <h2 class="knit knit-l" id="t-{slug}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></h2>
-  <div class="split">
-    <table class="grid tlist"><caption>הגיעו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>גיל</th><th>הגיע מ</th><th>סוג</th><th>חלון</th></tr></thead><tbody>{came}</tbody></table>
-    <table class="grid tlist"><caption>עזבו <span class="num count"></span></caption><thead><tr><th>שחקן</th><th>גיל</th><th>עבר ל</th><th>סוג</th><th>חלון</th></tr></thead><tbody>{went}</tbody></table>
-  </div>
-</div></section>""")
+        sections.append(f"""<section class="tx-team" id="tx-{slug}" data-team="{slug}" aria-labelledby="t-{slug}">
+  <h2 class="tx-team-head" id="t-{slug}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></h2>
+  <div class="tx-cols">{col("in", came)}{col("out", went)}</div>
+</section>""")
     windows = "".join(f'<option value="{w["id"]}">{e(w["window_he"])} (עונת {e(w["season"])})</option>' for w in W)
-    team_opts = "".join(f'<option value="{t}">{e(team_name(t))}</option>' for t in teams)
+    chips = '<label><input type="radio" name="team" value="" checked><span>כל הקבוצות</span></label>' + "".join(
+        f'<label><input type="radio" name="team" value="{t}"><span>{e(team_name(t))}</span></label>' for t in teams)
     out = [head("הגעות ועזיבות", f"מי הגיע לקבוצות האקדמיה של בארסה ומי עזב, {W[0]['window_he']}.", r, path="transfers.html"), topbar(r, "transfers")]
-    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+    out.append(f"""<main id="main" class="tx"><section class="band navy page-head tx-top"><div class="wrap">
   <h1 class="knit knit-xl">הגעות ועזיבות</h1>
   <p class="lede">מי הצטרף לכל קבוצה באקדמיה ומי עזב אותה, לפי חלון העברות. כל החלונות הקודמים נשמרים כאן: בחרו "כל החלונות" לארכיון המלא.</p>
-  <form class="tfilter" id="tfilter" role="search" aria-label="סינון הגעות ועזיבות">
-    <label>חלון העברות<select name="w">{windows}<option value="">כל החלונות (ארכיון)</option></select></label>
-    <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{team_opts}</select></label>
-    <label>סוג<select name="kind"><option value="">הכול</option><option value="in">הגעות</option><option value="out">עזיבות</option><option value="loan">השאלות</option></select></label>
-    <label class="grow">חיפוש<input type="search" name="q" placeholder="שם שחקן או מועדון" autocomplete="off"></label>
+  <dl class="tx-stats" aria-live="polite">
+    <div class="in"><dt>הגעות</dt><dd class="num" id="n-in">0</dd></div>
+    <div class="out"><dt>עזיבות</dt><dd class="num" id="n-out">0</dd></div>
+    <div><dt>מאזן</dt><dd class="num"><bdi dir="ltr" id="n-bal">0</bdi></dd></div>
+    <div><dt>השאלות</dt><dd class="num" id="n-loan">0</dd></div>
+  </dl>
+</div></section>
+<section class="band yarn tx-board"><div class="wrap">
+  <form class="tfilter tx-filter" id="tfilter" role="search" aria-label="סינון הגעות ועזיבות">
+    <fieldset class="tx-chips"><legend class="sr-only">קבוצת גיל</legend><div class="tx-chips-row">{chips}</div></fieldset>
+    <div class="tx-fields">
+      <label>חלון העברות<select name="w">{windows}<option value="">כל החלונות (ארכיון)</option></select></label>
+      <label>סוג<select name="kind"><option value="">הכול</option><option value="in">הגעות</option><option value="out">עזיבות</option><option value="loan">השאלות</option></select></label>
+      <label class="grow">חיפוש<input type="search" name="q" placeholder="שם שחקן או מועדון" autocomplete="off"></label>
+    </div>
   </form>
-  <ul class="tsum" aria-live="polite">
-    <li><b class="num" id="n-in">0</b><span>הגעות</span></li>
-    <li><b class="num" id="n-out">0</b><span>עזיבות</span></li>
-    <li><b class="num" id="n-loan">0</b><span>השאלות</span></li>
-  </ul>
   {"".join(f'<p class="wnote" data-w="{w["id"]}">{e(w["note_he"])}</p>' for w in W if w.get("note_he"))}
   <p class="tnone" id="tnone" hidden>לא נמצאו העברות שמתאימות לסינון.</p>
-</div></section>{"".join(sections)}
+  {"".join(sections)}
+</div></section>
 </main>""")
     out.append(footer(r))
     (ROOT / "transfers.html").write_text("".join(out), encoding="utf-8")

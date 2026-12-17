@@ -369,7 +369,8 @@ document.querySelectorAll('.share').forEach(bar => {
 (() => {
   const f = document.getElementById('tfilter');
   if (!f) return;
-  const rows = [...document.querySelectorAll('tr[data-kind]')], norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
+  const rows = [...document.querySelectorAll('.tx-row')], norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
+  const main = document.querySelector('main.tx');
   function apply() {
     const w = f.w.value, team = f.team.value, kind = f.kind.value, q = norm(f.q.value).trim();
     const n = { in:0, out:0, loan:0 };
@@ -380,13 +381,27 @@ document.querySelectorAll('.share').forEach(bar => {
       tr.hidden = !ok;
       if (ok) { n[k]++; if (loan) n.loan++; }
     }
-    document.querySelectorAll('.tlist').forEach(t => {
-      const c = t.querySelectorAll('tbody tr:not([hidden])').length;
-      t.hidden = !c; t.querySelector('.count').textContent = `(${c})`;
-    });
+    // a column the kind leaves out is gone; one that only has nobody this time says so, so the two columns keep their places
+    const narrowed = !!q || kind === 'loan';
     let any = false;
-    document.querySelectorAll('.tteam').forEach(s => { const show = !!s.querySelector('tbody tr:not([hidden])'); s.hidden = !show; s.previousElementSibling.hidden = !show; any ||= show; });
+    document.querySelectorAll('.tx-team').forEach(s => {
+      const c = {};
+      s.querySelectorAll('.tx-col').forEach(col => {
+        const k = col.dataset.col, cnt = col.querySelectorAll('.tx-row:not([hidden])').length;
+        c[k] = cnt;
+        col.querySelector('.count').textContent = cnt;
+        col.querySelector('.tx-empty').hidden = cnt > 0;
+        col.hidden = (kind === 'in' || kind === 'out') && kind !== k;
+      });
+      const show = c.in + c.out > 0 && !(team && s.dataset.team !== team);
+      s.hidden = !show; any ||= show;
+      s.querySelectorAll('.tx-col').forEach(col => { if (narrowed && !c[col.dataset.col]) col.hidden = true; });
+      s.classList.toggle('one', [...s.querySelectorAll('.tx-col')].filter(x => !x.hidden).length < 2);
+    });
     for (const k in n) document.getElementById('n-' + k).textContent = n[k];
+    const bal = n.in - n.out;
+    document.getElementById('n-bal').textContent = bal > 0 ? '+' + bal : String(bal);
+    main.toggleAttribute('data-one-window', !!w);   // one window chosen: the window tag on each row says nothing new
     document.querySelectorAll('.wnote').forEach(p => { p.hidden = !!w && p.dataset.w !== w; });
     document.getElementById('tnone').hidden = any;
   }
@@ -619,10 +634,10 @@ document.querySelectorAll('.lfilter').forEach(f => {
   const fields = [...f.elements].filter(x => x.name);
   const q = new URLSearchParams(location.search);
   let changed = false;
-  fields.forEach(x => { if (q.has(x.name)) { x.value = q.get(x.name); changed = true; } });
+  fields.forEach(x => { if (!q.has(x.name)) return; if (x.type === 'radio') x.checked = x.value === q.get(x.name); else x.value = q.get(x.name); changed = true; });
   if (changed) f.dispatchEvent(new Event('input', { bubbles:true }));
   f.addEventListener('input', () => {
-    const p = new URLSearchParams(fields.filter(x => x.value !== (x.defaultValue ?? '') || (x.tagName === 'SELECT' && x.selectedIndex !== 0)).map(x => [x.name, x.value]));
+    const p = new URLSearchParams(fields.filter(x => x.type === 'radio' ? x.checked && x.value : x.value !== (x.defaultValue ?? '') || (x.tagName === 'SELECT' && x.selectedIndex !== 0)).map(x => [x.name, x.value]));
     history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
   });
 });
