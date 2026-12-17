@@ -859,7 +859,7 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
 })();
 
 // Reviews: the large frame turns through every review in a new random order on each visit, one every few seconds;
-// pointing at it or focusing it holds it, and it can be stopped. Without the script it shows the newest review.
+// a pointer over it does not hold it; the stop button does. Without the script it shows the newest review.
 (() => {
   const deck = document.querySelector('.rv-deck');
   if (!deck) return;
@@ -868,7 +868,7 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
   const card = deck.querySelector('.rv-lead'), a = card.querySelector('a'), ctl = deck.querySelector('.rv-deck-ctl');
   const count = ctl.querySelector('.rv-count'), pauseBtn = ctl.querySelector('.rv-pause');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, timer = 0, stopped = still, held = false;
+  let i = 0, timer = 0, stopped = still;
   function fill(k) {
     const s = all[k];
     a.href = s.h;
@@ -890,13 +890,13 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
     card.classList.add('out');
     setTimeout(() => { fill(i); card.classList.remove('out'); }, 260);
   }
-  // the time left to the next turn is kept: a pointer passing over the frame holds it, and it goes on from there, not from the start
+  // the time left to the next turn is kept when the tab is hidden, and goes on from there, not from the start
   const STEP = 4000;
   let left = STEP, since = 0;
   function plan(fresh) {
     if (timer) { clearTimeout(timer); timer = 0; left = Math.max(0, left - (performance.now() - since)); }
     if (fresh) left = STEP;
-    if (stopped || held || document.hidden) return;
+    if (stopped || document.hidden) return;
     since = performance.now();
     timer = setTimeout(() => { timer = 0; go(i + 1); left = STEP; plan(); }, left);
   }
@@ -905,10 +905,6 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
   pauseBtn.addEventListener('click', () => {
     stopped = !stopped; pauseBtn.setAttribute('aria-pressed', String(stopped)); pauseBtn.textContent = stopped ? 'הפעלה' : 'עצירה'; plan();
   });
-  deck.addEventListener('pointerenter', () => { held = true; plan(); });
-  deck.addEventListener('pointerleave', () => { held = false; plan(); });
-  deck.addEventListener('focusin', () => { held = true; plan(); });
-  deck.addEventListener('focusout', () => { held = false; plan(); });
   document.addEventListener('visibilitychange', plan);
   if (still) { pauseBtn.hidden = true; }
   ctl.hidden = false; fill(0); plan();
