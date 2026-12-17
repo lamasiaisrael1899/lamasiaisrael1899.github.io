@@ -1174,6 +1174,7 @@ td > a:only-child, dd > a:only-child, a.src { display:inline-block; padding-bloc
 .hof-exhibit { position:relative; display:grid; justify-items:center; width:100%; padding:0; border:0; background:none; color:inherit; cursor:pointer; text-align:center;
   transform:scale(.82); filter:brightness(.5) saturate(.75); transition:transform .7s cubic-bezier(.16, 1, .3, 1), filter .7s cubic-bezier(.16, 1, .3, 1); }
 .hof-item.is-center .hof-exhibit { transform:scale(1); filter:none; }
+.hof-track.jump .hof-exhibit, .hof-track.jump .hof-light { transition:none; }   /* the unseen move from a copy back to the real row */
 .hof-exhibit:focus-visible { outline:2px solid var(--gold); outline-offset:8px; border-radius:4px; }
 /* the spotlight: a soft cone from above, brighter on the exhibit in the middle and a touch more when pointed at */
 .hof-light { position:absolute; z-index:-1; inset:-34% -30% 20%; pointer-events:none; opacity:.25; transition:opacity .6s ease-out;

@@ -656,32 +656,47 @@ document.querySelectorAll('.lfilter').forEach(f => {
   const track = hall.querySelector('.hof-track'), items = [...track.children], data = JSON.parse(hall.querySelector('.hof-data').textContent);
   const prev = hall.querySelector('.hof-prev'), next = hall.querySelector('.hof-next'), bar = hall.querySelector('.hof-progress'), count = hall.querySelector('.hof-count span');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // a ring with no start or end: a copy of the row on each side; when the gallery comes to rest on a copy it moves, unseen, to the same exhibit in the real row
+  let drag = null, moved = false;
+  const n = items.length, twin = () => items.map(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.remove('is-center');
+    c.querySelectorAll('button, a, [tabindex]').forEach(x => x.setAttribute('tabindex', '-1')); c.querySelectorAll('img').forEach(x => { x.loading = 'lazy'; }); return c; });
+  track.prepend(...twin()); track.append(...twin());
+  const all = [...track.children], real = k => ((k % n) + n) % n;
   let cur = -1;
   function centre() {   // the exhibit whose middle is nearest the middle of the track
     const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
     let best = 0, d = Infinity;
-    items.forEach((li, i) => { const r = li.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - mid); if (x < d) { d = x; best = i; } });
+    all.forEach((li, i) => { const r = li.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - mid); if (x < d) { d = x; best = i; } });
     if (best === cur) return;
     cur = best;
-    items.forEach((li, i) => li.classList.toggle('is-center', i === cur));
-    bar.style.setProperty('--p', `${(cur + 1) / items.length * 100}%`);
-    count.textContent = cur + 1;
-    prev.disabled = cur === 0; next.disabled = cur === items.length - 1;
+    all.forEach((li, i) => li.classList.toggle('is-center', i === cur));
+    bar.style.setProperty('--p', `${(real(cur) + 1) / n * 100}%`);
+    count.textContent = real(cur) + 1;
   }
-  const go = i => { i = Math.max(0, Math.min(items.length - 1, i)); items[i].scrollIntoView({ inline:'center', block:'nearest', behavior:still.matches ? 'auto' : 'smooth' }); };
-  let raf = 0;
-  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(centre); }, { passive:true });
-  addEventListener('resize', () => { cur = -1; centre(); });
-  prev.addEventListener('click', () => go(cur - 1));
-  next.addEventListener('click', () => go(cur + 1));
+  function rest() {   // back into the real row, without a visible move
+    aim = -1;
+    if (drag || cur < 0 || (cur >= n && cur < 2 * n)) return;
+    const to = all[real(cur) + n], from = all[cur];
+    track.classList.add('jump');
+    track.scrollLeft += to.getBoundingClientRect().left - from.getBoundingClientRect().left;
+    centre();
+    requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('jump')));
+  }
+  let aim = -1;   // where the arrows are taking it, so quick presses add up
+  const go = k => (aim = Math.max(0, Math.min(all.length - 1, k)), all[aim]).scrollIntoView({ inline:'center', block:'nearest', behavior:still.matches ? 'auto' : 'smooth' });
+  let raf = 0, idle = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(centre); clearTimeout(idle); idle = setTimeout(rest, 160); }, { passive:true });
+  addEventListener('resize', () => { const k = real(cur) + n; cur = -1; all[k].scrollIntoView({ inline:'center', block:'nearest', behavior:'instant' }); centre(); });
+  prev.addEventListener('click', () => go((aim < 0 ? cur : aim) - 1));
+  next.addEventListener('click', () => go((aim < 0 ? cur : aim) + 1));
   track.addEventListener('keydown', ev => {   // right to left: the next exhibit is to the left
     if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + 1); }
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); go(cur - 1); }
-    else if (ev.key === 'Home') { ev.preventDefault(); go(0); }
-    else if (ev.key === 'End') { ev.preventDefault(); go(items.length - 1); }
+    else if (ev.key === 'Home') { ev.preventDefault(); go(n); }
+    else if (ev.key === 'End') { ev.preventDefault(); go(2 * n - 1); }
   });
   // drag with a mouse (fingers already scroll the track natively)
-  let drag = null, moved = false;
+  track.addEventListener('dragstart', ev => ev.preventDefault());   // the pictures are not to be dragged out
   track.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse' || ev.button) return; drag = { x:ev.clientX, s:track.scrollLeft }; moved = false; });
   addEventListener('pointermove', ev => {
     if (!drag) return;
@@ -689,7 +704,7 @@ document.querySelectorAll('.lfilter').forEach(f => {
     if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('dragging'); }
     if (moved) track.scrollLeft = drag.s - dx;
   });
-  addEventListener('pointerup', () => { if (!drag) return; drag = null; if (moved) { track.classList.remove('dragging'); go(cur); } });
+  addEventListener('pointerup', () => { if (!drag) return; drag = null; if (moved) { track.classList.remove('dragging'); centre(); go(cur); } else rest(); });
   // the exhibit opened: its details in a dialog
   const dlg = hall.querySelector('.hof-dialog'), fig = dlg.querySelector('.hofd-pic'), img = fig.querySelector('img');
   function open(i) {
@@ -712,17 +727,17 @@ document.querySelectorAll('.lfilter').forEach(f => {
     more.replaceChildren(...(p.rev ? [Object.assign(document.createElement('a'), { href:p.rev, textContent:'לסיקור המלא' })] : []));
     dlg.showModal();
   }
-  items.forEach((li, i) => li.querySelector('.hof-exhibit').addEventListener('click', ev => {
+  all.forEach((li, k) => li.querySelector('.hof-exhibit').addEventListener('click', ev => {
     if (moved) { ev.preventDefault(); moved = false; return; }   // the end of a drag is not a click
-    if (i !== cur) { go(i); return; }   // an exhibit at the side first comes to the middle
-    open(i);
+    if (k !== cur) { go(k); return; }   // an exhibit at the side first comes to the middle
+    open(real(k));
   }));
   dlg.querySelector('.hofd-close').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => items[cur]?.querySelector('.hof-exhibit').focus({ preventScroll:true }));
+  dlg.addEventListener('close', () => all[cur]?.querySelector('.hof-exhibit').focus({ preventScroll:true }));
   // the gallery opens on the first legend the site has a photo of, so the first thing lit is a face
   const first = Math.max(0, data.findIndex(p => p.ph));
-  requestAnimationFrame(() => { items[first].scrollIntoView({ inline:'center', block:'nearest', behavior:'instant' }); centre(); });
+  requestAnimationFrame(() => { all[first + n].scrollIntoView({ inline:'center', block:'nearest', behavior:'instant' }); centre(); });
 })();
 
 // The first team on a pitch (graduates page): pointing at a player lights his zone; a click shows his details beside the pitch.
