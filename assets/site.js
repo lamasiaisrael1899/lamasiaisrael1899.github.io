@@ -399,8 +399,6 @@ document.querySelectorAll('.share').forEach(bar => {
       s.classList.toggle('one', [...s.querySelectorAll('.tx-col')].filter(x => !x.hidden).length < 2);
     });
     for (const k in n) document.getElementById('n-' + k).textContent = n[k];
-    const bal = n.in - n.out;
-    document.getElementById('n-bal').textContent = bal > 0 ? '+' + bal : String(bal);
     main.toggleAttribute('data-one-window', !!w);   // one window chosen: the window tag on each row says nothing new
     document.querySelectorAll('.wnote').forEach(p => { p.hidden = !!w && p.dataset.w !== w; });
     document.getElementById('tnone').hidden = any;

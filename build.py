@@ -1983,7 +1983,6 @@ def build_transfers():
   <dl class="tx-stats" aria-live="polite">
     <div class="in"><dt>הגעות</dt><dd class="num" id="n-in">0</dd></div>
     <div class="out"><dt>עזיבות</dt><dd class="num" id="n-out">0</dd></div>
-    <div><dt>מאזן</dt><dd class="num"><bdi dir="ltr" id="n-bal">0</bdi></dd></div>
     <div><dt>השאלות</dt><dd class="num" id="n-loan">0</dd></div>
   </dl>
 </div></section>
