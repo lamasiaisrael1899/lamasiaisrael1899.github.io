@@ -1910,6 +1910,12 @@ TX_ARROW = {"in": '<svg viewBox="0 0 16 16"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.
             "out": '<svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5M3 14.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 
 
+# the kinds of move the admin's lists name (field "type" in content.json transfer_windows), and the word before the other club
+TX_TYPE = {"buy": "רכישה", "sale": "מכירה", "free": "העברה חופשית", "unknown": "סכום לא ידוע", "loan": "השאלה",
+           "loan_return": "חזרה מהשאלה", "loan_end": "סיום השאלה"}
+TX_FROM = {"loan_return": "חזר מ־", "loan_end": "חזר ל־"}
+
+
 def build_transfers():
     """transfers.html: who joined the academy's teams and who left, window by window and team by team, from the club's graphics.
     Filters (window, team, kind, a name or club) work in the page itself (site.js)."""
@@ -1928,13 +1934,18 @@ def build_transfers():
         rev = next((v for v in LISTED if v["name"] == m["name_he"] and v not in LEGENDS), None)
         href = f"{r}players/{x['id']}.html" if x else (_squad_href(m, r) if kind == "in" else f"{r}reviews/{rev['slug']}.html" if rev else None)
         name = f'<a href="{href}">{e(m["name_he"])}</a>' if href else e(m["name_he"])
-        pos = (x.get("position_he") or x["pos"]) if x else ("" if kind == "in" else last_pos.get(m["name_he"], ""))
+        pos = m.get("pos_he") or ((x.get("position_he") or x["pos"]) if x else ("" if kind == "in" else last_pos.get(m["name_he"], "")))
         born = (x or {}).get("born") or ""
         age = f'<span data-born="{born}">{age_on(born, BUILT)}</span>' if len(born) == 10 else "–"
         unknown = w.get("unknown_he", "טרם ידוע")
         club = e(m["club_he"]) if m["club_he"] else f'<span class="unknown">{e(unknown)}</span>'
         src = f'<a class="src" href="{TG}{m["source"]}">מקור</a>' if m.get("source") else ""
-        kind_he = "השאלה" if m.get("loan") else ("הגעה" if kind == "in" else "עזיבה")
+        # the kind of move, where the admin's list says it; else a loan, or a plain arrival or departure
+        kind_he = TX_TYPE.get(m.get("type")) or ("השאלה" if m.get("loan") else ("הגעה" if kind == "in" else "עזיבה"))
+        tag_cls = " loan" if m.get("loan") or m.get("type") in ("loan_return", "loan_end") else ""
+        fee = f'<span class="tx-fact">תמורת <bdi class="num">{e(m["fee_he"])}</bdi></span>' if m.get("fee_he") else ""
+        when = f'<span class="tx-fact">ב־<bdi class="num">{date_he(m["date"])}</bdi></span>' if m.get("date") else ""
+        league = f'<small class="tx-league">{e(m["league_he"])}</small>' if m.get("league_he") else ""
         text = f'{m["name_he"]} {m["club_he"] or unknown} {pos}'
         # the contract, where Transfermarkt's squad list has it (only a player who is in the squad now)
         tm = tm_of(m["team"], m["name_he"]) if kind == "in" else {}
@@ -1943,10 +1954,10 @@ def build_transfers():
         return (f'<li class="tx-row" data-w="{w["id"]}" data-team="{m["team"]}" data-kind="{kind}"{" data-loan" if m.get("loan") else ""} data-text="{e(text)}">'
                 f'<span class="tx-arrow" aria-hidden="true">{TX_ARROW[kind]}</span>'
                 f'<strong class="tx-name">{name}</strong>'
-                f'<span class="tx-club"><small>{"הגיע מ־" if kind == "in" else "עבר ל־"}</small>{club}</span>'
+                f'<span class="tx-club"><small>{TX_FROM.get(m.get("type")) or ("הגיע מ־" if kind == "in" else "עבר ל־")}</small>{club}{league}</span>'
                 f'<small class="tx-sub">{who}</small>'
-                f'<span class="tx-meta"><span class="tx-tag {kind}{" loan" if m.get("loan") else ""}">{kind_he}</span>'
-                f'<span class="tx-tag tx-win">{e(w["window_he"])}</span>{contract}{src}</span></li>')
+                f'<span class="tx-meta"><span class="tx-tag {kind}{tag_cls}">{e(kind_he)}</span>'
+                f'<span class="tx-tag tx-win">{e(w["window_he"])}</span>{fee}{when}{contract}{src}</span></li>')
     teams = list(dict.fromkeys(m["team"] for w in W for m in w["arrivals"] + w["departures"]))
     order = [slug for _, rungs in LADDER for slug, *_ in rungs]
     teams.sort(key=order.index)

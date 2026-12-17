@@ -1424,6 +1424,101 @@
       "window_he": "קיץ 2026",
       "arrivals": [
         {
+          "team": "barca-atletic",
+          "name_he": "עזיז איסה",
+          "club_he": "דרימס",
+          "type": "buy",
+          "league_he": "הליגה הראשונה בגאנה",
+          "fee_he": "1,000,000 אירו",
+          "pos_he": "כנף ימין"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "ג'וני הרננדס",
+          "club_he": "טנריפה ב'",
+          "type": "buy",
+          "league_he": "הליגה הרביעית בספרד",
+          "fee_he": "500,000 אירו",
+          "pos_he": "כנף ימין"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "חואן יבארה",
+          "club_he": "טנריפה ב'",
+          "type": "buy",
+          "league_he": "הליגה הרביעית בספרד",
+          "fee_he": "100,000 אירו",
+          "pos_he": "קשר התקפי"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "איגנסי קר",
+          "club_he": "ל'הוספיטלט",
+          "type": "free",
+          "pos_he": "חלוץ"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "חאבי קסטרו",
+          "club_he": "מיורקה U19",
+          "type": "unknown",
+          "pos_he": "בלם"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "מירזה צ'אטוביץ'",
+          "club_he": "שטוטגרט",
+          "type": "loan",
+          "league_he": "הליגה הראשונה בגרמניה",
+          "pos_he": "קשר אחורי",
+          "loan": true
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "ז'וסואה קאיסדו",
+          "club_he": "ליגה דה קיטו",
+          "type": "loan",
+          "league_he": "הליגה הראשונה באקוודור",
+          "pos_he": "מגן שמאלי",
+          "loan": true
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אנדר אסטרלאגה",
+          "club_he": "גרנדה",
+          "type": "loan_return",
+          "league_he": "הליגה השנייה בספרד",
+          "pos_he": "שוער",
+          "date": "2026-06-30"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אנדרס קואנקה",
+          "club_he": "ספורטינג חיחון",
+          "type": "loan_return",
+          "league_he": "הליגה השנייה בספרד",
+          "pos_he": "בלם",
+          "date": "2026-06-30"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אלן גודוי",
+          "club_he": "סבאדל",
+          "type": "loan_return",
+          "league_he": "הליגה השלישית בספרד",
+          "pos_he": "חלוץ",
+          "date": "2026-06-30"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אלדר טאגיזאדה",
+          "club_he": "קטיי ביסטריצה",
+          "type": "loan_return",
+          "league_he": "הליגה השנייה בסלובניה",
+          "pos_he": "שוער",
+          "date": "2026-06-30"
+        },
+        {
           "team": "juvenil-b",
           "name_he": "מיקאל באזה",
           "club_he": "המבורג"
@@ -1490,6 +1585,129 @@
         }
       ],
       "departures": [
+        {
+          "team": "barca-atletic",
+          "name_he": "אנדרס קואנקה",
+          "club_he": "קומו",
+          "type": "sale",
+          "league_he": "הליגה הראשונה באיטליה",
+          "fee_he": "500,000 אירו",
+          "pos_he": "בלם"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "דני רודריגס",
+          "club_he": "דינמו זאגרב",
+          "type": "free",
+          "league_he": "הליגה הראשונה בקרואטיה",
+          "pos_he": "כנף ימין"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אנדר אסטרלאגה",
+          "club_he": "אתלטיקו מדרילניו",
+          "type": "free",
+          "league_he": "הליגה השלישית בספרד",
+          "pos_he": "שוער"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "ויקטור ברברה",
+          "club_he": "ריאל ויאדוליד",
+          "type": "free",
+          "league_he": "הליגה השנייה בספרד",
+          "pos_he": "חלוץ"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אלן גודוי",
+          "club_he": "לוגו",
+          "type": "free",
+          "league_he": "הליגה השלישית בספרד",
+          "pos_he": "חלוץ"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אוסקר אורניה",
+          "club_he": "ריאל סראגוסה",
+          "type": "free",
+          "league_he": "הליגה השלישית בספרד",
+          "pos_he": "כנף שמאל"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אמיליו ברנאט",
+          "club_he": "אוניאוניסטאס",
+          "type": "free",
+          "league_he": "הליגה השלישית בספרד",
+          "pos_he": "שוער"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אלדר טאגיזאדה",
+          "club_he": "קטיי ביסטריצה",
+          "type": "free",
+          "league_he": "הליגה השנייה בסלובניה",
+          "pos_he": "שוער"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "רוג'ר מרטינס",
+          "club_he": "אל-מרחיה",
+          "type": "unknown",
+          "league_he": "הליגה השנייה בקטאר",
+          "pos_he": "קשר מרכזי"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "דוד אודורו",
+          "club_he": "אנסי",
+          "type": "unknown",
+          "league_he": "הליגה השנייה בצרפת",
+          "pos_he": "מגן שמאלי"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "אלכסיס אולמדו",
+          "club_he": "סלטה פורטונה",
+          "type": "unknown",
+          "league_he": "הליגה השנייה בספרד",
+          "pos_he": "בלם"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "ז'ואן אנאיה",
+          "club_he": "סנט אנדראו",
+          "type": "unknown",
+          "league_he": "הליגה השלישית בספרד",
+          "pos_he": "מגן ימני"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "לוברו צ'לפי",
+          "club_he": "אל-דירעיה",
+          "type": "unknown",
+          "league_he": "הליגה הראשונה בסעודיה",
+          "pos_he": "כנף שמאל"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "חואקין דלגאדו",
+          "club_he": "ריאל אוביידו",
+          "type": "loan_end",
+          "league_he": "הליגה השנייה בספרד",
+          "pos_he": "חלוץ",
+          "date": "2026-06-30"
+        },
+        {
+          "team": "barca-atletic",
+          "name_he": "עזיז איסה",
+          "club_he": "דרימס",
+          "type": "loan_end",
+          "league_he": "הליגה הראשונה בגאנה",
+          "pos_he": "כנף ימין",
+          "date": "2026-06-30"
+        },
         {
           "team": "juvenil-a",
           "name_he": "קים ז'וניינט",
