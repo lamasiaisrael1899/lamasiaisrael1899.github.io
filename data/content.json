@@ -1636,7 +1636,7 @@
         },
         {
           "team": "barca-atletic",
-          "name_he": "אמיליו ברנאט",
+          "name_he": "אמיליו ברנאד",
           "club_he": "אוניאוניסטאס",
           "type": "free",
           "league_he": "הליגה השלישית בספרד",
@@ -1818,13 +1818,13 @@
       "arrivals": [
         {
           "team": "barca-atletic",
-          "name_he": "רוג'ר מרטינז",
+          "name_he": "רוג'ר מרטינס",
           "club_he": "",
           "source": 17798
         },
         {
           "team": "barca-atletic",
-          "name_he": "אמיליו ברנד",
+          "name_he": "אמיליו ברנאד",
           "club_he": "ראסינג פרול",
           "source": 18558
         },
@@ -2077,7 +2077,7 @@
         },
         {
           "team": "barca-atletic",
-          "name_he": "אדלר טגיזדה",
+          "name_he": "אלדר טאגיזאדה",
           "club_he": "לוגו",
           "source": 13188
         },
