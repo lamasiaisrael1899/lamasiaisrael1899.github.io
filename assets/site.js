@@ -818,3 +818,42 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
   });
   box.classList.add('on'); pick(0);
 });
+
+// Reviews: a search by name and a sort by date over the shelf on show; for the academy's players also team, year and
+// position, and a view by position or all together.
+(() => {
+  const f = document.getElementById('rv-tools');
+  if (!f) return;
+  const norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
+  const list = document.getElementById('cur-list'), blocks = [...list.querySelectorAll('.rv-block')];
+  const flat = document.createElement('ul'); flat.className = 'rv-grid rv-flat'; flat.hidden = true; list.append(flat);
+  const shelf = () => document.querySelector('.rv-panel:not([hidden])') || document.querySelector('.rv-panel');
+  function arrange() {   // all together, or back on their positions' shelves
+    const all = f.view.value === 'all';
+    if (all) blocks.forEach(b => flat.append(...b.querySelectorAll('.rv-card')));
+    else flat.querySelectorAll('.rv-card').forEach(li => blocks.find(b => b.dataset.group === li.dataset.group)?.querySelector('.rv-grid').append(li));
+    flat.hidden = !all;
+  }
+  function apply() {
+    const panel = shelf(), cur = panel.id === 'current';
+    f.querySelectorAll('[data-only]').forEach(x => { x.hidden = x.dataset.only !== panel.id; });
+    if (cur) arrange();
+    const q = norm(f.q.value).trim(), dir = f.sort.value === 'old' ? 1 : -1;
+    let n = 0;
+    panel.querySelectorAll('.rv-grid').forEach(ul => {
+      const cards = [...ul.querySelectorAll(':scope > .rv-card')];
+      cards.sort((a, b) => dir * a.dataset.date.localeCompare(b.dataset.date)).forEach(li => ul.append(li));
+      cards.forEach(li => {
+        const ok = (!q || norm(li.dataset.name).includes(q)) &&
+                   (!cur || ['team', 'year', 'group'].every(k => !f[k].value || li.dataset[k] === f[k].value));
+        li.hidden = !ok; n += ok;
+      });
+    });
+    if (cur) blocks.forEach(b => { b.hidden = f.view.value === 'all' || !b.querySelector('.rv-card:not([hidden])'); });
+    panel.querySelector('.rv-none-msg').hidden = n > 0;
+  }
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault());
+  addEventListener('hashchange', () => setTimeout(apply));
+  document.querySelectorAll('.rv-tabs a').forEach(a => a.addEventListener('click', () => setTimeout(apply)));
+  apply();
+})();

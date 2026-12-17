@@ -956,45 +956,135 @@ class _ReviewPlayers(dict):
 REVIEW_PLAYER = _ReviewPlayers()
 
 
+def rv_kind(v):
+    """Which shelf a review is on: current (the academy's players), failed (the talents who did not make it), legends."""
+    return "legends" if v.get("legend") else "failed" if v in FAILED else "current"
+
+
+RV_KIND_HE = {"current": "שחקני האקדמיה", "failed": "הכשרונות שנכשלו", "legends": "אגדות"}
+
+
+def rv_pic(slug, r, alt="", eager=False, small=False):
+    """The review's picture in a 4:5 frame: the photo nearest that shape; one that is not close to it is shown whole
+    (contain), so nothing written on it is cut; a close one fills the frame."""
+    ps = PHOTOS.get(slug, [])
+    if not ps:
+        return '<span class="rv-pic rv-none" aria-hidden="true"></span>'
+    p = min(ps, key=lambda q: abs(q["w"] / q["h"] - .8))
+    ratio = p["w"] / p["h"]
+    fit = "fill" if .7 <= ratio <= .9 else "whole"
+    return (f'<span class="rv-pic {fit}"><img src="{thumb(r + p["src"]) if small else r + webp_of(p["src"])}" width="{p["w"]}" height="{p["h"]}" alt="{e(alt)}"'
+            f'{"" if eager else " loading=\"lazy\""} decoding="async"></span>')
+
+
+def webp_of(src):
+    """The .webp beside a photo, where the build made one."""
+    w = re.sub(r"\.(jpe?g|png)$", ".webp", src)
+    return w if (ROOT / w).exists() else src
+
+
+def rv_facts(v):
+    """What the site holds about the player of a review, as (label, value) pairs: team, position, year of birth;
+    for a legend his position and his years in the first team and at La Masia."""
+    x = REVIEW_PLAYER.get(v["slug"])
+    if x:
+        born = x.get("born") or ""
+        out = [("קבוצה", "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])), ("עמדה", x.get("position_he") or x["pos"])]
+        if len(born) >= 4 and x["id"] not in NO_BIRTHDATE:
+            out.append(("שנתון", born[:4]))
+        return [(k, val) for k, val in out if val]
+    leg = next((l for l in D["legends"] if l["name_he"] == v["name"]), None)
+    if leg:
+        return [(k, val) for k, val in (("עמדה", leg.get("pos_he", "")), ("בקבוצה הראשונה", leg.get("years", "")), ("בלה מאסיה", leg.get("masia", ""))) if val]
+    return []
+
+
+def mcard(v, r, eager=False):
+    """A review's card: the picture (4:5), the name large, what the site holds about him, the date. The whole card is the link."""
+    d = post(v["id"])
+    x = REVIEW_PLAYER.get(v["slug"])
+    facts = rv_facts(v)
+    meta = " · ".join(e(val) for _, val in facts)
+    born = (x or {}).get("born") or ""
+    attrs = (f' data-team="{x["team"] if x else ""}" data-year="{born[:4] if x and x["id"] not in NO_BIRTHDATE else ""}"'
+             f' data-group="{e(v.get("group", ""))}" data-date="{d["date"]}" data-name="{e(v["name"])}"')
+    return (f'<li class="rv-card {rv_kind(v)}"{attrs}><a href="{r}reviews/{v["slug"]}.html">{rv_pic(v["slug"], r, eager=eager)}'
+            f'<span class="rv-text"><strong class="rv-name">{e(v["name"])}</strong>{f"<span class=rv-meta>{meta}</span>" if meta else ""}'
+            f'<time datetime="{d["date"]}">{date_he(d["date"])}</time></span></a></li>')
+
+
 def build_reviews_index():
-    """reviews/index.html: every review, then the legends."""
+    """reviews/index.html, a magazine: the four latest reviews on top (the newest large); then the three shelves as tabs
+    (the academy's players, the talents who did not make it, the legends), with a search by name, a sort by date and,
+    for the academy's players, filters by team, year and position and a view by position."""
     r = "../"
+    latest = sorted(LISTED, key=lambda v: post(v["id"])["date"], reverse=True)[:4]
+    lead, rest = latest[0], latest[1:]
+    ld = post(lead["id"])
+    lead_facts = rv_facts(lead)
+    def mini(v):
+        meta = " · ".join(e(val) for _, val in rv_facts(v))
+        dt = post(v["id"])["date"]
+        return (f'<li class="rv-mini {rv_kind(v)}"><a href="{r}reviews/{v["slug"]}.html">{rv_pic(v["slug"], r, small=True)}'
+                f'<span class="rv-text"><span class="rv-kind">{RV_KIND_HE[rv_kind(v)]}</span><strong class="rv-name">{e(v["name"])}</strong>'
+                f'{f"<span class=rv-meta>{meta}</span>" if meta else ""}<time datetime="{dt}">{date_he(dt)}</time></span></a></li>')
+    side = "".join(mini(v) for v in rest)
+    teams = [sl for _, rungs in LADDER for sl, *_ in rungs if any((REVIEW_PLAYER.get(v["slug"]) or {}).get("team") == sl for v in CURRENT)]
+    years = sorted({(REVIEW_PLAYER.get(v["slug"]) or {}).get("born", "")[:4] for v in CURRENT} - {""}, reverse=True)
+    def grid(vs):
+        return f'<ul class="rv-grid">{"".join(mcard(v, r) for v in sorted(vs, key=lambda v: post(v["id"])["date"], reverse=True))}</ul>'
     out = [head("סיקורים", "סיקורי שחקנים של לה מאסיה: מאיפה הגיעו ואיך צמחו באקדמיה.", r, path="reviews/"), topbar(r, "reviews")]
-    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
+    out.append(f"""<main id="main" class="rv">
+<section class="band navy page-head rv-top"><div class="wrap">
   <h1 class="knit knit-xl">סיקורים</h1>
-  <nav class="tabs" aria-label="סוג הסיקורים"><ul class="chips">
-    <li><a href="#current" data-tab="current">שחקני האקדמיה</a></li>
-    <li><a href="#failed" data-tab="failed" title="{e(PICKS["review_failed"])}">הכשרונות שנכשלו</a></li>
-    <li><a href="#legends" data-tab="legends">אגדות</a></li>
+  <section class="rv-latest" aria-labelledby="rv-latest-t">
+    <h2 class="rv-label" id="rv-latest-t">הסיקורים האחרונים</h2>
+    <div class="rv-latest-grid">
+      <article class="rv-lead {rv_kind(lead)}"><a href="{r}reviews/{lead['slug']}.html">{rv_pic(lead['slug'], r, eager=True)}
+        <span class="rv-text"><span class="rv-kind">{RV_KIND_HE[rv_kind(lead)]}</span><strong class="rv-name">{e(lead['name'])}</strong>
+        {f'<span class="rv-meta">{" · ".join(e(val) for _, val in lead_facts)}</span>' if lead_facts else ''}
+        <time datetime="{ld['date']}">{date_he(ld['date'])}</time></span></a></article>
+      <ol class="rv-side">{side}</ol>
+    </div>
+  </section>
+  <nav class="tabs rv-tabs" aria-label="סוג הסיקורים"><ul class="chips">
+    <li><a href="#current" data-tab="current">שחקני האקדמיה <span class="num">{len(CURRENT)}</span></a></li>
+    <li><a href="#failed" data-tab="failed" title="{e(PICKS["review_failed"])}">הכשרונות שנכשלו <span class="num">{len(FAILED)}</span></a></li>
+    <li><a href="#legends" data-tab="legends">אגדות <span class="num">{len(LEGENDS)}</span></a></li>
   </ul></nav>
-</div></section>
-<div class="tab-panel" id="current">
-<div class="rib" aria-hidden="true"></div>
-<section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
-  <h2 class="knit knit-m" id="cur-title">שחקני האקדמיה בהווה ובעבר</h2>
-  <form class="tfilter lfilter" data-items="#cur-list .rcard" data-groups="#cur-list .rblock" aria-label="סינון סיקורים">
-    <label>קבוצה<select name="team"><option value="">כל הקבוצות</option>{"".join(f'<option value="{sl}">{e("הקבוצה הבוגרת" if sl == "first-team" else team_name(sl))}</option>' for _, rungs in LADDER for sl, *_ in rungs if any((REVIEW_PLAYER.get(v["slug"]) or {}).get("team") == sl for v in CURRENT))}</select></label>
-    <label>שנתון<select name="year"><option value="">כל השנתונים</option>{"".join(f"<option>{y}</option>" for y in sorted({(REVIEW_PLAYER.get(v["slug"]) or {}).get("born", "")[:4] for v in CURRENT} - {""}, reverse=True))}</select></label>
-    <label>עמדה<select name="group"><option value="">כל העמדות</option>{"".join(f"<option>{e(g)}</option>" for g in GROUPS)}</select></label>
+  <form class="rv-tools" id="rv-tools" role="search" aria-label="חיפוש ומיון סיקורים">
+    <label class="grow">חיפוש<input type="search" name="q" placeholder="שם שחקן" autocomplete="off"></label>
+    <label>מיון<select name="sort"><option value="new">מהחדש לישן</option><option value="old">מהישן לחדש</option></select></label>
+    <label data-only="current">קבוצה<select name="team"><option value="">כל הקבוצות</option>{"".join(f'<option value="{sl}">{e("הקבוצה הבוגרת" if sl == "first-team" else team_name(sl))}</option>' for sl in teams)}</select></label>
+    <label data-only="current">שנתון<select name="year"><option value="">כל השנתונים</option>{"".join(f"<option>{y}</option>" for y in years)}</select></label>
+    <label data-only="current">עמדה<select name="group"><option value="">כל העמדות</option>{"".join(f"<option>{e(g)}</option>" for g in GROUPS)}</select></label>
+    <fieldset class="rv-view" data-only="current"><legend>תצוגה</legend>
+      <label><input type="radio" name="view" value="groups" checked><span>לפי עמדות</span></label>
+      <label><input type="radio" name="view" value="all"><span>כל הסיקורים</span></label>
+    </fieldset>
   </form>
-  <p class="tnone lnone" hidden>אין סיקורים שמתאימים לסינון.</p>
-  <div id="cur-list">
-  {''.join(f'<div class="rblock"><h3 class="knit knit-s rgroup">{e(g)}</h3><ul class="reviews">' + ''.join(rcard(v, r, i) for i, v in enumerate(x for x in CURRENT if x["group"] == g)) + '</ul></div>' for g in GROUPS)}
+</div></section>
+<div class="tab-panel rv-panel current" id="current">
+<section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
+  <h2 class="rv-h2" id="cur-title">שחקני האקדמיה בהווה ובעבר</h2>
+  <div id="cur-list" class="rv-groups">
+  {''.join(f'<section class="rv-block" data-group="{e(g)}"><h3 class="rv-group">{e(g)}</h3>{grid([x for x in CURRENT if x["group"] == g])}</section>' for g in GROUPS)}
   </div>
+  <p class="tnone rv-none-msg" hidden>אין סיקורים שמתאימים לחיפוש.</p>
 </div></section>
 </div>
-<div class="tab-panel" id="failed">
-<div class="rib" aria-hidden="true"></div>
+<div class="tab-panel rv-panel failed" id="failed">
 <section class="band yarn" aria-labelledby="fail-title"><div class="wrap">
-  <h2 class="knit knit-m" id="fail-title">{e(PICKS["review_failed"])}</h2>
-  <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(FAILED))}</ul>
+  <h2 class="rv-h2" id="fail-title">{e(PICKS["review_failed"])}</h2>
+  {grid(FAILED)}
+  <p class="tnone rv-none-msg" hidden>אין סיקורים שמתאימים לחיפוש.</p>
 </div></section>
 </div>
-<div class="tab-panel" id="legends">
-<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2" aria-labelledby="leg-title"><div class="wrap">
-  <h2 class="knit knit-m" id="leg-title">אגדות</h2>
-  <ul class="reviews">{''.join(rcard(v, r, i) for i, v in enumerate(LEGENDS))}</ul>
+<div class="tab-panel rv-panel legends" id="legends">
+<section class="band yarn" aria-labelledby="leg-title"><div class="wrap">
+  <h2 class="rv-h2" id="leg-title">אגדות</h2>
+  {grid(LEGENDS)}
+  <p class="tnone rv-none-msg" hidden>אין סיקורים שמתאימים לחיפוש.</p>
 </div></section>
 </div>
 </main>""")
@@ -1004,48 +1094,57 @@ def build_reviews_index():
 
 
 def build_review(v):
-    """reviews/<slug>.html: one review, as posted."""
+    """reviews/<slug>.html, a magazine piece: the main photo beside the name, the date and what the site holds about him;
+    the text as posted, in a column for reading; then more reviews from the same position or shelf."""
     r = "../"
     d = post(v["id"])
     p = PLAYERS.get(v.get("player"))
-    cap = ""
     x = PDB_ID.get(p["slug"]) if p else next((y for y in PDB if review_of_player(y) is v), None)
-    if x:
-        cap = (f'<p class="caption" style="max-width:60ch;margin-top:18px;font-size:1rem"><span>{e(team_name(x["team"]))}</span>'
-               f'<span>{e(x.get("position_he") or x["pos"])}</span><span><a href="{r}players/{x["id"]}.html">לעמוד השחקן</a></span></p>')
-    group = LEGENDS if v.get("legend") else FAILED if v in FAILED else CURRENT
-    k = group.index(v) if v in group else -1
+    kind = rv_kind(v)
+    facts = rv_facts(v)
+    notes = ""
     # the same player reviewed again later: each review points to the other
     if v["slug"] in NEWER:
         w = NEWER[v["slug"]]
-        cap += f'<p class="note">יש סיקור חדש יותר על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
+        notes += f'<p class="note">יש סיקור חדש יותר על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
     if v["slug"] in OLDER:
         w = OLDER[v["slug"]]
-        cap += f'<p class="note">סיקור קודם על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
-    more = [m for m in (group[(k + j) % len(group)] for j in range(1, len(group))) if m["slug"] in PHOTOS][:3]
+        notes += f'<p class="note">סיקור קודם על {e(v["name"])}: <a href="{r}reviews/{w["slug"]}.html">הסיקור מ-{date_he(post(w["id"])["date"])}</a></p>'
+    # more: the same position first (for the academy's players), then the rest of the shelf; newest first
+    shelf = {"current": CURRENT, "failed": FAILED, "legends": LEGENDS}[kind]
+    same = [m for m in shelf if m is not v and m["name"] != v["name"] and kind == "current" and m.get("group") == v.get("group")]
+    others = [m for m in shelf if m is not v and m["name"] != v["name"] and m not in same]
+    bydate = lambda ms: sorted(ms, key=lambda m: post(m["id"])["date"], reverse=True)
+    more = (bydate(same) + bydate(others))[:4]
+    more_title = f"עוד סיקורים: {v['group']}" if kind == "current" and same else f"עוד מ{RV_KIND_HE[kind]}" if kind != "current" else "עוד סיקורים"
     rtitle = f"סיקור: {v['name']}" + (f" ({d['date'][:4]})" if sum(1 for w in REVIEWS if w["name"] == v["name"]) > 1 else "")
     out = [head(rtitle, f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, path=f"reviews/{v['slug']}.html", image=first_src(v["slug"]), kind="article",
                 data=({"@type": "Article", "headline": f"סיקור: {v['name']}", "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER,
                        **({"image": SITE_URL + first_src(v["slug"])} if first_src(v["slug"]) else {})},
                       crumbs_ld(("סיקורים", "reviews/"), (v["name"], f"reviews/{v['slug']}.html")))),
            topbar(r, "reviews")]
-    out.append(f"""<main id="main">
-<article>
-<header class="band grana page-head">
-  <div class="wrap">
-    <p class="crumbs"><a href="{r}reviews/index.html">סיקורים</a> / <time>{date_he(d['date'])}</time> · {reading_time([v['id'], *v.get('parts', [])])}</p>
-    <h1 class="knit knit-xl">{e(v['name'])}</h1>{cap}
+    dl = "".join(f"<div><dt>{k}</dt><dd>{e(val)}</dd></div>" for k, val in facts)
+    page = f'<div><dt>עמוד השחקן</dt><dd><a href="{r}players/{x["id"]}.html">{e(x["name_he"])}</a></dd></div>' if x else ""
+    out.append(f"""<main id="main" class="rv">
+<article class="rv-article {kind}">
+<header class="band navy rv-head"><div class="wrap rv-head-grid">
+  <div class="rv-head-text">
+    <p class="crumbs"><a href="{r}reviews/index.html">סיקורים</a> / <a href="{r}reviews/index.html#{kind}">{RV_KIND_HE[kind]}</a></p>
+    <h1 class="rv-title">{e(v['name'])}</h1>
+    <p class="rv-dateline"><time datetime="{d['date']}">{date_he(d['date'])}</time> · {reading_time([v['id'], *v.get('parts', [])])}</p>
+    {f'<dl class="rv-facts">{dl}{page}</dl>' if dl or page else ''}
+    {notes}
   </div>
-</header>
-<div class="rib alt" aria-hidden="true"></div>
-<div class="band yarn">
-  <div class="wrap prose">{photo(v['slug'], r, v['name'])}{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{"" if v.get("legend") or v in FAILED else related_block([v['id'], *v.get('parts', [])], r, f"reviews/{v['slug']}.html")}{"" if v.get("legend") or v in FAILED else timeline(v["name"], r) or timeline(next((k for k, x in ROSTER_REVIEW.items() if x == v["slug"]), ""), r)}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
+  <div class="rv-head-pic">{photo(v['slug'], r, v['name'])}</div>
+</div></header>
+<div class="band yarn rv-body">
+  <div class="wrap prose rv-prose">{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{"" if v.get("legend") or v in FAILED else related_block([v['id'], *v.get('parts', [])], r, f"reviews/{v['slug']}.html")}{"" if v.get("legend") or v in FAILED else timeline(v["name"], r) or timeline(next((k for k, x in ROSTER_REVIEW.items() if x == v["slug"]), ""), r)}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
 </div>
 </article>
-<div class="rib" aria-hidden="true"></div>
-<section class="band navy" aria-labelledby="more-title"><div class="wrap">
-  <h2 class="knit knit-m" id="more-title">עוד סיקורים</h2>
-  <ul class="reviews">{''.join(rcard(m, r, i) for i, m in enumerate(more))}</ul>
+<section class="band yarn2 rv-more" aria-labelledby="more-title"><div class="wrap">
+  <h2 class="rv-h2" id="more-title">{e(more_title)}</h2>
+  <ul class="rv-grid">{''.join(mcard(m, r) for m in more)}</ul>
+  <p class="il-more rv-all"><a href="{r}reviews/index.html#{kind}">לכל הסיקורים {ARROW}</a></p>
 </div></section>
 </main>""")
     out.append(footer(r))
