@@ -1732,3 +1732,29 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 .lf-players, .lf-players select, .lf-find { min-width:0; max-width:100%; }
 .lf-find, .lf-players select { width:100%; }
 .lfilter select { max-width:100%; }
+
+/* ---------- compact spacing: only the room that is needed (the admin asked for it on every page) ---------- */
+.band { padding-block:clamp(18px, 2.4vw, 30px); }
+.page-head { padding-block:clamp(14px, 2vw, 24px) clamp(12px, 1.6vw, 18px); }
+.page-head + .band, .page-head + * + .band { padding-top:clamp(14px, 1.8vw, 22px); }
+.lede { margin-top:8px; }
+h2.knit { margin-bottom:.22em; }
+.band.al-top, .band.ar-top { padding-block:clamp(14px, 2vw, 24px) clamp(8px, 1vw, 12px); }
+.band.tx-top { padding-block:clamp(14px, 2vw, 24px) clamp(12px, 1.4vw, 16px); }
+.tx-top + .band.tx-board { padding-top:clamp(12px, 1.4vw, 18px); }
+.tx-stats { margin-top:12px; }
+.tx-team { margin-top:clamp(20px, 2.8vw, 32px); padding-top:clamp(10px, 1.4vw, 14px); }
+.tx-cols { margin-top:clamp(8px, 1.2vw, 14px); }
+.band.al-top + .band.ar-stream, .band.ar-stream { padding-top:clamp(10px, 1.4vw, 16px); }
+.al-grid { margin-top:clamp(14px, 2vw, 22px); }
+.lf-status { margin-top:8px; }
+.band.il-hero { padding-block:clamp(14px, 2vw, 24px) clamp(12px, 1.6vw, 18px); }
+.il-feature { padding-block:clamp(20px, 3vw, 40px); }
+.band.rv-head { padding-block:clamp(16px, 2.4vw, 30px); }
+.rv-tabs { margin-top:clamp(14px, 2vw, 22px); padding-top:12px; }
+.hof-head { padding-top:0; }
+.hof-stage { margin-top:4px; }
+.crumbs { margin-bottom:8px; }
+.all { margin-top:16px; }
+.pick-label { margin:10px 0 4px; }
+.team-picker { margin-top:10px; }

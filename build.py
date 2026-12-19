@@ -1410,7 +1410,7 @@ def build_teams():
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">קבוצות</h1>
   <nav class="team-picker" aria-label="בחירת קבוצה">{picker}</nav>
-  <p class="all" style="margin-top:20px"><a href="{r}players/index.html">כל השחקנים בטבלה {ARROW}</a></p>
+  <p class="all"><a href="{r}players/index.html">כל השחקנים בטבלה {ARROW}</a></p>
 </div></section>
 {SHIRT_DEFS}""")
     for g, rungs in LADDER:
