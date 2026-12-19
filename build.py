@@ -2215,8 +2215,9 @@ def build_transfers():
         came = "".join(row(m, "in", w) for w in W for m in w["arrivals"] if m["team"] == slug)
         went = "".join(row(m, "out", w) for w in W for m in w["departures"] if m["team"] == slug)
         sections.append(f"""<section class="tx-team" id="tx-{slug}" data-team="{slug}" aria-labelledby="t-{slug}">
-  <h2 class="tx-team-head" id="t-{slug}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></h2>
-  <div class="tx-cols">{col("in", came)}{col("out", went)}</div>
+  <h2 class="tx-team-head" id="t-{slug}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a>
+    <button type="button" class="tx-fold" aria-expanded="true" aria-controls="txc-{slug}"><span class="sr-only">כיווץ או הרחבה של {e(team_name(slug))}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+  <div class="tx-cols" id="txc-{slug}">{col("in", came)}{col("out", went)}</div>
 </section>""")
     windows = "".join(f'<option value="{w["id"]}">{e(w["window_he"])} (עונת {e(w["season"])})</option>' for w in W)
     chips = '<label><input type="radio" name="team" value="" checked><span>כל הקבוצות</span></label>' + "".join(
@@ -2228,7 +2229,7 @@ def build_transfers():
   <dl class="tx-stats" aria-live="polite">
     <div class="in"><dt>הגעות</dt><dd class="num" id="n-in">0</dd></div>
     <div class="out"><dt>עזיבות</dt><dd class="num" id="n-out">0</dd></div>
-    <div><dt>השאלות</dt><dd class="num" id="n-loan">0</dd></div>
+    <div><dt>מתוכן בהשאלה</dt><dd class="num" id="n-loan">0</dd></div>
   </dl>
 </div></section>
 <section class="band yarn tx-board"><div class="wrap">

@@ -969,3 +969,9 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
   document.addEventListener('click', ev => { if (!btn.contains(ev.target) && !list.contains(ev.target)) set(false); });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && list.classList.contains('open')) { set(false); btn.focus(); } });
 })();
+
+// Transfers: each age group folds away and back with the button beside its name
+document.querySelectorAll('.tx-fold').forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true', cols = document.getElementById(b.getAttribute('aria-controls'));
+  b.setAttribute('aria-expanded', String(open)); cols.hidden = !open;
+}));
