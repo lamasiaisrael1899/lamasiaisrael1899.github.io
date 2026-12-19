@@ -715,25 +715,29 @@ def games_list(games, li, r, more):
 
 
 def result_li(x, r):
+    """A played game as a scoreboard line: our team, the score in the middle, the opponent; under it the date, the
+    competition and the sources. The result (win, draw, loss) is its own small tag beside the line, apart from the names."""
     a, b = (int(n) for n in x["score"].split("-"))
-    res, label = ("w", "נ") if a > b else ("l", "ה") if a < b else ("d", "ת")
+    res, label, word = ("w", "נ", "ניצחון") if a > b else ("l", "ה", "הפסד") if a < b else ("d", "ת", "תיקו")
     src = (f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else "") + \
           (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url") else "")
     where = {True: "בבית", False: "בחוץ"}.get(x.get("home"), "")
-    return (f'<li><span class="res {res}" title="{ {"w": "ניצחון", "d": "תיקו", "l": "הפסד"}[res] }">{label}</span>'
-            f'<span class="g-body"><span><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
-            f' <b class="num g-score" dir="ltr">{x["score"]}</b></span><span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
+    return (f'<li class="sb"><span class="res {res}" title="{word}"><span aria-hidden="true">{label}</span><span class="sr-only">{word}</span></span>'
+            f'<span class="g-body"><span class="sb-row"><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
+            f'<b class="num g-score sb-mid" dir="ltr">{x["score"]}</b><span class="sb-opp">{e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span></span>'
             f'<span class="g-meta"><time>{date_he(x["date"])}</time>{" · " + e(x["comp"]) if x.get("comp") else ""}{src}</span>{scorers_line(x)}</span></li>')
 
 
 def upcoming_li(x, r):
-    when = e(x.get("date_he") or date_he(x["date"])) + (f' <span class="num">{il_time(x)}</span>' if x.get("time") else "")
+    """A game to come, on the same scoreboard line: the kick-off time where the score will be."""
+    when = e(x.get("date_he") or date_he(x["date"]))
     where = {True: "בבית", False: "בחוץ"}.get(x.get("home"), "")
     src = (f' · <a href="{e(x["source_url"])}">{e(x["source_he"])}</a>' if x.get("source_url")
            else f' · <a href="{TG}{x["source"]}">מקור</a>' if x.get("source") else "")
-    return (f'<li><span class="res d" aria-hidden="true">·</span>'
-            f'<span class="g-body"><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
-            f'<span class="g-line">מול {e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span>'
+    mid = f'<span class="num sb-mid sb-time">{il_time(x)}</span>' if x.get("time") else '<span class="sb-mid sb-time">נגד</span>'
+    return (f'<li class="sb"><span class="res next" aria-hidden="true">·</span>'
+            f'<span class="g-body"><span class="sb-row"><a class="g-team" href="{r}teams/{x["team"]}.html">{e(team_name(x["team"]))}</a>'
+            f'{mid}<span class="sb-opp">{e(x["opponent_he"])}{f" <small>({where})</small>" if where else ""}</span></span>'
             f'<span class="g-meta"><time>{when}</time> · {e(x["comp"])}{" · " + e(x["note_he"]) if x.get("note_he") else ""}{src}</span></span></li>')
 
 

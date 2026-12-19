@@ -1687,3 +1687,17 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
   .ar-filter label { flex:1 1 40%; }
 }
 @media (prefers-reduced-motion:reduce) { .al-front, .al-pic::after, .al-title { transition:none; } .al-link:hover .al-front { transform:none; } }
+
+/* games as scoreboard lines: our team, the score (or the kick-off) in the middle, the opponent; the result a tag of its own */
+.results li.sb { align-items:center; }
+.sb .g-body { flex:1; }
+.sb-row { display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:center; gap:10px; }
+.sb-row .g-team { justify-self:start; padding-block:3px; }
+.sb-opp { justify-self:end; text-align:end; font-weight:600; }
+.sb-opp small { font-weight:400; color:rgb(var(--cream-rgb) / .72); }
+.sb-mid { min-width:58px; padding:5px 10px; margin:0; text-align:center; font-size:1.15rem; font-weight:800; line-height:1.1;
+  background:rgb(var(--cream-rgb) / .1); border:1px solid rgb(var(--cream-rgb) / .22); border-radius:3px; }
+.sb-time { font-size:1rem; font-weight:700; color:var(--gold); }
+.sb .g-meta { margin-top:4px; }
+.res.next { background:transparent; color:rgb(var(--cream-rgb) / .5); }
+.results:has(> .sb) { grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
