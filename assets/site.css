@@ -129,9 +129,20 @@ h2.knit { margin-bottom:.3em; }
 .top .brand { font-family:var(--ui); font-weight:700; font-size:2.4rem; line-height:1; text-decoration:none; display:flex; align-items:center; gap:12px; }
 .top .brand img { width:auto; height:50px; }
 .top nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
-.top nav a { display:block; padding:6px 14px 4px; font-family:var(--ui); font-size:1.75rem; line-height:1.1; text-decoration:none;
-             border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; transition:background .25s, border-color .25s, color .25s; }
-.top nav a:hover, .top nav a[aria-current="page"] { background:var(--cream); color:var(--blau-deep); border-color:var(--cream); }
+/* the menu: words only, no frames; the page you are on underlined in gold, the others underlined lightly on hover */
+.top nav a, .tools-btn { position:relative; display:block; padding:8px 10px 7px; font-family:var(--ui); font-size:1.75rem; line-height:1.1; text-decoration:none;
+             color:rgb(var(--cream-rgb) / .86); background:none; border:0; border-radius:2px; cursor:pointer; transition:color .2s; }
+.top nav a::after, .tools-btn::after { content:""; position:absolute; inset-inline:10px; bottom:2px; height:2px; background:currentColor;
+  transform:scaleX(0); transition:transform .25s cubic-bezier(.2, .7, .2, 1); }
+.top nav a:hover, .tools-btn:hover, .tools-btn[aria-expanded="true"] { color:var(--cream); }
+.top nav a:hover::after, .tools-btn:hover::after { transform:scaleX(1); opacity:.5; }
+.top nav a[aria-current="page"] { color:var(--cream); font-weight:700; }
+.top nav a[aria-current="page"]::after { transform:scaleX(1); background:var(--gold); opacity:1; }
+.top nav a:focus-visible, .tools-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.tools-btn { display:inline-flex; align-items:center; gap:4px; }
+.tools-btn svg { width:12px; height:12px; transition:transform .2s; }
+.tools-btn[aria-expanded="true"] svg { transform:rotate(180deg); }
+.settings[hidden] { display:none; }
 
 /* ---------- unroll: every knitted band is a scarf that unrolls into view (site.js) ---------- */
 .js .band:not(.top-band):not(.is-open), .js main .rib:not(.is-open) { clip-path:inset(0 0 0 100%); }
@@ -347,10 +358,10 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .float .top { padding-block:10px; flex-wrap:nowrap; }
 .float .brand { font-size:2rem; white-space:nowrap; flex:none; }
 .float .brand img { height:50px; margin-block:-4px; }
-.float nav a { font-size:1.5rem; }
+.float nav a, .float .tools-btn { font-size:1.5rem; }
 .float .rib { height:8px; }
-@media (max-width:1320px) { .float nav a { font-size:1.25rem; padding-inline:10px; } }
-@media (max-width:1120px) { .float nav a { font-size:1.1rem; padding-inline:8px; } }
+@media (max-width:1320px) { .float nav a, .float .tools-btn { font-size:1.25rem; padding-inline:8px; } }
+@media (max-width:1120px) { .float nav a, .float .tools-btn { font-size:1.1rem; padding-inline:6px; } }
 @media (max-width:860px) {
   .float .top { gap:12px; }
   .float .brand { font-size:1.6rem; gap:8px; }
@@ -426,9 +437,6 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   @keyframes pushed-left { 25% { transform:rotate(-7deg); } 55% { transform:rotate(3.5deg); } 80% { transform:rotate(-1.2deg); } }
   @keyframes pushed-right { 25% { transform:rotate(7deg); } 55% { transform:rotate(-3.5deg); } 80% { transform:rotate(1.2deg); } }
   /* menu tabs: the cream is knitted up into the tab, row by row */
-  .top nav a:not([aria-current]) { background:linear-gradient(var(--cream), var(--cream)) bottom / 100% 0% no-repeat;
-    transition:background-size .3s steps(5, end), color 0s .12s, border-color .3s; }
-  .top nav a:not([aria-current]):hover { background:linear-gradient(var(--cream), var(--cream)) bottom / 100% 100% no-repeat; }
   /* the logo and the name step up together: they grow and tilt a little */
   .top .brand { transition:scale .45s cubic-bezier(.34, 1.56, .64, 1), rotate .45s cubic-bezier(.34, 1.56, .64, 1); }
   .top .brand:hover { scale:1.12; rotate:3deg; }
@@ -1002,8 +1010,19 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .menu-btn { display:none; flex:none; width:44px; height:44px; place-items:center; background:none; color:inherit; cursor:pointer;
   border:1.5px solid rgb(var(--cream-rgb) / .35); border-radius:3px; }
 .menu-btn svg { width:24px; height:24px; }
-.nav-more { display:none !important; }
+/* the tools: a short list that drops from its button in the menu (on phones it sits open at the foot of the menu) */
+.nav-tools { position:relative; }
+.nav-more { display:none; }
+@media (min-width:1000px) {
+  .float nav { position:relative; }
+  .nav-more.open { display:grid; position:absolute; top:calc(100% + 6px); inset-inline-end:0; z-index:70; min-width:210px; margin:0; padding:8px; list-style:none;
+    background:var(--navy); border:1px solid rgb(var(--cream-rgb) / .22); border-radius:4px; box-shadow:0 14px 34px rgb(0 0 0 / .45); }
+  .nav-more.open a { display:block; padding:10px 12px; font:600 1rem/1.2 var(--body); color:var(--cream); white-space:nowrap; }
+  .nav-more.open a::after { display:none; }
+  .nav-more.open a:hover, .nav-more.open a[aria-current="page"] { background:rgb(var(--cream-rgb) / .08); color:var(--gold); }
+}
 @media (max-width:999.98px) {   /* the menu folds behind its button while its row would not fit in one line */
+  .js .float nav .nav-tools { display:none; }
   .js .menu-btn { display:grid; order:3; }
   /* the open menu: a sheet from under the header to the bottom of the screen, its rows coming in one after another */
   .js .float nav { display:block; position:fixed; inset-inline:0; top:var(--menu-top, 72px); bottom:0; z-index:60; overflow-y:auto; overscroll-behavior:contain;
@@ -1017,15 +1036,16 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
   .js .float nav > ul:first-child li + li { border-top:1px solid rgb(var(--cream-rgb) / .12); }
   .js .float nav > ul:first-child a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:6px 4px;
     font:700 1.5rem/1.1 var(--ui); white-space:normal; color:var(--cream); background:none !important; border:0; border-radius:0; }
-  .js .float nav > ul:first-child a::after { content:""; flex:none; width:9px; height:9px; border-left:2px solid currentColor; border-bottom:2px solid currentColor;
-    transform:rotate(45deg); opacity:.45; transition:transform .25s, opacity .25s; }
+  .js .float nav > ul:first-child a::after { content:""; position:static; inset:auto; flex:none; width:9px; height:9px; background:none;
+    border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); opacity:.45; transition:transform .25s, opacity .25s; }
+  .js .float nav > ul:first-child a[aria-current="page"]::after { background:none; transform:rotate(45deg); opacity:.9; }
   .js .float nav > ul:first-child a:hover::after, .js .float nav > ul:first-child a:focus-visible::after { transform:translateX(-4px) rotate(45deg); opacity:.9; }
   .js .float nav > ul:first-child a[aria-current="page"] { color:var(--gold); }
   .js .float nav > ul:first-child a[aria-current="page"]::before { content:""; position:absolute; inset-inline-start:calc(-1 * var(--pad)); width:4px; height:28px; background:var(--gold); }
   .js .float nav > ul:first-child li { position:relative; }
   /* the extras: small pills under their own label */
   .js .float nav .nav-more { display:flex !important; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:16px; border-top:1px solid rgb(var(--cream-rgb) / .22); }
-  .js .float nav .nav-more::before { content:"עוד באתר"; flex-basis:100%; margin-bottom:2px; font:700 .8rem/1 var(--body); letter-spacing:.08em; color:rgb(var(--cream-rgb) / .6); }
+  .js .float nav .nav-more::before { content:"כלים"; flex-basis:100%; margin-bottom:2px; font:700 .8rem/1 var(--body); letter-spacing:.08em; color:rgb(var(--cream-rgb) / .6); }
   .js .float nav .nav-more a { display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; font:600 1rem/1 var(--body); color:var(--cream);
     background:none; border:1.5px solid rgb(var(--cream-rgb) / .3); border-radius:999px; }
   .js .float nav .nav-more a:hover { border-color:var(--gold); color:var(--gold); background:none; }

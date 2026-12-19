@@ -913,3 +913,16 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
   if (still) { pauseBtn.hidden = true; }
   ctl.hidden = false; fill(0); plan();
 })();
+
+// The tools in the menu (all the players, the seasons, compare, the quiz, my players): a list that drops from its button;
+// Escape or a click elsewhere closes it and the focus goes back to the button. The page you are on is marked.
+(() => {
+  const btn = document.querySelector('.tools-btn'), list = document.getElementById('nav-more');
+  if (!btn || !list) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  list.querySelectorAll('a').forEach(a => { if (a.getAttribute('href').split('/').pop() === here) { a.setAttribute('aria-current', 'page'); btn.style.color = 'var(--cream)'; } });
+  const set = open => { btn.setAttribute('aria-expanded', String(open)); list.classList.toggle('open', open); };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', ev => { if (!btn.contains(ev.target) && !list.contains(ev.target)) set(false); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && list.classList.contains('open')) { set(false); btn.focus(); } });
+})();
