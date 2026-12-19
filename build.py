@@ -762,6 +762,8 @@ def build_home():
                 '\n<link rel="preload" href="assets/logo/medallion.webp" as="image" fetchpriority="high">'
                 # arriving from the menu logo's grow animation: known before the first paint, so the big logo shows in that very frame
                 '\n<script>try{if(sessionStorage.getItem(\'logo-back\'))document.documentElement.dataset.arrive=\'logo\'}catch(e){}</script>'
+                # the opening plays once a visit: on a later entry (not from the menu logo, not to an anchor) it is not drawn at all
+                '\n<script>try{var S=sessionStorage;if(S.getItem(\'intro-seen\')&&!S.getItem(\'logo-back\')&&!location.hash)document.documentElement.classList.add(\'no-intro\')}catch(e){}</script>'
                 f'\n<script src="assets/intro.js?v={ASSET_V}" defer></script>')]
 
     out.append("""<section class="intro" id="intro" aria-label="פתיחה">
@@ -775,6 +777,7 @@ def build_home():
     </div>
     <div class="veil" id="veil"></div>
     <div class="hint" id="hint">גללו פנימה</div>
+    <button type="button" class="intro-skip" id="intro-skip">דלגו</button>
   </div>
 </section>
 """)

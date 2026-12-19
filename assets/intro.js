@@ -6,7 +6,10 @@
   // one way: once the opening has been scrolled past it leaves the page; it plays again on every entry
   history.scrollRestoration = 'manual';   // a reload starts from the top, at the opening
   addEventListener('pageshow', e => { if (e.persisted && !intro.isConnected) location.reload(); });   // back button: play it again
-  if (location.hash) {
+  // once a visit: a later entry skips it (the page head has already hidden it, before the first paint)
+  const again = document.documentElement.classList.contains('no-intro');
+  try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+  if (location.hash || again) {
     intro.remove();
     const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (t) requestAnimationFrame(() => t.scrollIntoView({ block:'start', behavior:'instant' }));
@@ -30,6 +33,7 @@
     scrollTo({ top: Math.max(0, scrollY - h), behavior:'instant' });   // the page under it stays exactly where it was
     if (!reduce) fly();
   }
+  document.getElementById('intro-skip')?.addEventListener('click', () => lock());   // straight to the page, at once
   if (reduce) addEventListener('scroll', function watch() {   // reduced motion: the opening just scrolls by
     if (scrollY >= intro.offsetTop + intro.offsetHeight - 1) { removeEventListener('scroll', watch); lock(); }
   }, { passive:true });
@@ -59,7 +63,7 @@
   if (reduce) return;
 
   // any scroll at all plays the whole dive by itself, then the page locks: no half-way states
-  const DUR = 1600;
+  const DUR = 1100;
   let t0 = 0;
   document.documentElement.classList.add('intro-on');
   function go() { if (!t0) { t0 = performance.now(); kick(); } }

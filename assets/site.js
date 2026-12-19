@@ -16,7 +16,7 @@
     head.querySelector('h1').style.viewTransitionName = 'player-name';
     setTimeout(() => { head.style.viewTransitionName = head.querySelector('h1').style.viewTransitionName = ''; }, 1000);
   }
-  const T = { duration:1300, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' };
+  const T = { duration:560, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' };
   function unroll(el, delay) {
     const w = el.offsetWidth;
     open(el);
@@ -26,7 +26,7 @@
       knitted.add(el);
       const rows = Math.ceil((el.offsetHeight + 88) / 14);
       el.animate([{ clipPath:'inset(0 0 100% 0)' }, { clipPath:'inset(0 0 0 0)' }],
-                 { pseudoElement:'::before', duration:900, easing:`steps(${rows}, end)`, delay:delay + 250, fill:'backwards' });
+                 { pseudoElement:'::before', duration:420, easing:`steps(${rows}, end)`, delay:delay + 80, fill:'backwards' });
     }
     const r = document.createElement('i');
     r.className = 'roll'; r.setAttribute('aria-hidden', 'true');
@@ -46,8 +46,7 @@
     let i = 0;
     for (const el of parts) {
       const r = el.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight, isOpen = el.classList.contains('is-open');
-      if (seen && !isOpen) unroll(el, i++ * 120);
-      else if (!seen && isOpen) rollUp(el);
+      if (seen && !isOpen) unroll(el, i++ * 50);   // once open it stays open: scrolling back never meets an empty band
     }
   }
   const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
@@ -919,8 +918,8 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
 (() => {
   const btn = document.querySelector('.tools-btn'), list = document.getElementById('nav-more');
   if (!btn || !list) return;
-  const here = location.pathname.split('/').pop() || 'index.html';
-  list.querySelectorAll('a').forEach(a => { if (a.getAttribute('href').split('/').pop() === here) { a.setAttribute('aria-current', 'page'); btn.style.color = 'var(--cream)'; } });
+  const norm = p => p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  list.querySelectorAll('a').forEach(a => { if (norm(new URL(a.href).pathname) === norm(location.pathname)) { a.setAttribute('aria-current', 'page'); btn.style.color = 'var(--cream)'; } });
   const set = open => { btn.setAttribute('aria-expanded', String(open)); list.classList.toggle('open', open); };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('click', ev => { if (!btn.contains(ev.target) && !list.contains(ev.target)) set(false); });

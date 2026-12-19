@@ -337,6 +337,10 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .veil { position:absolute; inset:0; background:var(--grana); opacity:0; pointer-events:none; }
 /* with motion: one screen tall, and any scroll plays the whole dive (intro.js) */
 .intro-on { overflow:hidden; }
+.no-intro .intro { display:none; }
+.intro-skip { position:absolute; z-index:5; bottom:max(18px, env(safe-area-inset-bottom)); inset-inline-start:18px; min-height:40px; padding:8px 16px;
+  font:600 .9rem/1 var(--body); color:var(--cream); background:rgb(0 0 0 / .25); border:1px solid rgb(var(--cream-rgb) / .4); border-radius:3px; cursor:pointer; }
+.intro-skip:hover, .intro-skip:focus-visible { background:var(--cream); color:var(--navy); }
 .intro-on .intro { height:100vh; height:100svh; touch-action:none; }
 @media (prefers-reduced-motion: reduce) {
   .intro { height:auto; }
@@ -1012,10 +1016,10 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
 .menu-btn svg { width:24px; height:24px; }
 /* the tools: a short list that drops from its button in the menu (on phones it sits open at the foot of the menu) */
 .nav-tools { position:relative; }
-.nav-more { display:none; }
+.top nav .nav-more { display:none; }
 @media (min-width:1000px) {
   .float nav { position:relative; }
-  .nav-more.open { display:grid; position:absolute; top:calc(100% + 6px); inset-inline-end:0; z-index:70; min-width:210px; margin:0; padding:8px; list-style:none;
+  .top nav .nav-more.open { display:grid; position:absolute; top:calc(100% + 6px); inset-inline-end:0; z-index:70; min-width:210px; margin:0; padding:8px; list-style:none;
     background:var(--navy); border:1px solid rgb(var(--cream-rgb) / .22); border-radius:4px; box-shadow:0 14px 34px rgb(0 0 0 / .45); }
   .nav-more.open a { display:block; padding:10px 12px; font:600 1rem/1.2 var(--body); color:var(--cream); white-space:nowrap; }
   .nav-more.open a::after { display:none; }
