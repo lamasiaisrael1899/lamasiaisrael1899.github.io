@@ -1633,7 +1633,7 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 .ar-filter select, .ar-filter input { min-height:40px; padding:6px 2px; font:600 .98rem/1.2 var(--body); color:var(--ink); background:transparent;
   border:0; border-bottom:1.5px solid rgb(var(--cream-rgb) / .4); border-radius:0; }
 .ar-filter select:focus-visible, .ar-filter input:focus-visible { outline:none; border-bottom-color:var(--gold); }
-.ar-filter select option { color:#111; }
+.ar-filter select option { color:var(--ink); background:var(--ground-2); }   /* the list opens dark (color-scheme), so its words are light */
 .ar-filter .ar-q { flex:1 1 180px; }
 .ar-filter .ar-q input { width:100%; }
 .ar-stream .lnone { margin-top:22px; }
