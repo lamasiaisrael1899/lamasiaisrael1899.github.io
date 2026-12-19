@@ -537,7 +537,24 @@ document.addEventListener('click', ev => {
     }
     box.append(chips); paint();
   }
-  function pick(country) { f.country.value = f.country.value === country ? '' : country; apply(); cards.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  // a country picked on the map: its players right under the map (name and club), and a way on to their cards
+  const near = document.createElement('div'); near.className = 'gnear'; near.hidden = true; near.setAttribute('aria-live', 'polite');
+  box.after(near);
+  function pick(country) {
+    f.country.value = f.country.value === country ? '' : country; apply();
+    if (!f.country.value) { near.hidden = true; return; }
+    const shown = [...document.querySelectorAll('.gcard')].filter(c => !c.hidden && c.dataset.country === f.country.value);
+    const h = document.createElement('h3'); h.textContent = `${f.country.value}: ${shown.length} בוגרים`;
+    const ul = document.createElement('ul');
+    for (const c of shown) {
+      const li = document.createElement('li'), b = document.createElement('strong'), s = document.createElement('span');
+      b.textContent = c.querySelector('h3').firstChild.textContent.trim(); s.textContent = c.querySelector('.gclub')?.textContent || '';
+      li.append(b, s); ul.append(li);
+    }
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'lf-reset'; go.textContent = 'לכרטיסים המלאים';
+    go.addEventListener('click', () => cards.scrollIntoView({ behavior:'smooth', block:'start' }));
+    near.replaceChildren(h, ul, go); near.hidden = false;
+  }
   function paint() {
     if (!drawn || !box.firstChild) return;
     const n = counts(), byGeo = {};

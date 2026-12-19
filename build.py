@@ -2482,6 +2482,7 @@ def build_graduates():
     out = [head("בוגרים", "בוגרי לה מאסיה בעולם: מפה, כרטיסים ורשימה של הבוגרים שמשחקים מחוץ לברצלונה, הבוגרים בסגל הבוגרת והאגדות.", r, path="graduates.html"), topbar(r, "graduates")]
     out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
   <h1 class="knit knit-xl">בוגרים ואגדות</h1>
+  <nav class="gjump" aria-label="בעמוד הזה"><a href="#hall">היכל התהילה</a><a href="#first-team">בוגרים בקבוצה הראשונה</a><a href="#world">בוגרים בעולם</a></nav>
 </div></section>
 <div class="rib" aria-hidden="true"></div>
 {hall_of_fame(r)}
