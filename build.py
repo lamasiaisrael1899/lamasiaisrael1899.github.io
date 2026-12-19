@@ -2089,11 +2089,11 @@ def build_israeli():
                           f'{lbl}{f" <span class=num>{c}</span>" if c else ""}</button>' for j, (k, lbl, _, c) in enumerate(tabs))
         panels = "".join(f'<section class="il-panel" role="tabpanel" id="tp-{slug}-{k}" aria-labelledby="t-{slug}-{k}">'
                          f'<h3 class="il-panel-title">{lbl}</h3>{body}</section>' for k, lbl, body, _ in tabs)
-        index.append(f'<a href="#p-{slug}"><span class="num">{n:02d}</span>{e(p["name_he"])}</a>')
+        index.append(f'<a href="#p-{slug}">{e(p["name_he"])}</a>')
         blocks.append(f"""<article class="il-feature" id="p-{slug}" aria-labelledby="il-{slug}">
   <div class="il-photo">{photo(slug, r, p['name_he'])}</div>
   <div class="il-body">
-    <p class="il-kicker"><span class="num">{n:02d}</span>{e(p.get('status_tag', ''))}</p>
+    <p class="il-kicker">{e(p.get('status_tag', ''))}</p>
     <h2 class="il-name" id="il-{slug}"><a href="{r}players/{slug}.html">{e(p['name_he'])}</a></h2>
     <p class="il-lat" lang="en" dir="ltr">{e(p['name_lat'])}</p>
     <p class="il-bio">{e(p['bio_he'])}</p>
