@@ -1137,9 +1137,7 @@
       "comp": "סגונדה פדרסיון",
       "source": 23861,
       "time": "16:00",
-      "home": true,
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "home": true
     },
     {
       "date": "2026-12-13",
@@ -1161,9 +1159,7 @@
       "comp": "ליגה",
       "source": 23839,
       "time": "16:15",
-      "home": false,
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "home": false
     },
     {
       "date": "2026-12-12",
@@ -1173,9 +1169,7 @@
       "comp": "ליגה",
       "source": 23839,
       "time": "12:30",
-      "home": true,
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "home": true
     },
     {
       "date": "2026-12-12",
@@ -1185,9 +1179,7 @@
       "comp": "ליגה",
       "source": 23839,
       "time": "13:45",
-      "home": false,
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "home": false
     },
     {
       "date": "2026-12-12",
@@ -1197,9 +1189,7 @@
       "comp": "ליגה",
       "source": 23839,
       "time": "10:30",
-      "home": true,
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "home": true
     },
     {
       "date": "2026-12-12",
@@ -1209,9 +1199,7 @@
       "comp": "ליגה",
       "source": 23839,
       "time": "16:45",
-      "home": false,
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "home": false
     },
     {
       "date": "2026-12-13",
@@ -1228,9 +1216,7 @@
       "opponent_he": "מלאגה",
       "score": "6-0",
       "home": false,
-      "comp": "לה ליגה, מחזור 16",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "לה ליגה, מחזור 16"
     },
     {
       "date": "2026-12-13",
@@ -1239,9 +1225,7 @@
       "opponent_he": "קאן בושרס",
       "score": "10-1",
       "home": true,
-      "comp": "פרפרנטה עד 9",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה עד 9"
     },
     {
       "date": "2026-12-12",
@@ -1250,9 +1234,7 @@
       "opponent_he": "ז'ימנסטיק מנרסה",
       "score": "2-5",
       "home": true,
-      "comp": "פרפרנטה קטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה קטלאנית"
     },
     {
       "date": "2026-12-12",
@@ -1261,9 +1243,7 @@
       "opponent_he": "ז'ימנסטיק מנרסה",
       "score": "8-3",
       "home": false,
-      "comp": "פרפרנטה קטלאנית עד 10",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה קטלאנית עד 10"
     }
   ],
   "upcoming": [
@@ -1274,8 +1254,6 @@
       "opponent_he": "ריאל סרגוסה",
       "home": false,
       "comp": "גביע המלך, שמינית הגמר",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html",
       "note_he": "אוריין, קאמפוס וביסוו צפויים להיות בסגל",
       "source": 23850
     },
@@ -1295,9 +1273,7 @@
       "team": "u10-a",
       "opponent_he": "דאם",
       "home": true,
-      "comp": "פרפרנטה קטלאנית עד 10",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה קטלאנית עד 10"
     },
     {
       "date": "2026-12-16",
@@ -1305,9 +1281,7 @@
       "team": "cadete-b",
       "opponent_he": "חימנסטיק טרגונה",
       "home": true,
-      "comp": "ליגת הכבוד הקטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "ליגת הכבוד הקטלאנית"
     },
     {
       "date": "2026-12-19",
@@ -1315,9 +1289,7 @@
       "team": "u10-a",
       "opponent_he": "גאווה",
       "home": true,
-      "comp": "פרפרנטה קטלאנית עד 10",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה קטלאנית עד 10"
     },
     {
       "date": "2026-12-19",
@@ -1325,9 +1297,7 @@
       "team": "first-team",
       "opponent_he": "ריאל סוסיאדד",
       "home": true,
-      "comp": "לה ליגה, מחזור 17",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "לה ליגה, מחזור 17"
     },
     {
       "date": "2026-12-20",
@@ -1345,9 +1315,7 @@
       "team": "barca-atletic",
       "opponent_he": "קלמוצ'ה",
       "home": false,
-      "comp": "סגונדה פדרסיון, בית 2, מחזור 16",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "סגונדה פדרסיון, בית 2, מחזור 16"
     },
     {
       "date": "2026-12-20",
@@ -1355,9 +1323,7 @@
       "team": "infantil-b",
       "opponent_he": "סנט ז'וסט",
       "home": true,
-      "comp": "ליגת הכבוד הקטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "ליגת הכבוד הקטלאנית"
     },
     {
       "date": "2026-12-20",
@@ -1365,9 +1331,7 @@
       "team": "infantil-a",
       "opponent_he": "דאם",
       "home": false,
-      "comp": "ליגת הכבוד הקטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "ליגת הכבוד הקטלאנית"
     },
     {
       "date": "2026-12-20",
@@ -1375,9 +1339,7 @@
       "team": "cadete-a",
       "opponent_he": "סנט קוגאט",
       "home": false,
-      "comp": "ליגת הכבוד הקטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "ליגת הכבוד הקטלאנית"
     },
     {
       "date": "2026-12-20",
@@ -1385,9 +1347,7 @@
       "team": "cadete-b",
       "opponent_he": "קוארט",
       "home": true,
-      "comp": "ליגת הכבוד הקטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "ליגת הכבוד הקטלאנית"
     },
     {
       "date": "2026-12-20",
@@ -1395,9 +1355,7 @@
       "team": "juvenil-b",
       "opponent_he": "סבאדל ב'",
       "home": true,
-      "comp": "ליגה נסיונל, בית 7",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "ליגה נסיונל, בית 7"
     },
     {
       "date": "2026-12-20",
@@ -1405,9 +1363,7 @@
       "team": "u9-a",
       "opponent_he": "סנט אנדריו",
       "home": false,
-      "comp": "פרפרנטה עד 9",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה עד 9"
     },
     {
       "date": "2026-12-20",
@@ -1415,9 +1371,7 @@
       "team": "u11-a",
       "opponent_he": "מרטורל",
       "home": false,
-      "comp": "פרפרנטה קטלאנית",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
+      "comp": "פרפרנטה קטלאנית"
     },
     {
       "date": "2027-02-02",
