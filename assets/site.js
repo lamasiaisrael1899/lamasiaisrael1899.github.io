@@ -606,6 +606,7 @@ document.querySelectorAll('.fav[data-fav]').forEach(b => {
 // List filters (reviews, articles, news): each select filters by the item's data attribute of its name; an attribute
 // that holds several values (" a b ") matches any of them. The choice stays in the address, so going back keeps it.
 document.querySelectorAll('.lfilter').forEach(f => {
+  const norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
   const items = [...document.querySelectorAll(f.dataset.items)], groups = f.dataset.groups ? [...document.querySelectorAll(f.dataset.groups)] : [];
   const none = f.nextElementSibling && f.nextElementSibling.classList.contains('lnone') ? f.nextElementSibling : null;
   const fields = [...f.elements].filter(x => x.name);
@@ -614,11 +615,14 @@ document.querySelectorAll('.lfilter').forEach(f => {
   function apply() {
     let n = 0;
     for (const li of items) {
-      const ok = fields.every(x => { const v = x.value, d = li.dataset[x.name] ?? ''; return !v || d === v || d.includes(` ${v} `); });
+      const ok = fields.every(x => { const v = x.value, d = li.dataset[x.name] ?? '';
+        if (x.name === 'q') return !v.trim() || norm(li.dataset.title).includes(norm(v).trim());   // a search in the headlines
+        return !v || d === v || d.includes(` ${v} `); });
       li.hidden = !ok; n += ok;
     }
     groups.forEach(g => { g.hidden = !g.querySelector(f.dataset.items.split(' ').pop() + ':not([hidden])'); });
     if (none) none.hidden = n > 0;
+    f.closest('main')?.toggleAttribute('data-filtered', fields.some(x => x.value.trim()));   // the articles page drops its rhythm for a plain list
     const p = new URLSearchParams(fields.filter(x => x.value).map(x => [x.name, x.value]));
     history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
   }

@@ -898,18 +898,49 @@ def news_li(it, n, r):
 
 
 def build_articles_index():
-    """articles/index.html: every long article, newest first (the short news items have their own page)."""
+    """articles/index.html, newest first, in a planned rhythm: the main article as one wide composition, then the rest
+    in a cycle of four layouts (three compact, two large, one wide beside its picture, a compact row) that repeats.
+    The motif: off-centre blaugrana stripes, thin lines, a large faint number here and there, a little gold.
+    The filters (team, player, month) and a search in the headlines sit in one slim bar; while they are in use the
+    rhythm gives way to one plain list of what matches (site.js, .lfilter and .ar-search)."""
     r = "../"
     arts = PICKS["articles"]
+    def item(a, n, cls, excerpt_len=0, eager=False):
+        ids = [a["id"], *a.get("parts", [])]
+        pic = article_pic(a, r)
+        if pic:
+            ratio = pic["w"] / pic["h"]
+            fit = "fill" if .7 <= ratio <= .9 else "whole"
+            img = (f'<span class="ar-pic {fit}"><img src="{r + webp_of(pic["s"][len(r):])}" alt="" width="{pic["w"]}" height="{pic["h"]}"'
+                   f'{"" if eager else " loading=\"lazy\""} decoding="async"></span>')
+        else:   # no picture: the page's own stripes and the article's number, nothing pretending to be a photo
+            img = f'<span class="ar-pic ar-nopic" aria-hidden="true"><b class="num">{n:02d}</b></span>'
+        d = post(a["id"])["date"]
+        ex = f'<p class="ar-ex">{e(excerpt(opening(a["id"]), excerpt_len))}</p>' if excerpt_len else ""
+        return (f'<li class="ar-item {cls}"{text_tags(ids)} data-title="{e(a["title"])}"><a class="ar-link" href="{r}articles/{a["slug"]}.html">{img}'
+                f'<span class="ar-body"><span class="ar-n num" aria-hidden="true">{n:02d}</span><h3 class="ar-title">{e(a["title"])}</h3>'
+                f'<span class="ar-date"><time datetime="{d}">{date_he(d)}</time> · {reading_time(ids)}</span>{ex}</span></a></li>')
+    lead, rest = arts[0], arts[1:]
+    # the rhythm: 3 compact, 2 large, 1 wide, 4 in a row; again, in that order, for as many as there are
+    plan = [("trio", 3, 0), ("duo", 2, 170), ("wide", 1, 260), ("rail", 4, 0)]
+    blocks, k, n, step = [], 0, 2, 0
+    while k < len(rest):
+        kind, size, ex = plan[step % len(plan)]
+        chunk = rest[k:k + size]
+        blocks.append(f'<ol class="ar-block ar-{kind}" start="{n}">' + "".join(item(a, n + j, f"is-{kind}", ex) for j, a in enumerate(chunk)) + "</ol>")
+        k += size; n += len(chunk); step += 1
     out = [head("כתבות", "הכתבות הארוכות על לה מאסיה: ניתוחים, סיכומים ורקע על השחקנים והקבוצות של האקדמיה.", r, path="articles/"), topbar(r, "articles")]
-    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
-  <h1 class="knit knit-xl">כתבות</h1>
+    flt = text_filter(".ar-item", [([a["id"], *a.get("parts", [])], "") for a in arts])
+    flt = flt.replace('<form class="tfilter lfilter"', '<form class="lfilter ar-filter"', 1).replace(
+        '</select></label></form>', '</select></label><label class="ar-q">חיפוש<input type="search" name="q" placeholder="בכותרות" autocomplete="off"></label></form>', 1)
+    out.append(f"""<main id="main" class="ar">
+<section class="band ar-top" aria-labelledby="ar-title"><div class="wrap">
+  <div class="ar-head"><h1 class="ar-h1" id="ar-title">כתבות</h1><span class="ar-count num">{len(arts)}</span></div>
+  <ol class="ar-block ar-feature">{item(lead, 1, "is-feature", 300, eager=True)}</ol>
 </div></section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band grana"><div class="wrap">
-  {text_filter(".article-list.all-arts li", [([a["id"], *a.get("parts", [])], "") for a in arts])}
-  <h2 class="sr-only">כל הכתבות</h2>
-  <ul class="article-list all-arts">{alist(arts, r)}</ul>
+<section class="band ar-stream" aria-label="כל הכתבות"><div class="wrap">
+  {flt}
+  <div class="ar-flow">{"".join(blocks)}</div>
 </div></section>
 </main>""")
     out.append(footer(r))
