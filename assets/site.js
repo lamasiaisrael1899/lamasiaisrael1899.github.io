@@ -607,8 +607,17 @@ document.querySelectorAll('.fav[data-fav]').forEach(b => {
 document.querySelectorAll('.lfilter').forEach(f => {
   const norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
   const items = [...document.querySelectorAll(f.dataset.items)], groups = f.dataset.groups ? [...document.querySelectorAll(f.dataset.groups)] : [];
-  const none = f.nextElementSibling && f.nextElementSibling.classList.contains('lnone') ? f.nextElementSibling : null;
+  const box = f.parentElement, none = box.querySelector('.lnone'), count = box.querySelector('.lf-count'), reset = box.querySelector('.lf-reset');
   const fields = [...f.elements].filter(x => x.name);
+  // a search inside the players' list: typing narrows its choices, by the Hebrew or the Latin name
+  const find = f.querySelector('.lf-find'), psel = f.elements.players;
+  if (find && psel) find.addEventListener('input', ev => {
+    ev.stopPropagation();
+    const t = norm(find.value).trim();
+    let first = null;
+    [...psel.options].forEach((o, k) => { const ok = !k || !t || norm(o.text).includes(t) || norm(o.dataset.lat).includes(t); o.hidden = !ok; if (ok && k && !first) first = o; });
+    if (t && first && psel.value !== first.value && [...psel.options].filter(o => !o.hidden).length === 2) { psel.value = first.value; apply(); }
+  });
   const q = new URLSearchParams(location.search);
   fields.forEach(x => { if (q.get(x.name)) x.value = q.get(x.name); });
   function apply() {
@@ -620,12 +629,16 @@ document.querySelectorAll('.lfilter').forEach(f => {
       li.hidden = !ok; n += ok;
     }
     groups.forEach(g => { g.hidden = !g.querySelector(f.dataset.items.split(' ').pop() + ':not([hidden])'); });
-    if (none) none.hidden = n > 0;
-    f.closest('main')?.toggleAttribute('data-filtered', fields.some(x => x.value.trim()));   // the articles page drops its rhythm for a plain list
+    if (none) none.hidden = n > 0;   // only when nothing at all is left
+    const active = fields.some(x => x.value.trim());
+    if (count) count.textContent = active ? `${n} תוצאות` : `${items.length} פריטים`;
+    if (reset) reset.hidden = !active;
     const p = new URLSearchParams(fields.filter(x => x.value).map(x => [x.name, x.value]));
     history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
   }
-  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault()); apply();
+  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault());
+  reset?.addEventListener('click', () => { fields.forEach(x => { x.value = ''; }); if (find) { find.value = ''; [...psel.options].forEach(o => { o.hidden = false; }); } apply(); f.querySelector('select, input')?.focus(); });
+  apply();
 });
 
 // The transfers and the players table keep their filters in the address too, for going back to them.
@@ -855,10 +868,24 @@ document.querySelectorAll('.il-tabs[data-tabs]').forEach(box => {
     if (cur) blocks.forEach(b => { b.hidden = f.view.value === 'all' || !b.querySelector('.rv-card:not([hidden])'); });
     panel.querySelector('.rv-none-msg').hidden = n > 0;
   }
-  f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault());
-  addEventListener('hashchange', () => setTimeout(apply));
-  document.querySelectorAll('.rv-tabs a').forEach(a => a.addEventListener('click', () => setTimeout(apply)));
-  apply();
+  // the choices are kept in the address, so going back to the page finds them; a reset clears them all at once
+  const keys = ['q', 'sort', 'team', 'year', 'group', 'view'], qs = new URLSearchParams(location.search);
+  keys.forEach(k => { if (!qs.has(k)) return; if (k === 'view') { const r = f.querySelector(`input[name=view][value="${qs.get(k)}"]`); if (r) r.checked = true; } else f[k].value = qs.get(k); });
+  const count = document.querySelector('.rv-status .lf-count'), reset = document.querySelector('.rv-status .lf-reset');
+  function keep() {
+    const p = new URLSearchParams();
+    keys.forEach(k => { const v = f[k].value; if (v && !(k === 'sort' && v === 'new') && !(k === 'view' && v === 'groups')) p.set(k, v); });
+    history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
+    const active = [...p.keys()].some(k => k !== 'sort' && k !== 'view');
+    const shown = shelf().querySelectorAll('.rv-card:not([hidden])').length;
+    count.textContent = active ? `${shown} תוצאות` : `${shown} סיקורים`;
+    reset.hidden = !active;
+  }
+  f.addEventListener('input', () => { apply(); keep(); }); f.addEventListener('submit', ev => ev.preventDefault());
+  reset.addEventListener('click', () => { ['q', 'team', 'year', 'group'].forEach(k => { f[k].value = ''; }); apply(); keep(); f.q.focus(); });
+  addEventListener('hashchange', () => setTimeout(() => { apply(); keep(); }));
+  document.querySelectorAll('.rv-tabs a').forEach(a => a.addEventListener('click', () => setTimeout(() => { apply(); keep(); })));
+  apply(); keep();
 })();
 
 // Reviews: the large frame turns through every review in a new random order on each visit, one every few seconds;

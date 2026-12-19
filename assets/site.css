@@ -1701,3 +1701,11 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 .sb .g-meta { margin-top:4px; }
 .res.next { background:transparent; color:rgb(var(--cream-rgb) / .5); }
 .results:has(> .sb) { grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+
+/* the filter bars: the number of results, a reset that shows only while something is chosen, a search in the players' list */
+.lf-status { display:flex; align-items:center; gap:14px; margin-top:12px; font-size:.88rem; color:var(--ink-soft); }
+.lf-reset { min-height:36px; padding:6px 12px; font:600 .86rem/1 var(--body); color:var(--ink); background:none; border:1px solid var(--rule); border-radius:3px; cursor:pointer; }
+.lf-reset:hover, .lf-reset:focus-visible { border-color:var(--gold); color:var(--gold); }
+.lf-reset[hidden] { display:none; }
+.lf-players { display:grid; gap:4px; }
+.lf-find { min-height:34px; padding:4px 8px; font:500 .9rem/1.2 var(--body); color:var(--ink); background:var(--ground-2); border:1px solid var(--rule); border-radius:3px; }

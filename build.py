@@ -431,13 +431,16 @@ def text_filter(items_sel, texts):
         players |= {h[8:-5] for h in found if h.startswith("players/")}
         months.add(post(ids[0])["date"][:7])
     names = {f"players/{x['id']}.html": x["name_he"] for x in PDB}
-    opt_t = "".join(f'<option value="{sl}">{e(n)}</option>' for _, rungs in LADDER for sl, n, *_ in rungs if sl in teams or True)
-    opt_p = "".join(f'<option value="{pid}">{e(names.get(f"players/{pid}.html", pid))}</option>' for pid in sorted(players, key=lambda p_: names.get(f"players/{p_}.html", p_)))
+    opt_t = "".join(f'<option value="{sl}">{e(n)}</option>' for _, rungs in LADDER for sl, n, *_ in rungs if sl in teams)   # only teams with texts
+    lat = {x["id"]: x.get("name_lat") or "" for x in PDB}
+    opt_p = "".join(f'<option value="{pid}" data-lat="{e(lat.get(pid, ""))}">{e(names.get(f"players/{pid}.html", pid))}</option>' for pid in sorted(players, key=lambda p_: names.get(f"players/{p_}.html", p_)))
     opt_m = "".join(f'<option value="{m}">{MONTHS_HE[int(m[5:]) - 1]} {m[:4]}</option>' for m in sorted(months, reverse=True))
     return (f'<form class="tfilter lfilter" data-items="{items_sel}" aria-label="סינון">'
             f'<label>קבוצה<select name="teams"><option value="">כל הקבוצות</option>{opt_t}</select></label>'
-            f'<label>שחקן<select name="players"><option value="">כל השחקנים</option>{opt_p}</select></label>'
+            f'<label class="lf-players">שחקן<input type="search" class="lf-find" placeholder="חיפוש שם, בעברית או באנגלית" aria-label="חיפוש שחקן ברשימה" autocomplete="off">'
+            f'<select name="players"><option value="">כל השחקנים</option>{opt_p}</select></label>'
             f'<label>חודש<select name="month"><option value="">כל החודשים</option>{opt_m}</select></label></form>'
+            f'<p class="lf-status"><span class="lf-count" aria-live="polite"></span> <button type="button" class="lf-reset" hidden>איפוס הסינון</button></p>'
             f'<p class="tnone lnone" hidden>אין פריטים שמתאימים לסינון.</p>')
 
 
@@ -1114,6 +1117,7 @@ def build_reviews_index():
       <label><input type="radio" name="view" value="all"><span>כל הסיקורים</span></label>
     </fieldset>
   </form>
+  <p class="lf-status rv-status"><span class="lf-count" aria-live="polite"></span> <button type="button" class="lf-reset" hidden>איפוס הסינון</button></p>
 </div></section>
 <div class="tab-panel rv-panel current" id="current">
 <section class="band yarn" aria-labelledby="cur-title"><div class="wrap">
