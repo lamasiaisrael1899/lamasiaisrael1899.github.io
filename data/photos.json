@@ -2081,5 +2081,90 @@
     0.808
    ]
   }
+ ],
+ "review/alan-guerra": [
+  {
+   "src": "assets/players/alan-guerra/tg-22717.jpg",
+   "w": 800,
+   "h": 991,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/22717"
+  }
+ ],
+ "review/hugo-grasas": [
+  {
+   "src": "assets/players/hugo-grasas/tg-23099.jpg",
+   "w": 800,
+   "h": 1000,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23099"
+  }
+ ],
+ "review/jordi-pesquer": [
+  {
+   "src": "assets/players/jordi-pesquer/tg-23588.jpg",
+   "face": [
+    0.555,
+    0.205,
+    0.3
+   ],
+   "w": 800,
+   "h": 1001,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23588"
+  }
+ ],
+ "review/iker-rodriguez": [
+  {
+   "src": "assets/players/iker-rodriguez/tg-22752.jpg",
+   "w": 800,
+   "h": 1000,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/22752"
+  }
+ ],
+ "review/sergi-mayans": [
+  {
+   "src": "assets/players/sergi-mayans/tg-22829.jpg",
+   "w": 800,
+   "h": 998,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/22829"
+  }
+ ],
+ "review/ayo-martins": [
+  {
+   "src": "assets/players/ayo-martins/tg-22646.jpg",
+   "w": 800,
+   "h": 1000,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/22646"
+  }
+ ],
+ "review/ebrima-tunkara": [
+  {
+   "src": "assets/players/ebrima-tunkara/tg-11889.jpg",
+   "w": 800,
+   "h": 494,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/11889"
+  }
+ ],
+ "review/raul-exposito": [
+  {
+   "src": "assets/players/raul-exposito/tg-15623.jpg",
+   "w": 800,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/15623"
+  }
  ]
 }

@@ -784,7 +784,7 @@ def build_home():
     def win_review(v):
         # square crop around the face: "face" in photos.json is [centre x, centre y, crop width] as shares of the picture; the default fits the channel's posters
         pic = [f'<img src="{r}{p["src"]}" alt="" style="width:{100 / w:.1f}%;left:{50 - 100 * x / w:.1f}%;top:{50 - 100 * y * p["h"] / p["w"] / w:.1f}%">'
-               for p in PHOTOS.get(v["slug"], [])[:1] for x, y, w in [p.get("face", [.5, .18, .42])]]
+               for p in PHOTOS.get(rv_key(v["slug"]), [])[:1] for x, y, w in [p.get("face", [.5, .18, .42])]]
         return (f'<li><a href="reviews/{v["slug"]}.html"><span class="thumb">{pic[0] if pic else initials(v["name"])}</span>'
                 f'<span><strong>{e(v["name"])}</strong><span class="meta">{e(v["group"])}</span></span><time>{date_he(post(v["id"])["date"])}</time></a></li>')
     def win_news(n):
@@ -988,6 +988,12 @@ class _ReviewPlayers(dict):
 REVIEW_PLAYER = _ReviewPlayers()
 
 
+def rv_key(slug):
+    """The photo key for a review's own pages and lists: the channel's poster for that review where photos.json keeps one
+    apart ("review/<slug>"), so the player's own photo can be another everywhere else."""
+    return f"review/{slug}" if PHOTOS.get(f"review/{slug}") else slug
+
+
 def rv_kind(v):
     """Which shelf a review is on: current (the academy's players), failed (the talents who did not make it), legends."""
     return "legends" if v.get("legend") else "failed" if v in FAILED else "current"
@@ -999,7 +1005,7 @@ RV_KIND_HE = {"current": "שחקני האקדמיה", "failed": "הכשרונו�
 def rv_pic(slug, r, alt="", eager=False, small=False):
     """The review's picture in a 4:5 frame: the photo nearest that shape; one that is not close to it is shown whole
     (contain), so nothing written on it is cut; a close one fills the frame."""
-    ps = PHOTOS.get(slug, [])
+    ps = PHOTOS.get(rv_key(slug), [])
     if not ps:
         return '<span class="rv-pic rv-none" aria-hidden="true"></span>'
     p = min(ps, key=lambda q: abs(q["w"] / q["h"] - .8))
@@ -1053,7 +1059,7 @@ def build_reviews_index():
     latest = sorted(LISTED, key=lambda v: post(v["id"])["date"], reverse=True)[:4]
     lead, rest = latest[0], latest   # the large frame turns through every review (site.js); beside it, the four latest
     def slide(v):   # one review for the large frame, as the script builds it
-        ps = PHOTOS.get(v["slug"], [])
+        ps = PHOTOS.get(rv_key(v["slug"]), [])
         q = min(ps, key=lambda q: abs(q["w"] / q["h"] - .8)) if ps else None
         dt = post(v["id"])["date"]
         return {"h": f'{v["slug"]}.html', "n": v["name"], "k": rv_kind(v), "kh": RV_KIND_HE[rv_kind(v)],
@@ -1168,9 +1174,9 @@ def build_review(v):
     more = (bydate(same) + bydate(others))[:4]
     more_title = f"עוד סיקורים: {v['group']}" if kind == "current" and same else f"עוד מ{RV_KIND_HE[kind]}" if kind != "current" else "עוד סיקורים"
     rtitle = f"סיקור: {v['name']}" + (f" ({d['date'][:4]})" if sum(1 for w in REVIEWS if w["name"] == v["name"]) > 1 else "")
-    out = [head(rtitle, f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, path=f"reviews/{v['slug']}.html", image=first_src(v["slug"]), kind="article",
+    out = [head(rtitle, f"סיקור: {v['name']}. {excerpt(opening(v['id']), 110)}", r, path=f"reviews/{v['slug']}.html", image=first_src(rv_key(v["slug"])), kind="article",
                 data=({"@type": "Article", "headline": f"סיקור: {v['name']}", "datePublished": d["date"], "inLanguage": "he", "author": PUBLISHER, "publisher": PUBLISHER,
-                       **({"image": SITE_URL + first_src(v["slug"])} if first_src(v["slug"]) else {})},
+                       **({"image": SITE_URL + first_src(rv_key(v["slug"]))} if first_src(rv_key(v["slug"])) else {})},
                       crumbs_ld(("סיקורים", "reviews/"), (v["name"], f"reviews/{v['slug']}.html")))),
            topbar(r, "reviews")]
     dl = "".join(f"<div><dt>{k}</dt><dd>{e(val)}</dd></div>" for k, val in facts)
@@ -1185,7 +1191,7 @@ def build_review(v):
     {f'<dl class="rv-facts">{dl}{page}</dl>' if dl or page else ''}
     {notes}
   </div>
-  <div class="rv-head-pic">{photo(v['slug'], r, v['name'])}</div>
+  <div class="rv-head-pic">{photo(rv_key(v['slug']), r, v['name'])}</div>
 </div></header>
 <div class="band yarn rv-body">
   <div class="wrap prose rv-prose">{linkify(''.join(paras(i) for i in [v['id'], *v.get('parts', [])]), r, f"reviews/{v['slug']}.html")[0]}{tg_link(v['id'])}{"" if v.get("legend") or v in FAILED else related_block([v['id'], *v.get('parts', [])], r, f"reviews/{v['slug']}.html")}{"" if v.get("legend") or v in FAILED else timeline(v["name"], r) or timeline(next((k for k, x in ROSTER_REVIEW.items() if x == v["slug"]), ""), r)}{share_bar(f"reviews/{v['slug']}.html", v['name'])}</div>
