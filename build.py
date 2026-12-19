@@ -480,7 +480,8 @@ def roster_face(p, r):
     if p["name_he"] in ROSTER_REVIEW:
         v = next(v for v in REVIEWS if v["slug"] == ROSTER_REVIEW[p["name_he"]])
         return v["name"], f"{r}reviews/{v['slug']}.html", photo_set(v["slug"], r)
-    return p["name_he"], "", photo_set(p["name_he"], r)  # no page: photos.json holds a face crop under the Hebrew name
+    # no page: photos.json holds a face crop under the Hebrew name, or (photos the admin sent) under the player's id
+    return p["name_he"], "", photo_set(p["name_he"], r) or photo_set(p["id"], r)
 
 
 def birthdays(r):
