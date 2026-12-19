@@ -1729,3 +1729,6 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 .tx-fold[aria-expanded="false"] svg { transform:rotate(90deg); }
 .tx-fold:hover, .tx-fold:focus-visible { border-color:var(--gold); color:var(--gold); }
 .tx-cols[hidden] { display:none; }
+.lf-players, .lf-players select, .lf-find { min-width:0; max-width:100%; }
+.lf-find, .lf-players select { width:100%; }
+.lfilter select { max-width:100%; }
