@@ -2512,47 +2512,76 @@ def build_lineup():
         players.append({"id": p["id"], "n": name, "l": (PDB_ID.get(p["id"]) or {}).get("name_lat") or "", "a": initials(name), "t": t, "ph": {**pics[0], "s": thumb(pics[0]["s"])} if pics else None,
                         "g": {"שוער": "G", "הגנה": "D", "קשר": "M", "התקפה": "A"}.get(p["pos_short"], "")})
     data = json.dumps(players, ensure_ascii=False).replace("</", "<\\/")
-    forms = "".join(f'<label><input type="radio" name="formation" value="{f}"{" checked" if f == "4-3-3" else ""}><bdi class="ltr">{f}</bdi></label>'
-                    for f in ("4-3-3", "4-2-3-1", "4-4-2", "4-1-4-1", "3-4-3", "3-5-2", "5-3-2"))
+    FORMS = {"4-3-3": ["DDDD", "MMM", "AAA"], "4-2-3-1": ["DDDD", "MM", "AMA", "A"], "4-4-2": ["DDDD", "MMMM", "AA"], "4-1-4-1": ["DDDD", "M", "MMMM", "A"],
+             "3-4-3": ["DDD", "MMMM", "AAA"], "3-5-2": ["DDD", "MMMMM", "AA"], "5-3-2": ["DDDDD", "MMM", "AA"]}
+    XS = {1: [50], 2: [32, 68], 3: [20, 50, 80], 4: [13, 37.5, 62.5, 87], 5: [10, 30, 50, 70, 90]}
+    def mini(rows):   # the formation's dots on a little pitch, where lineup.js puts the players
+        dots = [(50, 89)] + [(x, 69 - i * 57.5 / (len(rows) - 1) - (abs(x - 50) / 18 if len(row) > 2 else 0)) for i, row in enumerate(rows) for x in XS[len(row)]]
+        return ('<svg viewBox="0 0 40 52" aria-hidden="true"><rect x="1" y="1" width="38" height="50" rx="2"/><path d="M1 26h38M13 1v6h14V1M13 51v-6h14v6"/>'
+                + "".join(f'<circle cx="{x * .4:.1f}" cy="{y * .52:.1f}" r="2.1"/>' for x, y in dots) + "</svg>")
+    forms = "".join(f'<label class="xi-form"><input type="radio" name="formation" value="{f}"{" checked" if f == "4-3-3" else ""}>{mini(rows)}<bdi class="ltr">{f}</bdi></label>'
+                    for f, rows in FORMS.items())
+    icon = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    tabs = "".join(f'<button type="button" role="tab" class="xi-tab" data-g="{g}" aria-selected="{"true" if not g else "false"}">{n}</button>'
+                   for g, n in (("", "הכל"), ("G", "שוערים"), ("D", "הגנה"), ("M", "קישור"), ("A", "התקפה")))
     out = [head("בניית הרכב", "בונים הרכב משחקני כל קבוצות לה מאסיה: מערך, ספסל וקפטן, שמירה במכשיר, ייצוא לתמונה ושיתוף.", r, path="lineup.html"), topbar(r, "lineup")]
-    out.append(f"""<main id="main"><section class="band navy lineup"><div class="wrap">
-  <div class="lbar">
-    <h1 class="knit knit-l">בניית הרכב</h1>
-    <fieldset class="forms"><legend class="sr">מערך</legend>{forms}</fieldset>
+    out.append(f"""<main id="main"><section class="band navy lineup xi"><div class="wrap">
+  <div class="xi-head">
+    <h1 class="xi-title">בניית הרכב</h1>
+    <div class="xi-tools" role="toolbar" aria-label="פעולות על ההרכב">
+      <button type="button" class="xi-btn" id="store" disabled>{icon("M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7")}<span>שמירה</span></button>
+      <span class="xi-saved"><select id="saved" class="xi-sel" aria-label="הרכבים שמורים"></select><button type="button" class="xi-btn xi-ico" id="unsave" hidden aria-label="מחיקת ההרכב מהרשימה">{icon("M5 7h14M10 7V4h4v3M7 7l1 14h8l1-14")}</button></span>
+      <button type="button" class="xi-btn" id="clear" disabled>{icon("M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5")}<span>איפוס</span></button>
+      <button type="button" class="xi-btn" id="share" disabled>{icon("M8 12l8-5M8 12l8 5M18 7a2 2 0 1 0 0-.1M6 12a2 2 0 1 0 0-.1M18 17a2 2 0 1 0 0-.1")}<span>שיתוף</span></button>
+      <button type="button" class="xi-btn xi-main" id="export">{icon("M12 4v11M7 10l5 5 5-5M5 20h14")}<span>ייצוא לתמונה</span></button>
+    </div>
   </div>
-  <div class="lactions">
-    <button type="button" class="lbtn" id="clear" disabled>איפוס</button>
-    <button type="button" class="lbtn" id="store" disabled>שמירה במכשיר</button>
-    <select id="saved" class="lsel" aria-label="הרכבים שמורים"></select>
-    <button type="button" class="lbtn" id="unsave" hidden>מחיקה מהרשימה</button>
-    <button type="button" class="lbtn" id="export">ייצוא לתמונה</button>
-    <button type="button" class="lbtn" id="share" disabled>שיתוף קישור</button>
-  </div>
-  <p class="lnote" id="lnote" aria-live="polite">בחרו מקום על המגרש או על הספסל ואז שחקן. המערך קובע איפה כל שחקן עומד. כדי להחליף בין שני שחקנים, גוררים אחד מהם אל השני.</p>
-  <div class="lboard">
-    <div class="pitchcol"><div class="pitch" id="pitch"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4h92v132H4zM4 70h92M24 4v20h52V4M38 4v7h24V4M24 136v-20h52v20M38 136v-7h24v7M41 24a11 11 0 0 0 18 0M41 116a11 11 0 0 1 18 0"/><circle cx="50" cy="70" r="13"/></svg></div>
-    <h2 class="knit knit-s bench-title">ספסל</h2><div class="bench" id="bench"></div></div>
-    <dialog class="picker" id="picker" aria-labelledby="picker-title">
-      <div class="phead">
-        <h2 class="knit knit-m" id="picker-title" tabindex="-1">שחקנים</h2>
-        <button type="button" class="lbtn" id="picker-cap" hidden aria-pressed="false">קפטן</button>
-        <button type="button" class="lbtn" id="picker-drop" hidden>הסרה</button>
-        <select id="picker-team" aria-label="קבוצה"><option value="">כל הקבוצות</option>{''.join(f"<option>{e(t)}</option>" for t in teams)}</select>
-        <button type="button" class="lbtn" id="picker-close">סגירה</button>
+  <p class="xi-note" id="lnote" aria-live="polite">בוחרים מקום על המגרש או על הספסל, ואז שחקן. גוררים שחקן אל שחקן אחר כדי להחליף ביניהם.</p>
+  <div class="xi-board">
+    <div class="xi-field">
+      <fieldset class="xi-forms"><legend class="sr-only">מערך</legend>{forms}</fieldset>
+      <div class="xi-stage">
+        <div class="xi-pitch" id="pitch" data-kit="assets/kit/front-s.webp?v={KIT_V}" data-kit-gk="assets/kit/gk-front-s.webp?v={KIT_V}"><svg class="xi-lines" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="M4 4h92v122H4zM4 65h92M24 4v19h52V4M38 4v7h24V4M24 126v-19h52v19M38 126v-7h24v7M41 23a10 10 0 0 0 18 0M41 107a10 10 0 0 1 18 0"/><circle cx="50" cy="65" r="11"/><circle cx="50" cy="65" r=".7" class="dot"/></svg>
+        </div>
       </div>
-      <input type="search" class="pq" id="picker-q" placeholder="חיפוש שחקן לפי שם" aria-label="חיפוש שחקן לפי שם" autocomplete="off" enterkeyhint="search">
-      <div class="plist" id="picker-list"></div>
-    </dialog>
-    <dialog class="exporter" id="exporter" aria-labelledby="ex-title">
-      <h2 class="knit knit-m" id="ex-title">ייצוא ההרכב לתמונה</h2>
-      <fieldset class="forms"><legend>גודל</legend>
-        <label><input type="radio" name="ratio" value="4:5" checked><bdi class="ltr">4:5</bdi><small>פוסט</small></label>
-        <label><input type="radio" name="ratio" value="9:16"><bdi class="ltr">9:16</bdi><small>סטורי</small></label>
-        <label><input type="radio" name="ratio" value="1:1"><bdi class="ltr">1:1</bdi><small>ריבוע</small></label>
-      </fieldset>
-      <div class="lactions"><button type="button" class="lbtn" id="ex-download">הורדה</button><button type="button" class="lbtn" id="ex-share">שיתוף התמונה</button><button type="button" class="lbtn" id="ex-close">סגירה</button></div>
+      <div class="xi-benchbar"><h2 class="xi-benchtitle">ספסל</h2><div class="xi-bench" id="bench"></div></div>
+    </div>
+    <dialog class="xi-pool" id="picker" aria-labelledby="picker-title">
+      <div class="xi-poolhead">
+        <div class="xi-poolrow"><h2 class="xi-pooltitle" id="picker-title" tabindex="-1">שחקנים</h2><button type="button" class="xi-btn xi-ico" id="picker-close" aria-label="סגירה">{icon("M6 6l12 12M18 6L6 18")}</button></div>
+        <div class="xi-poolrow">
+          <input type="search" class="xi-q" id="picker-q" placeholder="חיפוש לפי שם" aria-label="חיפוש שחקן לפי שם" autocomplete="off" enterkeyhint="search">
+          <select id="picker-team" class="xi-sel" aria-label="קבוצה"><option value="">כל הקבוצות</option>{''.join(f"<option>{e(t)}</option>" for t in teams)}</select>
+        </div>
+        <div class="xi-tabs" role="tablist" aria-label="עמדה">{tabs}</div>
+      </div>
+      <ul class="xi-grid" id="picker-list"></ul>
     </dialog>
   </div>
+  <div class="xi-menu" id="xi-menu" hidden role="group" aria-label="פעולות על השחקן">
+    <button type="button" data-act="swap">החלפה</button><button type="button" data-act="move">הזזה</button><button type="button" data-act="cap" aria-pressed="false">קפטן</button><button type="button" data-act="drop">הסרה</button>
+  </div>
+  <dialog class="xi-export" id="exporter" aria-labelledby="ex-title">
+    <div class="xi-exhead"><h2 class="xi-pooltitle" id="ex-title">ייצוא ההרכב לתמונה</h2><button type="button" class="xi-btn xi-ico" id="ex-close" aria-label="סגירה">{icon("M6 6l12 12M18 6L6 18")}</button></div>
+    <div class="xi-exbody">
+      <div class="xi-preview"><img id="ex-preview" alt="תצוגה מקדימה של התמונה"></div>
+      <div class="xi-exopts">
+        <label class="xi-field-l">כותרת<input type="text" id="ex-title-in" class="xi-q" maxlength="40" placeholder="ההרכב שלי"></label>
+        <fieldset class="xi-seg"><legend>גודל</legend>
+          <label><input type="radio" name="ratio" value="4:5" checked><span><bdi class="ltr">4:5</bdi> פוסט</span></label>
+          <label><input type="radio" name="ratio" value="9:16"><span><bdi class="ltr">9:16</bdi> סטורי</span></label>
+          <label><input type="radio" name="ratio" value="1:1"><span><bdi class="ltr">1:1</bdi> ריבוע</span></label>
+        </fieldset>
+        <fieldset class="xi-seg"><legend>עיצוב</legend>
+          <label><input type="radio" name="look" value="pitch" checked><span>מגרש</span></label>
+          <label><input type="radio" name="look" value="barca"><span>בארסה</span></label>
+          <label><input type="radio" name="look" value="plain"><span>מינימלי</span></label>
+        </fieldset>
+        <label class="xi-check"><input type="checkbox" id="ex-bench" checked><span>להציג את הספסל</span></label>
+        <div class="xi-exact"><button type="button" class="xi-btn xi-main" id="ex-download">{icon("M12 4v11M7 10l5 5 5-5M5 20h14")}<span>הורדה</span></button><button type="button" class="xi-btn" id="ex-share">{icon("M8 12l8-5M8 12l8 5M18 7a2 2 0 1 0 0-.1M6 12a2 2 0 1 0 0-.1M18 17a2 2 0 1 0 0-.1")}<span>שיתוף התמונה</span></button></div>
+      </div>
+    </div>
+  </dialog>
 </div></section>
 </main>
 <script type="application/json" id="lineup-data">{data}</script>
