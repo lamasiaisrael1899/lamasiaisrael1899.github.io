@@ -2120,7 +2120,7 @@ def build_israeli():
   <p class="il-eyebrow">מישראל ללה מאסיה</p>
   <h1 class="il-title" id="il-title">הפינה הישראלית</h1>
   <p class="il-intro">{e(ic['intro_he'])}</p>
-  <div class="il-route" aria-hidden="true"><span>{IL_FLAG}ישראל</span><svg class="il-line" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M2 20 C 90 -6, 210 -6, 298 20"/></svg><span><i class="il-blaugrana"></i>ברצלונה</span></div>
+  <div class="il-route" aria-hidden="true"><span>{IL_FLAG}ישראל</span><svg class="il-line" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M2 20 C 90 -6, 210 -6, 298 20"/></svg><span><img class="il-crest" src="assets/il-fcb.webp" alt="" width="81" height="83" decoding="async">ברצלונה</span></div>
   <nav class="il-index" aria-label="בעמוד הזה">{"".join(index)}</nav>
 </div></section>
 <section class="band yarn il-players" aria-label="הישראלים באקדמיה"><div class="wrap">{"".join(blocks)}</div></section>
