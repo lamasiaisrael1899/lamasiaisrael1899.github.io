@@ -276,12 +276,13 @@ def plate(p, r):
     caption = [f"<span>{e(team_name(p['team']))}</span>", f"<span>{e(p['position_he'])}</span>"]
     if born:
         caption.append(f'<span class="num">{born}</span>')
+    status = (f'  <p class="caption" style="border:0;padding-top:0;margin-top:2px"><span class="status">{e(p["status_tag"])}</span></p>\n'
+              if p.get('status_tag') else '')
     return f"""<li class="plate"><a href="{r}players/{p['slug']}.html">
   {face}
   <h3>{e(p['name_he'])}</h3>
   <p class="caption">{''.join(caption)}</p>
-  <p class="caption" style="border:0;padding-top:0;margin-top:2px"><span class="status">{e(p['status_tag'])}</span></p>
-</a></li>"""
+{status}</a></li>"""
 
 
 # ---------------------------------------------------------------- the channel's own words
