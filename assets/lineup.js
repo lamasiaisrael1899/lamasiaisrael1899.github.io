@@ -354,10 +354,11 @@
     const foot = 70, y0 = top + head + 30, room = H - y0 - foot, PR = 100 / 130;
     const side = on.length && ratio !== '9:16';
     let pw, ph, px, py, bench = null;
-    if (!on.length) { ph = Math.min(room, (W - 96) / PR); pw = ph * PR; px = (W - pw) / 2; py = y0 + (room - ph) / 2; }
+    const tall = ratio === '4:5';   // a post: the pitch takes all the height there is, longer than the builder's
+    if (!on.length) { ph = Math.min(room, (W - 96) / PR); pw = ph * PR; if (tall) ph = room; px = (W - pw) / 2; py = y0 + (room - ph) / 2; }
     else if (side) {
       const bw = ratio === '1:1' ? 250 : 270;
-      pw = Math.min(W - 96 - bw - 28, room * PR); ph = pw / PR; px = W - 48 - pw; py = y0 + (room - ph) / 2;
+      pw = Math.min(W - 96 - bw - 28, room * PR); ph = tall ? room : pw / PR; px = W - 48 - pw; py = y0 + (room - ph) / 2;
       bench = { side: true, x: 48, y: py + 46, w: bw, h: ph - 46 };
     } else {
       const cols = 6, cw = (W - 96) / cols, rows = Math.ceil(on.length / cols), bd = Math.min(104, cw * .62), rh = bd + 70;
@@ -371,10 +372,19 @@
     if (look === 'pitch') {
       for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#1a3326' : '#1e3a2b'; g.fillRect(px, py + i * ph / 13, pw, ph / 13 + 1); }
     } else { g.fillStyle = light ? 'rgba(10,20,48,.045)' : 'rgba(0,0,0,.22)'; g.fillRect(px, py, pw, ph); }
-    g.translate(px, py); g.scale(pw / 100, ph / 130);
-    g.strokeStyle = light ? 'rgba(10,20,48,.32)' : 'rgba(255,255,255,.55)'; g.lineWidth = 2.4 / (pw / 100);
-    g.stroke(new Path2D('M4 4h92v122H4zM4 65h92M24 4v19h52V4M38 4v7h24V4M24 126v-19h52v19M38 126v-7h24v7M41 23a10 10 0 0 0 18 0M41 107a10 10 0 0 1 18 0'));
-    g.beginPath(); g.arc(50, 65, 11, 0, Math.PI * 2); g.stroke();
+    // the lines in pixels (a unit is a hundredth of the width), so a longer pitch keeps its boxes and its circles round
+    {
+      const u = pw / 100, m = 4 * u, b = ph - m, a0 = Math.asin(.436);
+      g.translate(px, py);
+      g.strokeStyle = light ? 'rgba(10,20,48,.32)' : 'rgba(255,255,255,.55)'; g.lineWidth = 2.4;
+      g.strokeRect(m, m, pw - 2 * m, ph - 2 * m);
+      g.beginPath(); g.moveTo(m, ph / 2); g.lineTo(pw - m, ph / 2); g.stroke();
+      g.strokeRect(24 * u, m, 52 * u, 19 * u); g.strokeRect(38 * u, m, 24 * u, 7 * u);
+      g.strokeRect(24 * u, b - 19 * u, 52 * u, 19 * u); g.strokeRect(38 * u, b - 7 * u, 24 * u, 7 * u);
+      g.beginPath(); g.arc(50 * u, m + 14.64 * u, 10 * u, a0, Math.PI - a0); g.stroke();
+      g.beginPath(); g.arc(50 * u, b - 14.64 * u, 10 * u, Math.PI + a0, -a0); g.stroke();
+      g.beginPath(); g.arc(50 * u, ph / 2, 11 * u, 0, Math.PI * 2); g.stroke();
+    }
     g.restore();
 
     // a face in a circle: the photo, or the shirt
@@ -427,12 +437,13 @@
     }
 
     // the eleven, where they stand on the board
-    const d = pw * .128, nameFs = Math.max(17, pw * .03), nameW = pw * .19;
+    const d = pw * (tall ? .158 : .128), nameFs = Math.max(17, pw * (tall ? .034 : .03)), nameW = pw * .19;
     for (const s of slots) {
-      const cx = px + s.x / 100 * pw, cy = py + s.y / 100 * ph;
+      // on the longer pitch the lines spread to its ends, the goalkeeper's name still inside the lines
+      const cx = px + s.x / 100 * pw, cy = py + ph * (!tall ? s.y / 100 : s.g === 'G' ? .845 : .09 + (s.y - 10) * .575 / 58);
       if (s.p) {
         await disc(s.p, cx, cy, d);
-        tag(s.r, cx, cy + d / 2, Math.max(12, pw * .019));
+        tag(s.r, cx, cy + d / 2, Math.max(12, d * .148));
         if (s.p.id === cap) captain(cx + d * .4, cy - d * .38, d * .17);
         label(s.p.n, cx, cy + d / 2 + d * .2, nameW, nameFs, true);
       } else {
