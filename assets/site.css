@@ -1766,6 +1766,7 @@ a:hover .rv-name, a:focus-visible .rv-name { text-decoration-color:var(--gold); 
 .al-back { position:absolute; inset:-8%; width:116%; height:116%; object-fit:cover; filter:blur(18px) saturate(.9) brightness(.55); }
 .al-front { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain; transition:transform .45s cubic-bezier(.2, .7, .2, 1); }
 .al-nopic { background:linear-gradient(90deg, var(--blau) 0 50%, var(--grana) 50% 100%); }
+.al-logo { position:absolute; inset:0; z-index:1; margin:auto; width:auto; height:72%; filter:drop-shadow(0 6px 14px rgb(0 0 0 / .45)); }
 .al-title { margin-top:14px; font:800 clamp(2.6rem, 2.6vw, 3rem)/1.08 var(--display); letter-spacing:-.005em; text-wrap:balance; transition:color .2s; }
 .al-meta { display:flex; gap:8px; margin-top:auto; padding-top:10px; font-size:.84rem; color:var(--ink-soft); }
 .al-meta time { color:inherit; }

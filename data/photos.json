@@ -182,17 +182,17 @@
  ],
  "baba-kourouma": [
   {
-   "src": "assets/players/baba-kourouma/tg-23485.jpg",
-   "face": [
-    0.515,
-    0.165,
-    0.4
-   ],
-   "w": 800,
-   "h": 1000,
+   "src": "assets/players/baba-kourouma/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23485"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.24,
+    0.57
+   ]
   }
  ],
  "guillem-victor": [
@@ -353,12 +353,17 @@
  ],
  "ruslan-mbe": [
   {
-   "src": "assets/players/ruslan-mbe/tg-23270.jpg",
-   "w": 800,
-   "h": 1000,
+   "src": "assets/players/ruslan-mbe/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23270"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.24,
+    0.57
+   ]
   }
  ],
  "alex-campos": [
@@ -394,17 +399,17 @@
  ],
  "artem-rybak": [
   {
-   "src": "assets/players/artem-rybak/tg-23332.jpg",
-   "face": [
-    0.615,
-    0.18,
-    0.37
-   ],
-   "w": 800,
-   "h": 1000,
+   "src": "assets/players/artem-rybak/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://t.me/la_masiafcb/23332"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.24,
+    0.57
+   ]
   }
  ],
  "pedro-rodriguez": [
@@ -2165,6 +2170,46 @@
    "artist": "לה מאסיה",
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/15623"
+  }
+ ],
+ "review/artem-rybak": [
+  {
+   "src": "assets/players/artem-rybak/tg-23332.jpg",
+   "face": [
+    0.615,
+    0.18,
+    0.37
+   ],
+   "w": 800,
+   "h": 1000,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23332"
+  }
+ ],
+ "review/ruslan-mbe": [
+  {
+   "src": "assets/players/ruslan-mbe/tg-23270.jpg",
+   "w": 800,
+   "h": 1000,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23270"
+  }
+ ],
+ "review/baba-kourouma": [
+  {
+   "src": "assets/players/baba-kourouma/tg-23485.jpg",
+   "face": [
+    0.515,
+    0.165,
+    0.4
+   ],
+   "w": 800,
+   "h": 1000,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/23485"
   }
  ]
 }

@@ -3875,15 +3875,15 @@
   },
   {
    "id": "LM074",
-   "name_he": "קייק סבריו",
+   "name_he": "קיקה סבריו",
    "name_lat": "Kike Saverio",
    "born": "1999-06-19",
    "pos": "כנף שמאל",
    "pos2": "כנף ימין",
-   "club_he": "ויטוריה",
-   "club": "EC Vitória",
-   "country": "ברזיל",
-   "league": "Brasileirão Série A",
+   "club_he": "ויטוריה גימארייש",
+   "club": "Vitória de Guimarães",
+   "country": "פורטוגל",
+   "league": "Primeira Liga",
    "tier": 1,
    "masia_from": 2015,
    "masia_to": 2018,
@@ -3923,7 +3923,7 @@
      "to": 2025
     },
     {
-     "club": "EC Vitória",
+     "club": "Vitória de Guimarães",
      "country": "פורטוגל",
      "from": 2025,
      "to": "Present / Unknown"

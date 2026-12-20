@@ -923,8 +923,9 @@ def build_articles_index():
             src = r + webp_of(pic["s"][len(r):])
             img = (f'<span class="al-pic"><img class="al-back" src="{src}" alt="" width="{pic["w"]}" height="{pic["h"]}"{lazy} decoding="async" aria-hidden="true">'
                    f'<img class="al-front" src="{src}" alt="" width="{pic["w"]}" height="{pic["h"]}"{lazy} decoding="async"></span>')
-        else:     # no picture of its own: the frame in the club's colours, no stand-in photo
-            img = '<span class="al-pic al-nopic" aria-hidden="true"></span>'
+        else:     # no picture of its own: the page's logo on the frame in the club's colours
+            img = (f'<span class="al-pic al-nopic" aria-hidden="true"><img class="al-logo" src="{r}assets/logo/full-hd.webp" alt="" width="564" height="640"'
+                   f'{lazy} decoding="async"></span>')
         d = post(a["id"])["date"]
         return (f'<li class="ar-item"{text_tags(ids)} data-title="{e(a["title"])}"><a class="al-link" href="{r}articles/{a["slug"]}.html">{img}'
                 f'<h2 class="al-title">{e(a["title"])}</h2>'
@@ -1529,7 +1530,7 @@ def past_seasons(r):
         items = []
         for slug in sorted(teams, key=order.index):
             t = teams[slug]
-            rows = "".join(f"<li><span class='num'>{p.get('number') or ''}</span>{_squad_name(p, r)}"
+            rows = "".join(f"<li><span class='num'>{p.get('number') or ''}</span>{_squad_name(p, r, slug)}"
                            f"{f'<span class=lat-s lang=en dir=ltr>{e(p[chr(108)+chr(97)+chr(116)])}</span>' if p.get('lat') else ''}<i>{e(p['pos'])}</i></li>" for p in t["players"])
             coach = f' · מאמן: {e(t["coach_he"])}' if t.get("coach_he") else ""
             items.append(f"""<li class="past" id="s{s[:4]}-{slug}"><details><summary><b>{e(team_name(slug))}</b> <span class="num">({len(t['players'])})</span>{' <span class="tag">סגל חלקי</span>' if t.get('partial_he') else ''}</summary>
@@ -1656,7 +1657,7 @@ def build_players_index():
             if b:
                 years.add(b[:4])
             rows.append(f'<tr data-team="{slug}" data-pos="{e(m["pos_short"])}" data-year="{b[:4]}">'
-                        f'<td class="name">{_squad_name({"name_he": n}, r)}{f"<span class=lat-s lang=en dir=ltr>{e(lat)}</span>" if lat else ""}</td>'
+                        f'<td class="name">{_squad_name({"name_he": n}, r, slug)}{f"<span class=lat-s lang=en dir=ltr>{e(lat)}</span>" if lat else ""}</td>'
                         f'<td data-l="קבוצה" data-v="{order.index(slug):02d}"><a href="{r}teams/{slug}.html">{e(team_name(slug))}</a></td>'
                         f'<td data-l="עמדה">{e(m["pos_short"]) or "–"}</td><td class="num" data-l="לידה" data-v="{b}">{date_he(b) if b else "–"}</td>'
                         f'<td class="num" data-l="גיל" data-v="{b}">{f'<span data-born="{b}">{age_on(b, BUILT)}</span>' if b else "–"}</td></tr>')
@@ -1813,7 +1814,7 @@ def locker_player(m, slug, r):
         born.setdefault(p["name_he"], {"born": p.get("born"), "name_lat": p["name_lat"]})
     n = m["name_he"].replace(" (קפטן)", "")
     b = (born.get(n) or {}).get("born") or ""
-    page = _squad_href({"name_he": n}, r)
+    page = _squad_href({"name_he": n}, r, slug)
     rev = REVIEW_OF.get(next((p["slug"] for p in D["players"] if p["name_he"] == n), ""))
     review = f"{r}reviews/{rev['slug']}.html" if rev else (page if page and "/reviews/" in page else "")
     player = page if page and "/players/" in page else ""
@@ -1828,6 +1829,9 @@ def locker_player(m, slug, r):
 def locker_photo(n, player, review, r):
     """The player's first photo on the site (his page, his review, or a photo kept under his Hebrew name), shown whole, with its credit."""
     keys = [x.rsplit("/", 1)[-1].removesuffix(".html") for x in (player, review) if x] + [n]
+    me = PDB_ID.get(player.rsplit("/", 1)[-1].removesuffix(".html")) if player else None
+    if me and (k := player_photo_key(me)):
+        keys.insert(0, k)
     p = next((PHOTOS[k][0] for k in keys if PHOTOS.get(k)), None)
     if not p:
         return None
@@ -1876,10 +1880,12 @@ def build_locker_trial():
 SQUAD_REVIEW = {"גאבי": "gavi"}
 
 
-def _squad_href(s, r):
+def _squad_href(s, r, team=None):
     """Where a player's name leads: his profile (every player in players.json has one); for a name that is not
-    one current player, his full page or the review about him (None if neither)."""
-    x = PDB_ID.get(s.get("id")) or pdb_by_name(s["name_he"].replace(" (קפטן)", ""))
+    one current player, his full page or the review about him (None if neither). Two players with one name
+    (Eric García of the first team and a boy in u10-b) are told apart by the team, where it is known."""
+    n = s["name_he"].replace(" (קפטן)", "")
+    x = PDB_ID.get(s.get("id")) or pdb_by_name(n) or (team and next((p for p in PDB if p["name_he"] == n and p["team"] == team), None))
     if x:
         return f"{r}players/{x['id']}.html"
     match = next((p for p in D["players"] if p["name_he"] == s["name_he"]), None)
@@ -1891,9 +1897,9 @@ def _squad_href(s, r):
     return f"{r}reviews/{rev}.html" if rev else None
 
 
-def _squad_name(s, r):
+def _squad_name(s, r, team=None):
     """A squad member's name, linked to their player page or review when there is one."""
-    href = _squad_href(s, r)
+    href = _squad_href(s, r, team)
     return f'<a href="{href}">{e(s["name_he"])}</a>' if href else e(s["name_he"])
 
 
@@ -2610,7 +2616,7 @@ def build_search():
             squad = TEAMS[slug]["squad"] if slug in TEAMS else D.get("squads", {}).get(slug, [])
             for x in squad:
                 n = x["name_he"].replace(" (קפטן)", "")
-                href = _squad_href({"name_he": n}, "") or f"teams/{slug}.html"
+                href = _squad_href({"name_he": n}, "", slug) or f"teams/{slug}.html"
                 add(n, "שחקן", href, f"{name} · {x['pos_short']}".strip(" ·"), lat_of.get(n, ""))
     for v in LISTED:
         add(v["name"], "סיקור", f"reviews/{v['slug']}.html", date_he(post(v["id"])["date"]), lat_of.get(v["name"], ""))

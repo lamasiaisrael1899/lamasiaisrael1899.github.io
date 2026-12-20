@@ -25,12 +25,12 @@
   stage.setAttribute('aria-modal', 'true');
   stage.innerHTML = `
     <div class="lk-shirtbox">
-      <button type="button" class="lk-btn lk-prev" aria-label="השחקן הקודם">›</button>
+      <button type="button" class="lk-btn lk-prev" aria-label="השחקן הקודם"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="lk-move"><div class="lk-shirt">
         <div class="lk-face front"><svg viewBox="0 0 200 240" aria-hidden="true"><use/></svg><span class="num"></span></div>
         <div class="lk-face back"><svg viewBox="0 0 200 240" aria-hidden="true"><use/></svg><span class="lk-name"></span><span class="num"></span><span class="lk-pos"></span></div>
       </div></div>
-      <button type="button" class="lk-btn lk-next" aria-label="השחקן הבא">‹</button>
+      <button type="button" class="lk-btn lk-next" aria-label="השחקן הבא"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="lk-count" aria-live="polite" dir="ltr"></p>
     </div>
     <section class="lk-card" aria-live="polite">
@@ -189,10 +189,10 @@
       else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
     }
   });
-  // a swipe on the shirt: to the left for the next one, to the right for the one before
+  // a swipe on the shirt moves the shirts the way the finger goes: to the right brings the next one in from the left, as the arrows do
   let x0 = null;
   box.addEventListener('pointerdown', ev => { x0 = ev.clientX; });
-  box.addEventListener('pointerup', ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); });
+  box.addEventListener('pointerup', ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1); });
   box.addEventListener('pointercancel', () => { x0 = null; });
 })();
 
