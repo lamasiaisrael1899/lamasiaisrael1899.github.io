@@ -88,7 +88,6 @@
     slots.forEach(s => { draw(s); pitch.append(s.el); });
     benchSlots.forEach(draw);
     current = slots.find(s => !s.p) || slots[0];
-    setTab(current.g);
     fill();
   }
   function save() {
@@ -170,9 +169,7 @@
     hideMenu(); choose(s);
   }
   function choose(s) {
-    current = s;
-    setTab(s.bench ? '' : s.g);
-    list.scrollTop = 0;
+    current = s;   // the position tab and the place in the gallery stay as they were: only the person changes them
     if (!picker.open) picker.showModal();
     fill();
     if (!wide.matches) title.focus({ preventScroll: true });
