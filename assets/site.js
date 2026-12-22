@@ -240,9 +240,9 @@
 document.querySelectorAll('[data-photos]').forEach(box => {
   const ps = JSON.parse(box.dataset.photos), p = ps[Math.floor(Math.random() * ps.length)], img = box.querySelector('img');
   img.width = p.w; img.height = p.h; img.src = p.s;
-  img.title = `צילום: ${p.a}${p.l ? ' · ' + p.l : ''}`;
+  if (p.a) img.title = `צילום: ${p.a}${p.l ? ' · ' + p.l : ''}`; else img.removeAttribute('title');
   const a = box.querySelector('figcaption a');
-  if (a) { a.href = p.p; a.textContent = p.a; box.querySelector('figcaption span').textContent = p.l ? ' · ' + p.l : ''; }
+  if (a) { a.href = p.p; a.textContent = p.a; box.querySelector('figcaption span').textContent = p.l ? ' · ' + p.l : ''; a.parentElement.hidden = !p.a; }
 });
 
 // the news column beside the articles: hide any item that would be cut off at the bottom
@@ -755,7 +755,7 @@ document.querySelectorAll('.lfilter').forEach(f => {
     if (p.ph) {
       fig.classList.remove('mono'); img.hidden = false; img.src = p.ph.s; img.width = p.ph.w; img.height = p.ph.h; img.alt = p.n;
       const a = Object.assign(document.createElement('a'), { href:p.ph.p, textContent:p.ph.c });
-      fig.querySelector('figcaption').replaceChildren('צילום: ', a);
+      if (p.ph.c) fig.querySelector('figcaption').replaceChildren('צילום: ', a); else fig.querySelector('figcaption').replaceChildren();
     } else {   // no photo on the site: his initials, in gold, where the picture would hang
       fig.classList.add('mono'); img.hidden = true; img.removeAttribute('src'); fig.querySelector('figcaption').replaceChildren();
       fig.dataset.mono = p.n.split(' ').map(w => w[0]).join('').slice(0, 2);
@@ -810,7 +810,7 @@ document.querySelectorAll('.lfilter').forEach(f => {
                   ['בסגל הבוגר מאז', p.joined], ['לאום', p.nat], ['גובה', p.height], ['רגל חזקה', p.foot], ['חוזה עד', p.contract]].filter(r => r[1]);
     const dl = el('dl'); rows.forEach(([a, v]) => dl.append(el('dt', '', a), el('dd', '', v))); box.append(dl);
     if (p.note) box.append(el('p', 'ftd-note', p.note));
-    if (p.ph) { const c = el('p', 'ftd-credit', 'צילום: '), a = el('a', '', p.ph.c); a.href = p.ph.p; c.append(a); box.append(c); }
+    if (p.ph && p.ph.c) { const c = el('p', 'ftd-credit', 'צילום: '), a = el('a', '', p.ph.c); a.href = p.ph.p; c.append(a); box.append(c); }
     const more = el('p', 'ftd-more'), a = el('a', '', `לעמוד של ${p.n}`); a.href = p.href; more.append(a); box.append(more);
     panel.replaceChildren(box);
     if (!wide.matches) panel.scrollIntoView({ block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

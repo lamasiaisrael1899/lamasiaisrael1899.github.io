@@ -315,7 +315,7 @@ ARTICLE_PHOTOS = {"marset-gavi": "gavi", "cubarsi-u17": "cubarsi", "campos-debut
                   "ebrima-u17-summary": "ebrima-tunkara", "exposito-ayo-final": "raul-exposito"}
 
 
-SOCIAL = "מתוך הרשתות החברתיות או לפי סעיף 27א' לחוק זכויות יוצרים"  # credit for the channel's own photos
+SOCIAL = ""  # the channel's own photos carry no credit line (the admin's choice); an empty credit is not shown anywhere
 
 
 # the landing screen's legends: the boy and the man, cropped for that screen only (assets/landing/<slug>-boy.jpg, -man.jpg);
@@ -352,7 +352,7 @@ def photo(slug, r, alt, also=""):
     p = ps[0]
     return (f'<figure class="pfig" data-photos="{e(json.dumps(ps, ensure_ascii=False))}">'
             f'<img width="{p["w"]}" height="{p["h"]}" alt="{e(alt)}" decoding="async" loading="lazy">'
-            f'<figcaption>צילום: <a href="{p["p"]}">{e(p["a"])}</a><span>{" · " + e(p["l"]) if p["l"] else ""}</span></figcaption></figure>')
+            f'<figcaption{"" if p["a"] else " hidden"}>צילום: <a href="{p["p"]}">{e(p["a"])}</a><span>{" · " + e(p["l"]) if p["l"] else ""}</span></figcaption></figure>')
 
 
 def post(i):
@@ -752,7 +752,7 @@ def legend_pair(slug, boy_post, artist, lic, page):
     name = e(next(v["name"] for v in LEGENDS if v["slug"] == slug))
     def half(who, alt, href, credit):
         return (f'<figure class="{who}"><img src="assets/landing/{slug}-{who}.jpg" width="900" height="1250" alt="{alt}">'
-                f'<figcaption>צילום: <a href="{href}">{e(credit)}</a></figcaption></figure>')
+                + (f'<figcaption>צילום: <a href="{href}">{e(credit)}</a></figcaption>' if credit else "") + '</figure>')
     return (half("boy", name + " בילדותו", f"{TG}{boy_post}" if boy_post else TG.rstrip("/"), SOCIAL)
             + half("man", name, page or TG.rstrip("/"), f"{artist}, {lic}" if artist else SOCIAL)
             + f'<a class="who" href="reviews/{slug}.html">{name} {ARROW}</a>')
@@ -1961,8 +1961,7 @@ def news_photos(i, r, alt):
     out = []
     for f in sorted((ROOT / "assets/news").glob(f"{i}-*.jpg")):
         w, h = Image.open(f).size
-        out.append(f'<figure class="pfig"><img src="{r}assets/news/{f.name}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async" loading="lazy">'
-                   f'<figcaption>צילום: <a href="{TG}{i}">{e(SOCIAL)}</a></figcaption></figure>')
+        out.append(f'<figure class="pfig"><img src="{r}assets/news/{f.name}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async" loading="lazy"></figure>')
     return "".join(out)
 
 

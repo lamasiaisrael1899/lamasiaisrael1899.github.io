@@ -53,7 +53,7 @@
     box.className = cls; img.alt = ''; img.decoding = 'async'; img.draggable = false;
     if (p.ph) {
       img.width = p.ph.w; img.height = p.ph.h; img.src = p.ph.s;
-      img.title = `צילום: ${p.ph.a}${p.ph.l ? ' · ' + p.ph.l : ''}`;
+      if (p.ph.a) img.title = `צילום: ${p.ph.a}${p.ph.l ? ' · ' + p.ph.l : ''}`;
     } else { box.classList.add('kit'); img.src = p.g === 'G' ? KIT.g : KIT.f; }
     box.append(img);
     return box;

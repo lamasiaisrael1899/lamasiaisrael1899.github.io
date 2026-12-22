@@ -93,7 +93,7 @@
     stage.querySelector('.lk-src').textContent = p.src || '';
     // his photo, whole, pops in when the site has one
     const fig = stage.querySelector('.lk-photo'), img = fig.querySelector('img'), cr = stage.querySelector('.lk-credit');
-    fig.hidden = cr.hidden = !p.ph;
+    fig.hidden = !p.ph; cr.hidden = !p.ph || !p.ph.c;
     if (p.ph) {
       img.src = p.ph.s; img.alt = p.n; img.style.aspectRatio = `1 / ${p.ph.r}`;
       const ca = Object.assign(document.createElement('a'), { href:p.ph.p, target:'_blank', rel:'noopener', textContent:p.ph.c });
