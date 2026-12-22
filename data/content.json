@@ -1125,6 +1125,106 @@
   ],
   "results": [
     {
+      "date": "2026-12-20",
+      "time": "18:30",
+      "team": "u9-a",
+      "opponent_he": "סנט אנדריו",
+      "score": "9-0",
+      "home": false,
+      "comp": "פרפרנטה עד 9, מחזור 13"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "16:00",
+      "team": "barca-atletic",
+      "opponent_he": "קלמוצ'ה",
+      "score": "1-0",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2, מחזור 16"
+    },
+    {
+      "date": "2026-12-20",
+      "time": "12:00",
+      "team": "juvenil-a",
+      "opponent_he": "אספניול",
+      "score": "0-2",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3, מחזור 15"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "21:00",
+      "team": "first-team",
+      "opponent_he": "ריאל סוסיאדד",
+      "score": "3-0",
+      "home": true,
+      "comp": "לה ליגה, מחזור 17"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "15:30",
+      "team": "cadete-a",
+      "opponent_he": "סנט קוגאט",
+      "score": "4-2",
+      "home": false,
+      "comp": "ליגת הכבוד הקטלאנית, מחזור 13"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "14:30",
+      "team": "infantil-a",
+      "opponent_he": "דאם",
+      "score": "1-1",
+      "home": false,
+      "comp": "ליגת הכבוד הקטלאנית, מחזור 13"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "12:30",
+      "team": "infantil-b",
+      "opponent_he": "סנט ז'וסט",
+      "score": "6-0",
+      "home": true,
+      "comp": "ליגת הכבוד הקטלאנית, מחזור 13"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "11:00",
+      "team": "juvenil-b",
+      "opponent_he": "סבאדל ב'",
+      "score": "2-1",
+      "home": true,
+      "comp": "ליגה נסיונל, בית 7, מחזור 13"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "10:30",
+      "team": "cadete-b",
+      "opponent_he": "קוארט",
+      "score": "15-1",
+      "home": true,
+      "comp": "ליגת הכבוד הקטלאנית, מחזור 13"
+    },
+    {
+      "date": "2026-12-19",
+      "time": "10:00",
+      "team": "u10-a",
+      "opponent_he": "גאווה",
+      "score": "8-1",
+      "home": true,
+      "comp": "פרפרנטה קטלאנית עד 10, מחזור 13"
+    },
+    {
+      "date": "2026-12-13",
+      "team": "juvenil-b",
+      "opponent_he": "מרקנטיל",
+      "score": "3-2",
+      "comp": "ליגה",
+      "source": 23839,
+      "time": "16:15",
+      "home": false
+    },
+    {
       "date": "2026-12-13",
       "team": "barca-atletic",
       "opponent_he": "ראוס",
@@ -1148,53 +1248,12 @@
     },
     {
       "date": "2026-12-13",
-      "team": "juvenil-b",
-      "opponent_he": "מרקנטיל",
-      "score": "3-2",
-      "comp": "ליגה",
-      "source": 23839,
-      "time": "16:15",
-      "home": false
-    },
-    {
-      "date": "2026-12-12",
-      "team": "cadete-a",
-      "opponent_he": "ז'ימנסטיק מנרסה",
-      "score": "0-0",
-      "comp": "ליגה",
-      "source": 23839,
-      "time": "12:30",
-      "home": true
-    },
-    {
-      "date": "2026-12-12",
-      "team": "cadete-b",
-      "opponent_he": "ז'ימנסטיק מנרסה",
-      "score": "1-1",
-      "comp": "ליגה",
-      "source": 23839,
-      "time": "13:45",
-      "home": false
-    },
-    {
-      "date": "2026-12-12",
-      "team": "infantil-a",
-      "opponent_he": "מרקנטיל",
-      "score": "3-0",
-      "comp": "ליגה",
-      "source": 23839,
-      "time": "10:30",
-      "home": true
-    },
-    {
-      "date": "2026-12-12",
-      "team": "infantil-b",
-      "opponent_he": "מרקנטיל",
-      "score": "4-0",
-      "comp": "ליגה",
-      "source": 23839,
-      "time": "16:45",
-      "home": false
+      "time": "09:00",
+      "team": "u9-a",
+      "opponent_he": "קאן בושרס",
+      "score": "10-1",
+      "home": true,
+      "comp": "פרפרנטה עד 9"
     },
     {
       "date": "2026-12-13",
@@ -1214,13 +1273,34 @@
       "comp": "לה ליגה, מחזור 16"
     },
     {
-      "date": "2026-12-13",
-      "time": "09:00",
-      "team": "u9-a",
-      "opponent_he": "קאן בושרס",
-      "score": "10-1",
-      "home": true,
-      "comp": "פרפרנטה עד 9"
+      "date": "2026-12-12",
+      "team": "infantil-b",
+      "opponent_he": "מרקנטיל",
+      "score": "4-0",
+      "comp": "ליגה",
+      "source": 23839,
+      "time": "16:45",
+      "home": false
+    },
+    {
+      "date": "2026-12-12",
+      "team": "cadete-b",
+      "opponent_he": "ז'ימנסטיק מנרסה",
+      "score": "1-1",
+      "comp": "ליגה",
+      "source": 23839,
+      "time": "13:45",
+      "home": false
+    },
+    {
+      "date": "2026-12-12",
+      "team": "cadete-a",
+      "opponent_he": "ז'ימנסטיק מנרסה",
+      "score": "0-0",
+      "comp": "ליגה",
+      "source": 23839,
+      "time": "12:30",
+      "home": true
     },
     {
       "date": "2026-12-12",
@@ -1239,134 +1319,26 @@
       "score": "8-3",
       "home": false,
       "comp": "פרפרנטה קטלאנית עד 10"
+    },
+    {
+      "date": "2026-12-12",
+      "team": "infantil-a",
+      "opponent_he": "מרקנטיל",
+      "score": "3-0",
+      "comp": "ליגה",
+      "source": 23839,
+      "time": "10:30",
+      "home": true
     }
   ],
   "upcoming": [
     {
-      "date": "2026-12-15",
-      "time": "21:00",
-      "team": "first-team",
-      "opponent_he": "ריאל סרגוסה",
-      "home": false,
-      "comp": "גביע המלך, שמינית הגמר",
-      "note_he": "אוריין, קאמפוס וביסוו צפויים להיות בסגל",
-      "source": 23850
-    },
-    {
-      "date": "2026-12-16",
-      "time": "12:00",
-      "team": "juvenil-a",
-      "opponent_he": "ואיה דה ארנגורן",
-      "home": true,
-      "comp": "ליגת הכבוד, בית 3, מחזור 14",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
-    },
-    {
-      "date": "2026-12-16",
-      "time": "19:15",
-      "team": "u10-a",
-      "opponent_he": "דאם",
-      "home": true,
-      "comp": "פרפרנטה קטלאנית עד 10"
-    },
-    {
-      "date": "2026-12-16",
-      "time": "19:30",
-      "team": "cadete-b",
-      "opponent_he": "חימנסטיק טרגונה",
-      "home": true,
-      "comp": "ליגת הכבוד הקטלאנית"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "10:00",
-      "team": "u10-a",
-      "opponent_he": "גאווה",
-      "home": true,
-      "comp": "פרפרנטה קטלאנית עד 10"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "21:00",
-      "team": "first-team",
-      "opponent_he": "ריאל סוסיאדד",
-      "home": true,
-      "comp": "לה ליגה, מחזור 17"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "12:00",
-      "team": "juvenil-a",
-      "opponent_he": "אספניול",
-      "home": false,
-      "comp": "ליגת הכבוד, בית 3, מחזור 15",
-      "source_he": "lapreferente",
-      "source_url": "https://www.lapreferente.com/E22833C15454-9/fc-barcelona-juvenil/partidos-recientes.html"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "16:00",
-      "team": "barca-atletic",
-      "opponent_he": "קלמוצ'ה",
-      "home": false,
-      "comp": "סגונדה פדרסיון, בית 2, מחזור 16"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
-      "team": "infantil-b",
-      "opponent_he": "סנט ז'וסט",
-      "home": true,
-      "comp": "ליגת הכבוד הקטלאנית"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
-      "team": "infantil-a",
-      "opponent_he": "דאם",
-      "home": false,
-      "comp": "ליגת הכבוד הקטלאנית"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
-      "team": "cadete-a",
-      "opponent_he": "סנט קוגאט",
-      "home": false,
-      "comp": "ליגת הכבוד הקטלאנית"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
-      "team": "cadete-b",
-      "opponent_he": "קוארט",
-      "home": true,
-      "comp": "ליגת הכבוד הקטלאנית"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
-      "team": "juvenil-b",
-      "opponent_he": "סבאדל ב'",
-      "home": true,
-      "comp": "ליגה נסיונל, בית 7"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
-      "team": "u9-a",
-      "opponent_he": "סנט אנדריו",
-      "home": false,
-      "comp": "פרפרנטה עד 9"
-    },
-    {
-      "date": "2026-12-20",
-      "time": "",
+      "date": "2026-12-22",
+      "time": "19:00",
       "team": "u11-a",
       "opponent_he": "מרטורל",
       "home": false,
-      "comp": "פרפרנטה קטלאנית"
+      "comp": "פרפרנטה קטלאנית, מחזור 13"
     },
     {
       "date": "2027-02-02",
