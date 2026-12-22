@@ -792,7 +792,12 @@ def build_home():
     out.append(topbar("", home=True))
     # the landing screen: a legend as a boy and as a man under the motto, and windows to the reviews and the news
     boy, man = PICKS["motto"].split(" ואתן ")
-    halves = "".join(f'<span style="--i:{n}">{e(t)}</span> ' for n, t in enumerate((boy, "ואתן " + man))).strip()
+    # each half of the motto in its column: the words before it small, the boy and the man big; an arrow from one to the other
+    def half(words):
+        lead, last = words.rsplit(" ", 1)
+        return f'<span class="duo-half"><small>{e(lead)}</small> <b>{e(last)}</b></span>'
+    halves = (half(boy) + '<svg class="duo-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H3M10 2 3 8l7 6"/></svg> '
+              + half("ואתן " + man))
     def win_review(v):
         # square crop around the face: "face" in photos.json is [centre x, centre y, crop width] as shares of the picture; the default fits the channel's posters
         pic = [f'<img src="{r}{p["src"]}" alt="" style="width:{100 / w:.1f}%;left:{50 - 100 * x / w:.1f}%;top:{50 - 100 * y * p["h"] / p["w"] / w:.1f}%">'

@@ -479,9 +479,19 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .duo .man > * { grid-column:2; }
 .duo .who { grid-area:1 / 1 / auto / -1; place-self:end center; z-index:1; margin-bottom:-22px; display:flex; align-items:center; gap:10px; min-height:44px; padding:0 20px;
   border-radius:22px; background:var(--cream); color:var(--ground); font-weight:800; text-decoration:none; white-space:nowrap; }
-.duo h1 { grid-area:2 / 1 / auto / -1; display:grid; grid-template-columns:1fr 1fr; padding-top:36px; text-align:center; font-size:clamp(2.6rem, 4.6vw, 4.8rem); line-height:.9; }
-.duo h1 span { padding-inline:12px; }
-.duo figcaption { grid-row:3; padding:10px 12px 16px; text-align:center; font-size:.75rem; line-height:1.4; }
+/* the motto under the two photos: two even columns in two close dark blues (the boy's on the right, the man's on the left),
+   a thin blau and grana line where the photos meet them */
+.land .duo { --duo-a:color-mix(in oklab, var(--blau-deep), #000 24%); --duo-b:color-mix(in oklab, var(--blau-deep), #000 36%);
+  --big:clamp(2.8rem, 4.6vw, 4.6rem); --low:22px; background:linear-gradient(90deg, var(--duo-b) 50%, var(--duo-a) 50%); }
+.duo h1 { position:relative; grid-area:2 / 1 / auto / -1; display:grid; grid-template-columns:1fr 1fr; padding:40px 0 var(--low); font:inherit; line-height:1; }
+.duo h1::before { content:""; position:absolute; inset:0 0 auto; height:6px; background:linear-gradient(#004d98 50%, #a50044 50%); }
+.duo-half { display:grid; justify-items:center; gap:8px; padding-inline:16px; text-align:center; color:var(--cream); }
+.duo-half small { font:500 clamp(1.05rem, 1.4vw, 1.35rem)/1.2 var(--body); }
+.duo-half b { font:800 var(--big)/.95 var(--body); letter-spacing:-.01em; }
+.duo-arrow { position:absolute; left:50%; bottom:calc(var(--low) + var(--big) * .475); translate:-50% 50%; width:clamp(28px, 2.8vw, 40px); height:auto;
+  fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.land .duo:has(figcaption) { --low:10px; }
+.duo figcaption { grid-row:3; padding:8px 16px 14px; text-align:center; font-size:.72rem; line-height:1.4; }
 .duo figcaption a { text-decoration:none; }
 .duo figcaption a:hover { text-decoration:underline; }
 
@@ -516,7 +526,11 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 @media (max-width:900px) {
   .land { grid-template:"duo" auto "reviews" auto "news" auto "bday" auto / minmax(0, 1fr); gap:12px; padding:12px; height:auto; min-height:0; max-height:none; }
   .duo { grid-template-rows:min(56svh, 64vw) auto auto; }
-  .duo h1 { font-size:clamp(2.4rem, 11vw, 4.4rem); }
+  .land .duo { --big:clamp(2.4rem, 11vw, 3.8rem); --low:20px; }
+  .duo h1 { padding-top:36px; }
+  .duo-half { gap:5px; padding-inline:8px; }
+  .duo-half small { font-size:clamp(.95rem, 4vw, 1.15rem); }
+  .duo-arrow { width:26px; }
   .duo figcaption { font-size:.7rem; }
   .win li a { min-height:60px; }
 }
@@ -1157,8 +1171,8 @@ table.sortable th[aria-sort="descending"] button::after { content:" ↓"; opacit
   .js .float nav, .js .float nav.open, .js .float nav li, .js .float nav.open li, .menu-btn line { transition:none !important; }
   .js .float nav, .js .float nav li { transform:none; }
 }
-.duo figcaption { font-size:.75rem; }
-@media (max-width:900px) { .duo figcaption { font-size:.78rem; } }
+.duo figcaption { font-size:.72rem; }
+@media (max-width:900px) { .duo figcaption { font-size:.7rem; } }
 .gmap .pin text { font-size:12px; }
 /* touch: every link that stands on its own is at least 36px tall */
 .ours a, .chips a, .chips button { display:inline-flex; align-items:center; min-height:36px; }
