@@ -796,7 +796,7 @@ def build_home():
     def half(words):
         lead, last = words.rsplit(" ", 1)
         return f'<span class="duo-half"><small>{e(lead)}</small> <b>{e(last)}</b></span>'
-    halves = (half(boy) + '<svg class="duo-arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M38 8H3M10 2 3 8l7 6"/></svg> '
+    halves = (half(boy) + '<svg class="duo-arrow" viewBox="4 9 74 46" aria-hidden="true"><path d="M45 9 L20 32 L45 55 H29 L4 32 L29 9 Z" fill="#A50044"/><path d="M78 9 L53 32 L78 55 H62 L37 32 L62 9 Z" fill="#3867B8"/></svg> '
               + half("ואתן " + man))
     def win_review(v):
         # square crop around the face: "face" in photos.json is [centre x, centre y, crop width] as shares of the picture; the default fits the channel's posters

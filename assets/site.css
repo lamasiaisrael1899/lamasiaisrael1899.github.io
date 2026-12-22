@@ -488,8 +488,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .duo-half { display:grid; justify-items:center; gap:8px; padding-inline:16px; text-align:center; color:var(--cream); }
 .duo-half small { font:500 clamp(1.05rem, 1.4vw, 1.35rem)/1.2 var(--body); }
 .duo-half b { font:800 var(--big)/.95 var(--body); letter-spacing:-.01em; }
-.duo-arrow { position:absolute; left:50%; bottom:calc(var(--low) + var(--big) * .475); translate:-50% 50%; width:clamp(28px, 2.8vw, 40px); height:auto;
-  fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.duo-arrow { position:absolute; left:50%; bottom:calc(var(--low) + var(--big) * .475); translate:-50% 50%; width:clamp(58px, 6.6vw, 104px); height:auto; }
 .land .duo:has(figcaption) { --low:10px; }
 .duo figcaption { grid-row:3; padding:8px 16px 14px; text-align:center; font-size:.72rem; line-height:1.4; }
 .duo figcaption a { text-decoration:none; }
@@ -530,7 +529,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .duo h1 { padding-top:36px; }
   .duo-half { gap:5px; padding-inline:8px; }
   .duo-half small { font-size:clamp(.95rem, 4vw, 1.15rem); }
-  .duo-arrow { width:26px; }
+  .duo-arrow { width:clamp(40px, 13.4vw, 88px); }
   .duo figcaption { font-size:.7rem; }
   .win li a { min-height:60px; }
 }
