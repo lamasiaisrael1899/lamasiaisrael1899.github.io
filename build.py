@@ -1421,8 +1421,8 @@ def wide_pic(p, r, ratio, face=None, at=.46):
             f'style="object-position:50% {y * 100:.0f}%" onerror="this.remove()">')
 
 
-def text_photo(href):
-    """The photo of a review, an article or a news item (its page's address), or None."""
+def text_photo(href, ratio=16 / 9):
+    """The photo of a review, an article or a news item (its page's address), the nearest to the frame's shape, or None."""
     kind, slug = href[:-5].split("/")
     if kind == "news":
         from PIL import Image
@@ -1432,15 +1432,21 @@ def text_photo(href):
         w, h = Image.open(src).size
         return {"src": f"assets/news/{src.name}", "w": w, "h": h}
     ps = PHOTOS.get(rv_key(slug) if kind == "reviews" else slug) or (PHOTOS.get(ARTICLE_PHOTOS.get(slug, "")) if kind == "articles" else None)
-    return max(ps, key=lambda p: p["w"] / p["h"]) if ps else None
+    return min(ps, key=lambda p: abs(p["w"] / p["h"] - ratio)) if ps else None
 
 
 def person_card(text, r):
     """One text about the player: its picture (or, with none, its opening words on a plain panel), what it is, the day, the headline."""
     kind, title, href, i, _ = text
-    p = text_photo(href)
+    p = text_photo(href, .8)
     tag = next((n["tag"] for n in all_news() if n["id"] == i), kind) if kind == "אקטואליה" else kind
-    pic = wide_pic(p, r, 16 / 9) if p else f'<span class="pp-words">{e(excerpt(" ".join(post(i)["paras"]), 150))}</span>'
+    if p and .7 <= p["w"] / p["h"] <= .9:   # 4:5, as on the articles page: a near shape fills the frame
+        pic = wide_pic(p, r, 4 / 5)
+    elif p:   # another shape is shown whole, over itself out of focus, so nobody and no writing is cut
+        img = f'src="{r + webp_of(p["src"])}" alt="" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async" onerror="this.remove()"'
+        pic = f'<img class="pp-back" {img} aria-hidden="true"><img class="pp-whole" {img}>'
+    else:
+        pic = f'<span class="pp-words">{e(excerpt(" ".join(" ".join(post(i)["paras"]).split()), 150))}</span>'
     d = post(i)["date"]
     return (f'<li><a class="pp-card" href="{r}{href}"><span class="pp-frame{"" if p else " is-text"}">{pic}</span><span class="pp-tag">{e(tag)}</span>'
             f'<time datetime="{d}">{date_he(d)}</time><strong>{e(title)}</strong></a></li>')
@@ -1531,9 +1537,9 @@ def build_profile(x):
     about = ""
     if texts:
         cards = [person_card(y, r) for y in texts]
-        more = f'<button type="button" class="pp-all" aria-expanded="false" aria-controls="pp-rest">לכל הכתבות ({len(texts)}) {ARROW}</button>' if len(texts) > 3 else ""
+        more = f'<button type="button" class="pp-all" aria-expanded="false" aria-controls="pp-rest">לכל הכתבות ({len(texts)}) {ARROW}</button>' if len(texts) > 4 else ""
         about = (f'<section class="pp-sec" aria-labelledby="about-title"><div class="pp-top"><h2 class="pp-h" id="about-title">כתבות ועדכונים</h2>{more}</div>'
-                 f'<ul class="pp-cards">{"".join(cards[:3])}</ul>{f"<ul class=pp-cards id=pp-rest>{chr(10).join(cards[3:])}</ul>" if more else ""}</section>')
+                 f'<ul class="pp-cards">{"".join(cards[:4])}</ul>{f"<ul class=pp-cards id=pp-rest>{chr(10).join(cards[4:])}</ul>" if more else ""}</section>')
 
     # four team mates, those after him in the squad, players with a photo first; the others by name
     ring = squad[at + 1:] + squad[:at] if at is not None else [y for y in squad if y["id"] != x["id"]]

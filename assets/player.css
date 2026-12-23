@@ -108,14 +108,16 @@
 .pp-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; margin-bottom:22px; } .pp-top .pp-h { margin-bottom:0; }
 .pp-all { display:none; align-items:center; gap:12px; min-height:44px; padding:0; border:0; background:none; color:#fff; font:700 1.1rem/1 var(--body); cursor:pointer; } .js .pp-all { display:inline-flex; }
 .pp-all:hover { color:var(--gold); } .pp-all .arrow { transition:rotate .25s; } .pp-all[aria-expanded="true"] .arrow { rotate:-90deg; }
-.pp-cards { list-style:none; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px clamp(14px, 1.7vw, 24px); margin:0; padding:0; }
+.pp-cards { list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:28px clamp(14px, 1.7vw, 24px); margin:0; padding:0; }
 #pp-rest { margin-top:28px; } .js #pp-rest:not(.is-open) { display:none; }
 .pp-card { display:grid; align-content:start; color:#fff; text-decoration:none; }
 .pp-tag { margin-top:12px; font:700 1.02rem/1.35 var(--body); color:var(--gold); }
 .pp-card time { font-size:.94rem; line-height:1.5; color:var(--dim); }
 .pp-card strong { margin-top:3px; font:700 1.28rem/1.32 var(--body); text-wrap:pretty; overflow-wrap:break-word; }
+.pp-card .pp-frame { aspect-ratio:4 / 5; }
+.pp-frame .pp-whole { object-fit:contain; } .pp-frame .pp-back { filter:blur(22px) brightness(.55); transform:scale(1.2); }
 .pp-frame.is-text { display:grid; align-content:center; padding:18px 22px; border-inline-start:3px solid var(--bar); }
-.pp-words { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; font-size:1.06rem; line-height:1.6; color:var(--cream); }
+.pp-words { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:9; overflow:hidden; font-size:1.06rem; line-height:1.6; color:var(--cream); }
 
 /* his team */
 .pp-mates { list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin:0; padding:0; }
@@ -140,7 +142,7 @@
   .has-pic .pp-facts, .has-pic .pp-alone { grid-column:1 / -1; }
   .has-pic .pp-facts { margin-inline:calc(var(--pad) * -1); padding:26px var(--pad) 30px; background:rgb(var(--pg-rgb) / .9); }
   .has-pic .pp-facts dl { display:grid; grid-template-columns:1fr 1fr; column-gap:20px; } .has-pic .pp-facts dl > div { background:none !important; border-bottom:1px solid rgb(var(--cream-rgb) / .16); }
-  .pp-cards { grid-template-columns:repeat(2, minmax(0, 1fr)); } .pp-cards:not(#pp-rest) li:nth-child(3):last-child { grid-column:1 / -1; } .pp-cards:not(#pp-rest) li:nth-child(3):last-child .pp-frame { aspect-ratio:2.4; }
+  .pp-cards { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
 /* a phone: his name, his photo in the middle, the facts the full width, all in one column */
 @media (max-width:680px) {
@@ -158,6 +160,6 @@
   .pp-turn .wrap { min-height:58px; } .pp-turn a { gap:9px; font-size:1.04rem; }
   .pp-path { min-width:calc(var(--n) * 104px); } .pp-path b { font-size:1.12rem; } .pp-path li + li::before { top:calc(1.12rem * 1.2 + 19px); } .pp-path a { font-size:1.06rem; }
   .pp-story { grid-template-columns:minmax(0, 1fr); } .pp-copy p { font-size:1.14rem; } .pp-go { width:100%; justify-content:center; }
-  .pp-cards { grid-template-columns:minmax(0, 1fr); } .pp-cards:not(#pp-rest) li:nth-child(3):last-child .pp-frame { aspect-ratio:16 / 9; }
+  .pp-cards { gap:22px 12px; } .pp-card strong { font-size:1.12rem; } .pp-frame.is-text { padding:12px 14px; } .pp-words { font-size:.98rem; -webkit-line-clamp:8; }
   .pp-mates { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } .pp-mate { aspect-ratio:1; }
 }

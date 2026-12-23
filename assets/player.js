@@ -1,4 +1,4 @@
-// A player's page: a long line of seasons opens at this season; "לכל הכתבות" opens every text that names him, under the three newest.
+// A player's page: a long line of seasons opens at this season; "לכל הכתבות" opens every text that names him, under the four newest.
 (() => {
   const line = document.querySelector('.pp-scroll');
   if (line && line.scrollWidth > line.clientWidth) { line.scrollLeft = -line.scrollWidth; line.tabIndex = 0; line.setAttribute('role', 'group'); line.setAttribute('aria-label', 'עונות'); }
