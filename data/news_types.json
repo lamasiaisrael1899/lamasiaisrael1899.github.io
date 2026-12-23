@@ -79,6 +79,9 @@
   "24030": {
    "kind": "game"
   },
+  "24025": {
+   "kind": "general"
+  },
   "24023": {
    "kind": "promo"
   },
@@ -111,6 +114,12 @@
   "23988": {
    "kind": "game"
   },
+  "23987": {
+   "kind": "game"
+  },
+  "23983": {
+   "kind": "general"
+  },
   "23976": {
    "kind": "promo"
   },
@@ -130,6 +139,9 @@
    "kind": "game",
    "status": "report",
    "source": "סרג'י קאפדווילה"
+  },
+  "23964": {
+   "kind": "general"
   },
   "23962": {
    "kind": "game"
@@ -171,10 +183,19 @@
   "23943": {
    "kind": "promo"
   },
+  "23942": {
+   "kind": "general"
+  },
   "23939": {
    "kind": "transfer",
    "status": "report",
    "source": "נדב צנציפר, ynet"
+  },
+  "23938": {
+   "kind": "general"
+  },
+  "23936": {
+   "kind": "general"
   },
   "23931": {
    "kind": "promo"
@@ -187,6 +208,9 @@
   },
   "23924": {
    "kind": "promo"
+  },
+  "23923": {
+   "kind": "game"
   },
   "23922": {
    "kind": "general"
@@ -212,6 +236,9 @@
    "kind": "transfer",
    "status": "report",
    "source": "סרג'י קאפדווילה"
+  },
+  "23914": {
+   "kind": "general"
   },
   "23912": {
    "kind": "promo",
@@ -262,6 +289,9 @@
   "23883": {
    "kind": "general"
   },
+  "23873": {
+   "kind": "general"
+  },
   "23870": {
    "kind": "general"
   },
@@ -286,6 +316,9 @@
   },
   "23861": {
    "kind": "game"
+  },
+  "23858": {
+   "kind": "general"
   },
   "23856": {
    "kind": "transfer",
