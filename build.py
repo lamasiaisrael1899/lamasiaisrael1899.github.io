@@ -160,11 +160,9 @@ window.setTheme=()=>{{let t,k;try{{t=localStorage.getItem('theme');k=window.kitP
 
 
 # the menu links: (address, label, section)
-NAV = [("reviews/index.html", "סיקורים", "reviews"), ("articles/index.html", "כתבות", "articles"), ("news/index.html", "אקטואליה", "news"),
-       ("teams/index.html", "קבוצות", "teams"), ("transfers.html", "הגעות ועזיבות", "transfers"),
-       ("israeli.html", "הפינה הישראלית", "israeli"), ("graduates.html", "בוגרים", "graduates"),
-       ("lineup.html", "בניית הרכב", "lineup"),
-       ("index.html#about", "אודות", "about")]
+NAV = [("news/index.html", "אקטואליה", "news"), ("articles/index.html", "כתבות", "articles"), ("teams/index.html", "קבוצות", "teams"),
+       ("reviews/index.html", "סיקורים", "reviews"), ("transfers.html", "הגעות ועזיבות", "transfers"), ("israeli.html", "הפינה הישראלית", "israeli"),
+       ("graduates.html", "בוגרים", "graduates"), ("lineup.html", "בניית הרכב", "lineup"), ("index.html#about", "אודות", "about")]
 
 
 def topbar(r, current=None, home=False):
