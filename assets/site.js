@@ -174,67 +174,16 @@
   soon();
 })();
 
-// The menu logo leads home with a flourish: the logo grows from its corner to the middle of the screen,
-// over the opening's background, and the home page's opening then starts exactly where it ends.
-// The grown logo is built from the opening's own four layers (sharp at full size), fetched once the logo is pointed at, touched or focused.
-(() => {
-  const brand = document.querySelector('.float .brand');
-  const mark = brand && brand.querySelector('img');
-  if (!mark || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
-  const dir = mark.getAttribute('src').replace('full.webp', '');   // the logo folder, from wherever this page sits
-  const LAYERS = ['shield', 'captain', 'banner', 'medallion'];
-  let imgs = null, busy = false;
-  function load() {   // the four layers, as <img> elements already decoded (cached after the first time)
-    if (!imgs) imgs = Promise.all(LAYERS.map(n => { const i = new Image(); i.className = n; i.alt = ''; i.src = dir + n + '.webp'; return i.decode().then(() => i); }));
-    return imgs;
-  }
-  const warm = () => load().catch(() => {});
-  for (const ev of ['pointerenter', 'touchstart', 'focus']) brand.addEventListener(ev, warm, { once:true, passive:true });
-
-  brand.addEventListener('click', async e => {
-    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // new tab or window: leave it to the browser
-    e.preventDefault();
-    // one growing logo at a time; and nothing to do while the opening, or its logo's flight to the menu, is on screen
-    if (busy || document.querySelector('.intro-on, .fly')) return;
-    busy = true;
-    const go = () => { try { sessionStorage.setItem('logo-back', '1'); } catch (err) {} location.href = brand.href; };
-    // if the layers are not ready within a moment (very slow connection), simply go home without the animation
-    const layers = await Promise.race([load(), new Promise(r => setTimeout(r, 1200))]).catch(() => null);
-    if (!layers) return (location.href = brand.href);
-
-    // the end box is the opening's own (.stage in site.css): centred, up to 72% of the screen height
-    const h = Math.min(innerHeight * .72, innerWidth * .92 * 2000 / 1938), w = h * 1938 / 2000;
-    const left = (innerWidth - w) / 2, top = (innerHeight - h) / 2;
-    const from = mark.getBoundingClientRect();
-    const bg = document.createElement('div');
-    bg.className = 'logo-back';
-    const big = document.createElement('div');
-    big.className = 'logo-fly';
-    big.style.cssText = `left:${left}px;top:${top}px;width:${w}px;height:${h}px`;
-    big.append(...layers.map(i => i.cloneNode()));
-    document.body.append(bg, big);
-    mark.style.opacity = 0;
-
-    // the movement: it starts from the logo's hover pose (slightly tilted), straightens as it grows,
-    // goes a touch past its size and settles back, the way a real object lands rather than stopping dead
-    const dx = from.left + from.width / 2 - (left + w / 2), dy = from.top + from.height / 2 - (top + h / 2);
-    const k = from.height / h;
-    bg.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease-out', fill: 'both' });
-    big.animate([
-      { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(3deg)`, easing: 'cubic-bezier(.55,0,.2,1)' },
-      { transform: 'translate(0, 0) scale(1.03) rotate(-1deg)', offset: .72, easing: 'cubic-bezier(.3,0,.3,1)' },
-      { transform: 'translate(0, 0) scale(1) rotate(0deg)' }
-    ], { duration: 1000, fill: 'both' }).finished.then(go);
-  });
-
-  // coming back to this page with the browser's back button: put the menu as it was
-  addEventListener('pageshow', e => {
-    if (!e.persisted) return;
-    busy = false;
-    document.querySelectorAll('.logo-back, .logo-fly').forEach(el => el.remove());
-    mark.style.opacity = '';
-  });
-})();
+// The logo leads home, straight to the page: the opening plays only when a visit starts at the home page.
+// On the home page itself it goes back to the top.
+document.querySelector('.float .brand')?.addEventListener('click', e => {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // new tab or window: leave it to the browser
+  if (document.querySelector('.intro-on, .fly')) { e.preventDefault(); return; }   // the opening is on screen
+  try { sessionStorage.setItem('intro-seen', '1'); } catch (err) {}
+  if (!document.querySelector('main .duo')) return;
+  e.preventDefault();
+  scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 
 // a player's photo: one of theirs at random on every visit, with that photo's credit
 document.querySelectorAll('[data-photos]').forEach(box => {

@@ -173,7 +173,7 @@ def topbar(r, current=None, home=False):
         if home and href.startswith("index.html#"):
             href = href[len("index.html"):]
         items.append(f'<li><a href="{r + href}"{cur}>{label}</a></li>')
-    brand = f"{r}index.html"   # the logo always leads back to the home page, opening included
+    brand = f"{r}index.html"   # the logo leads back to the home page
     return f"""<header class="band blau top-band float" style="padding-block:0">
   <div class="wrap top">
     <a class="brand" href="{brand}"><img src="{r}assets/logo/full.webp" alt="" width="48" height="50">{SITE}</a>
@@ -767,10 +767,8 @@ def build_home():
                 '\n<link rel="preload" href="assets/logo/captain.webp" as="image" fetchpriority="high">'
                 '\n<link rel="preload" href="assets/logo/banner.webp" as="image" fetchpriority="high">'
                 '\n<link rel="preload" href="assets/logo/medallion.webp" as="image" fetchpriority="high">'
-                # arriving from the menu logo's grow animation: known before the first paint, so the big logo shows in that very frame
-                '\n<script>try{if(sessionStorage.getItem(\'logo-back\'))document.documentElement.dataset.arrive=\'logo\'}catch(e){}</script>'
-                # the opening plays once a visit: on a later entry (not from the menu logo, not to an anchor) it is not drawn at all
-                '\n<script>try{var S=sessionStorage;if(S.getItem(\'intro-seen\')&&!S.getItem(\'logo-back\')&&!location.hash)document.documentElement.classList.add(\'no-intro\')}catch(e){}</script>'
+                # the opening plays once a visit: on a later entry (the menu logo's too) it is not drawn at all
+                '\n<script>try{var S=sessionStorage;if(S.getItem(\'intro-seen\')&&!location.hash)document.documentElement.classList.add(\'no-intro\')}catch(e){}</script>'
                 f'\n<script src="assets/intro.js?v={ASSET_V}" defer></script>')]
 
     out.append("""<section class="intro" id="intro" aria-label="פתיחה">

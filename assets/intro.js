@@ -3,7 +3,7 @@
   const intro = document.getElementById('intro');
   const mark = document.querySelector('.float .brand img');   // the full logo's home in the menu
 
-  // one way: once the opening has been scrolled past it leaves the page; it plays again on every entry
+  // one way: once the opening has been scrolled past it leaves the page; it plays when a visit starts here, once
   history.scrollRestoration = 'manual';   // a reload starts from the top, at the opening
   addEventListener('pageshow', e => { if (e.persisted && !intro.isConnected) location.reload(); });   // back button: play it again
   // once a visit: a later entry skips it (the page head has already hidden it, before the first paint)
@@ -18,7 +18,6 @@
   // show the big logo only once every layer is loaded and decoded, so it never appears piece by piece
   const stageEl = document.getElementById('stage');
   const ready = () => stageEl.classList.add('ready');
-  try { sessionStorage.removeItem('logo-back'); } catch (e) {}   // the grow animation's flag (read in the page head) is used once
   Promise.all([...stageEl.querySelectorAll('img[data-depth]')].map(img => img.decode().catch(() => {}))).then(ready);
   setTimeout(ready, 4000);   // on a very slow connection, don't keep the screen empty forever
 
