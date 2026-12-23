@@ -47,8 +47,9 @@
 
 /* his photo stands on the bottom edge, straight on the stadium */
 .pp-shot { grid-column:2; align-self:end; position:relative; z-index:1; display:flex; justify-content:center; align-items:flex-end; height:clamp(460px, 39vw, 590px); margin-inline:-9%; pointer-events:none; }
-.pp-shot img { display:block; width:auto; max-width:100%; height:auto; max-height:min(100%, calc(var(--h) * 1.7)); object-fit:contain; object-position:50% 100%; }
+.pp-shot img { display:block; width:auto; max-width:100%; height:auto; max-height:min(100%, calc(var(--h) * 2)); object-fit:contain; object-position:50% 100%; }
 .pp-cut { min-height:min(100%, calc(var(--h) * 1.35)); }
+.pp-shot .cut-near { max-height:min(86%, calc(var(--h) * 2)); min-height:min(80%, calc(var(--h) * 1.9)); }   /* a close-up of the face, not a giant beside the others */
 .cut-l { -webkit-mask-image:linear-gradient(to right, transparent 0, #000 13%); mask-image:linear-gradient(to right, transparent 0, #000 13%); }
 .cut-r { -webkit-mask-image:linear-gradient(to left, transparent 0, #000 13%); mask-image:linear-gradient(to left, transparent 0, #000 13%); }
 .cut-l.cut-r { -webkit-mask-image:linear-gradient(to right, transparent 0, #000 13% 87%, transparent); mask-image:linear-gradient(to right, transparent 0, #000 13% 87%, transparent); }

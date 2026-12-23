@@ -1497,7 +1497,7 @@ def build_profile(x):
         cut = CUTOUTS.get(p["src"])
         cut = None if cut and cut.get("skip") else cut
         if cut:
-            fade = "".join(f" cut-{s}" for s in cut.get("edges", ""))
+            fade = "".join(f" cut-{s}" for s in cut.get("edges", "")) + (" cut-near" if cut["w"] / cut["h"] > .84 else "")
             shot = f'<img class="pp-cut{fade}" src="{r}{cut["src"]}" width="{cut["w"]}" height="{cut["h"]}" style="--h:{cut["h"]}px"'
         else:
             shot = f'<img class="pp-raw" src="{r}{webp_of(p["src"])}" width="{p["w"]}" height="{p["h"]}" style="--h:{p["h"]}px"'

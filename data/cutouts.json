@@ -1,0 +1,602 @@
+{
+ "assets/players/alejandro-balde/admin-2612.jpg": {
+  "src": "assets/players/alejandro-balde/admin-2612-cut.webp",
+  "w": 571,
+  "h": 886,
+  "edges": ""
+ },
+ "assets/players/cubarsi/admin-2612.jpg": {
+  "src": "assets/players/cubarsi/admin-2612-cut.webp",
+  "w": 621,
+  "h": 797,
+  "edges": ""
+ },
+ "assets/players/xavi-espart/admin-2612.jpg": {
+  "src": "assets/players/xavi-espart/admin-2612-cut.webp",
+  "w": 648,
+  "h": 813,
+  "edges": "r"
+ },
+ "assets/players/eric-garcia/admin-2612.jpg": {
+  "src": "assets/players/eric-garcia/admin-2612-cut.webp",
+  "w": 636,
+  "h": 793,
+  "edges": "r"
+ },
+ "assets/players/brian-farinas/admin-2612.jpg": {
+  "src": "assets/players/brian-farinas/admin-2612-cut.webp",
+  "w": 720,
+  "h": 865,
+  "edges": "lr"
+ },
+ "assets/players/gavi/admin-2612.jpg": {
+  "src": "assets/players/gavi/admin-2612-cut.webp",
+  "w": 626,
+  "h": 840,
+  "edges": "l"
+ },
+ "assets/players/fermin-lopez/admin-2612.jpg": {
+  "src": "assets/players/fermin-lopez/admin-2612-cut.webp",
+  "w": 578,
+  "h": 835,
+  "edges": "r"
+ },
+ "assets/players/dani-olmo/admin-2612.jpg": {
+  "src": "assets/players/dani-olmo/admin-2612-cut.webp",
+  "w": 542,
+  "h": 815,
+  "edges": "r"
+ },
+ "assets/players/marc-bernal/admin-2612.jpg": {
+  "src": "assets/players/marc-bernal/admin-2612-cut.webp",
+  "w": 540,
+  "h": 835,
+  "edges": "r"
+ },
+ "assets/players/lamine-yamal/admin-2612.jpg": {
+  "src": "assets/players/lamine-yamal/admin-2612-cut.webp",
+  "w": 604,
+  "h": 876,
+  "edges": ""
+ },
+ "assets/players/eder-aller/tg-21408.jpg": {
+  "src": "assets/players/eder-aller/tg-21408-cut.webp",
+  "w": 640,
+  "h": 627,
+  "edges": "r"
+ },
+ "assets/players/max-bonfill/tg-21626.jpg": {
+  "src": "assets/players/max-bonfill/tg-21626-cut.webp",
+  "w": 556,
+  "h": 604,
+  "edges": "l"
+ },
+ "assets/players/iker-rodriguez/admin-2612.jpg": {
+  "src": "assets/players/iker-rodriguez/admin-2612-cut.webp",
+  "w": 559,
+  "h": 834,
+  "edges": "r"
+ },
+ "assets/players/landry-farre/tg-18773.jpg": {
+  "src": "assets/players/landry-farre/tg-18773-cut.webp",
+  "w": 432,
+  "h": 759,
+  "edges": ""
+ },
+ "assets/players/guillem-victor/admin-2612.jpg": {
+  "src": "assets/players/guillem-victor/admin-2612-cut.webp",
+  "w": 730,
+  "h": 892,
+  "edges": "r"
+ },
+ "assets/players/javi-castro/admin-2612.jpg": {
+  "src": "assets/players/javi-castro/admin-2612-cut.webp",
+  "w": 634,
+  "h": 780,
+  "edges": "l"
+ },
+ "assets/players/alex-campos/admin-2612.jpg": {
+  "src": "assets/players/alex-campos/admin-2612-cut.webp",
+  "w": 589,
+  "h": 826,
+  "edges": "r"
+ },
+ "assets/players/hafiz-gariba/1.jpg": {
+  "src": "assets/players/hafiz-gariba/1-cut.webp",
+  "w": 742,
+  "h": 723,
+  "edges": ""
+ },
+ "assets/players/juwensley-onstein/tg-20532.jpg": {
+  "src": "assets/players/juwensley-onstein/tg-20532-cut.webp",
+  "w": 567,
+  "h": 577,
+  "edges": "r"
+ },
+ "assets/players/josue-caicedo/admin-2612.jpg": {
+  "src": "assets/players/josue-caicedo/admin-2612-cut.webp",
+  "w": 312,
+  "h": 357,
+  "edges": "l"
+ },
+ "assets/players/alex-walton/admin-2612.jpg": {
+  "src": "assets/players/alex-walton/admin-2612-cut.webp",
+  "w": 522,
+  "h": 632,
+  "edges": "l"
+ },
+ "assets/players/jordi-pesquer/admin-2612.jpg": {
+  "src": "assets/players/jordi-pesquer/admin-2612-cut.webp",
+  "w": 518,
+  "h": 813,
+  "edges": "r"
+ },
+ "assets/players/patricio-pacifico/tg-22079.jpg": {
+  "src": "assets/players/patricio-pacifico/tg-22079-cut.webp",
+  "w": 800,
+  "h": 707,
+  "edges": "lr"
+ },
+ "assets/players/pedro-villar/admin-2612.jpg": {
+  "src": "assets/players/pedro-villar/admin-2612-cut.webp",
+  "w": 348,
+  "h": 438,
+  "edges": "r"
+ },
+ "assets/players/mirza-catovic/tg-23316.jpg": {
+  "src": "assets/players/mirza-catovic/tg-23316-cut.webp",
+  "w": 680,
+  "h": 666,
+  "edges": "lr"
+ },
+ "assets/players/dani-avila/tg-22927.jpg": {
+  "src": "assets/players/dani-avila/tg-22927-cut.webp",
+  "w": 776,
+  "h": 757,
+  "edges": "r"
+ },
+ "assets/players/pedro-rodriguez/admin-2612.jpg": {
+  "src": "assets/players/pedro-rodriguez/admin-2612-cut.webp",
+  "w": 674,
+  "h": 836,
+  "edges": "l"
+ },
+ "assets/players/orian-goren/admin-2612.jpg": {
+  "src": "assets/players/orian-goren/admin-2612-cut.webp",
+  "w": 631,
+  "h": 803,
+  "edges": ""
+ },
+ "assets/players/ebrima-tunkara/admin-2612.jpg": {
+  "src": "assets/players/ebrima-tunkara/admin-2612-cut.webp",
+  "w": 708,
+  "h": 858,
+  "edges": "r"
+ },
+ "assets/players/juan-ybarra/admin-2612.jpg": {
+  "src": "assets/players/juan-ybarra/admin-2612-cut.webp",
+  "w": 619,
+  "h": 898,
+  "edges": ""
+ },
+ "assets/players/ibrahim-diarra/tg-15137.jpg": {
+  "src": "assets/players/ibrahim-diarra/tg-15137-cut.webp",
+  "w": 760,
+  "h": 740,
+  "edges": "lr"
+ },
+ "assets/players/juan-hernandez/tg-20565.jpg": {
+  "src": "assets/players/juan-hernandez/tg-20565-cut.webp",
+  "w": 794,
+  "h": 750,
+  "edges": "l"
+ },
+ "assets/players/aziz-issah/tg-23354.jpg": {
+  "src": "assets/players/aziz-issah/tg-23354-cut.webp",
+  "w": 696,
+  "h": 762,
+  "edges": ""
+ },
+ "assets/players/joni-hernandez/tg-22214.jpg": {
+  "src": "assets/players/joni-hernandez/tg-22214-cut.webp",
+  "w": 800,
+  "h": 735,
+  "edges": "lr"
+ },
+ "assets/players/sama-nomoko/tg-23788.jpg": {
+  "src": "assets/players/sama-nomoko/tg-23788-cut.webp",
+  "w": 611,
+  "h": 780,
+  "edges": ""
+ },
+ "assets/players/hamza-abdelkarim/admin-2612.jpg": {
+  "src": "assets/players/hamza-abdelkarim/admin-2612-cut.webp",
+  "w": 647,
+  "h": 815,
+  "edges": "r"
+ },
+ "assets/players/ignasi-quer/1.jpg": {
+  "src": "assets/players/ignasi-quer/1-cut.webp",
+  "w": 793,
+  "h": 759,
+  "edges": "l"
+ },
+ "assets/players/oscar-gistau/tg-12620.jpg": {
+  "src": "assets/players/oscar-gistau/tg-12620-cut.webp",
+  "w": 613,
+  "h": 897,
+  "edges": ""
+ },
+ "assets/players/shane-kluivert/admin-2612.jpg": {
+  "src": "assets/players/shane-kluivert/admin-2612-cut.webp",
+  "w": 755,
+  "h": 813,
+  "edges": ""
+ },
+ "assets/players/alex-gonzalez/admin-2612.jpg": {
+  "src": "assets/players/alex-gonzalez/admin-2612-cut.webp",
+  "w": 635,
+  "h": 830,
+  "edges": "l"
+ },
+ "assets/players/jesse-bisiwu/tg-22083.jpg": {
+  "src": "assets/players/jesse-bisiwu/tg-22083-cut.webp",
+  "w": 590,
+  "h": 989,
+  "edges": ""
+ },
+ "assets/players/gerard-sala/tg-19582.jpg": {
+  "src": "assets/players/gerard-sala/tg-19582-cut.webp",
+  "w": 639,
+  "h": 714,
+  "edges": ""
+ },
+ "assets/players/gerard-valls/tg-21371.jpg": {
+  "src": "assets/players/gerard-valls/tg-21371-cut.webp",
+  "w": 530,
+  "h": 742,
+  "edges": ""
+ },
+ "assets/players/nil-teixidor/tg-11454.jpg": {
+  "src": "assets/players/nil-teixidor/tg-11454-cut.webp",
+  "w": 574,
+  "h": 570,
+  "edges": ""
+ },
+ "assets/players/raul-exposito/admin-2612.jpg": {
+  "src": "assets/players/raul-exposito/admin-2612-cut.webp",
+  "w": 675,
+  "h": 847,
+  "edges": "r"
+ },
+ "assets/players/nico-marcipar/tg-22665.jpg": {
+  "src": "assets/players/nico-marcipar/tg-22665-cut.webp",
+  "w": 576,
+  "h": 628,
+  "edges": "r"
+ },
+ "assets/players/baba-kourouma/admin-2612.jpg": {
+  "src": "assets/players/baba-kourouma/admin-2612-cut.webp",
+  "w": 698,
+  "h": 795,
+  "edges": "r"
+ },
+ "assets/players/sergi-mayans/admin-2612.jpg": {
+  "src": "assets/players/sergi-mayans/admin-2612-cut.webp",
+  "w": 689,
+  "h": 793,
+  "edges": "r"
+ },
+ "assets/players/joan-ingles/admin-2612.jpg": {
+  "src": "assets/players/joan-ingles/admin-2612-cut.webp",
+  "w": 657,
+  "h": 832,
+  "edges": "l"
+ },
+ "assets/players/pol-bernabeu/tg-20227.jpg": {
+  "src": "assets/players/pol-bernabeu/tg-20227-cut.webp",
+  "w": 553,
+  "h": 735,
+  "edges": ""
+ },
+ "assets/players/lorenzo-oertli/tg-22765.jpg": {
+  "src": "assets/players/lorenzo-oertli/tg-22765-cut.webp",
+  "w": 752,
+  "h": 763,
+  "edges": "l"
+ },
+ "assets/players/adam-argemi/tg-12006.jpg": {
+  "src": "assets/players/adam-argemi/tg-12006-cut.webp",
+  "w": 566,
+  "h": 594,
+  "edges": "",
+  "hand": true
+ },
+ "assets/players/samu-borniquel/admin-2612.jpg": {
+  "src": "assets/players/samu-borniquel/admin-2612-cut.webp",
+  "w": 663,
+  "h": 883,
+  "edges": "l"
+ },
+ "assets/players/michal-zuk/tg-22762.jpg": {
+  "src": "assets/players/michal-zuk/tg-22762-cut.webp",
+  "w": 520,
+  "h": 558,
+  "edges": "r"
+ },
+ "assets/players/xavi-mirangels/tg-17678.jpg": {
+  "src": "assets/players/xavi-mirangels/tg-17678-cut.webp",
+  "w": 451,
+  "h": 581,
+  "edges": ""
+ },
+ "assets/players/roberto-tomas/tg-22982.jpg": {
+  "src": "assets/players/roberto-tomas/tg-22982-cut.webp",
+  "w": 368,
+  "h": 652,
+  "edges": ""
+ },
+ "assets/players/gorka-boyle/tg-23463.jpg": {
+  "src": "assets/players/gorka-boyle/tg-23463-cut.webp",
+  "w": 433,
+  "h": 632,
+  "edges": ""
+ },
+ "assets/players/nil-vicens/tg-13564.jpg": {
+  "src": "assets/players/nil-vicens/tg-13564-cut.webp",
+  "w": 535,
+  "h": 571,
+  "edges": "r",
+  "hand": true
+ },
+ "assets/players/adrian-guerrero/tg-12796.jpg": {
+  "src": "assets/players/adrian-guerrero/tg-12796-cut.webp",
+  "w": 703,
+  "h": 788,
+  "edges": "l"
+ },
+ "assets/players/nuhu-fofana/admin-2612.jpg": {
+  "src": "assets/players/nuhu-fofana/admin-2612-cut.webp",
+  "w": 559,
+  "h": 815,
+  "edges": "l"
+ },
+ "assets/players/aj-tavares/tg-20918.jpg": {
+  "src": "assets/players/aj-tavares/tg-20918-cut.webp",
+  "w": 606,
+  "h": 812,
+  "edges": ""
+ },
+ "assets/players/ayo-martins/admin-2612.jpg": {
+  "src": "assets/players/ayo-martins/admin-2612-cut.webp",
+  "w": 633,
+  "h": 833,
+  "edges": "l"
+ },
+ "assets/players/pau-espi/tg-17985.jpg": {
+  "src": "assets/players/pau-espi/tg-17985-cut.webp",
+  "w": 532,
+  "h": 571,
+  "edges": "r"
+ },
+ "assets/players/pablo-pena/admin-2612.jpg": {
+  "src": "assets/players/pablo-pena/admin-2612-cut.webp",
+  "w": 641,
+  "h": 787,
+  "edges": "l"
+ },
+ "assets/players/elyott-daussy/1.jpg": {
+  "src": "assets/players/elyott-daussy/1-cut.webp",
+  "w": 705,
+  "h": 731,
+  "edges": "l"
+ },
+ "assets/players/guiu-xucla/tg-19531.jpg": {
+  "src": "assets/players/guiu-xucla/tg-19531-cut.webp",
+  "w": 640,
+  "h": 562,
+  "edges": "r"
+ },
+ "assets/players/alvaro-gomez/tg-10602.jpg": {
+  "src": "assets/players/alvaro-gomez/tg-10602-cut.webp",
+  "w": 783,
+  "h": 789,
+  "edges": "l"
+ },
+ "assets/players/oscar-medina/tg-21701.jpg": {
+  "src": "assets/players/oscar-medina/tg-21701-cut.webp",
+  "w": 640,
+  "h": 568,
+  "edges": "lr"
+ },
+ "assets/players/roc-martinez/roc-1.jpg": {
+  "src": "assets/players/roc-martinez/roc-1-cut.webp",
+  "w": 752,
+  "h": 788,
+  "edges": ""
+ },
+ "assets/players/luca-perez/tg-22760.jpg": {
+  "src": "assets/players/luca-perez/tg-22760-cut.webp",
+  "w": 517,
+  "h": 625,
+  "edges": ""
+ },
+ "assets/players/pere-villacorta/tg-21970.jpg": {
+  "src": "assets/players/pere-villacorta/tg-21970-cut.webp",
+  "w": 417,
+  "h": 569,
+  "edges": "r"
+ },
+ "assets/players/madou-murcia/tg-17700.jpg": {
+  "src": "assets/players/madou-murcia/tg-17700-cut.webp",
+  "w": 482,
+  "h": 549,
+  "edges": "r"
+ },
+ "assets/players/ahmed-abarkane/tg-21576.jpg": {
+  "src": "assets/players/ahmed-abarkane/tg-21576-cut.webp",
+  "w": 680,
+  "h": 614,
+  "edges": "lr"
+ },
+ "assets/players/pau-berges/tg-17217.jpg": {
+  "src": "assets/players/pau-berges/tg-17217-cut.webp",
+  "w": 545,
+  "h": 580,
+  "edges": "l"
+ },
+ "assets/players/mikael-baza/tg-22920.jpg": {
+  "src": "assets/players/mikael-baza/tg-22920-cut.webp",
+  "w": 488,
+  "h": 613,
+  "edges": "r"
+ },
+ "assets/players/gerard-mullol/tg-11487.jpg": {
+  "src": "assets/players/gerard-mullol/tg-11487-cut.webp",
+  "w": 749,
+  "h": 723,
+  "edges": "r"
+ },
+ "assets/players/mahdi-el-maimouni/1.jpg": {
+  "src": "assets/players/mahdi-el-maimouni/1-cut.webp",
+  "w": 161,
+  "h": 179,
+  "edges": "r"
+ },
+ "assets/players/ignasi-bassas/tg-21472.jpg": {
+  "src": "assets/players/ignasi-bassas/tg-21472-cut.webp",
+  "w": 430,
+  "h": 562,
+  "edges": "r"
+ },
+ "assets/players/robert-oliveras/tg-18114.jpg": {
+  "src": "assets/players/robert-oliveras/tg-18114-cut.webp",
+  "w": 721,
+  "h": 741,
+  "edges": "",
+  "hand": true
+ },
+ "assets/players/unai-balmon/tg-21636.jpg": {
+  "src": "assets/players/unai-balmon/tg-21636-cut.webp",
+  "w": 640,
+  "h": 570,
+  "edges": "lr"
+ },
+ "assets/players/hugo-grasas/admin-2612.jpg": {
+  "src": "assets/players/hugo-grasas/admin-2612-cut.webp",
+  "w": 681,
+  "h": 818,
+  "edges": "l"
+ },
+ "assets/players/genis-clua/tg-21207.jpg": {
+  "src": "assets/players/genis-clua/tg-21207-cut.webp",
+  "w": 569,
+  "h": 573,
+  "edges": "l"
+ },
+ "assets/players/erik-dominguez/tg-22761.jpg": {
+  "src": "assets/players/erik-dominguez/tg-22761-cut.webp",
+  "w": 760,
+  "h": 753,
+  "edges": ""
+ },
+ "assets/players/byron-mendoza/tg-17976.jpg": {
+  "src": "assets/players/byron-mendoza/tg-17976-cut.webp",
+  "w": 513,
+  "h": 573,
+  "edges": "",
+  "hand": true
+ },
+ "assets/players/artem-rybak/admin-2612.jpg": {
+  "src": "assets/players/artem-rybak/admin-2612-cut.webp",
+  "w": 577,
+  "h": 785,
+  "edges": "l"
+ },
+ "assets/players/dany-freire/tg-22721.jpg": {
+  "src": "assets/players/dany-freire/tg-22721-cut.webp",
+  "w": 792,
+  "h": 732,
+  "edges": ""
+ },
+ "assets/players/noah-garcia/tg-23372.jpg": {
+  "src": "assets/players/noah-garcia/tg-23372-cut.webp",
+  "w": 410,
+  "h": 568,
+  "edges": ""
+ },
+ "assets/players/ruslan-mbe/admin-2612.jpg": {
+  "src": "assets/players/ruslan-mbe/admin-2612-cut.webp",
+  "w": 545,
+  "h": 798,
+  "edges": "l"
+ },
+ "assets/players/ibrahim-babayev/tg-21065.jpg": {
+  "src": "assets/players/ibrahim-babayev/tg-21065-cut.webp",
+  "w": 572,
+  "h": 579,
+  "edges": "l"
+ },
+ "assets/players/victor-lao/tg-23660.jpg": {
+  "src": "assets/players/victor-lao/tg-23660-cut.webp",
+  "w": 502,
+  "h": 589,
+  "edges": ""
+ },
+ "assets/players/lucas-bernal/tg-22914.jpg": {
+  "src": "assets/players/lucas-bernal/tg-22914-cut.webp",
+  "w": 504,
+  "h": 513,
+  "edges": "",
+  "hand": true
+ },
+ "assets/players/mmado-kiita/admin-2612.jpg": {
+  "src": "assets/players/mmado-kiita/admin-2612-cut.webp",
+  "w": 720,
+  "h": 791,
+  "edges": "lr"
+ },
+ "assets/players/alan-guerra/admin-2612.jpg": {
+  "src": "assets/players/alan-guerra/admin-2612-cut.webp",
+  "w": 720,
+  "h": 805,
+  "edges": "lr"
+ },
+ "assets/players/david-moreno/tg-22354.jpg": {
+  "src": "assets/players/david-moreno/tg-22354-cut.webp",
+  "w": 548,
+  "h": 492,
+  "edges": "l",
+  "hand": true
+ },
+ "assets/players/omri-weiss-sharabi/omri-1.webp": {
+  "src": "assets/players/omri-weiss-sharabi/omri-1-cut.webp",
+  "w": 375,
+  "h": 822,
+  "edges": ""
+ },
+ "assets/players/moniro-knda/admin-2612.jpg": {
+  "src": "assets/players/moniro-knda/admin-2612-cut.webp",
+  "w": 635,
+  "h": 822,
+  "edges": "r"
+ },
+ "assets/players/aogo-gldano/admin-2612.jpg": {
+  "src": "assets/players/aogo-gldano/admin-2612-cut.webp",
+  "w": 720,
+  "h": 886,
+  "edges": "lr"
+ },
+ "assets/players/dstini-kosiso/admin-2612.jpg": {
+  "src": "assets/players/dstini-kosiso/admin-2612-cut.webp",
+  "w": 515,
+  "h": 817,
+  "edges": "l"
+ },
+ "assets/players/mado-tonkra/admin-2612.jpg": {
+  "src": "assets/players/mado-tonkra/admin-2612-cut.webp",
+  "w": 549,
+  "h": 881,
+  "edges": ""
+ }
+}
