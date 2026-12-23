@@ -1,6 +1,33 @@
 {
  "_about": "The kind of each news item (transfer, injury, game, quote, promo, general) and, only where the post itself says so, its source and status (official / report / rumour). An item that is not here gets its kind from the words of its post (news_info in build.py).",
  "items": {
+  "24064": {
+   "kind": "general"
+  },
+  "24062": {
+   "kind": "general",
+   "source": "ג׳יי.אן.אס",
+   "status": "report"
+  },
+  "24061": {
+   "kind": "transfer",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
+  },
+  "24060": {
+   "kind": "transfer",
+   "source": "תומאס אנדראו, ספורט",
+   "status": "report"
+  },
+  "24058": {
+   "kind": "general"
+  },
+  "24056": {
+   "kind": "general"
+  },
+  "24053": {
+   "kind": "general"
+  },
   "24052": {
    "kind": "game"
   },
