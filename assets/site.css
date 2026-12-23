@@ -481,7 +481,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .duo-half { display:grid; justify-items:center; gap:2px; padding-inline:16px; text-align:center; color:var(--cream); }
 .duo-half small { font:600 clamp(1.25rem, 1.75vw, 1.75rem)/1.1 var(--body); }
 .duo-half b { font:800 var(--big)/.92 var(--body); letter-spacing:-.01em; }
-.duo-arrow { position:absolute; top:50%; left:50%; z-index:2; translate:-50% -50%; width:clamp(52px, 6vw, 88px); height:auto; overflow:visible;
+.duo-arrow { position:absolute; top:50%; left:50%; z-index:2; translate:-50% -50%; width:clamp(76px, 8.6vw, 130px); height:auto; overflow:visible;
   filter:drop-shadow(0 1px 4px rgb(0 0 0 / .5)) drop-shadow(1px 4px 12px rgb(0 0 0 / .6)); }   /* no outline: a soft, deep shadow lifts it off the shirts */
 .duo figcaption { grid-row:4; z-index:2; padding:8px 16px 14px; text-align:center; font-size:.72rem; line-height:1.4; }
 .duo figcaption a { text-decoration:none; }
@@ -522,7 +522,7 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
   .duo h1 { padding-bottom:clamp(14px, 4vw, 26px); }
   .duo-half { padding-inline:8px; }
   .duo-half small { font-size:clamp(1rem, 4.6vw, 1.9rem); }
-  .duo-arrow { width:clamp(37px, 12.2vw, 80px); }
+  .duo-arrow { width:clamp(52px, 17vw, 118px); }
   .duo figcaption { font-size:.7rem; }
   .win li a { min-height:60px; }
 }
