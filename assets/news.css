@@ -86,6 +86,8 @@
 .nf-pbody h2 { margin:8px 0 4px; font:800 1.85rem/1.22 var(--body); color:var(--cream); text-wrap:balance; }
 .nf-pdate { margin-bottom:18px; font-size:.92rem; color:var(--ink-soft); }
 .nf-ppic { display:block; width:auto; max-width:100%; height:auto; max-height:76dvh; margin:0 auto 14px; border-radius:6px; }
+.nf-gal { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; align-items:start; margin-top:20px; }
+.nf-gal .nf-ppic { width:100%; margin:0; }
 .nf-pcopy { margin-top:18px; } .nf-pcopy p { margin-bottom:1em; font-size:1.1rem; line-height:1.75; color:var(--ink); overflow-wrap:anywhere; }
 .nf-pcopy a { color:inherit; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:4px; }
 .nf-facts { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:10px 18px; margin:22px 0 0; padding-top:18px; border-top:1px solid var(--hair); font-size:.98rem; line-height:1.5; }

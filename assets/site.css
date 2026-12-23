@@ -693,6 +693,8 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .medal img { position:absolute; inset:0; border-radius:50%; }
 .medal img:not([src]), .rphoto img:not([src]) { display:none; }
 .prose::after { content:""; display:block; clear:both; }
+.ngal { clear:both; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap:14px; align-items:start; margin:8px 0 26px; }   /* a news item's other photos */
+.ngal .pfig { float:none; width:auto; margin:0; }
 @media (max-width:760px) { .pfig { float:none; width:min(100%, 300px); margin:0 auto 20px; } }
 
 /* ---------- build your own eleven: a tactics board (lineup.html, the work is in assets/lineup.js) ---------- */

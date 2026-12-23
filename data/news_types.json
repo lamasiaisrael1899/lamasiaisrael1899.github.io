@@ -1,10 +1,30 @@
 {
  "_about": "The kind of each news item (transfer, injury, game, quote, promo, general) and, only where the post itself says so, its source and status (official / report / rumour). An item that is not here gets its kind from the words of its post (news_info in build.py).",
  "items": {
+  "24052": {
+   "kind": "game"
+  },
+  "24051": {
+   "kind": "transfer",
+   "source": "ספורט",
+   "status": "report"
+  },
+  "24050": {
+   "kind": "transfer",
+   "source": "התקשורת באיטליה ובברצלונה",
+   "status": "report"
+  },
+  "24049": {
+   "kind": "injury"
+  },
   "24047": {
    "kind": "injury",
    "status": "report",
    "source": "מונדו דפורטיבו"
+  },
+  "24046": {
+   "kind": "quote",
+   "source": "ז'אומה מארסה"
   },
   "24045": {
    "kind": "transfer",
@@ -33,10 +53,16 @@
    "kind": "quote",
    "source": "חשבון האינסטגרם של ביסוו"
   },
+  "24037": {
+   "kind": "general"
+  },
   "24035": {
    "kind": "transfer",
    "status": "report",
    "source": "SPORT"
+  },
+  "24034": {
+   "kind": "quote"
   },
   "24033": {
    "kind": "general"
@@ -46,8 +72,21 @@
    "status": "report",
    "source": "פראן מרטינס וג'ורדי קרדרו, מונדו דפורטיבו"
   },
+  "24031": {
+   "kind": "general",
+   "source": "טרנספר מרקט"
+  },
   "24030": {
    "kind": "game"
+  },
+  "24023": {
+   "kind": "promo"
+  },
+  "24022": {
+   "kind": "promo"
+  },
+  "24021": {
+   "kind": "general"
   },
   "24020": {
    "kind": "quote"
@@ -60,8 +99,14 @@
   "24014": {
    "kind": "quote"
   },
+  "24012": {
+   "kind": "game"
+  },
   "24011": {
    "kind": "game"
+  },
+  "23989": {
+   "kind": "general"
   },
   "23988": {
    "kind": "game"
@@ -69,7 +114,16 @@
   "23976": {
    "kind": "promo"
   },
+  "23973": {
+   "kind": "game"
+  },
+  "23972": {
+   "kind": "game"
+  },
   "23970": {
+   "kind": "game"
+  },
+  "23967": {
    "kind": "game"
   },
   "23966": {
@@ -83,13 +137,25 @@
   "23961": {
    "kind": "game"
   },
+  "23960": {
+   "kind": "game"
+  },
   "23956": {
    "kind": "quote"
+  },
+  "23954": {
+   "kind": "game"
+  },
+  "23953": {
+   "kind": "game"
   },
   "23952": {
    "kind": "promo",
    "status": "report",
    "source": "ג'ורדי קארדרו, מונדו דפורטיבו"
+  },
+  "23950": {
+   "kind": "general"
   },
   "23949": {
    "kind": "promo",
@@ -110,13 +176,37 @@
    "status": "report",
    "source": "נדב צנציפר, ynet"
   },
+  "23931": {
+   "kind": "promo"
+  },
   "23930": {
    "kind": "game"
+  },
+  "23925": {
+   "kind": "promo"
+  },
+  "23924": {
+   "kind": "promo"
+  },
+  "23922": {
+   "kind": "general"
+  },
+  "23920": {
+   "kind": "transfer",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
   },
   "23919": {
    "kind": "transfer",
    "status": "report",
    "source": "קרלוס מונפור"
+  },
+  "23918": {
+   "kind": "general"
+  },
+  "23917": {
+   "kind": "quote",
+   "source": "פיני בראל, ספורט באיכות גבוהה"
   },
   "23916": {
    "kind": "transfer",
@@ -136,6 +226,15 @@
   "23908": {
    "kind": "game"
   },
+  "23907": {
+   "kind": "promo"
+  },
+  "23906": {
+   "kind": "general"
+  },
+  "23900": {
+   "kind": "game"
+  },
   "23897": {
    "kind": "quote",
    "source": "אלכס דלמס"
@@ -143,7 +242,16 @@
   "23896": {
    "kind": "game"
   },
+  "23895": {
+   "kind": "game"
+  },
+  "23894": {
+   "kind": "quote"
+  },
   "23891": {
+   "kind": "quote"
+  },
+  "23886": {
    "kind": "quote"
   },
   "23885": {
@@ -154,10 +262,27 @@
   "23883": {
    "kind": "general"
   },
+  "23870": {
+   "kind": "general"
+  },
+  "23866": {
+   "kind": "quote",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
+  },
   "23865": {
    "kind": "promo",
    "status": "report",
    "source": "מונדו דפורטיבו"
+  },
+  "23864": {
+   "kind": "promo"
+  },
+  "23863": {
+   "kind": "game"
+  },
+  "23862": {
+   "kind": "promo"
   },
   "23861": {
    "kind": "game"
@@ -181,6 +306,9 @@
   "23846": {
    "kind": "quote"
   },
+  "23845": {
+   "kind": "general"
+  },
   "23843": {
    "kind": "promo"
   },
@@ -196,10 +324,22 @@
   "23801": {
    "kind": "game"
   },
+  "23796": {
+   "kind": "game"
+  },
+  "23795": {
+   "kind": "game"
+  },
+  "23794": {
+   "kind": "game"
+  },
   "23788": {
    "kind": "injury",
    "status": "report",
    "source": "סרג'י קאפדווילה"
+  },
+  "23782": {
+   "kind": "general"
   },
   "23781": {
    "kind": "game"

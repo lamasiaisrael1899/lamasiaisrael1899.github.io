@@ -97,7 +97,9 @@
       navigator.clipboard?.writeText(x.u).then(() => { share.textContent = 'הקישור הועתק'; setTimeout(() => { share.textContent = 'שיתוף'; }, 2000); });
     });
     act.append(share, link('וואטסאפ', `https://wa.me/?text=${encodeURIComponent(`${at.dataset.title} ${x.u}`)}`, true));
-    body.replaceChildren(meta, title, date, ...x.p.map(pic), copy, facts, act);
+    const [lead, ...rest] = x.p.map(pic), more = el('div', 'nf-gal');   // one photo over the words; the others after them
+    more.append(...rest);
+    body.replaceChildren(...[meta, title, date, lead, copy, rest.length && more, facts, act].filter(Boolean));
     body.dataset.kind = at.dataset.kind; body.scrollTop = 0;
     body.classList.remove('is-new'); void body.offsetWidth; body.classList.add('is-new');
     panel.querySelector('.nf-pos').textContent = k < 0 ? '' : `${k + 1} / ${list.length}`;

@@ -2064,18 +2064,20 @@ def all_news():
 
 
 def news_photos(i, r, alt):
-    """The photos of the original post (assets/news/<id>-<n>.jpg, saved by tools/news.py), or nothing."""
+    """The photos of the original post (assets/news/<id>-<n>.jpg, saved by tools/news.py): the first, beside the text, and the others
+    as a row for after it (each "" when there are none)."""
     from PIL import Image
     out = []
     for f in sorted((ROOT / "assets/news").glob(f"{i}-*.jpg")):
         w, h = Image.open(f).size
         out.append(f'<figure class="pfig"><img src="{r}assets/news/{f.name}" width="{w}" height="{h}" alt="{e(alt)}" decoding="async" loading="lazy"></figure>')
-    return "".join(out)
+    return "".join(out[:1]), f'<div class="ngal">{"".join(out[1:])}</div>' if out[1:] else ""
 
 
 def build_news(it):
     """news/<id>.html: one news item, as posted."""
     r = "../"
+    pics = news_photos(it["id"], r, it["title"])
     d = post(it["id"])
     tag_cls = "tag grana" if it["tag"] in ("קבוצה בוגרת", "נבחרות") else "tag"
     more = "".join(f"""<li><a href="{o['id']}.html">
@@ -2093,7 +2095,7 @@ def build_news(it):
 </header>
 <div class="rib alt" aria-hidden="true"></div>
 <div class="band yarn">
-  <div class="wrap prose">{news_photos(it['id'], r, it['title'])}{linkify(paras(it['id']), r)[0]}{tg_link(it['id'])}{related_block([it['id']], r)}{share_bar(f"news/{it['id']}.html", it['title'])}</div>
+  <div class="wrap prose">{pics[0]}{linkify(paras(it['id']), r)[0]}{pics[1]}{tg_link(it['id'])}{related_block([it['id']], r)}{share_bar(f"news/{it['id']}.html", it['title'])}</div>
 </div>
 </article>
 <div class="rib" aria-hidden="true"></div>

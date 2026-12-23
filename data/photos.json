@@ -2246,5 +2246,15 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/24018"
   }
+ ],
+ "hilali": [
+  {
+   "src": "assets/articles/hilali.jpg",
+   "w": 800,
+   "h": 450,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24048"
+  }
  ]
 }
