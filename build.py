@@ -869,11 +869,13 @@ box.hidden=false}})()</script>
 <div class="rib alt" aria-hidden="true"></div>
 """)
 
-    # player of the day: one review a day, the same for everyone that day
+    # player of the day: one review a day, the same for everyone that day; only players who are in one of the club's squads today
     pool = []
     for v in CURRENT[4:]:
-        p = PLAYERS.get(v.get("player"))
-        meta = f"{team_name(p['team'])} · {p['position_he']}" if p else date_he(post(v["id"])["date"])
+        p = REVIEW_PLAYER.get(v["slug"])
+        if not p:   # he has left the club
+            continue
+        meta = " · ".join(x for x in (team_name(p["team"]).split(" (")[0], p.get("position_he") or p.get("pos")) if x)
         pool.append({"n": v["name"], "a": initials(v["name"]), "m": meta,
                      "t": excerpt(opening(v["id"]), 320), "h": f"reviews/{v['slug']}.html", "ph": photo_set(v["slug"], r)})
     first = pool[0]
