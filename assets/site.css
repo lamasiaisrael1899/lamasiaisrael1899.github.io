@@ -472,25 +472,25 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .land .card { min-width:0; min-height:0; border-radius:16px; background:var(--card); overflow:hidden; }
 .land .arrow { flex:none; transition:transform .5s var(--ease); }
 
-.duo { grid-area:duo; display:grid; grid-template:minmax(0, 1fr) auto auto / repeat(2, minmax(0, 1fr)); }
+.duo { position:relative; isolation:isolate; grid-area:duo; display:grid; grid-template:minmax(0, 1fr) auto auto auto / repeat(2, minmax(0, 1fr)); }
 .duo figure, html:not(.js) .duo noscript { display:contents; }
-.duo img { grid-row:1; width:100%; height:100%; object-fit:cover; object-position:50% 0; }
+.duo img { grid-row:1 / -1; min-height:0; width:100%; height:100%; object-fit:cover; object-position:50% 0; }
 .duo .boy > * { grid-column:1; }
 .duo .man > * { grid-column:2; }
-.duo .who { grid-area:1 / 1 / auto / -1; place-self:end center; z-index:1; margin-bottom:-22px; display:flex; align-items:center; gap:10px; min-height:44px; padding:0 20px;
+.duo .who { grid-area:2 / 1 / auto / -1; place-self:end center; z-index:2; margin-bottom:clamp(12px, 1.5vw, 18px); display:flex; align-items:center; gap:10px; min-height:44px; padding:0 20px;
   border-radius:22px; background:var(--cream); color:var(--ground); font-weight:800; text-decoration:none; white-space:nowrap; }
-/* the motto under the two photos: two even columns in two close dark blues (the boy's on the right, the man's on the left),
-   a thin blau and grana line where the photos meet them */
-.land .duo { --duo-a:color-mix(in oklab, var(--blau-deep), #000 24%); --duo-b:color-mix(in oklab, var(--blau-deep), #000 36%);
-  --big:clamp(2.7rem, 4.4vw, 4.5rem); --low:22px; background:linear-gradient(90deg, var(--duo-b) 50%, var(--duo-a) 50%); }
-.duo h1 { position:relative; grid-area:2 / 1 / auto / -1; display:grid; grid-template-columns:1fr 1fr; padding:40px 0 var(--low); font:inherit; line-height:1; }
-.duo h1::before { content:""; position:absolute; inset:0 0 auto; height:6px; background:linear-gradient(#004d98 50%, #a50044 50%); }
-.duo-half { display:grid; justify-items:center; gap:8px; padding-inline:16px; text-align:center; color:var(--cream); }
-.duo-half small { font:600 clamp(1.25rem, 1.75vw, 1.75rem)/1.15 var(--body); }
-.duo-half b { font:800 var(--big)/.95 var(--body); letter-spacing:-.01em; }
-.duo-arrow { position:absolute; left:50%; top:40px; bottom:var(--low); margin-block:auto; translate:-50% 0; width:clamp(58px, 6.6vw, 104px); height:auto; }
-.land .duo:has(figcaption) { --low:10px; }
-.duo figcaption { grid-row:3; padding:8px 16px 14px; text-align:center; font-size:.72rem; line-height:1.4; }
+/* the motto on the two photos themselves: one dark fade rises from the bottom of both, the words stand on it, and the
+   arrow on the seam, half way up, leads from the boy to the man */
+.land .duo { --big:clamp(2.7rem, 4.4vw, 4.5rem); }
+.duo::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(to top, rgb(0 0 0 / .94) 0, rgb(0 0 0 / .86) 14%, rgb(0 0 0 / .56) 29%, rgb(0 0 0 / .2) 44%, transparent 58%); }
+.duo h1 { grid-area:3 / 1 / auto / -1; z-index:2; display:grid; grid-template-columns:1fr 1fr; padding-bottom:clamp(18px, 2vw, 26px); font:inherit; line-height:1; }
+.duo-half { display:grid; justify-items:center; gap:2px; padding-inline:16px; text-align:center; color:var(--cream); }
+.duo-half small { font:600 clamp(1.25rem, 1.75vw, 1.75rem)/1.1 var(--body); }
+.duo-half b { font:800 var(--big)/.92 var(--body); letter-spacing:-.01em; }
+.duo-arrow { position:absolute; top:50%; left:50%; z-index:2; translate:-50% -50%; width:clamp(46px, 5.3vw, 77px); height:auto; overflow:visible; filter:drop-shadow(0 2px 6px rgb(0 0 0 / .45)); }
+.duo-arrow path { stroke:#f3ecdf; stroke-width:3.2; stroke-linejoin:round; paint-order:stroke; }   /* a thin outline: its two colours are also the shirts' */
+.duo figcaption { grid-row:4; z-index:2; padding:8px 16px 14px; text-align:center; font-size:.72rem; line-height:1.4; }
 .duo figcaption a { text-decoration:none; }
 .duo figcaption a:hover { text-decoration:underline; }
 
@@ -524,12 +524,12 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 }
 @media (max-width:900px) {
   .land { grid-template:"duo" auto "reviews" auto "news" auto "bday" auto / minmax(0, 1fr); gap:12px; padding:12px; height:auto; min-height:0; max-height:none; }
-  .duo { grid-template-rows:min(56svh, 64vw) auto auto; }
-  .land .duo { --big:clamp(2.1rem, 10.6vw, 3.8rem); --low:20px; }
-  .duo h1 { padding-top:36px; }
-  .duo-half { gap:5px; padding-inline:8px; }
-  .duo-half small { font-size:clamp(1rem, 4.6vw, 1.6rem); }
-  .duo-arrow { top:36px; width:clamp(40px, 13.4vw, 88px); }
+  .duo { height:min(74svh, 100vw); }
+  .land .duo { --big:clamp(2.1rem, 10.6vw, 4.4rem); }
+  .duo h1 { padding-bottom:clamp(14px, 4vw, 26px); }
+  .duo-half { padding-inline:8px; }
+  .duo-half small { font-size:clamp(1rem, 4.6vw, 1.9rem); }
+  .duo-arrow { width:clamp(32px, 10.7vw, 70px); }
   .duo figcaption { font-size:.7rem; }
   .win li a { min-height:60px; }
 }
