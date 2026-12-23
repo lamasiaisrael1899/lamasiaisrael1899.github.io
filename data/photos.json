@@ -2211,5 +2211,40 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/23485"
   }
+ ],
+ "carles-alena": [
+  {
+   "src": "assets/players/carles-alena/tg-24028.jpg",
+   "w": 639,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24028",
+   "face": [
+    0.36,
+    0.17,
+    0.32
+   ]
+  }
+ ],
+ "perez-brothers": [
+  {
+   "src": "assets/articles/perez-brothers.jpg",
+   "w": 800,
+   "h": 450,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24029"
+  }
+ ],
+ "weekend-results-dec20": [
+  {
+   "src": "assets/articles/weekend-results-dec20.jpg",
+   "w": 600,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24018"
+  }
  ]
 }
