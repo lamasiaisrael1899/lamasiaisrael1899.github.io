@@ -1884,12 +1884,17 @@
  ],
  "מהדי אל-מאימוני": [
   {
-   "src": "assets/players/mahdi-el-maimouni/1.jpg",
-   "w": 200,
-   "h": 200,
+   "src": "assets/players/mahdi-el-maimouni/admin-2612.jpg",
+   "w": 720,
+   "h": 900,
    "artist": "לה מאסיה",
    "license": "טלגרם",
-   "page": "https://africasoccer.com/morocco-mehdi-el-maimouni-barcelona-la-masia-transfer/"
+   "page": "https://t.me/la_masiafcb",
+   "face": [
+    0.5,
+    0.2,
+    0.807
+   ]
   }
  ],
  "zaragoza-four": [

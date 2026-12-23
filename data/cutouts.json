@@ -457,12 +457,6 @@
   "h": 723,
   "edges": "r"
  },
- "assets/players/mahdi-el-maimouni/1.jpg": {
-  "src": "assets/players/mahdi-el-maimouni/1-cut.webp",
-  "w": 161,
-  "h": 179,
-  "edges": "r"
- },
  "assets/players/ignasi-bassas/tg-21472.jpg": {
   "src": "assets/players/ignasi-bassas/tg-21472-cut.webp",
   "w": 430,
@@ -597,6 +591,12 @@
   "src": "assets/players/mado-tonkra/admin-2612-cut.webp",
   "w": 549,
   "h": 881,
+  "edges": ""
+ },
+ "assets/players/mahdi-el-maimouni/admin-2612.jpg": {
+  "src": "assets/players/mahdi-el-maimouni/admin-2612-cut.webp",
+  "w": 464,
+  "h": 832,
   "edges": ""
  }
 }
