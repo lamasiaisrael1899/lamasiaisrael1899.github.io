@@ -481,8 +481,8 @@ table.grid td.name { font-weight:700; white-space:nowrap; }
 .duo-half { display:grid; justify-items:center; gap:2px; padding-inline:16px; text-align:center; color:var(--cream); }
 .duo-half small { font:600 clamp(1.25rem, 1.75vw, 1.75rem)/1.1 var(--body); }
 .duo-half b { font:800 var(--big)/.92 var(--body); letter-spacing:-.01em; }
-.duo-arrow { position:absolute; top:50%; left:50%; z-index:2; translate:-50% -50%; width:clamp(46px, 5.3vw, 77px); height:auto; overflow:visible; filter:drop-shadow(0 2px 6px rgb(0 0 0 / .45)); }
-.duo-arrow path { stroke:#f3ecdf; stroke-width:3.2; stroke-linejoin:round; paint-order:stroke; }   /* a thin outline: its two colours are also the shirts' */
+.duo-arrow { position:absolute; top:50%; left:50%; z-index:2; translate:-50% -50%; width:clamp(46px, 5.3vw, 77px); height:auto; overflow:visible; filter:drop-shadow(0 3px 7px rgb(0 0 0 / .6)); }
+.duo-arrow path { stroke:#000; stroke-width:2.4; stroke-linejoin:round; paint-order:stroke; }   /* a thin outline: its two colours are also the shirts' */
 .duo figcaption { grid-row:4; z-index:2; padding:8px 16px 14px; text-align:center; font-size:.72rem; line-height:1.4; }
 .duo figcaption a { text-decoration:none; }
 .duo figcaption a:hover { text-decoration:underline; }
