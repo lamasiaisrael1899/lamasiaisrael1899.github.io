@@ -78,6 +78,7 @@ from zoneinfo import ZoneInfo
 BUILT = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
 # a version stamp on the stylesheet and script, so a browser fetches them again after every change
 import hashlib
+import html
 ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js", "lineup.js", "extras.js", "intro.js")
                                  if (ROOT / f"assets/{f}").exists())).hexdigest()[:8]
 
@@ -1316,54 +1317,6 @@ def build_review(v):
 
 # ---------------------------------------------------------------- players
 
-def build_player(p):
-    """players/<slug>.html: one player's page: the data, then the channel's words about them."""
-    r = "../"
-    band = "grana" if p["slug"] in ("orian-goren", "omri-weiss-sharabi") else "blau"
-    v = REVIEW_OF.get(p["slug"])
-    if v:   # the opening of their review, and the way to the rest
-        story = (f'<h2 class="knit knit-m">מתוך הסיקור</h2>{paras(v["id"], 2)}'
-                 f'<p class="all"><a href="{r}reviews/{v["slug"]}.html">לסיקור המלא {ARROW}</a></p>')
-    else:
-        i = PICKS["player_posts"][p["slug"]]
-        story = f'<h2 class="knit knit-m">מהערוץ</h2>{paras(i)}{tg_link(i)}'
-    mates = [m for m in D["players"] if m["team"] == p["team"] and m["slug"] != p["slug"]][:4]
-    out = [head(p["name_he"], f"{p['name_he']} ({p['name_lat']}), {p['position_he']} ב{team_name(p['team'])}.", r, path=f"players/{p['slug']}.html", image=first_src(p["slug"]), kind="profile",
-                data=person_ld(PDB_ID[p["slug"]])),
-           topbar(r)]
-    out.append(f"""<main id="main">
-<section class="band {band} page-head player-head">
-  <div class="wrap">
-    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{p['team']}.html">{e(team_name(p['team']))}</a></p>
-    <h1 class="knit knit-xl">{e(p['name_he'])}</h1>
-    <p class="lat" lang="en" dir="ltr" style="text-align:right">{e(p['name_lat'])}</p>
-    {fav_tools(p['slug'], r)}
-  </div>
-</section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band yarn">
-  <div class="wrap prose"><div class="pintro">{player_facts(PDB_ID[p['slug']], r)}{photo(p['slug'], r, p['name_he'])}</div>{story}{timeline(p['name_he'], r)}{share_bar(f"players/{p['slug']}.html", p['name_he'])}</div>
-</section>
-""")
-    mine = {f"players/{p['slug']}.html"} | ({f"reviews/{v['slug']}.html"} if v else set())
-    about = texts_about(mine)
-    if about:
-        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2" aria-labelledby="about-title"><div class="wrap">
-  <h2 class="knit knit-m" id="about-title">כתבות וסיקורים עליו <span class="num">({len(about)})</span></h2>
-  <ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(t)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, t, h, i, _ in about)}</ul>
-</div></section>""")
-    if mates:
-        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2"><div class="wrap">
-  <h2 class="knit knit-m">עוד מ{e(team_name(p['team']))}</h2>
-  <ul class="plates" style="margin-top:20px">{''.join(plate(m, r) for m in mates)}</ul>
-</div></section>""")
-    out.append("</main>")
-    out.append(footer(r))
-    (ROOT / f"players/{p['slug']}.html").write_text("".join(out), encoding="utf-8")
-
-
 # ---------------------------------------------------------------- profiles: a page for every player in players.json
 
 NO_BIRTHDATE = {"omri-weiss-sharabi"}   # kept off his page, as before
@@ -1451,53 +1404,169 @@ def fact_rows(x, r):
     return rows, t
 
 
+# ---- a player's page (assets/player.css, player.js): one template for every player in players.json
+CUTOUTS = json.loads((ROOT / "data/cutouts.json").read_text(encoding="utf-8")) if (ROOT / "data/cutouts.json").exists() else {}
+ARROW_R, ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+
+
+def wide_pic(p, r, ratio, face=None, at=.46):
+    """A photo in a wide frame, filled and never stretched: the crop is set by the face where photos.json marks it (else a
+    little above the middle), so a head is not cut."""
+    vis = (p["w"] / p["h"]) / ratio   # the share of its height that shows
+    y = 0
+    if vis < 1:
+        cy = (p.get("face") or face or (.5, .27))[1]
+        y = max(0, min(1, (cy - vis * at) / (1 - vis)))
+    return (f'<img src="{r + webp_of(p["src"])}" alt="" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async" '
+            f'style="object-position:50% {y * 100:.0f}%" onerror="this.remove()">')
+
+
+def text_photo(href):
+    """The photo of a review, an article or a news item (its page's address), or None."""
+    kind, slug = href[:-5].split("/")
+    if kind == "news":
+        from PIL import Image
+        src = next(iter(sorted((ROOT / "assets/news").glob(f"{slug}-*.jpg"))), None)
+        if not src:
+            return None
+        w, h = Image.open(src).size
+        return {"src": f"assets/news/{src.name}", "w": w, "h": h}
+    ps = PHOTOS.get(rv_key(slug) if kind == "reviews" else slug) or (PHOTOS.get(ARTICLE_PHOTOS.get(slug, "")) if kind == "articles" else None)
+    return max(ps, key=lambda p: p["w"] / p["h"]) if ps else None
+
+
+def person_card(text, r):
+    """One text about the player: its picture (or, with none, its opening words on a plain panel), what it is, the day, the headline."""
+    kind, title, href, i, _ = text
+    p = text_photo(href)
+    tag = next((n["tag"] for n in all_news() if n["id"] == i), kind) if kind == "אקטואליה" else kind
+    pic = wide_pic(p, r, 16 / 9) if p else f'<span class="pp-words">{e(excerpt(" ".join(post(i)["paras"]), 150))}</span>'
+    d = post(i)["date"]
+    return (f'<li><a class="pp-card" href="{r}{href}"><span class="pp-frame{"" if p else " is-text"}">{pic}</span><span class="pp-tag">{e(tag)}</span>'
+            f'<time datetime="{d}">{date_he(d)}</time><strong>{e(title)}</strong></a></li>')
+
+
+def player_path(x, r):
+    """The way through the academy as a line of seasons, oldest first (right to left), this season in gold."""
+    c = career(x["name_he"])
+    if not pdb_by_name(x["name_he"]):   # two players of one name: only what is surely his, this season's team
+        c = [(NOW, x["team"], None)]
+    if not c:
+        return ""
+    seasons = {}   # two teams in one season stand under one point
+    for s, slug, src in c:
+        seasons.setdefault(s, []).append((slug, src))
+    def step(s, slug, src):
+        to = f"{slug}.html" if s == NOW else f"index.html#s{s[:4]}-{slug}"
+        source = f'<a class="pp-src" href="{TG}{src}">מקור</a>' if src else ""
+        return f'<a href="{r}teams/{to}">{e(team_name(slug).split(" (")[0])}</a>{source}'
+    steps = "".join(f'<li{" class=now" if s == NOW else ""}><b class="num" dir="ltr">{s}</b><i></i>{"".join(step(s, *y) for y in ys)}</li>' for s, ys in seasons.items())
+    return (f'<section class="pp-sec" aria-labelledby="path-title"><h2 class="pp-h" id="path-title">המסלול באקדמיה</h2>'
+            f'<div class="pp-scroll"><ol class="pp-path" style="--n:{len(seasons)}">{steps}</ol></div></section>')
+
+
 def build_profile(x):
-    """players/<id>.html for a player without a full page: what the site knows about him, his way through the academy,
-    the review about him (if any) and every text that names him."""
+    """players/<id>.html, the same template for every player: who he is over the Johan Cruyff stadium, with his photo when there is one,
+    and the facts the site holds; the players before and after him in the squad; his seasons, his review, the texts that name him, his team.
+    A part with nothing to show is not drawn at all."""
     r = "../"
     v = review_of_player(x)
     team = "הקבוצה הבוגרת" if x["team"] == "first-team" else team_name(x["team"])
     key = player_photo_key(x)
     lat = x.get("name_lat") or ""
-    pos = x.get("position_he") or x["pos"]
-    desc = f"{x['name_he']}{f' ({lat})' if lat else ''}{f', {pos}' if pos else ''} ב{team}: פרטים, המסלול באקדמיה וכל מה שנכתב עליו באתר."
-    if v:   # the opening of the review, and the way to the rest
-        story = (f'<h2 class="knit knit-m">מתוך הסיקור</h2>{paras(v["id"], 2)}'
-                 f'<p class="all"><a href="{r}reviews/{v["slug"]}.html">לסיקור המלא {ARROW}</a></p>')
-    else:
-        story = ""
     href = f"players/{x['id']}.html"
     title = f"{x['name_he']} ({team})" if not pdb_by_name(x["name_he"]) else x["name_he"]   # two players of one name: the team tells them apart
-    out = [head(title, desc, r, path=href, image=first_src(key) if key else None, kind="profile", data=person_ld(x)), topbar(r, "teams")]
-    out.append(f"""<main id="main">
-<section class="band blau page-head player-head">
-  <div class="wrap">
+    rows, tm = fact_rows(x, r)
+    pos = next((val for k, val in rows if k == "עמדה"), "")
+    desc = f"{x['name_he']}{f' ({lat})' if lat else ''}{f', {html.unescape(pos)}' if pos else ''} ב{team}: פרטים, המסלול באקדמיה וכל מה שנכתב עליו באתר."
+
+    # the facts: the position and the team stand under his name
+    born = x.get("born") or tm.get("born") or ""
+    facts = []
+    for k, val in rows:
+        if k in ("עמדה", "קבוצה"):
+            continue
+        if k == "נולד":
+            facts += [("תאריך לידה", f'<bdi class="num" dir="ltr">{date_he(born)}</bdi>'), ("גיל", f'<span class="num age-of" data-born="{born}">{age_on(born, BUILT)}</span>')]
+        else:
+            facts.append((k, val))
+    # the photo: cut from its background (tools/make_cutouts.py) where that was done, else the photo itself, its edges fading into the stadium
+    shot = credit = ""
+    if key:
+        p = PHOTOS[key][0]
+        cut = CUTOUTS.get(p["src"])
+        cut = None if cut and cut.get("skip") else cut
+        if cut:
+            fade = "".join(f" cut-{s}" for s in cut.get("edges", ""))
+            shot = f'<img class="pp-cut{fade}" src="{r}{cut["src"]}" width="{cut["w"]}" height="{cut["h"]}" style="--h:{cut["h"]}px"'
+        else:
+            shot = f'<img class="pp-raw" src="{r}{webp_of(p["src"])}" width="{p["w"]}" height="{p["h"]}" style="--h:{p["h"]}px"'
+        shot = f'<div class="pp-shot">{shot} alt="{e(x["name_he"])}" fetchpriority="high" onerror="this.closest(\'.pp-hero\').classList.replace(\'has-pic\',\'no-pic\');this.parentNode.remove()"></div>'
+        if p["license"] != "טלגרם":
+            credit = f'צילום: <a href="{e(p["page"])}">{e(p["artist"])}</a> · {e(p["license"])}{" · הרקע הוסר" if cut else ""}'
+    notes = "".join(f"<p>{n}</p>" for n in (e(tm["src"]) if tm.get("src") and facts else "", credit) if n)
+    table = (f'<section class="pp-facts" aria-labelledby="facts-title"><h2 class="pp-h" id="facts-title">פרטי שחקן</h2>'
+             f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{val}</dd></div>" for k, val in facts)}</dl><div class="pp-notes">{notes}</div></section>') if facts else (f'<div class="pp-notes pp-alone">{notes}</div>' if notes else "")
+    role = f'<span class="pp-dot" aria-hidden="true"></span>'.join(y for y in (f"<span>{pos}</span>" if pos else "", f'<a href="{r}teams/{x["team"]}.html">{e(team)}</a>') if y)
+
+    squad = [PDB_ID[m["id"]] for m in squad_of(x["team"]) if m.get("id") in PDB_ID] or [y for y in PDB if y["team"] == x["team"]]
+    at = next((k for k, y in enumerate(squad) if y["id"] == x["id"]), None)
+    turn = ""
+    if at is not None and len(squad) > 1:
+        before, after = squad[at - 1], squad[(at + 1) % len(squad)]
+        turn = (f'<nav class="pp-turn" aria-label="שחקני {e(team)}"><div class="wrap"><a href="{before["id"]}.html" rel="prev" title="{e(before["name_he"])}">{ARROW_R}<span>השחקן הקודם</span></a>'
+                f'<a class="pp-grid" href="{r}teams/{x["team"]}.html" aria-label="לסגל של {e(team)}" title="לסגל של {e(team)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5v5H3zM9.5 3h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zM9.5 9.5h5v5h-5zM16 9.5h5v5h-5zM3 16h5v5H3zM9.5 16h5v5h-5zM16 16h5v5h-5z"/></svg></a>'
+                f'<a href="{after["id"]}.html" rel="next" title="{e(after["name_he"])}"><span>השחקן הבא</span>{ARROW_L}</a></div></nav>')
+
+    story = ""
+    post_id = PICKS["player_posts"].get(x["id"])
+    if v:   # the opening of the review, its picture, and the way to the rest
+        p = text_photo(f"reviews/{v['slug']}.html")
+        story = (f'<section class="pp-sec pp-story{"" if p else " no-pic"}" aria-labelledby="story-title"><div class="pp-copy"><h2 class="pp-h" id="story-title">מתוך הסיקור</h2>{paras(v["id"], 2)}'
+                 f'<a class="pp-go" href="{r}reviews/{v["slug"]}.html">לסיקור המלא {ARROW}</a></div>{f"<div class=pp-frame>{wide_pic(p, r, 16 / 9)}</div>" if p else ""}</section>')
+    elif post_id:   # no review: what the channel wrote about him
+        story = (f'<section class="pp-sec pp-story no-pic" aria-labelledby="story-title"><div class="pp-copy"><h2 class="pp-h" id="story-title">מהערוץ</h2>{paras(post_id)}{tg_link(post_id)}</div></section>')
+
+    texts = [y for y in texts_about({href} | ({f"reviews/{v['slug']}.html"} if v else set())) if not (v and y[2] == f"reviews/{v['slug']}.html")]
+    about = ""
+    if texts:
+        cards = [person_card(y, r) for y in texts]
+        more = f'<button type="button" class="pp-all" aria-expanded="false" aria-controls="pp-rest">לכל הכתבות ({len(texts)}) {ARROW}</button>' if len(texts) > 3 else ""
+        about = (f'<section class="pp-sec" aria-labelledby="about-title"><div class="pp-top"><h2 class="pp-h" id="about-title">כתבות ועדכונים</h2>{more}</div>'
+                 f'<ul class="pp-cards">{"".join(cards[:3])}</ul>{f"<ul class=pp-cards id=pp-rest>{chr(10).join(cards[3:])}</ul>" if more else ""}</section>')
+
+    # four team mates, those after him in the squad, players with a photo first; the others by name
+    ring = squad[at + 1:] + squad[:at] if at is not None else [y for y in squad if y["id"] != x["id"]]
+    four = sorted(ring, key=lambda y: not player_photo_key(y))[:4]
+    def mate(y):
+        k = player_photo_key(y)
+        pic = wide_pic(PHOTOS[k][0], r, 5 / 4, (.5, .3), .37) if k else ""
+        return (f'<li><a class="pp-mate{"" if k else " is-text"}" href="{y["id"]}.html">{pic}<span><strong>{e(y["name_he"])}</strong>{f"<small>{e(y['pos'])}</small>" if y["pos"] else ""}</span></a></li>')
+    mates = ""
+    if four:
+        rest = [y for y in ring if y not in four]
+        others = f'<details class="pp-others"><summary>עוד {len(rest)} שחקנים בקבוצה</summary><ul>{"".join(f"<li><a href={y['id']}.html>{e(y['name_he'])}</a></li>" for y in rest)}</ul></details>' if rest else ""
+        mates = f'<section class="pp-sec" aria-labelledby="mates-title"><h2 class="pp-h" id="mates-title">עוד מ{"קבוצת " if team.startswith("עד ") else ""}{e(team)}</h2><ul class="pp-mates">{"".join(mate(y) for y in four)}</ul>{others}</section>'
+
+    ver = {n: hashlib.sha1((ROOT / f"assets/{n}").read_bytes()).hexdigest()[:8] for n in ("player.css", "player.js")}
+    out = [head(title, desc, r, path=href, image=first_src(key) if key else None, kind="profile", data=person_ld(x),
+                extra=f'\n<link rel="stylesheet" href="{r}assets/player.css?v={ver["player.css"]}">'), topbar(r, "teams")]
+    out.append(f"""<main id="main" class="pp">
+<header class="pp-hero {'has-pic' if shot else 'no-pic'}{'' if facts else ' no-facts'}"><div class="wrap">
+  <div class="pp-id">
     <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a></p>
-    <h1 class="knit knit-xl">{e(x['name_he'])}</h1>
-    {f'<p class="lat" lang="en" dir="ltr" style="text-align:right">{e(lat)}</p>' if lat else ''}
+    <h1{' class="is-long"' if len(x['name_he']) > 13 else ''}>{e(x['name_he'])}</h1>
+    {f'<p class="pp-lat" lang="en" dir="ltr">{e(lat)}</p>' if lat else ''}
+    <p class="pp-role">{role}</p>
     {fav_tools(x['id'], r)}
   </div>
-</section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band yarn">
-  <div class="wrap prose"><div class="pintro">{player_facts(x, r)}{photo(key, r, x['name_he']) if key else ''}</div>{story}{timeline(x['name_he'], r)}{share_bar(href, x['name_he'])}</div>
-</section>
-""")
-    about = [a for a in texts_about({href} | ({f"reviews/{v['slug']}.html"} if v else set())) if not (v and a[2] == f"reviews/{v['slug']}.html")]
-    if about:
-        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2" aria-labelledby="about-title"><div class="wrap">
-  <h2 class="knit knit-m" id="about-title">כתבות ועדכונים שמזכירים אותו <span class="num">({len(about)})</span></h2>
-  <ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(t)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, t, h, i, _ in about)}</ul>
-</div></section>""")
-    mates = [y for y in PDB if y["team"] == x["team"] and y["id"] != x["id"]]
-    if mates:
-        out.append(f"""<div class="rib alt" aria-hidden="true"></div>
-<section class="band yarn2"><div class="wrap">
-  <h2 class="knit knit-m">עוד ב{e(team)}</h2>
-  <ul class="mates">{"".join(f'<li><a href="{y["id"]}.html">{e(y["name_he"])}</a><span>{e(y["pos"])}</span></li>' for y in mates)}</ul>
-</div></section>""")
-    out.append("</main>")
+  {shot}
+  {table}
+</div></header>
+{turn}
+<div class="wrap pp-body">{player_path(x, r)}{story}{about}{mates}{share_bar(href, x['name_he'])}</div>
+</main>
+<script src="{r}assets/player.js?v={ver['player.js']}" defer></script>""")
     out.append(footer(r))
     (ROOT / href).write_text("".join(out), encoding="utf-8")
 
@@ -2792,11 +2861,8 @@ if __name__ == "__main__":
     build_reviews_index()
     for v in REVIEWS:
         build_review(v)
-    for p in D["players"]:
-        build_player(p)
     for x in PDB:
-        if not x.get("page"):
-            build_profile(x)
+        build_profile(x)
     for g, rungs in LADDER:
         for t in rungs:
             build_team_page(g, *t)
