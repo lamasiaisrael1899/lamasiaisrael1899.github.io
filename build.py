@@ -915,7 +915,7 @@ def news_li(it, n, r):
 
 
 def build_articles_index():
-    """articles/index.html, a library: every article, newest first, in one even grid (three a row, two on a tablet,
+    """articles/index.html, a library: every article, newest first, in one even grid (four a row, three or two on a tablet,
     one on a phone); each a 4:5 picture, the headline under it, the date and reading time. The filter bar (team,
     player, month, a search in the headlines) is the same as before (site.js, .lfilter)."""
     r = "../"
@@ -923,7 +923,7 @@ def build_articles_index():
     def item(a, k):
         ids = [a["id"], *a.get("parts", [])]
         pic = article_pic(a, r)
-        lazy = "" if k < 3 else ' loading="lazy"'
+        lazy = "" if k < 4 else ' loading="lazy"'
         if pic and .7 <= pic["w"] / pic["h"] <= .9:   # the channel's own 4:5 (or near it): fills the frame
             img = (f'<span class="al-pic"><img class="al-front al-fill" src="{r + webp_of(pic["s"][len(r):])}" alt="" width="{pic["w"]}" height="{pic["h"]}"{lazy} decoding="async"></span>')
         elif pic:   # another shape: the whole picture in the 4:5 frame, nothing cut; the same picture, soft, fills the rest
