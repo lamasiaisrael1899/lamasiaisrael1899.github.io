@@ -605,9 +605,9 @@ document.querySelectorAll('.fav[data-fav]').forEach(b => {
 // List filters (reviews, articles, news): each select filters by the item's data attribute of its name; an attribute
 // that holds several values (" a b ") matches any of them. The choice stays in the address, so going back keeps it.
 document.querySelectorAll('.lfilter').forEach(f => {
-  const norm = s => (s || '').replace(/['"׳״]/g, '').toLowerCase();
+  const norm = s => (s || '').replace(/['"׳״’‘“”]/g, '').toLowerCase();
   const items = [...document.querySelectorAll(f.dataset.items)], groups = f.dataset.groups ? [...document.querySelectorAll(f.dataset.groups)] : [];
-  const box = f.parentElement, none = box.querySelector('.lnone'), count = box.querySelector('.lf-count'), reset = box.querySelector('.lf-reset');
+  const box = f.closest('[data-filter-box]') || f.parentElement, none = box.querySelector('.lnone'), count = box.querySelector('.lf-count'), reset = box.querySelector('.lf-reset');
   const fields = [...f.elements].filter(x => x.name);
   // a search inside the players' list: typing narrows its choices, by the Hebrew or the Latin name
   const find = f.querySelector('.lf-find'), psel = f.elements.players;
@@ -624,17 +624,18 @@ document.querySelectorAll('.lfilter').forEach(f => {
     let n = 0;
     for (const li of items) {
       const ok = fields.every(x => { const v = x.value, d = li.dataset[x.name] ?? '';
-        if (x.name === 'q') return !v.trim() || norm(li.dataset.title).includes(norm(v).trim());   // a search in the headlines
+        if (x.name === 'q') return !v.trim() || norm(li.dataset.title + ' ' + (li.fullText || '')).includes(norm(v).trim());   // a search in the headlines (and, in the news feed, the texts)
         return !v || d === v || d.includes(` ${v} `); });
       li.hidden = !ok; n += ok;
     }
     groups.forEach(g => { g.hidden = !g.querySelector(f.dataset.items.split(' ').pop() + ':not([hidden])'); });
-    if (none) none.hidden = n > 0;   // only when nothing at all is left
+    if (none) none.hidden = n > 0 || 'loading' in f.dataset;   // only when nothing at all is left
     const active = fields.some(x => x.value.trim());
     if (count) count.textContent = active ? `${n} תוצאות` : `${items.length} פריטים`;
     if (reset) reset.hidden = !active;
     const p = new URLSearchParams(fields.filter(x => x.value).map(x => [x.name, x.value]));
     history.replaceState(history.state, '', (p.toString() ? `?${p}` : location.pathname) + location.hash);
+    f.dispatchEvent(new Event('filtered'));
   }
   f.addEventListener('input', apply); f.addEventListener('submit', ev => ev.preventDefault());
   reset?.addEventListener('click', () => { fields.forEach(x => { x.value = ''; }); if (find) { find.value = ''; [...psel.options].forEach(o => { o.hidden = false; }); } apply(); f.querySelector('select, input')?.focus(); });

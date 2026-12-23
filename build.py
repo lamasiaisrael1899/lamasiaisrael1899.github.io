@@ -429,6 +429,7 @@ def text_filter(items_sel, texts):
     for ids, tag in texts:
         found = mentions(ids)
         teams |= {h[6:-5] for h in found if h.startswith("teams/")}
+        teams |= set(re.search(r'data-teams=" (.*?) "', text_tags(ids, tag))[1].split())   # and the team of a news item's own tag
         players |= {h[8:-5] for h in found if h.startswith("players/")}
         months.add(post(ids[0])["date"][:7])
     names = {f"players/{x['id']}.html": x["name_he"] for x in PDB}
@@ -954,21 +955,121 @@ def build_articles_index():
     (ROOT / "articles/index.html").write_text("".join(out), encoding="utf-8")
 
 
+# ---- the news feed: what kind of update each item is, and where it comes from
+NEWS_TYPES = json.loads((ROOT / "data/news_types.json").read_text(encoding="utf-8"))["items"]
+NEWS_KINDS = {   # key: (name, the icon's path on a 24 grid)
+    "transfer": ("העברות וחוזים", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"),
+    "injury": ("פציעות והחלמה", "M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"),
+    "game": ("משחקים ותוצאות", "M4 6h16v12H4zM12 6v12M4 10h2.5v4H4M20 10h-2.5v4H20"),
+    "quote": ("ראיונות וציטוטים", "M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12.5h5"),
+    "promo": ("קידום שחקנים", "M4 20v-5h5v-5h5V5h6M16 5h4v4"),
+    "general": ("חדשות כלליות", "M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4"),
+}
+NEWS_STATUS = {"official": "הודעה רשמית", "report": "דיווח", "rumour": "שמועה"}
+# for an item added after data/news_types.json was last filled: a kind only where the words are plain, else "general"
+NEWS_WORDS = [("injury", r"פציע|פצוע|נפצע|החלמה|ניתוח|קרע ב"), ("transfer", r"חוזה|חוזהו|חוזים|להחתים|החתמ|השאלה|להשאיל|מעבר ל|סעיף השחרור|מעוניינ"),
+              ("game", r"סיום המשחק|ניצחון|מנצח|מפסיד|תיקו|הוגרל|מחזור"), ("promo", r"הופעת הבכורה|זימון|מתאמן עם הקבוצה הבוגרת|להתאמן עם הקבוצה הבוגרת"),
+              ("quote", r"^[^\n:]{3,60}:\s*[\"'״”“]")]
+
+
+def news_info(it):
+    """An item's kind, and its status and source where the post states them. Never a guess about a source: without one, there is none."""
+    known = NEWS_TYPES.get(str(it["id"]))
+    if known:
+        return known
+    first = it["title"] + "\n" + post(it["id"])["paras"][0]
+    return {"kind": next((k for k, rx in NEWS_WORDS if re.search(rx, first, re.M)), "general")}
+
+
+def news_icon(kind):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{NEWS_KINDS[kind][1]}"/></svg>'
+
+
+def news_thumb(i):
+    """A small copy (240 px wide) of an item's first photo, made once; None for an item with no photo."""
+    from PIL import Image, ImageOps
+    src = next(iter(sorted((ROOT / "assets/news").glob(f"{i}-*.jpg"))), None)
+    if not src:
+        return None
+    small = src.with_name(src.stem + "-s.webp")
+    if not small.exists():
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        im.thumbnail((240, 400))
+        im.save(small, "WEBP", quality=80, method=6)
+    return f"assets/news/{small.name}"
+
+
 def build_news_index():
-    """news/index.html: every short news item, newest first."""
-    r = "../"
+    """news/index.html: the updates as a feed, day by day, newest first: a thin line with an icon for each kind of update,
+    the words, and a small photo where the post has one. A row opens in a side panel (assets/news.js), which reads the full
+    texts from assets/news.json; without JS it leads to the item's own page. Rows after the first ones wait (.nf-later)."""
+    from PIL import Image
+    from itertools import groupby
+    r, first = "../", 20
     items = all_news()
-    out = [head("אקטואליה", "העדכונים הקצרים מלה מאסיה: תוצאות, זימונים, פציעות והעברות, מהחדש לישן.", r, path="news/"), topbar(r, "news")]
-    out.append(f"""<main id="main"><section class="band navy page-head"><div class="wrap">
-  <h1 class="knit knit-xl">אקטואליה</h1>
-</div></section>
-<div class="rib" aria-hidden="true"></div>
-<section class="band yarn"><div class="wrap">
-  {text_filter(".news-all li", [([it["id"]], it["tag"]) for it in items])}
-  <h2 class="sr-only">כל העדכונים</h2>
-  <ul class="news news-all">{"".join(news_li(it, n, r) for n, it in enumerate(items))}</ul>
-</div></section>
-</main>""")
+    days = ["שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
+    names = {x["id"]: x["name_he"] for x in PDB}
+    order = {x["id"]: k for k, x in enumerate(PDB)}
+    texts, feed, k = {}, [], 0
+    for day, group in groupby(items, key=lambda it: post(it["id"])["date"]):
+        rows, start = [], k
+        for it in group:
+            i, info, thumb = it["id"], news_info(it), news_thumb(it["id"])
+            kind, src = info["kind"], info.get("source", "")
+            status = NEWS_STATUS.get(info.get("status"), "")
+            origin = " · ".join(x for x in (status, src) if x)
+            pics = []
+            for f in sorted((ROOT / "assets/news").glob(f"{i}-*.jpg")):
+                w, h = Image.open(f).size
+                pics.append({"s": r + webp_of(f"assets/news/{f.name}"), "w": w, "h": h})
+            who = sorted((h[8:-5] for h in mentions([i]) if h.startswith("players/")), key=lambda p: order.get(p, 9999))
+            texts[i] = {"b": linkify(paras(i), r)[0], "p": pics, "w": [[names[p], f"{r}players/{p}.html"] for p in who if p in names],
+                        "s": src, "st": status, "u": f"{SITE_URL}news/{i}.html", "tg": f"{TG}{i}"}
+            img = f'<img class="nf-thumb" src="{r}{thumb}" alt="" width="80" height="100" loading="{"eager" if k < 4 else "lazy"}" decoding="async">' if thumb else ""
+            rows.append(f'<li class="nf-item{" nf-later" if k >= first else ""}" data-id="{i}" data-kind="{kind}"{text_tags([i], it["tag"])} data-title="{e(it["title"])}">'
+                        f'<a class="nf-row" href="{i}.html"><span class="nf-icon">{news_icon(kind)}</span><span class="nf-text">'
+                        f'<span class="nf-meta"><b>{e(it["tag"])}</b><span class="nf-kind">{NEWS_KINDS[kind][0]}</span>{f"<span class=nf-origin>{e(origin)}</span>" if origin else ""}</span>'
+                        f'<strong class="nf-title">{e(it["title"])}</strong><span class="nf-sum">{e(excerpt(opening(i), 220))}</span></span>{img}'
+                        f'<svg class="nf-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li>')
+            k += 1
+        d = datetime.date.fromisoformat(day)
+        label = ("שבת" if d.weekday() == 5 else f"יום {days[d.weekday()]}") + f", {d.day} ב{HE_MONTHS[d.month - 1]}" + (f" {d.year}" if day[:4] != BUILT[:4] else "")
+        feed.append(f'<section class="nf-day{" nf-later" if start >= first else ""}" aria-labelledby="d{day}"><h2 class="nf-date" id="d{day}"><time datetime="{day}">{label}</time></h2><ol>{"".join(rows)}</ol></section>')
+    blob = json.dumps(texts, ensure_ascii=False, separators=(",", ":"))
+    (ROOT / "assets/news.json").write_text(blob, encoding="utf-8")
+    stamp = lambda b: hashlib.sha1(b).hexdigest()[:8]
+    ver = {f: stamp((ROOT / f"assets/{f}").read_bytes()) for f in ("news.css", "news.js", "news.json")}
+    fields = text_filter(".nf-item", [([it["id"]], it["tag"]) for it in items]).split('aria-label="סינון">', 1)[1].split("</form>", 1)[0]
+    kinds = "".join(f'<button type="button" class="nf-k" data-kind="{key}" aria-pressed="false">{news_icon(key)}<span>{n}</span></button>' for key, (n, _) in NEWS_KINDS.items())
+    opts = "".join(f'<option value="{key}">{n}</option>' for key, (n, _) in NEWS_KINDS.items())
+    ico = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    out = [head("אקטואליה", "העדכונים הקצרים מלה מאסיה: תוצאות, זימונים, פציעות והעברות, מהחדש לישן.", r, path="news/",
+                extra=f'<link rel="stylesheet" href="{r}assets/news.css?v={ver["news.css"]}">'), topbar(r, "news")]
+    out.append(f"""<main id="main" class="nf" data-texts="{r}assets/news.json?v={ver['news.json']}"><div class="wrap nf-wrap" data-filter-box>
+  <h1 class="nf-h1">אקטואליה</h1>
+  <div class="nf-rail">
+    <form class="lfilter nf-form" data-items=".nf-item" data-groups=".nf-day" aria-label="סינון העדכונים">
+      <div class="nf-bar"><label class="nf-q">{ico("M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20")}<input type="search" name="q" placeholder="חיפוש בעדכונים" aria-label="חיפוש בעדכונים" autocomplete="off" enterkeyhint="search"></label>
+        <button type="button" class="nf-more" aria-expanded="false" aria-controls="nf-fields">{ico("M4 7h16M7 12h10M10 17h4")}<span>סינון</span><b hidden></b></button></div>
+      <div class="nf-kinds" role="group" aria-label="סוג העדכון"><button type="button" class="nf-k" data-kind="" aria-pressed="true"><span>הכל</span></button>{kinds}</div>
+      <div class="nf-fields" id="nf-fields">{fields}</div>
+      <select name="kind" hidden aria-hidden="true" tabindex="-1"><option value=""></option>{opts}</select>
+    </form>
+    <p class="lf-status"><span class="lf-count" aria-live="polite"></span> <button type="button" class="lf-reset" hidden>איפוס הסינון</button></p>
+  </div>
+  <div class="nf-feed">
+    <p class="lnone nf-none" hidden>אין פריטים שמתאימים לסינון.</p>
+    {"".join(feed)}
+    <button type="button" class="nf-load" hidden>עדכונים קודמים</button>
+  </div>
+</div>
+<dialog class="nf-panel" id="nf-panel" aria-labelledby="nf-ptitle">
+  <div class="nf-phead"><button type="button" class="nf-pbtn" data-go="-1" aria-label="העדכון הקודם ברשימה">{ico("M9 6l6 6-6 6")}</button><button type="button" class="nf-pbtn" data-go="1" aria-label="העדכון הבא ברשימה">{ico("M15 6l-6 6 6 6")}</button>
+    <span class="nf-pos num" dir="ltr" aria-live="polite"></span><button type="button" class="nf-pbtn nf-close" aria-label="סגירה">{ico("M6 6l12 12M18 6L6 18")}</button></div>
+  <article class="nf-pbody" tabindex="-1"></article>
+</dialog>
+</main>
+<script src="{r}assets/news.js?v={ver['news.js']}" defer></script>""")
     out.append(footer(r))
     (ROOT / "news/index.html").write_text("".join(out), encoding="utf-8")
 

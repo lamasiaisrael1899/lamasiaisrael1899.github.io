@@ -1,0 +1,242 @@
+{
+ "_about": "The kind of each news item (transfer, injury, game, quote, promo, general) and, only where the post itself says so, its source and status (official / report / rumour). An item that is not here gets its kind from the words of its post (news_info in build.py).",
+ "items": {
+  "24047": {
+   "kind": "injury",
+   "status": "report",
+   "source": "מונדו דפורטיבו"
+  },
+  "24045": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "מתאו מורטו"
+  },
+  "24044": {
+   "kind": "quote",
+   "source": "ז'אומה מארסה"
+  },
+  "24042": {
+   "kind": "transfer",
+   "status": "official",
+   "source": "פיפ״א"
+  },
+  "24041": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "הקטור גומס"
+  },
+  "24040": {
+   "kind": "general",
+   "source": "טרנספרמרקט"
+  },
+  "24039": {
+   "kind": "quote",
+   "source": "חשבון האינסטגרם של ביסוו"
+  },
+  "24035": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "SPORT"
+  },
+  "24033": {
+   "kind": "general"
+  },
+  "24032": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "פראן מרטינס וג'ורדי קרדרו, מונדו דפורטיבו"
+  },
+  "24030": {
+   "kind": "game"
+  },
+  "24020": {
+   "kind": "quote"
+  },
+  "24019": {
+   "kind": "quote",
+   "status": "report",
+   "source": "סרג'י קאפדווילה"
+  },
+  "24014": {
+   "kind": "quote"
+  },
+  "24011": {
+   "kind": "game"
+  },
+  "23988": {
+   "kind": "game"
+  },
+  "23976": {
+   "kind": "promo"
+  },
+  "23970": {
+   "kind": "game"
+  },
+  "23966": {
+   "kind": "game",
+   "status": "report",
+   "source": "סרג'י קאפדווילה"
+  },
+  "23962": {
+   "kind": "game"
+  },
+  "23961": {
+   "kind": "game"
+  },
+  "23956": {
+   "kind": "quote"
+  },
+  "23952": {
+   "kind": "promo",
+   "status": "report",
+   "source": "ג'ורדי קארדרו, מונדו דפורטיבו"
+  },
+  "23949": {
+   "kind": "promo",
+   "status": "report",
+   "source": "SPORT"
+  },
+  "23947": {
+   "kind": "general"
+  },
+  "23946": {
+   "kind": "injury"
+  },
+  "23943": {
+   "kind": "promo"
+  },
+  "23939": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "נדב צנציפר, ynet"
+  },
+  "23930": {
+   "kind": "game"
+  },
+  "23919": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "קרלוס מונפור"
+  },
+  "23916": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "סרג'י קאפדווילה"
+  },
+  "23912": {
+   "kind": "promo",
+   "status": "report",
+   "source": "חואן חימנס"
+  },
+  "23911": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "חואן חימנס, AS"
+  },
+  "23908": {
+   "kind": "game"
+  },
+  "23897": {
+   "kind": "quote",
+   "source": "אלכס דלמס"
+  },
+  "23896": {
+   "kind": "game"
+  },
+  "23891": {
+   "kind": "quote"
+  },
+  "23885": {
+   "kind": "promo",
+   "status": "report",
+   "source": "סרג'י קאפדווילה"
+  },
+  "23883": {
+   "kind": "general"
+  },
+  "23865": {
+   "kind": "promo",
+   "status": "report",
+   "source": "מונדו דפורטיבו"
+  },
+  "23861": {
+   "kind": "game"
+  },
+  "23856": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "AfricaFoot"
+  },
+  "23854": {
+   "kind": "general",
+   "status": "report",
+   "source": "ג'ורדי חיל"
+  },
+  "23850": {
+   "kind": "promo"
+  },
+  "23849": {
+   "kind": "game"
+  },
+  "23846": {
+   "kind": "quote"
+  },
+  "23843": {
+   "kind": "promo"
+  },
+  "23838": {
+   "kind": "promo"
+  },
+  "23834": {
+   "kind": "game"
+  },
+  "23827": {
+   "kind": "game"
+  },
+  "23801": {
+   "kind": "game"
+  },
+  "23788": {
+   "kind": "injury",
+   "status": "report",
+   "source": "סרג'י קאפדווילה"
+  },
+  "23781": {
+   "kind": "game"
+  },
+  "23778": {
+   "kind": "promo"
+  },
+  "23774": {
+   "kind": "transfer"
+  },
+  "23770": {
+   "kind": "promo",
+   "status": "report",
+   "source": "פרננדו פולו"
+  },
+  "23767": {
+   "kind": "general"
+  },
+  "23733": {
+   "kind": "transfer",
+   "status": "report",
+   "source": "קרלוס מונפור"
+  },
+  "23728": {
+   "kind": "game"
+  },
+  "23702": {
+   "kind": "quote",
+   "status": "report",
+   "source": "סרג'י קאפדווילה"
+  },
+  "23559": {
+   "kind": "quote",
+   "source": "ז'אומה מארסט"
+  },
+  "23558": {
+   "kind": "promo"
+  }
+ }
+}
