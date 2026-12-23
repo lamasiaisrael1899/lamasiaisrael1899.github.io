@@ -1436,7 +1436,7 @@ def text_photo(href, ratio=16 / 9):
 
 
 def person_card(text, r):
-    """One text about the player: its picture (or, with none, its opening words on a plain panel), what it is, the day, the headline."""
+    """One text about the player: its picture (or, with none, the page's logo, as on the articles page), what it is, the day, the headline."""
     kind, title, href, i, _ = text
     p = text_photo(href, .8)
     tag = next((n["tag"] for n in all_news() if n["id"] == i), kind) if kind == "אקטואליה" else kind
@@ -1446,9 +1446,9 @@ def person_card(text, r):
         img = f'src="{r + webp_of(p["src"])}" alt="" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async" onerror="this.remove()"'
         pic = f'<img class="pp-back" {img} aria-hidden="true"><img class="pp-whole" {img}>'
     else:
-        pic = f'<span class="pp-words">{e(excerpt(" ".join(" ".join(post(i)["paras"]).split()), 150))}</span>'
+        pic = f'<img class="pp-logo" src="{r}assets/logo/full-hd.webp" alt="" width="564" height="640" loading="lazy" decoding="async">'
     d = post(i)["date"]
-    return (f'<li><a class="pp-card" href="{r}{href}"><span class="pp-frame{"" if p else " is-text"}">{pic}</span><span class="pp-tag">{e(tag)}</span>'
+    return (f'<li><a class="pp-card" href="{r}{href}"><span class="pp-frame{"" if p else " is-logo"}">{pic}</span><span class="pp-tag">{e(tag)}</span>'
             f'<time datetime="{d}">{date_he(d)}</time><strong>{e(title)}</strong></a></li>')
 
 

@@ -116,8 +116,8 @@
 .pp-card strong { margin-top:3px; font:700 1.28rem/1.32 var(--body); text-wrap:pretty; overflow-wrap:break-word; }
 .pp-card .pp-frame { aspect-ratio:4 / 5; }
 .pp-frame .pp-whole { object-fit:contain; } .pp-frame .pp-back { filter:blur(22px) brightness(.55); transform:scale(1.2); }
-.pp-frame.is-text { display:grid; align-content:center; padding:18px 22px; border-inline-start:3px solid var(--bar); }
-.pp-words { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:9; overflow:hidden; font-size:1.06rem; line-height:1.6; color:var(--cream); }
+.pp-frame.is-logo { background:linear-gradient(90deg, var(--blau) 0 50%, var(--grana) 50% 100%); }
+.pp-frame .pp-logo { inset:0; margin:auto; width:62%; height:auto; object-fit:contain; filter:drop-shadow(0 6px 14px rgb(0 0 0 / .45)); }   /* no picture: as on the articles page */
 
 /* his team */
 .pp-mates { list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin:0; padding:0; }
@@ -160,6 +160,6 @@
   .pp-turn .wrap { min-height:58px; } .pp-turn a { gap:9px; font-size:1.04rem; }
   .pp-path { min-width:calc(var(--n) * 104px); } .pp-path b { font-size:1.12rem; } .pp-path li + li::before { top:calc(1.12rem * 1.2 + 19px); } .pp-path a { font-size:1.06rem; }
   .pp-story { grid-template-columns:minmax(0, 1fr); } .pp-copy p { font-size:1.14rem; } .pp-go { width:100%; justify-content:center; }
-  .pp-cards { gap:22px 12px; } .pp-card strong { font-size:1.12rem; } .pp-frame.is-text { padding:12px 14px; } .pp-words { font-size:.98rem; -webkit-line-clamp:8; }
+  .pp-cards { gap:22px 12px; } .pp-card strong { font-size:1.12rem; }
   .pp-mates { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } .pp-mate { aspect-ratio:1; }
 }
