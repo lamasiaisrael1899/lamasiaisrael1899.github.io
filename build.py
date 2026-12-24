@@ -1520,7 +1520,7 @@ def build_profile(x):
                 f'<a class="pp-grid" href="{r}teams/{x["team"]}.html" aria-label="לסגל של {e(team)}" title="לסגל של {e(team)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5v5H3zM9.5 3h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zM9.5 9.5h5v5h-5zM16 9.5h5v5h-5zM3 16h5v5H3zM9.5 16h5v5h-5zM16 16h5v5h-5z"/></svg></a>'
                 f'<a href="{after["id"]}.html" rel="next"><span><small>השחקן הבא</small><b>{e(after["name_he"])}</b></span>{ARROW_L}</a></div></nav>')
     table = (f'<section class="pp-facts" aria-labelledby="facts-title"><div class="pp-bar"><h2 id="facts-title">פרטי שחקן</h2>{choose}</div>'
-             f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{val}</dd></div>" for k, val in facts)}</dl><div class="pp-under"><div class="pp-notes">{notes}</div>{fav_tools(x["id"], r)}</div></section>')
+             f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{val}</dd></div>" for k, val in facts)}</dl><div class="pp-under">{f"<div class=pp-notes>{notes}</div>" if notes else ""}{fav_tools(x["id"], r)}</div></section>')
 
     story = ""
     post_id = PICKS["player_posts"].get(x["id"])
@@ -1556,7 +1556,7 @@ def build_profile(x):
     out = [head(title, desc, r, path=href, image=first_src(key) if key else None, kind="profile", data=person_ld(x),
                 extra=f'\n<link rel="stylesheet" href="{r}assets/player.css?v={ver["player.css"]}">'), topbar(r, "teams")]
     out.append(f"""<main id="main" class="pp">
-<header class="pp-hero {'has-pic' if shot else 'no-pic'}"><div class="wrap">
+<header class="pp-hero {'has-pic' if shot else 'no-pic'}" style="--rows:{len(facts)}"><div class="wrap">
   <div class="pp-id">
     <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a> / <span aria-current="page">{e(x['name_he'])}</span></p>
     <div class="pp-name"><img src="{r}assets/il-fcb.webp" alt="" width="81" height="83">
