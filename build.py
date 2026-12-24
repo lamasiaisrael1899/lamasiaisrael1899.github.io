@@ -1486,12 +1486,9 @@ def build_profile(x):
     pos = next((val for k, val in rows if k == "עמדה"), "")
     desc = f"{x['name_he']}{f' ({lat})' if lat else ''}{f', {html.unescape(pos)}' if pos else ''} ב{team}: פרטים, המסלול באקדמיה וכל מה שנכתב עליו באתר."
 
-    # the facts: the position and the team stand under his name
     born = x.get("born") or tm.get("born") or ""
     facts = []
     for k, val in rows:
-        if k in ("עמדה", "קבוצה"):
-            continue
         if k == "נולד":
             facts += [("תאריך לידה", f'<bdi class="num" dir="ltr">{date_he(born)}</bdi>'), ("גיל", f'<span class="num age-of" data-born="{born}">{age_on(born, BUILT)}</span>')]
         else:
@@ -1510,19 +1507,20 @@ def build_profile(x):
         shot = f'<div class="pp-shot">{shot} alt="{e(x["name_he"])}" fetchpriority="high" onerror="this.closest(\'.pp-hero\').classList.replace(\'has-pic\',\'no-pic\');this.parentNode.remove()"></div>'
         if p["license"] != "טלגרם":
             credit = f'צילום: <a href="{e(p["page"])}">{e(p["artist"])}</a> · {e(p["license"])}{" · הרקע הוסר" if cut else ""}'
-    notes = "".join(f"<p>{n}</p>" for n in (e(tm["src"]) if tm.get("src") and facts else "", credit) if n)
-    table = (f'<section class="pp-facts" aria-labelledby="facts-title"><h2 class="pp-h" id="facts-title">פרטי שחקן</h2>'
-             f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{val}</dd></div>" for k, val in facts)}</dl><div class="pp-notes">{notes}</div></section>') if facts else (f'<div class="pp-notes pp-alone">{notes}</div>' if notes else "")
-    role = f'<span class="pp-dot" aria-hidden="true"></span>'.join(y for y in (f"<span>{pos}</span>" if pos else "", f'<a href="{r}teams/{x["team"]}.html">{e(team)}</a>') if y)
+    notes = "".join(f"<p>{n}</p>" for n in (e(tm["src"]) if tm.get("src") else "", credit) if n)
 
     squad = [PDB_ID[m["id"]] for m in squad_of(x["team"]) if m.get("id") in PDB_ID] or [y for y in PDB if y["team"] == x["team"]]
     at = next((k for k, y in enumerate(squad) if y["id"] == x["id"]), None)
-    turn = ""
+    choose = turn = ""
     if at is not None and len(squad) > 1:
+        choose = (f'<details class="pp-choose"><summary>בחר שחקן<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><ul>'
+                  + "".join(f'<li><a href="{y["id"]}.html"{" aria-current=page" if y is x or y["id"] == x["id"] else ""}><span>{e(y["name_he"])}</span><small>{e(y["pos"])}</small></a></li>' for y in squad) + "</ul></details>")
         before, after = squad[at - 1], squad[(at + 1) % len(squad)]
-        turn = (f'<nav class="pp-turn" aria-label="שחקני {e(team)}"><div class="wrap"><a href="{before["id"]}.html" rel="prev" title="{e(before["name_he"])}">{ARROW_R}<span>השחקן הקודם</span></a>'
+        turn = (f'<nav class="pp-turn" aria-label="שחקני {e(team)}"><div class="wrap"><a href="{before["id"]}.html" rel="prev">{ARROW_R}<span><small>השחקן הקודם</small><b>{e(before["name_he"])}</b></span></a>'
                 f'<a class="pp-grid" href="{r}teams/{x["team"]}.html" aria-label="לסגל של {e(team)}" title="לסגל של {e(team)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5v5H3zM9.5 3h5v5h-5zM16 3h5v5h-5zM3 9.5h5v5H3zM9.5 9.5h5v5h-5zM16 9.5h5v5h-5zM3 16h5v5H3zM9.5 16h5v5h-5zM16 16h5v5h-5z"/></svg></a>'
-                f'<a href="{after["id"]}.html" rel="next" title="{e(after["name_he"])}"><span>השחקן הבא</span>{ARROW_L}</a></div></nav>')
+                f'<a href="{after["id"]}.html" rel="next"><span><small>השחקן הבא</small><b>{e(after["name_he"])}</b></span>{ARROW_L}</a></div></nav>')
+    table = (f'<section class="pp-facts" aria-labelledby="facts-title"><div class="pp-bar"><h2 id="facts-title">פרטי שחקן</h2>{choose}</div>'
+             f'<dl>{"".join(f"<div><dt>{k}</dt><dd>{val}</dd></div>" for k, val in facts)}</dl><div class="pp-under"><div class="pp-notes">{notes}</div>{fav_tools(x["id"], r)}</div></section>')
 
     story = ""
     post_id = PICKS["player_posts"].get(x["id"])
@@ -1558,13 +1556,13 @@ def build_profile(x):
     out = [head(title, desc, r, path=href, image=first_src(key) if key else None, kind="profile", data=person_ld(x),
                 extra=f'\n<link rel="stylesheet" href="{r}assets/player.css?v={ver["player.css"]}">'), topbar(r, "teams")]
     out.append(f"""<main id="main" class="pp">
-<header class="pp-hero {'has-pic' if shot else 'no-pic'}{'' if facts else ' no-facts'}"><div class="wrap">
+<header class="pp-hero {'has-pic' if shot else 'no-pic'}"><div class="wrap">
   <div class="pp-id">
-    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a></p>
-    <h1{' class="is-long"' if len(x['name_he']) > 13 else ''}>{e(x['name_he'])}</h1>
-    {f'<p class="pp-lat" lang="en" dir="ltr">{e(lat)}</p>' if lat else ''}
-    <p class="pp-role">{role}</p>
-    {fav_tools(x['id'], r)}
+    <p class="crumbs"><a href="{r}teams/index.html">קבוצות</a> / <a href="{r}teams/{x['team']}.html">{e(team)}</a> / <span aria-current="page">{e(x['name_he'])}</span></p>
+    <div class="pp-name"><img src="{r}assets/il-fcb.webp" alt="" width="81" height="83">
+      <h1{' class="is-long"' if len(x['name_he']) > 13 else ''}>{e(x['name_he'])}</h1>
+      <p class="pp-role">{pos or e(team)}</p>
+      {f'<p class="pp-lat" lang="en" dir="ltr">{e(lat)}</p>' if lat else ''}</div>
   </div>
   {shot}
   {table}
