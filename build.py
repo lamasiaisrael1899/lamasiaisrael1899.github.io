@@ -718,6 +718,17 @@ def games_list(games, li, r, more):
     return out
 
 
+def next_games(games, r, show=5):
+    """A team's coming games: the nearest ones, and the rest of the season behind an arrow."""
+    top, rest = (games, []) if len(games) <= show + 1 else (games[:show], games[show:])
+    out = f'<ul class="results">{"".join(upcoming_li(x, r) for x in top)}</ul>'
+    if rest:
+        out += (f'<details class="more-games"><summary><span>כל המשחקים עד סוף העונה <span class="num">({len(rest)})</span></span>'
+                f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>'
+                f'<ul class="results">{"".join(upcoming_li(x, r) for x in rest)}</ul></details>')
+    return out
+
+
 def result_li(x, r):
     """A played game as a scoreboard line: our team, the score in the middle, the opponent; under it the date, the
     competition and the sources. The result (win, draw, loss) is its own small tag beside the line, apart from the names."""
@@ -1677,7 +1688,7 @@ def build_team_page(group, slug, name, lat, age, coach, src):
 <section class="band navy" aria-labelledby="games-title"><div class="wrap">
   <h2 class="knit knit-l" id="games-title">משחקים</h2>
   <div class="games">
-    {f'<div><h3 class="knit knit-m">המשחקים הבאים</h3><ul class="results">{"".join(upcoming_li(x, r) for x in nxt)}</ul></div>' if nxt else ''}
+    {f'<div><h3 class="knit knit-m">המשחקים הבאים</h3>{next_games(nxt, r)}</div>' if nxt else ''}
     {f'<div><h3 class="knit knit-m">תוצאות אחרונות</h3><ul class="results">{"".join(result_li(x, r) for x in res[:6])}</ul></div>' if res else ''}
   </div>
 </div></section>""")

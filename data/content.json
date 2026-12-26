@@ -1368,6 +1368,26 @@
       "source": 24052
     },
     {
+      "date": "2027-01-09",
+      "time": "17:00",
+      "team": "barca-atletic",
+      "opponent_he": "אוסאסונה ב'",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "12:00",
+      "team": "juvenil-a",
+      "opponent_he": "ווסקה",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
       "date": "2027-01-16",
       "date_he": "16 או 17 בינואר 2027",
       "team": "juvenil-a",
@@ -1377,6 +1397,56 @@
       "source": 24030
     },
     {
+      "date": "2027-01-17",
+      "time": "17:30",
+      "team": "barca-atletic",
+      "opponent_he": "SD לוגרונייס",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-01-24",
+      "team": "barca-atletic",
+      "opponent_he": "מנרסה",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-01-24",
+      "team": "juvenil-a",
+      "opponent_he": "מונטקרלו",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-01-31",
+      "team": "barca-atletic",
+      "opponent_he": "פניה ספורט",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-01-31",
+      "team": "juvenil-a",
+      "opponent_he": "ז'ימנסטיק מנרסה",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
       "date": "2027-02-02",
       "date_he": "2 או 3 בפברואר 2027",
       "team": "juvenil-a",
@@ -1384,6 +1454,266 @@
       "comp": "ליגת האלופות לנוער, שלב 32 האחרונות",
       "note_he": "משחק אחד, בחוץ",
       "source": 23781
+    },
+    {
+      "date": "2027-02-06",
+      "team": "barca-atletic",
+      "opponent_he": "ברבסטרו",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-02-07",
+      "team": "juvenil-a",
+      "opponent_he": "סבאדל",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-02-14",
+      "team": "barca-atletic",
+      "opponent_he": "ארנדו",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-02-14",
+      "team": "juvenil-a",
+      "opponent_he": "רסינג סראגוסה",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-02-21",
+      "team": "barca-atletic",
+      "opponent_he": "ראוס",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-02-21",
+      "team": "juvenil-a",
+      "opponent_he": "אתלטיקו מונסון",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-02-28",
+      "team": "barca-atletic",
+      "opponent_he": "אספניול ב'",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-02-28",
+      "team": "juvenil-a",
+      "opponent_he": "אוסאסונה",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-03-07",
+      "team": "barca-atletic",
+      "opponent_he": "אברו",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-03-07",
+      "team": "juvenil-a",
+      "opponent_he": "סראגוסה",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-03-14",
+      "team": "barca-atletic",
+      "opponent_he": "אוסאסונה ב'",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-03-14",
+      "team": "juvenil-a",
+      "opponent_he": "סנט אנדראו",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-03-21",
+      "team": "barca-atletic",
+      "opponent_he": "קלמוצ'ה",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-03-21",
+      "team": "juvenil-a",
+      "opponent_he": "בדלונה",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-03-28",
+      "team": "barca-atletic",
+      "opponent_he": "טרסה",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-04-04",
+      "team": "barca-atletic",
+      "opponent_he": "אולוט",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-04-04",
+      "team": "juvenil-a",
+      "opponent_he": "אוברנה",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-04-11",
+      "team": "barca-atletic",
+      "opponent_he": "ג'ירונה ב'",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-04-11",
+      "team": "juvenil-a",
+      "opponent_he": "דאם",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-04-18",
+      "team": "barca-atletic",
+      "opponent_he": "UD לוגרונייס ב'",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-04-18",
+      "team": "juvenil-a",
+      "opponent_he": "ג'ירונה",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-04-25",
+      "team": "barca-atletic",
+      "opponent_he": "נאחרה",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-04-25",
+      "team": "juvenil-a",
+      "opponent_he": "ואייה דה ארנגורן",
+      "home": false,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-05-02",
+      "team": "barca-atletic",
+      "opponent_he": "טודלאנו",
+      "home": true,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
+    },
+    {
+      "date": "2027-05-02",
+      "team": "juvenil-a",
+      "opponent_he": "אספניול",
+      "home": true,
+      "comp": "ליגת הכבוד, בית 3",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/football/juvenil-a/calendario"
+    },
+    {
+      "date": "2027-05-09",
+      "team": "barca-atletic",
+      "opponent_he": "אוטבו",
+      "home": false,
+      "comp": "סגונדה פדרסיון, בית 2",
+      "note_he": "השעה טרם נקבעה",
+      "source_he": "האתר של בארסה",
+      "source_url": "https://www.fcbarcelona.es/es/futbol/barca-atletic/calendario"
     }
   ],
   "transfer_windows": [

@@ -69,6 +69,8 @@ def page(before=None):
 
 
 def fetch():
+    # the club's calendars of Barça Atlètic and Juvenil A come in with every refresh
+    subprocess.run([sys.executable, "-I", "-X", "utf8", str(Path(__file__).resolve().parent / "fixtures.py")])
     last = load(STATE, {})["last"]
     posts, before = {}, None
     for _ in range(30):
