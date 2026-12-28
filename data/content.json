@@ -1125,6 +1125,46 @@
   ],
   "results": [
     {
+      "date": "2026-12-28",
+      "time": "19:30",
+      "team": "infantil-b",
+      "opponent_he": "פ.ס.ז'",
+      "score": "1-2",
+      "comp": "טורניר חג המולד LaLiga FC Futures, רבע הגמר",
+      "source": 24162,
+      "scorers_he": "דסטיני קוסיסו"
+    },
+    {
+      "date": "2026-12-28",
+      "time": "14:00",
+      "team": "infantil-b",
+      "opponent_he": "אספניול",
+      "score": "1-4",
+      "comp": "טורניר חג המולד LaLiga FC Futures, בית ג'",
+      "source": 24146,
+      "scorers_he": "דנזל וינטר"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "20:30",
+      "team": "infantil-b",
+      "opponent_he": "באייר לברקוזן",
+      "score": "6-0",
+      "comp": "טורניר חג המולד LaLiga FC Futures, בית ג'",
+      "source": 24130,
+      "scorers_he": "דסטיני קוסיסו (2), דנזל וינטר (2), מרקו מוליקה, הוגו גלדאנו"
+    },
+    {
+      "date": "2026-12-27",
+      "time": "13:30",
+      "team": "infantil-b",
+      "opponent_he": "אלצ'ה",
+      "score": "3-0",
+      "comp": "טורניר חג המולד LaLiga FC Futures, בית ג'",
+      "source": 24115,
+      "scorers_he": "דסטיני קוסיסו, בארקה סייף מפאנדה, מרקו מוליקה"
+    },
+    {
       "date": "2026-12-20",
       "time": "18:30",
       "team": "u9-a",
@@ -1339,33 +1379,6 @@
       "opponent_he": "מרטורל",
       "home": false,
       "comp": "פרפרנטה קטלאנית, מחזור 13"
-    },
-    {
-      "date": "2026-12-27",
-      "time": "14:30",
-      "team": "infantil-b",
-      "opponent_he": "אלצ'ה",
-      "comp": "טורניר חג המולד LaLiga FC Futures, בית ג'",
-      "note_he": "בגראן קנריה",
-      "source": 24052
-    },
-    {
-      "date": "2026-12-27",
-      "time": "21:30",
-      "team": "infantil-b",
-      "opponent_he": "באייר לברקוזן",
-      "comp": "טורניר חג המולד LaLiga FC Futures, בית ג'",
-      "note_he": "בגראן קנריה",
-      "source": 24052
-    },
-    {
-      "date": "2026-12-28",
-      "time": "15:00",
-      "team": "infantil-b",
-      "opponent_he": "אספניול",
-      "comp": "טורניר חג המולד LaLiga FC Futures, בית ג'",
-      "note_he": "בגראן קנריה",
-      "source": 24052
     },
     {
       "date": "2027-01-09",

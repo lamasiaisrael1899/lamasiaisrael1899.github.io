@@ -1,6 +1,118 @@
 {
  "_about": "The kind of each news item (transfer, injury, game, quote, promo, general) and, only where the post itself says so, its source and status (official / report / rumour). An item that is not here gets its kind from the words of its post (news_info in build.py).",
  "items": {
+  "24165": {
+   "kind": "transfer",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
+  },
+  "24162": {
+   "kind": "game"
+  },
+  "24152": {
+   "kind": "general"
+  },
+  "24150": {
+   "kind": "transfer",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
+  },
+  "24149": {
+   "kind": "transfer",
+   "source": "אלברט גארסיה, SPORT",
+   "status": "report"
+  },
+  "24146": {
+   "kind": "game"
+  },
+  "24138": {
+   "kind": "game"
+  },
+  "24136": {
+   "kind": "promo",
+   "source": "ספורט",
+   "status": "report"
+  },
+  "24132": {
+   "kind": "general",
+   "source": "ההתאחדות המצרית, Foot Mercato"
+  },
+  "24130": {
+   "kind": "game"
+  },
+  "24120": {
+   "kind": "quote",
+   "source": "צ'אבי אספינוסה, SPORT"
+  },
+  "24118": {
+   "kind": "general"
+  },
+  "24115": {
+   "kind": "game"
+  },
+  "24101": {
+   "kind": "game"
+  },
+  "24100": {
+   "kind": "injury",
+   "source": "סרג'י קאפדווילה, SPORT",
+   "status": "report"
+  },
+  "24098": {
+   "kind": "general"
+  },
+  "24096": {
+   "kind": "general"
+  },
+  "24093": {
+   "kind": "general"
+  },
+  "24091": {
+   "kind": "injury"
+  },
+  "24090": {
+   "kind": "transfer",
+   "source": "פאבריציו רומאנו ורוג'ר טוריו",
+   "status": "report"
+  },
+  "24089": {
+   "kind": "general",
+   "source": "SPORT",
+   "status": "report"
+  },
+  "24087": {
+   "kind": "transfer",
+   "source": "ספורט",
+   "status": "report"
+  },
+  "24085": {
+   "kind": "promo",
+   "source": "התקשורת בספרד ובאקוודור",
+   "status": "report"
+  },
+  "24084": {
+   "kind": "transfer",
+   "source": "ספורט ואפריקה פוט",
+   "status": "report"
+  },
+  "24082": {
+   "kind": "general"
+  },
+  "24080": {
+   "kind": "transfer",
+   "source": "אל אובסרבדור",
+   "status": "report"
+  },
+  "24079": {
+   "kind": "transfer",
+   "source": "מארקה",
+   "status": "report"
+  },
+  "24078": {
+   "kind": "transfer",
+   "source": "התקשורת באקוודור",
+   "status": "report"
+  },
   "24077": {
    "kind": "quote",
    "source": "La Masia Report"

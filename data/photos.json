@@ -2261,5 +2261,25 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/24048"
   }
+ ],
+ "protecting-players": [
+  {
+   "src": "assets/articles/protecting-players.jpg",
+   "w": 800,
+   "h": 532,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24103"
+  }
+ ],
+ "barka-mpanda": [
+  {
+   "src": "assets/articles/barka-mpanda.jpg",
+   "w": 636,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24134"
+  }
  ]
 }
