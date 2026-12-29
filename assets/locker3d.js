@@ -74,20 +74,21 @@ function start() {
   const cam = new T.PerspectiveCamera(); let room = null, list = [], run = 0, last = 0, warm = 0, size = [0, 0];
   const railMat = new T.ShaderMaterial({ uniforms: {}, vertexShader: 'varying vec3 n;void main(){n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 n;void main(){float d=dot(normalize(n),normalize(vec3(0.,.75,.65)));gl_FragColor=vec4(mix(vec3(.3,.28,.25),vec3(.95,.92,.87),smoothstep(-.3,.95,d))+pow(max(d,0.),40.)*.2,1.);}' });
   const railGeo = new T.CylinderGeometry(3.6, 3.6, 1, 14, 1).rotateZ(PI / 2);
-  const REST = -.46;
+  const REST = -.46; let first = true;
   function leave() { list.forEach(r => { r.set.free(); r.off(); }); list = []; }
   function enter(el) {
     leave(); room = el; const host = el.querySelector('.lgroups'); host.prepend(cv); el.classList.add('is3d');
     list = [...el.querySelectorAll('.rack')].map(ul => {
       const btn = [...ul.querySelectorAll('.hang')], k = btn[0].classList.contains('gk') ? 'g' : 'k', s = set(k, 'lo', btn.length, KIT[k], 48), scene = new T.Scene(), rail = new T.Mesh(railGeo, railMat); scene.add(s.group, rail);
-      const r = { ul, btn, set: s, scene, rail, hot: -1, px: 0, py: 0, sl: ul.scrollLeft, S: btn.map((b, i) => ({ dx: 70 + i * 16, vx: 0, z: 0, vz: 0, yaw: REST, vy: 0, yh: REST, vyh: 0, roll: .16, vr: 0, rh: .3, vrh: 0, pit: 0, vp: 0, ph: 0, vph: 0, s: 1, x: 0, y: 0 })) };
+      const r = { ul, btn, set: s, scene, rail, hot: -1, px: 0, py: 0, sl: ul.scrollLeft, S: btn.map((b, i) => ({ dx: first ? 0 : 70 + i * 16, vx: 0, z: 0, vz: 0, yaw: REST, vy: 0, yh: REST, vyh: 0, roll: first ? 0 : .16, vr: first && !window.LK3D_STILL ? .3 : 0, rh: first ? 0 : .3, vrh: 0, pit: 0, vp: 0, ph: 0, vph: 0, s: 1, x: 0, y: 0 })) };
       let mx = null, mt = 0; const ix = e => btn.indexOf(e.target.closest?.('.hang'));
       // a hand run along the shirts: each one it passes is pushed the way the hand goes
       const over = e => { const i = ix(e); if (e.pointerType === 'mouse') { const now = e.timeStamp; if (mx !== null && now > mt) { const v = clamp((e.clientX - mx) / (now - mt), -3, 3); r.S.forEach((s, j) => { const c = btn[j].getBoundingClientRect(), d = Math.abs(e.clientX - c.left - c.width / 2) / c.width; if (d < 1) { s.vr += v * .22 * (1 - d); s.vy += v * .5 * (1 - d); } }); } mx = e.clientX; mt = now; if (i >= 0) { const b = btn[i].getBoundingClientRect(); r.px = clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1); r.py = clamp((e.clientY - b.top) / b.height * 2 - 1, -1, 1); } r.hot = i; } wake(); };
       const out = () => { r.hot = -1; mx = null; wake(); }, down = e => { if (e.pointerType !== 'mouse') { r.hot = ix(e); r.px = r.py = 0; wake(); } }, foc = e => { if (e.target.matches?.(':focus-visible') && !e.target.classList.contains('quiet')) { r.hot = ix(e); r.px = r.py = 0; wake(); } };
       const roll = () => { const d = ul.scrollLeft - r.sl; r.sl = ul.scrollLeft; r.S.forEach(s => { s.vr -= clamp(d, -40, 40) * .035; s.vy -= clamp(d, -40, 40) * .05; }); wake(); draw(); };
       const ev = [['pointermove', over], ['pointerleave', out], ['pointerdown', down], ['pointerup', e => e.pointerType !== 'mouse' && out()], ['pointercancel', out], ['focusin', foc], ['focusout', out], ['scroll', roll]]; ev.forEach(([n, f]) => ul.addEventListener(n, f, { passive: true })); r.off = () => ev.forEach(([n, f]) => ul.removeEventListener(n, f)); return r; });
-    fit(); wake();
+    // the first rack takes over from its own still picture (tools/rack_stills.js), so its shirts start exactly where the picture has them, and are drawn at once
+    first = !!window.LK3D_STILL; fit(); draw(); wake();
   }
   function fit() { if (!room) return; const b = cv.parentNode.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height); if (w && h && (w !== size[0] || h !== size[1])) { size = [w, h]; R.setSize(w, h, false); } }
   function step(dt) {
@@ -176,7 +177,7 @@ function start() {
       swap(p, dir) { G.old?.free(); const o = G.old = G.now, s = G.now = make(p), R0 = G.bw * 1.05, f0 = o.yaw, ring = (q, a) => { q.x = Math.sin(a) * R0; q.z = (Math.cos(a) - 1) * R0 * 1.1; }; o.zt = 1; o.ox = o.oy = 0; o.held = false; const fade = (q, v) => { q.set.group.children.forEach(m => { m.material.transparent = v < 1; }); q.set.uni.fade.value = v; };
         ring(s, -dir * 1.9); s.yaw = s.yh = PI - dir * 1.9; fade(s, 0); const a = fly(o, 620, u => { const e = io(u) * 1.9 * dir; ring(o, e); o.yaw = f0 + e; fade(o, 1 - u * u); }).then(() => { o.free(); if (G.old === o) G.old = null; }), b = fly(s, 700, u => { const e = (1 - ease(u)) * -1.9 * dir; ring(s, e); s.yaw = PI + e; fade(s, Math.min(1, u * 1.8)); }).then(() => { s.goal = PI; }); return Promise.all([a, b]); },
       turn, get state() { return G && G.now; }, get racks() { return list; } };
-    document.documentElement.classList.add('lk3d-on'); visible(); cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); settle(); }).catch(settle);
+    document.documentElement.classList.add('lk3d-on'); visible(); settle(); }).catch(settle);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
   function flat() { settle(); delete window.LK3D; document.documentElement.classList.remove('lk3d-on'); if (!G) return; G.stage.classList.remove('is3d', 'leaving'); G.c.remove(); G.flip.remove(); G.stage.querySelector('.lk-hint').textContent = G.hint; const f = [G.old, G.now]; G.old = G.now = null; f.forEach(s => s?.fly?.ok()); }   // the graphics card gave up: back to the flat rack
 }

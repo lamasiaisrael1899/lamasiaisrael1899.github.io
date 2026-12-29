@@ -159,7 +159,12 @@ html.lk-open { overflow:hidden; }
 .hang.quiet:not(:hover) { transform:none; }
 .hang.quiet:not(:hover) .hname .short { display:inline; } .hang.quiet:not(:hover) .hname .full { display:none; }
 
-/* while the 3D shirts are on their way the flat ones are not shown first (the names and the rail are) */
+/* while the 3D shirts are on their way, a still picture of the same rack hangs in their place (tools/rack_stills.js), not the flat shirts */
+.rk { position:relative; }
+.lk3d-wait .rk:has(.lk-still) .rack::before { box-shadow:none; }
+.lk-still { display:none; position:absolute; top:-60px; inset-inline:-46px; pointer-events:none; }
+.lk3d-wait .lk-still { display:block; height:var(--dh); background:var(--d) no-repeat right top / auto 100%; }
+@media (max-width:760px) { .lk-still { inset-inline:-4px; } .lk3d-wait .lk-still { height:var(--ph); background-image:var(--p); } }
 .lk3d-wait .hang .hook, .lk3d-wait .hang .tee { visibility:hidden; }
 /* the 3D rack draws over the page's own rack; the buttons, their names and the scrolling stay the page's */
 .lgroups { position:relative; }

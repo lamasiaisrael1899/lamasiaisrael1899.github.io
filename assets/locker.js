@@ -113,7 +113,7 @@
 
   function open(locker, i, from) {
     // pressed in the moment before the 3D shirts arrive: it opens as soon as they do (or the flat ones are shown)
-    if (document.documentElement.classList.contains('lk3d-wait')) { addEventListener('lk3d-ready', () => open(locker, i, from), { once:true }); return; }
+    if (document.documentElement.classList.contains('lk3d-wait')) { addEventListener('lk3d-ready', () => open(locker, i, from), { once:true }); setTimeout(() => window.LK3D_SETTLE?.(), 1500); return; }
     L = locker; k = i; opener = from;
     // nothing left over from the last time (the fade-out kept the stage at no opacity, so it opened unseen and blocked the page)
     [shirt, move, stage].forEach(x => x.getAnimations().forEach(a => a.cancel()));
@@ -235,12 +235,13 @@
   const fit = (row) => {
     const racks = [...row.querySelectorAll('.rack')];
     if (!row.clientWidth) return;
-    racks.forEach(r => { r.style.zoom = ''; });
+    const size = z => racks.forEach(r => { r.style.zoom = z; const s = r.nextElementSibling; if (s) s.style.zoom = z; });   // the rack and its still picture
+    size('');
     if (getComputedStyle(row).flexDirection === 'column') return;
     const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
     const need = racks.reduce((s, r) => s + r.scrollWidth, 0) + gap * (racks.length - 1);
     const s = Math.max(0.72, Math.min(1, (row.clientWidth - 2) / need));
-    if (s < 1) racks.forEach(r => { r.style.zoom = s.toFixed(3); });
+    if (s < 1) size(s.toFixed(3));
   };
   const ro = new ResizeObserver(es => es.forEach(x => fit(x.target)));
   document.querySelectorAll('.lrow').forEach(r => ro.observe(r));

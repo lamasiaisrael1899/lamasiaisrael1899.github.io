@@ -1588,13 +1588,29 @@ def build_profile(x):
 
 # ---------------------------------------------------------------- teams
 
-def rack3d_head(r):
-    """For the head of a page with a locker room: the 3D shirts' two files are asked for at once, and until they arrive (5 seconds
-    at most) the flat shirts are not shown, so they do not flash first. Not where locker3d.js would not draw them anyway."""
+RACKS = json.loads((ROOT / "assets/kit/rack/sizes.json").read_text()) if (ROOT / "assets/kit/rack/sizes.json").exists() else {}
+
+
+def rack_still(gk, n):
+    """The still picture of a rack of n shirts, shown until the 3D one is ready: one for wide screens, one for phones."""
+    name = f'{"g" if gk else "k"}{n}'
+    if name not in RACKS.get("racks", []):
+        return ""
+    url = lambda k: f"url(/assets/kit/rack/{k}-{name}.webp?v={ASSET_V})"
+    return f'<i class="lk-still" aria-hidden="true" style="--d:{url("d")};--p:{url("p")};--dh:{RACKS["d"]}px;--ph:{RACKS["p"]}px"></i>'
+
+
+def rack3d_head(r, squad=()):
+    """For the head of a page with a locker room: the 3D shirts' two files are asked for at once, and until they arrive (12 seconds
+    at most) a still picture of the same rack is shown (rack_still), not the flat shirts. Not where locker3d.js would not draw them anyway."""
+    n = {k: sum(m["pos_short"] == k for m in squad) for k, _ in LOCKER_GROUPS + [("", "")]}
+    gk = LOCKER_GROUPS[0][0]
+    names = [x for x in dict.fromkeys(f'{"g" if k == gk else "k"}{c}' for k, c in n.items() if c) if x in RACKS.get("racks", [])]
     return (f'''\n<script>(()=>{{let d=document.documentElement,off;try{{off=localStorage.lk3d==='0'}}catch(e){{}}
 if(off||!window.WebGL2RenderingContext||navigator.connection?.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-d.classList.add('lk3d-wait');let t;window.LK3D_SETTLE=()=>{{clearTimeout(t);if(d.classList.contains('lk3d-wait')){{d.classList.remove('lk3d-wait');dispatchEvent(new Event('lk3d-ready'))}}}};t=setTimeout(LK3D_SETTLE,5000);
-for(const f of ['three.min.js','locker3d-shirt.js'])document.head.append(Object.assign(document.createElement('link'),{{rel:'preload',as:'script',href:'{r}assets/'+f+'?v={ASSET_V}'}}))}})()</script>''')
+d.classList.add('lk3d-wait');let t;window.LK3D_SETTLE=()=>{{clearTimeout(t);if(d.classList.contains('lk3d-wait')){{d.classList.remove('lk3d-wait');dispatchEvent(new Event('lk3d-ready'))}}}};
+if(!location.hash)for(const n of {json.dumps(names)})document.head.append(Object.assign(document.createElement('link'),{{rel:'preload',as:'image',fetchPriority:'high',href:'/assets/kit/rack/'+(matchMedia('(max-width:760px)').matches?'p-':'d-')+n+'.webp?v={ASSET_V}'}}));t=setTimeout(LK3D_SETTLE,12000);
+for(const f of ['three.min.js','locker3d-shirt.js'])document.head.append(Object.assign(document.createElement('link'),{{rel:'preload',as:'script',fetchPriority:'low',href:'{r}assets/'+f+'?v={ASSET_V}'}}))}})()</script>''')
 
 
 def build_teams():
@@ -1603,7 +1619,7 @@ def build_teams():
     Only the chosen team is shown (site.js, by the address's #team); without JS every panel is simply there."""
     r = "../"
     out = [head("קבוצות", "קבוצות לה מאסיה בעונת 2026/27: כל קבוצה בחדר ההלבשה שלה, מבארסה אתלטיק ועד הקבוצה עד גיל 8.", r, path="teams/",
-                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">' + rack3d_head(r)),
+                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">' + rack3d_head(r, squad_of("barca-atletic"))),
            topbar(r, "teams")]
     picker = "".join(f'<div class="pick-group"><p class="pick-label">{e(g)}</p><ul class="chips">'
                      + "".join(f'<li><a href="#{slug}" data-team="{slug}">{e(name)}</a></li>' for slug, name, *_ in rungs) + "</ul></div>"
@@ -1673,7 +1689,7 @@ def build_team_page(group, slug, name, lat, age, coach, src):
            "בוגרי לה מאסיה בסגל הקבוצה הראשונה של ברצלונה, עם תוצאות ומשחקים קרובים."
     team_ld = {"@type": "SportsTeam", "name": f"FC Barcelona {lat.title()}" if slug != "first-team" else "FC Barcelona", "alternateName": title, "sport": "Soccer",
                "coach": {"@type": "Person", "name": coach}, "athlete": [{"@type": "Person", "name": m["name_he"].replace(" (קפטן)", ""), "url": SITE_URL + f"players/{m['id']}.html"} for m in squad]}
-    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">' + (rack3d_head(r) if squad else ""),
+    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">' + (rack3d_head(r, squad) if squad else ""),
                 data=(team_ld, crumbs_ld(("קבוצות", "teams/"), (title, href)))), topbar(r, "teams")]
     about = ""
     if t.get("summary_he") or t.get("standing_he"):
@@ -2057,7 +2073,7 @@ def locker(slug, r, defs=True):
                           f'<svg class="hook" viewBox="0 0 200 60" aria-hidden="true"><use href="#lk-hanger"/></svg>'
                           f'<span class="tee"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#lk-rack{kit}"/></svg>{num}</span>'
                           f'<span class="hname" aria-hidden="true"><span class="short">{e(d["n"])}</span><span class="full">{f"<b class=num>{d[chr(110)+chr(117)+chr(109)]}</b> " if d["num"] else ""}{e(d["n"])}</span></span></button></li>')
-        groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><ul class="rack">{"".join(shirts)}</ul></div>')
+        groups.append(f'<div class="lgroup"><p class="lgroup-name">{e(label)} <span class="num">{len(members)}</span></p><div class="rk"><ul class="rack">{"".join(shirts)}</ul>{rack_still(data[-1]["gk"], len(members))}</div></div>')
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (f'{SHIRT_DEFS if defs else ""}<div class="locker" data-team="{e(team_name(slug))}" data-kitv="{KIT_V}">'
             f'<div class="lgroups">{"".join(f"<div class=lrow>{chr(10).join(groups[i:i + 2])}</div>" for i in range(0, len(groups), 2))}</div></div>'
