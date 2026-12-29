@@ -1,7 +1,7 @@
 // The same locker room, with shirts that have a body. The page's own buttons, names and card stay as they are;
 // this file draws the rail, the hangers and the shirts, and tells locker.js how a shirt leaves the rack, turns and returns.
 // Without WebGL, or with reduced motion, nothing here runs and the page works as before.
-// It is fetched only when a locker room is near the screen, and not at all on a connection that saves data.
+// It is not fetched at all on a connection that saves data.
 (() => {
   const me = document.currentScript.src, rooms = [...document.querySelectorAll('.locker-band')];
   if (!rooms.length || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || !window.WebGL2RenderingContext) return;
@@ -9,10 +9,12 @@
   const able = () => { if (window.LK3D_ANY) return true; try { const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return false; const i = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(n); } catch (e) { return false; } };
   const live = /\/assets\//.test(me), file = f => new URL(f + (live ? new URL(me).search : ''), me).href;
   const get = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = file(f); s.onload = ok; s.onerror = no; document.head.append(s); });
-  const quiet = f => (window.requestIdleCallback || (g => setTimeout(g, 300)))(f, { timeout: 2500 });
-  // the page itself comes first: only once it has loaded and rests is the 3D rack fetched, and drawn a little later still
-  const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); if (!able()) return; get('three.min.js').then(() => get(live ? 'locker3d-shirt.js' : 'shirt-data.js')).then(() => quiet(start)).catch(() => {}); }, { rootMargin: '200px' });
-  const watch = () => setTimeout(() => quiet(() => rooms.forEach(b => io.observe(b))), 400); document.readyState === 'complete' ? watch() : addEventListener('load', watch);
+  // the head's script (build.py, rack3d_head) already asked for both files and holds the flat shirts back meanwhile; this lets them show
+  const settle = () => window.LK3D_SETTLE?.();
+  if (!document.querySelector('.locker, template.lk-later')) return settle();
+  if (!able()) { try { localStorage.lk3d = '0'; } catch (e) {} return settle(); }   // remembered, so the next page neither waits nor fetches
+  try { delete localStorage.lk3d; } catch (e) {}
+  Promise.all([get('three.min.js'), get(live ? 'locker3d-shirt.js' : 'shirt-data.js')]).then(start).catch(settle);
 function start() {
   const T = THREE, D = LKSHIRT, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), U = 700;   // a shirt is 700 units wide and 840 tall
   T.ColorManagement.enabled = false;
@@ -68,7 +70,7 @@ function start() {
 
   // ================= the rack =================
   const cv = document.createElement('canvas'); cv.className = 'lk3d'; cv.setAttribute('aria-hidden', 'true');
-  let R; try { R = paint(cv); } catch (e) { return; }
+  let R; try { R = paint(cv); } catch (e) { return settle(); }
   const cam = new T.PerspectiveCamera(); let room = null, list = [], run = 0, last = 0, warm = 0, size = [0, 0];
   const railMat = new T.ShaderMaterial({ uniforms: {}, vertexShader: 'varying vec3 n;void main(){n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 n;void main(){float d=dot(normalize(n),normalize(vec3(0.,.75,.65)));gl_FragColor=vec4(mix(vec3(.3,.28,.25),vec3(.95,.92,.87),smoothstep(-.3,.95,d))+pow(max(d,0.),40.)*.2,1.);}' });
   const railGeo = new T.CylinderGeometry(3.6, 3.6, 1, 14, 1).rotateZ(PI / 2);
@@ -174,8 +176,8 @@ function start() {
       swap(p, dir) { G.old?.free(); const o = G.old = G.now, s = G.now = make(p), R0 = G.bw * 1.05, f0 = o.yaw, ring = (q, a) => { q.x = Math.sin(a) * R0; q.z = (Math.cos(a) - 1) * R0 * 1.1; }; o.zt = 1; o.ox = o.oy = 0; o.held = false; const fade = (q, v) => { q.set.group.children.forEach(m => { m.material.transparent = v < 1; }); q.set.uni.fade.value = v; };
         ring(s, -dir * 1.9); s.yaw = s.yh = PI - dir * 1.9; fade(s, 0); const a = fly(o, 620, u => { const e = io(u) * 1.9 * dir; ring(o, e); o.yaw = f0 + e; fade(o, 1 - u * u); }).then(() => { o.free(); if (G.old === o) G.old = null; }), b = fly(s, 700, u => { const e = (1 - ease(u)) * -1.9 * dir; ring(s, e); s.yaw = PI + e; fade(s, Math.min(1, u * 1.8)); }).then(() => { s.goal = PI; }); return Promise.all([a, b]); },
       turn, get state() { return G && G.now; }, get racks() { return list; } };
-    document.documentElement.classList.add('lk3d-on'); visible(); });
+    document.documentElement.classList.add('lk3d-on'); visible(); cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); settle(); }).catch(settle);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
-  function flat() { delete window.LK3D; document.documentElement.classList.remove('lk3d-on'); if (!G) return; G.stage.classList.remove('is3d', 'leaving'); G.c.remove(); G.flip.remove(); G.stage.querySelector('.lk-hint').textContent = G.hint; const f = [G.old, G.now]; G.old = G.now = null; f.forEach(s => s?.fly?.ok()); }   // the graphics card gave up: back to the flat rack
+  function flat() { settle(); delete window.LK3D; document.documentElement.classList.remove('lk3d-on'); if (!G) return; G.stage.classList.remove('is3d', 'leaving'); G.c.remove(); G.flip.remove(); G.stage.querySelector('.lk-hint').textContent = G.hint; const f = [G.old, G.now]; G.old = G.now = null; f.forEach(s => s?.fly?.ok()); }   // the graphics card gave up: back to the flat rack
 }
 })();

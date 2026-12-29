@@ -159,6 +159,8 @@ html.lk-open { overflow:hidden; }
 .hang.quiet:not(:hover) { transform:none; }
 .hang.quiet:not(:hover) .hname .short { display:inline; } .hang.quiet:not(:hover) .hname .full { display:none; }
 
+/* while the 3D shirts are on their way the flat ones are not shown first (the names and the rail are) */
+.lk3d-wait .hang .hook, .lk3d-wait .hang .tee { visibility:hidden; }
 /* the 3D rack draws over the page's own rack; the buttons, their names and the scrolling stay the page's */
 .lgroups { position:relative; }
 .lk3d { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }

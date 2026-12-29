@@ -112,6 +112,8 @@
   }
 
   function open(locker, i, from) {
+    // pressed in the moment before the 3D shirts arrive: it opens as soon as they do (or the flat ones are shown)
+    if (document.documentElement.classList.contains('lk3d-wait')) { addEventListener('lk3d-ready', () => open(locker, i, from), { once:true }); return; }
     L = locker; k = i; opener = from;
     // nothing left over from the last time (the fade-out kept the stage at no opacity, so it opened unseen and blocked the page)
     [shirt, move, stage].forEach(x => x.getAnimations().forEach(a => a.cancel()));

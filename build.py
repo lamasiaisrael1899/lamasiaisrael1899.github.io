@@ -1588,13 +1588,22 @@ def build_profile(x):
 
 # ---------------------------------------------------------------- teams
 
+def rack3d_head(r):
+    """For the head of a page with a locker room: the 3D shirts' two files are asked for at once, and until they arrive (5 seconds
+    at most) the flat shirts are not shown, so they do not flash first. Not where locker3d.js would not draw them anyway."""
+    return (f'''\n<script>(()=>{{let d=document.documentElement,off;try{{off=localStorage.lk3d==='0'}}catch(e){{}}
+if(off||!window.WebGL2RenderingContext||navigator.connection?.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+d.classList.add('lk3d-wait');let t;window.LK3D_SETTLE=()=>{{clearTimeout(t);if(d.classList.contains('lk3d-wait')){{d.classList.remove('lk3d-wait');dispatchEvent(new Event('lk3d-ready'))}}}};t=setTimeout(LK3D_SETTLE,5000);
+for(const f of ['three.min.js','locker3d-shirt.js'])document.head.append(Object.assign(document.createElement('link'),{{rel:'preload',as:'script',href:'{r}assets/'+f+'?v={ASSET_V}'}}))}})()</script>''')
+
+
 def build_teams():
     """teams/index.html: a team picker down the academy's ladder, then one panel per team: its age, coach, the players
     with a page or a review, and its locker room (every team but the first team, whose squad stays a list).
     Only the chosen team is shown (site.js, by the address's #team); without JS every panel is simply there."""
     r = "../"
     out = [head("קבוצות", "קבוצות לה מאסיה בעונת 2026/27: כל קבוצה בחדר ההלבשה שלה, מבארסה אתלטיק ועד הקבוצה עד גיל 8.", r, path="teams/",
-                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">'),
+                extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">' + rack3d_head(r)),
            topbar(r, "teams")]
     picker = "".join(f'<div class="pick-group"><p class="pick-label">{e(g)}</p><ul class="chips">'
                      + "".join(f'<li><a href="#{slug}" data-team="{slug}">{e(name)}</a></li>' for slug, name, *_ in rungs) + "</ul></div>"
@@ -1664,7 +1673,7 @@ def build_team_page(group, slug, name, lat, age, coach, src):
            "בוגרי לה מאסיה בסגל הקבוצה הראשונה של ברצלונה, עם תוצאות ומשחקים קרובים."
     team_ld = {"@type": "SportsTeam", "name": f"FC Barcelona {lat.title()}" if slug != "first-team" else "FC Barcelona", "alternateName": title, "sport": "Soccer",
                "coach": {"@type": "Person", "name": coach}, "athlete": [{"@type": "Person", "name": m["name_he"].replace(" (קפטן)", ""), "url": SITE_URL + f"players/{m['id']}.html"} for m in squad]}
-    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">',
+    out = [head(title, desc, r, path=href, extra=f'\n<link rel="stylesheet" href="{r}assets/locker.css?v={ASSET_V}">' + (rack3d_head(r) if squad else ""),
                 data=(team_ld, crumbs_ld(("קבוצות", "teams/"), (title, href)))), topbar(r, "teams")]
     about = ""
     if t.get("summary_he") or t.get("standing_he"):
