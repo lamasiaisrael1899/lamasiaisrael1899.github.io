@@ -79,7 +79,7 @@ BUILT = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
 # a version stamp on the stylesheet and script, so a browser fetches them again after every change
 import hashlib
 import html
-ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js", "lineup.js", "extras.js", "intro.js")
+ASSET_V = hashlib.sha1(b"".join((ROOT / f"assets/{f}").read_bytes() for f in ("site.css", "site.js", "locker.css", "locker.js", "locker3d.js", "locker3d-shirt.js", "three.min.js", "lineup.js", "extras.js", "intro.js")
                                  if (ROOT / f"assets/{f}").exists())).hexdigest()[:8]
 
 
@@ -1632,7 +1632,7 @@ def build_teams():
 <div class="band locker-band">{body}</div>
 </section>""")
     out.append(past_seasons(r))
-    out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>')
+    out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>\n<script src="{r}assets/locker3d.js?v={ASSET_V}" defer></script>')
     out.append(footer(r))
     (ROOT / "teams").mkdir(exist_ok=True)
     (ROOT / "teams/index.html").write_text("".join(out), encoding="utf-8")
@@ -1706,7 +1706,7 @@ def build_team_page(group, slug, name, lat, age, coach, src):
   {f'<h2 class="knit knit-m" style="margin-top:32px">כתבות ועדכונים על הקבוצה <span class="num">({len(texts)})</span></h2><ul class="about-list">{"".join(f'<li><a href="{r}{h}"><span class="tag">{k}</span><strong>{e(tt)}</strong><time>{date_he(post(i)["date"])}</time></a></li>' for k, tt, h, i, _ in texts)}</ul>' if texts else ''}
 </div></section>""")
     out.append(f'<div class="wrap" style="padding-block:24px">{share_bar(href, title)}</div>')
-    out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>')
+    out.append(f'</main>\n<script src="{r}assets/locker.js?v={ASSET_V}" defer></script>\n<script src="{r}assets/locker3d.js?v={ASSET_V}" defer></script>')
     out.append(footer(r))
     (ROOT / href).write_text("".join(out), encoding="utf-8")
 

@@ -158,3 +158,22 @@ html.lk-open { overflow:hidden; }
 .rack li:has(.hang.quiet:not(:hover)) { z-index:auto; }
 .hang.quiet:not(:hover) { transform:none; }
 .hang.quiet:not(:hover) .hname .short { display:inline; } .hang.quiet:not(:hover) .hname .full { display:none; }
+
+/* the 3D rack draws over the page's own rack; the buttons, their names and the scrolling stay the page's */
+.lgroups { position:relative; }
+.lk3d { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.lk3d-on .is3d .rack::before, .lk3d-on .is3d .hang .hook, .lk3d-on .is3d .hang .tee { visibility:hidden; }
+.lk3d-on .is3d .hang:hover, .lk3d-on .is3d .hang:focus-visible { transform:none; }
+.lk3d-on .is3d .hang.away { opacity:1; } .lk3d-on .is3d .hang.away .hname { opacity:.35; }
+.lk3d-on .is3d .lgroup { position:relative; z-index:2; }
+.lk3d-on .is3d .hang .hname { text-shadow:0 1px 4px #000, 0 0 2px #000; }
+.lk3d-stage { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.lk-stage.is3d .lk-move { visibility:hidden; }
+.lk-stage.is3d .lk-shirtbox { z-index:2; cursor:grab; touch-action:none; aspect-ratio:200 / 240; } .lk-stage.is3d .lk-shirtbox:active { cursor:grabbing; }
+.lk-stage.is3d .lk-move, .lk-stage.is3d .lk-shirt { height:100%; }
+.lk-stage.is3d .lk-card, .lk-stage.is3d .lk-close { z-index:3; } .lk-stage.is3d .lk-card { position:relative; }
+.lk-flip { bottom:-6px; inset-inline-end:-8px; }
+@media (max-width:760px) { .lk-stage.is3d { grid-template-rows:minmax(0, 34fr) minmax(0, 66fr); } .lk-flip { width:42px; height:42px; inset-inline-end:-56px; bottom:0; } }
+/* on the way back to the rack only the shirt is left on the screen */
+.lk-stage.is3d { transition:background-color .3s; } .lk-stage.is3d::before { content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse at 40% 30%, rgb(52 48 42 / .94), rgb(10 9 8 / .97) 70%); transition:opacity .55s ease-in; }
+.lk-stage.is3d { background:none; } .lk-stage.leaving::before, .lk-stage.leaving .lk-card, .lk-stage.leaving .lk-btn, .lk-stage.leaving .lk-count { opacity:0; } .lk-stage.is3d .lk-card, .lk-stage.is3d .lk-count { transition:opacity .25s; }

@@ -48,7 +48,7 @@
   document.body.append(stage);
   // two layers: .lk-move slides and fades, .lk-shirt only turns (fading a turning layer would flatten it and show its front mirrored)
   const shirt = stage.querySelector('.lk-shirt'), move = stage.querySelector('.lk-move'), box = stage.querySelector('.lk-shirtbox');
-  let L = null, k = 0, opener = null;
+  let L = null, k = 0, opener = null, solid = false, shut = false;   // solid: this shirt is the 3D one (locker3d.js)
 
   function fill() {
     const p = L.data[k], kit = p.gk ? '-gk' : '';
@@ -119,6 +119,8 @@
     stage.hidden = false;
     document.documentElement.classList.add('lk-open');
     stage.querySelector('.lk-close').focus({ preventScroll:true });
+    solid = !!window.LK3D;
+    if (solid) { LK3D.open(L.data[k], from); stage.animate([{ opacity:0 }, { opacity:1 }], { duration:260 }); return; }
     if (still) { shirt.style.transform = 'rotateY(180deg)'; return; }
     // from the rack to the front: the shirt flies from where it hangs, growing, and turns to its back
     const a = from.querySelector('.tee').getBoundingClientRect(), b = shirt.getBoundingClientRect();
@@ -137,6 +139,7 @@
       // the focus goes back to the shirt (for the keyboard), but the shirt goes back to its place in the row: it is not lifted in front of the others
       const btn = L.buttons[k]; btn.classList.add('quiet'); btn.focus({ preventScroll:true });
       btn.addEventListener('blur', () => btn.classList.remove('quiet'), { once:true }); };
+    if (solid && window.LK3D) { if (shut) return; shut = true; stage.classList.add('leaving'); LK3D.close(L.buttons[k]).then(() => { shut = false; stage.classList.remove('leaving'); done(); }); return; }
     if (still) return done();
     const a = L.buttons[k].querySelector('.tee').getBoundingClientRect(), b = shirt.getBoundingClientRect();
     shirt.getAnimations().forEach(x => x.cancel());
@@ -150,8 +153,9 @@
   // to the next shirt: the one in front swings away to its side, the next swings in from the other side, already turned
   let busy = false;
   function go(step) {
-    if (busy || !L) return;
+    if (busy || shut || !L) return;
     const n = (k + step + L.data.length) % L.data.length;
+    if (solid && window.LK3D) { busy = true; k = n; fill(); LK3D.swap(L.data[k], step > 0 ? 1 : -1).finally(() => { busy = false; }); return; }
     if (still) { k = n; fill(); shirt.style.transform = 'rotateY(180deg)'; return; }
     busy = true;
     shirt.getAnimations().forEach(a => a.cancel());
@@ -192,7 +196,7 @@
   // a swipe on the shirt moves the shirts the way the finger goes: to the right brings the next one in from the left, as the arrows do
   let x0 = null;
   box.addEventListener('pointerdown', ev => { x0 = ev.clientX; });
-  box.addEventListener('pointerup', ev => { if (x0 === null) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1); });
+  box.addEventListener('pointerup', ev => { if (x0 === null || solid) return; const dx = ev.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1); });
   box.addEventListener('pointercancel', () => { x0 = null; });
 })();
 
