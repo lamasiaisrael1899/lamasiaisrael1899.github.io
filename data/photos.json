@@ -2281,5 +2281,70 @@
    "license": "טלגרם",
    "page": "https://t.me/la_masiafcb/24134"
   }
+ ],
+ "behind-la-masia": [
+  {
+   "src": "assets/articles/behind-la-masia.jpg",
+   "w": 800,
+   "h": 539,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24188"
+  }
+ ],
+ "team-of-the-year-2026": [
+  {
+   "src": "assets/articles/team-of-the-year-2026.jpg",
+   "w": 640,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24195"
+  }
+ ],
+ "orian-player-of-the-year": [
+  {
+   "src": "assets/articles/orian-player-of-the-year.jpg",
+   "w": 600,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24198"
+  }
+ ],
+ "marsa-team-of-the-year": [
+  {
+   "src": "assets/articles/marsa-team-of-the-year.jpg",
+   "w": 640,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24205"
+  }
+ ],
+ "roberto-fernandez": [
+  {
+   "src": "assets/articles/roberto-fernandez.jpg",
+   "w": 455,
+   "h": 569,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24217"
+  }
+ ],
+ "riqui-puig": [
+  {
+   "src": "assets/players/riqui-puig/tg-24177.jpg",
+   "w": 639,
+   "h": 800,
+   "artist": "לה מאסיה",
+   "license": "טלגרם",
+   "page": "https://t.me/la_masiafcb/24177",
+   "face": [
+    0.33,
+    0.29,
+    0.32
+   ]
+  }
  ]
 }

@@ -1,6 +1,104 @@
 {
  "_about": "The kind of each news item (transfer, injury, game, quote, promo, general) and, only where the post itself says so, its source and status (official / report / rumour). An item that is not here gets its kind from the words of its post (news_info in build.py).",
  "items": {
+  "24221": {
+   "kind": "general"
+  },
+  "24219": {
+   "kind": "general"
+  },
+  "24218": {
+   "kind": "injury",
+   "source": "ז'אומה מארסה",
+   "status": "report"
+  },
+  "24216": {
+   "kind": "general"
+  },
+  "24215": {
+   "kind": "general"
+  },
+  "24212": {
+   "kind": "general"
+  },
+  "24208": {
+   "kind": "game"
+  },
+  "24207": {
+   "kind": "general"
+  },
+  "24206": {
+   "kind": "general"
+  },
+  "24203": {
+   "kind": "injury"
+  },
+  "24200": {
+   "kind": "general"
+  },
+  "24193": {
+   "kind": "promo"
+  },
+  "24190": {
+   "kind": "transfer",
+   "source": "סרג'י קאפדווילה, SPORT",
+   "status": "report"
+  },
+  "24189": {
+   "kind": "general"
+  },
+  "24186": {
+   "kind": "general"
+  },
+  "24184": {
+   "kind": "injury",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
+  },
+  "24183": {
+   "kind": "transfer",
+   "source": "ספורט",
+   "status": "report"
+  },
+  "24182": {
+   "kind": "injury"
+  },
+  "24181": {
+   "kind": "injury",
+   "source": "סרג'י קאפדווילה",
+   "status": "report"
+  },
+  "24180": {
+   "kind": "quote",
+   "source": "ז'אומה מארסה"
+  },
+  "24179": {
+   "kind": "injury"
+  },
+  "24178": {
+   "kind": "promo"
+  },
+  "24175": {
+   "kind": "transfer",
+   "source": "מייק ורוויי, De Telegraaf",
+   "status": "report"
+  },
+  "24173": {
+   "kind": "general"
+  },
+  "24172": {
+   "kind": "general"
+  },
+  "24171": {
+   "kind": "transfer",
+   "source": "סרג'י קאפדווילה, SPORT",
+   "status": "report"
+  },
+  "24168": {
+   "kind": "transfer",
+   "source": "הקטור גומס",
+   "status": "report"
+  },
   "24165": {
    "kind": "transfer",
    "source": "סרג'י קאפדווילה",
